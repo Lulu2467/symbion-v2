@@ -3737,23 +3737,6 @@
   html[data-theme="blue"] .kd-clock-menu button:focus-visible { background: var(--green-tint); color: #1d1d1f; }
   html[data-theme="blue"] .kd-clock-menu::-webkit-scrollbar { width: 8px; }
   html[data-theme="blue"] .kd-clock-menu::-webkit-scrollbar-thumb { background: #d0d4d9; border-radius: 8px; }
-  .gi-clock-menu {
-    position: fixed; z-index: 120; width: 132px; max-height: 280px; overflow: auto; padding: 6px;
-    display: flex; flex-direction: column; gap: 4px;
-    background: #fff; color: #1d1d1f; border: 1px solid #e6e8ec; border-radius: 12px;
-    box-shadow: 0 8px 24px rgba(20, 25, 26, .12);
-  }
-  .gi-clock-menu button {
-    display: block; flex: none; width: 100%; min-height: 32px; padding: 6px 10px; border: 0; border-radius: 8px;
-    background: transparent; color: #1d1d1f; font: inherit; font-size: 13px; line-height: 1.4; text-align: left; cursor: pointer;
-  }
-  .gi-clock-menu button:hover { background: #f6f7f8; color: #1d1d1f; }
-  .gi-clock-menu button.is-on,
-  .gi-clock-menu button.is-on:hover { background: #f6f7f8; color: #1d1d1f; font-weight: 650; }
-  .gi-clock-menu button:focus { outline: none; }
-  .gi-clock-menu button:focus-visible { background: var(--green-tint); color: #1d1d1f; }
-  .gi-clock-menu::-webkit-scrollbar { width: 8px; }
-  .gi-clock-menu::-webkit-scrollbar-thumb { background: #d0d4d9; border-radius: 8px; }
   html[data-theme="blue"] :is(#tail-home,.ws-home-cal) .kd-allday {
     width: 100%; border: 0; background: transparent; font: inherit; color: inherit; text-align: left; cursor: pointer;
   }
@@ -11887,37 +11870,36 @@
   }
   .gi-quiet:hover { color: var(--green); }
   .gi-quiet.is-set { color: var(--green); }
+  .gi-when { display: flex; flex-direction: column; gap: 6px; }
   .gi-when-line {
-    display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+    display: flex; flex-wrap: nowrap; align-items: center; gap: 6px; min-width: 0;
   }
-  .gi-when-line input[type="date"] {
+  .gi-when-k {
+    width: 36px; flex: none; color: #71777d; font-size: 13px; font-weight: 500; line-height: 30px;
+  }
+  .gi-when-line input[type="date"],
+  .gi-when-line .gi-time {
     height: 30px; box-sizing: border-box; border: 0; border-radius: 6px; padding: 0 8px;
-    background: #f6f7f8; color: #1f1f1f; font: inherit; font-size: 13px; font-weight: 500;
+    background: #f6f7f8; color: #1f1f1f; font: inherit; font-size: 13px; font-weight: 500; line-height: 30px;
   }
+  .gi-when-line input[type="date"] { min-width: 0; }
   .gi-when-line input[type="date"]:focus { outline: 2px solid rgba(var(--brand-rgb), .25); outline-offset: 0; }
-  .gi-when-line .gi-clock {
-    height: 30px; box-sizing: border-box; border: 0; border-radius: 6px; padding: 0 10px;
-    background: #f6f7f8; color: #1f1f1f; font: inherit; font-size: 13px; font-weight: 500;
-    cursor: pointer; white-space: nowrap;
+  .gi-when-line .gi-time {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0;
+    width: 76px; flex: none; padding: 0 6px; font-variant-numeric: tabular-nums;
   }
-  .gi-when-line .gi-clock:hover,
-  .gi-when-line .gi-clock.is-open { background: var(--green-tint); color: var(--green); }
-  .gi-clock-menu {
-    position: fixed; z-index: 120; width: 132px; max-height: 280px; overflow: auto; padding: 6px;
-    display: flex; flex-direction: column; gap: 4px;
-    background: #fff; color: #1d1d1f; border: 1px solid #e6e8ec; border-radius: 12px;
-    box-shadow: 0 8px 24px rgba(20, 25, 26, .12);
+  .gi-when-line .gi-time:focus-within { outline: 2px solid rgba(var(--brand-rgb), .25); outline-offset: 0; }
+  .gi-time .gi-part {
+    width: 22px; flex: none; height: 28px; margin: 0; padding: 0; border: 0; border-radius: 4px;
+    background: transparent; color: #1f1f1f; font: inherit; font-size: 13px; font-weight: 500; line-height: 28px;
+    text-align: center; font-variant-numeric: tabular-nums;
   }
-  .gi-clock-menu button {
-    display: block; flex: none; width: 100%; min-height: 32px; padding: 6px 10px; border: 0; border-radius: 8px;
-    background: transparent; color: #1d1d1f; font: inherit; font-size: 13px; line-height: 1.4; text-align: left; cursor: pointer;
+  .gi-time .gi-part::placeholder { color: #b0b4ba; font-weight: 500; }
+  .gi-time .gi-part:focus { outline: none; background: #fff; }
+  .gi-time .gi-colon {
+    width: 8px; flex: none; color: #1f1f1f; font-size: 13px; font-weight: 500; line-height: 28px;
+    text-align: center; pointer-events: none; user-select: none;
   }
-  .gi-clock-menu button:hover { background: #f6f7f8; color: #1d1d1f; }
-  .gi-clock-menu button.is-on,
-  .gi-clock-menu button.is-on:hover { background: #f6f7f8; color: #1d1d1f; font-weight: 650; }
-  .gi-clock-menu button:focus { outline: none; }
-  .gi-clock-menu button:focus-visible { background: var(--green-tint); color: #1d1d1f; }
-  .gi-when-line .gi-dash { color: #b0b4ba; font-size: 13px; }
   .gi-types { display: flex; flex-wrap: wrap; gap: 6px; }
   .gi-types button {
     height: 28px; padding: 0 10px; border: 0; border-radius: 8px; background: #f6f7f8;
@@ -15174,14 +15156,17 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
               <div class="gi-row">
                 <span class="gi-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 1.5"/></svg></span>
                 <div class="gi-row-body">
-                  <div class="gi-when-line">
-                    <input id="giStart" type="date" aria-label="Start date">
-                    <input id="giStartTime" type="hidden" value="">
-                    <button type="button" class="gi-clock" id="giStartClock" data-gi-clock="start" aria-haspopup="listbox" aria-expanded="false" aria-label="Start time">Add time</button>
-                    <span class="gi-dash">—</span>
-                    <input id="giEndTime" type="hidden" value="">
-                    <button type="button" class="gi-clock" id="giEndClock" data-gi-clock="end" aria-haspopup="listbox" aria-expanded="false" aria-label="End time">Add time</button>
-                    <input id="giEnd" type="date" aria-label="End date">
+                  <div class="gi-when">
+                    <div class="gi-when-line">
+                      <span class="gi-when-k">Start</span>
+                      <input id="giStart" type="date" aria-label="Start date">
+                      <span class="gi-time" id="giStartTime" role="group" aria-label="Start time"><input class="gi-part" data-gi-part="h" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" maxlength="2" placeholder="09" aria-label="Start hour"><span class="gi-colon" aria-hidden="true">:</span><input class="gi-part" data-gi-part="m" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" maxlength="2" placeholder="00" aria-label="Start minute"></span>
+                    </div>
+                    <div class="gi-when-line">
+                      <span class="gi-when-k">End</span>
+                      <input id="giEnd" type="date" aria-label="End date">
+                      <span class="gi-time" id="giEndTime" role="group" aria-label="End time"><input class="gi-part" data-gi-part="h" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" maxlength="2" placeholder="10" aria-label="End hour"><span class="gi-colon" aria-hidden="true">:</span><input class="gi-part" data-gi-part="m" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" maxlength="2" placeholder="00" aria-label="End minute"></span>
+                    </div>
                   </div>
                   <div class="gi-types" role="group" aria-label="Type">
                     <button type="button" data-gi-type="Meeting" aria-pressed="true">Meeting</button>
@@ -30056,43 +30041,28 @@ function openGroupItem(preset) {
   gi = { type: 'Meeting', who, group: c.id, note: '', files: [], meet: '', meetEdit: true, picking: false, filePick: false, peopleQuery: '' };
   const modal = $('giModal');
   if (!modal) return;
-  ['giStart', 'giStartTime', 'giEnd', 'giEndTime', 'giName', 'giDetails'].forEach((id) => {
+  ['giStart', 'giEnd', 'giName', 'giDetails'].forEach((id) => {
     const el = $(id);
     if (el) el.value = '';
   });
   const today = gIso(new Date());
-  if ($('giStart')) $('giStart').value = (preset && preset.date) || today;
-  if (preset && preset.end && $('giEnd')) $('giEnd').value = preset.end;
-  if (preset && preset.startTime && $('giStartTime')) $('giStartTime').value = preset.startTime;
-  if (preset && preset.endTime && $('giEndTime')) $('giEndTime').value = preset.endTime;
-  giSyncClockButtons();
+  const startDate = (preset && preset.date) || today;
+  if ($('giStart')) $('giStart').value = startDate;
+  if ($('giEnd')) $('giEnd').value = (preset && preset.end) || startDate;
+  giSetTime('giStartTime', (preset && preset.startTime) || '');
+  giSetTime('giEndTime', (preset && preset.endTime) || '');
   modal.hidden = false;
   resetCardDrag(modal.querySelector('.gi-sheet'));
   paintGroupItem();
   requestAnimationFrame(() => $('giName')?.focus());
 }
 function closeGroupItem() {
-  document.querySelector('.gi-clock-menu')?.remove();
-  document.querySelectorAll('.gi-clock.is-open').forEach((el) => {
-    el.classList.remove('is-open');
-    el.setAttribute('aria-expanded', 'false');
-  });
   const modal = $('giModal');
   if (modal) {
     resetCardDrag(modal.querySelector('.gi-sheet'));
     modal.hidden = true;
   }
   gi = null;
-}
-function giClockLabel(hm) {
-  if (!hm) return 'Add time';
-  const m = String(hm).match(/^(\d{1,2}):(\d{2})$/);
-  if (!m) return 'Add time';
-  const h24 = Number(m[1]);
-  const min = Number(m[2]);
-  const ap = h24 >= 12 ? 'PM' : 'AM';
-  const h12 = h24 % 12 || 12;
-  return h12 + ':' + String(min).padStart(2, '0') + ' ' + ap;
 }
 function giHmFromMins(mins) {
   const total = ((Number(mins) % 1440) + 1440) % 1440;
@@ -30103,68 +30073,100 @@ function giMinsFromHm(hm) {
   if (!m) return null;
   return Number(m[1]) * 60 + Number(m[2]);
 }
-function giSyncClockButtons() {
-  const start = $('giStartTime')?.value || '';
-  const end = $('giEndTime')?.value || '';
-  const startBtn = $('giStartClock');
-  const endBtn = $('giEndClock');
-  if (startBtn) startBtn.textContent = giClockLabel(start);
-  if (endBtn) endBtn.textContent = giClockLabel(end);
+function giParseTime(raw) {
+  const s = String(raw || '').trim().toLowerCase().replace(/\s+/g, '');
+  if (!s) return '';
+  let h;
+  let min;
+  let ap = '';
+  let m = s.match(/^(\d{1,2}):(\d{2})(am|pm)?$/);
+  if (m) {
+    h = Number(m[1]);
+    min = Number(m[2]);
+    ap = m[3] || '';
+  } else if ((m = s.match(/^(\d{1,2})(am|pm)$/))) {
+    h = Number(m[1]);
+    min = 0;
+    ap = m[2];
+  } else if ((m = s.match(/^(\d{3,4})(am|pm)?$/))) {
+    const digits = m[1].padStart(4, '0');
+    h = Number(digits.slice(0, 2));
+    min = Number(digits.slice(2));
+    ap = m[2] || '';
+  } else if ((m = s.match(/^(\d{1,2})$/))) {
+    h = Number(m[1]);
+    min = 0;
+  } else return '';
+  if (ap === 'pm' && h < 12) h += 12;
+  if (ap === 'am' && h === 12) h = 0;
+  if (h > 23 || min > 59) return '';
+  return giHmFromMins(h * 60 + min);
 }
-function giCloseClockMenu() {
-  document.querySelector('.gi-clock-menu')?.remove();
-  document.querySelectorAll('.gi-clock.is-open').forEach((el) => {
-    el.classList.remove('is-open');
-    el.setAttribute('aria-expanded', 'false');
-  });
+function giTimeParts(id) {
+  const box = $(id);
+  if (!box) return null;
+  const h = box.querySelector('[data-gi-part="h"]');
+  const m = box.querySelector('[data-gi-part="m"]');
+  if (!h || !m) return null;
+  return { box, h, m };
 }
-function giShowClockMenu(btn, which) {
-  giCloseClockMenu();
-  const hidden = which === 'start' ? $('giStartTime') : $('giEndTime');
-  const cur = giMinsFromHm(hidden?.value);
-  btn.classList.add('is-open');
-  btn.setAttribute('aria-expanded', 'true');
-  const menu = document.createElement('div');
-  menu.className = 'gi-clock-menu';
-  menu.setAttribute('role', 'listbox');
-  menu.setAttribute('aria-label', which === 'start' ? 'Start time' : 'End time');
-  const slots = [];
-  for (let mins = 0; mins < 1440; mins += 15) slots.push(mins);
-  menu.innerHTML = slots.map((mins) => {
-    const hm = giHmFromMins(mins);
-    const on = cur != null && mins === cur;
-    return '<button type="button" role="option" tabindex="-1" data-gi-clock-mins="' + mins + '"' + (on ? ' class="is-on" aria-selected="true"' : '') + '>' + esc(giClockLabel(hm)) + '</button>';
-  }).join('');
-  document.body.appendChild(menu);
-  const place = () => {
-    const r = btn.getBoundingClientRect();
-    const mw = menu.offsetWidth || 132;
-    const mh = menu.offsetHeight || 280;
-    let left = r.left;
-    if (left + mw > window.innerWidth - 8) left = Math.max(8, r.right - mw);
-    let top = r.bottom + 4;
-    if (top + mh > window.innerHeight - 8) top = Math.max(8, r.top - mh - 4);
-    menu.style.left = Math.round(left) + 'px';
-    menu.style.top = Math.round(top) + 'px';
-  };
-  const onBtn = menu.querySelector('button.is-on') || menu.querySelector('[data-gi-clock-mins]');
-  if (onBtn) menu.scrollTop = Math.max(0, onBtn.offsetTop - (menu.clientHeight - onBtn.offsetHeight) / 2);
-  place();
-  requestAnimationFrame(place);
-  menu.addEventListener('click', (e) => {
-    const hit = e.target.closest('[data-gi-clock-mins]');
-    if (!hit || !hidden) return;
-    hidden.value = giHmFromMins(Number(hit.dataset.giClockMins));
-    giSyncClockButtons();
-    giCloseClockMenu();
-    if (gi) { gi.note = ''; paintGroupItem(); }
-  });
+function giSetTime(id, hm) {
+  const parts = giTimeParts(id);
+  if (!parts) return;
+  const parsed = giParseTime(hm || '');
+  if (!parsed) {
+    parts.h.value = '';
+    parts.m.value = '';
+    return;
+  }
+  const bits = parsed.split(':');
+  parts.h.value = bits[0];
+  parts.m.value = bits[1];
+}
+function giReadTime(id) {
+  const parts = giTimeParts(id);
+  if (!parts) return '';
+  const h = parts.h.value.trim();
+  const m = parts.m.value.trim();
+  if (!h && !m) return '';
+  if ((h && !/^\d{1,2}$/.test(h)) || (m && !/^\d{1,2}$/.test(m))) return '';
+  const hn = h ? Number(h) : 0;
+  const mn = m ? Number(m) : 0;
+  if (hn > 23 || mn > 59) return '';
+  return giHmFromMins(hn * 60 + mn);
+}
+function giCommitPart(input) {
+  if (!input) return;
+  const digits = input.value.replace(/\D/g, '').slice(0, 2);
+  if (!digits) { input.value = ''; return; }
+  const max = input.dataset.giPart === 'h' ? 23 : 59;
+  input.value = String(Math.min(max, Number(digits))).padStart(2, '0');
+}
+function giCommitTimeBox(id) {
+  const parts = giTimeParts(id);
+  if (!parts) return '';
+  const any = parts.h.value.trim() || parts.m.value.trim();
+  giCommitPart(parts.h);
+  giCommitPart(parts.m);
+  if (any) {
+    if (!parts.h.value) parts.h.value = '00';
+    if (!parts.m.value) parts.m.value = '00';
+  }
+  return giReadTime(id);
+}
+function giNudgePart(input, delta) {
+  const max = input.dataset.giPart === 'h' ? 23 : 59;
+  const raw = input.value.trim();
+  const cur = raw === '' ? 0 : Number(raw);
+  const next = ((cur + delta) % (max + 1) + (max + 1)) % (max + 1);
+  input.value = String(next).padStart(2, '0');
+  input.select();
 }
 function giRangeError() {
   const start = $('giStart')?.value || '';
   const end = $('giEnd')?.value || '';
-  const st = $('giStartTime')?.value || '';
-  const et = $('giEndTime')?.value || '';
+  const st = giReadTime('giStartTime');
+  const et = giReadTime('giEndTime');
   if (start && end && end < start) return 'End date is before the start.';
   if (start && end && start === end && st && et && et <= st) return 'End time is before the start.';
   return '';
@@ -30243,7 +30245,6 @@ function paintGroupItem() {
   }
   const note = $('giNote');
   if (note) note.textContent = gi.note || '';
-  giSyncClockButtons();
 }
 function giMeetLink() {
   return 'meet.symbion.app/' + Math.random().toString(36).slice(2, 8);
@@ -30252,6 +30253,8 @@ function giCreate() {
   if (!gi) return;
   const err = giFormError();
   if (err) { gi.note = err; paintGroupItem(); return; }
+  const startTime = giCommitTimeBox('giStartTime');
+  const endTime = giCommitTimeBox('giEndTime');
   const c = chats.find((item) => item.id === gi.group);
   if (!c || !(c.members || []).includes(ME)) return;
   const who = gi.who.slice();
@@ -30263,7 +30266,7 @@ function giCreate() {
   const owner = who.includes(ME) ? ME : who[0];
   const row = {
     id: uid(), who: owner, with: who, title, type: gi.type, date: start, end: $('giEnd').value || start,
-    startTime: $('giStartTime').value, endTime: $('giEndTime').value,
+    startTime, endTime,
     notes: $('giDetails').value.trim(), files, meet, see: 'group', stage: 'todo'
   };
   gItems(c.id).push(row);
@@ -30676,7 +30679,7 @@ document.addEventListener('pointerdown', (e) => {
   if (e.button !== 0) return;
   const card = e.target.closest('.gi-sheet, .kanban-sheet, .todo-card, #sheet');
   if (!card || card.hidden || card.closest('[hidden]')) return;
-  if (e.target.closest('button, a, input, textarea, select, label, summary, [contenteditable="true"]')) return;
+  if (e.target.closest('button, a, input, textarea, select, label, summary, .gi-time, [contenteditable="true"]')) return;
   const overlay = card.parentElement;
   if (!overlay) return;
   const pad = 12;
@@ -31386,15 +31389,11 @@ $('giModal')?.addEventListener('click', (e) => {
     return;
   }
   if (!gi) return;
-  const clockBtn = e.target.closest('[data-gi-clock]');
-  if (clockBtn) {
-    const which = clockBtn.dataset.giClock;
-    if (clockBtn.classList.contains('is-open')) { giCloseClockMenu(); return; }
-    giShowClockMenu(clockBtn, which);
+  const timeBox = e.target.closest('.gi-time');
+  if (timeBox && !e.target.classList.contains('gi-part')) {
+    timeBox.querySelector('[data-gi-part="h"]')?.focus();
     return;
   }
-  if (e.target.closest('.gi-clock-menu')) return;
-  giCloseClockMenu();
   const type = e.target.closest('[data-gi-type]');
   if (type) {
     gi.type = type.dataset.giType;
@@ -31504,16 +31503,52 @@ $('giFile')?.addEventListener('change', () => {
   gi.note = '';
   paintGroupItem();
 });
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && document.querySelector('.gi-clock-menu')) {
+function giSelectPart(el) {
+  requestAnimationFrame(() => { if (document.activeElement === el) el.select(); });
+}
+$('giModal')?.addEventListener('focusin', (e) => {
+  if (e.target.classList.contains('gi-part')) giSelectPart(e.target);
+});
+$('giModal')?.addEventListener('mouseup', (e) => {
+  if (e.target.classList.contains('gi-part')) giSelectPart(e.target);
+});
+$('giModal')?.addEventListener('input', (e) => {
+  const input = e.target;
+  if (!input.classList.contains('gi-part')) return;
+  const digits = input.value.replace(/\D/g, '').slice(0, 2);
+  if (input.value !== digits) input.value = digits;
+  if (digits.length < 2) return;
+  const max = input.dataset.giPart === 'h' ? 23 : 59;
+  if (Number(digits) > max) input.value = String(max).padStart(2, '0');
+  if (input.dataset.giPart !== 'h') return;
+  const next = input.closest('.gi-time')?.querySelector('[data-gi-part="m"]');
+  if (next) next.focus();
+});
+$('giModal')?.addEventListener('focusout', (e) => {
+  if (e.target.classList.contains('gi-part')) giCommitPart(e.target);
+});
+$('giModal')?.addEventListener('keydown', (e) => {
+  const input = e.target;
+  if (!input.classList.contains('gi-part')) return;
+  if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
     e.preventDefault();
-    giCloseClockMenu();
+    giNudgePart(input, e.key === 'ArrowUp' ? 1 : -1);
     return;
   }
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    giCommitPart(input);
+    return;
+  }
+  if (e.key === 'Backspace' && !input.value && input.dataset.giPart === 'm') {
+    const prev = input.closest('.gi-time')?.querySelector('[data-gi-part="h"]');
+    if (prev) { e.preventDefault(); prev.focus(); }
+  }
+});
+document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && $('giModal') && !$('giModal').hidden) closeGroupItem();
 });
 document.addEventListener('pointerdown', (e) => {
-  if (document.querySelector('.gi-clock-menu') && !e.target.closest('.gi-clock-menu, .gi-clock')) giCloseClockMenu();
   if (!e.target.closest('.tk-faces')) document.querySelectorAll('.tk-faces-pop').forEach((el) => { el.hidden = true; });
 });
 $('threadMore').addEventListener('click', (e) => {
