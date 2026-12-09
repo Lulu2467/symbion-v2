@@ -7335,15 +7335,18 @@
   /* 1.5px strokes land between pixels and the cross looks off-center. Even 2px stays on the circle's center. */
   .citta-panel .ask-row .plus .plus-glyph { display: none; }
   html[data-theme="blue"] .citta-panel .ask-row .plus {
-    background: transparent;
-    color: #333;
+    width: 32px; height: 32px;
+    background: #eceef0;
+    color: #1a1d21;
   }
   html[data-theme="blue"] .citta-panel .ask-row .plus::before,
-  html[data-theme="blue"] .citta-panel .ask-row .plus::after { content: none; }
-  html[data-theme="blue"] .citta-panel .ask-row .plus .plus-glyph { display: block; width: 22px; height: 22px; }
-  html[data-theme="blue"] .citta-panel .ask-row .plus:hover,
+  html[data-theme="blue"] .citta-panel .ask-row .plus::after { content: ""; background: #1a1d21; }
+  html[data-theme="blue"] .citta-panel .ask-row .plus::before { width: 12px; height: 1.5px; }
+  html[data-theme="blue"] .citta-panel .ask-row .plus::after { width: 1.5px; height: 12px; }
+  html[data-theme="blue"] .citta-panel .ask-row .plus .plus-glyph { display: none; }
+  html[data-theme="blue"] .citta-panel .ask-row .plus:hover { background: #e2e4e8; }
   html[data-theme="blue"] .citta-panel .ask-row .plus:hover::before,
-  html[data-theme="blue"] .citta-panel .ask-row .plus:hover::after { background: transparent; color: #1a1d21; }
+  html[data-theme="blue"] .citta-panel .ask-row .plus:hover::after { background: #1a1d21; }
   html[data-theme="blue"] .citta-panel .citta-tool {
     display: none;
     align-items: center;
@@ -7473,6 +7476,24 @@
   }
   .citta-panel .ask-bar .send.is-ready:hover { background: var(--green-dark); }
   .citta-panel .ask-bar .send svg { width: 13px; height: 13px; }
+  html[data-theme="blue"] .citta-panel .ask-bar .send,
+  html[data-theme="blue"] .citta-panel .ask-row .plus {
+    width: 32px; height: 32px;
+  }
+  html[data-theme="blue"] .citta-panel .ask-bar .send { background: #e6e8eb; color: #fff; }
+  html[data-theme="blue"] .citta-panel .ask-bar .send:hover { background: #d5d8dc; }
+  html[data-theme="blue"] .citta-panel .ask-bar .send.is-ready { background: #1a1d21; color: #fff; }
+  html[data-theme="blue"] .citta-panel .ask-bar .send.is-ready:hover { background: #000; }
+  html[data-theme="blue"] .citta-panel .ask-bar .send svg { width: 14px; height: 14px; }
+  .citta-panel .ask-bar .mic { display: none; }
+  html[data-theme="blue"] .citta-panel .ask-bar .mic {
+    width: 30px; height: 30px; padding: 0; border: 0; border-radius: 999px;
+    background: transparent; color: #333; display: inline-flex; align-items: center; justify-content: center;
+    flex: none; cursor: pointer;
+  }
+  html[data-theme="blue"] .citta-panel .ask-bar .mic svg { width: 18px; height: 18px; display: block; }
+  html[data-theme="blue"] .citta-panel .ask-bar .mic:hover { color: #1a1d21; }
+  html[data-theme="blue"] .citta-panel .ask-bar .mic.is-on { color: var(--green); background: var(--green-tint); }
 
   /* Spotlight steps: cutout dim inside .frame. Final step: centered card only — no full-page gray scrim. */
   .coach-scrim { position: fixed; inset: 0; background: rgba(var(--ink-rgb),.48); z-index: 10000; display: none; pointer-events: none; }
@@ -15423,6 +15444,12 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
                 <button type="button" class="chip-x" aria-label="Remove tool"></button>
               </span>
               <span class="sp" aria-hidden="true"></span>
+              <button type="button" class="mic" id="cittaMic" aria-label="Voice input" aria-pressed="false">
+                <svg viewBox="0 0 1024 1024" aria-hidden="true">
+                  <path fill="currentColor" d="M512 702.836364c-104.727273 0-190.836364-86.109091-190.836364-190.836364V190.836364C321.163636 86.109091 407.272727 0 512 0s190.836364 86.109091 190.836364 190.836364V512c0 104.727273-86.109091 190.836364-190.836364 190.836364z m0-642.327273c-72.145455 0-130.327273 58.181818-130.327273 130.327273V512c0 72.145455 58.181818 130.327273 130.327273 130.327273s130.327273-58.181818 130.327273-130.327273V190.836364c0-72.145455-58.181818-130.327273-130.327273-130.327273z"/>
+                  <path fill="currentColor" d="M404.945455 1024c-16.290909 0-30.254545-13.963636-30.254546-30.254545 0-16.290909 13.963636-30.254545 30.254546-30.254546h76.8V861.090909c-86.109091-6.981818-167.563636-46.545455-225.745455-111.709091-62.836364-62.836364-95.418182-148.945455-95.418182-237.381818 0-16.290909 13.963636-30.254545 30.254546-30.254545s30.254545 13.963636 30.254545 30.254545c0 160.581818 130.327273 290.909091 290.909091 290.909091S802.909091 672.581818 802.909091 512c0-16.290909 13.963636-30.254545 30.254545-30.254545s30.254545 13.963636 30.254546 30.254545c0 88.436364-32.581818 174.545455-95.418182 239.709091-60.509091 65.163636-139.636364 102.4-225.745455 111.709091v100.072727h76.8c16.290909 0 30.254545 13.963636 30.254546 30.254546 0 16.290909-13.963636 30.254545-30.254546 30.254545h-214.10909z"/>
+                </svg>
+              </button>
               <button type="button" class="send" aria-label="Send">
                 <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                   <path d="M510.06 112h-0.578a37.81 37.81 0 0 0-21.442 7.042l-0.364 0.263 0.105-0.067a45.582 45.582 0 0 0-6.93 5.486l-0.598 0.587-270.946 270.62c-17.743 17.721-17.743 46.456 0 64.178l0.536 0.526c17.78 17.19 46.142 17.015 63.705-0.526l198.597-198.36v612.384c0 20.914 16.974 37.867 37.908 37.867h5.309c20.645-0.34 37.28-17.162 37.28-37.867V261.748l198.598 198.36c17.74 17.72 46.5 17.72 64.241 0 17.743-17.72 17.744-46.455 0.002-64.177L544.515 125.289l-0.575-0.564a45.577 45.577 0 0 0-6.257-5.045l-0.569-0.375 0.104 0.076A37.78 37.78 0 0 0 514.731 112h-4.671z" fill="currentColor"/>
@@ -28705,6 +28732,53 @@ function linkMentions(text) {
   return out;
 }
 function findMessage(chat, id) { return chat.messages.find((m) => m.id === id); }
+function initCittaVoice() {
+  const btn = $('cittaMic');
+  const input = $('cittaInput');
+  if (!btn || !input || btn.dataset.bound) return;
+  btn.dataset.bound = '1';
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) {
+    btn.addEventListener('click', () => toast('Voice input isn’t available in this browser.'));
+    return;
+  }
+  const rec = new SR();
+  rec.continuous = false;
+  rec.interimResults = true;
+  rec.lang = navigator.language || 'en-US';
+  let listening = false;
+  let base = '';
+  const stopLook = () => {
+    listening = false;
+    btn.classList.remove('is-on');
+    btn.setAttribute('aria-pressed', 'false');
+  };
+  btn.addEventListener('click', () => {
+    if (listening) { rec.stop(); return; }
+    base = input.value;
+    try { rec.start(); }
+    catch (_) { toast('Voice input isn’t available in this browser.'); }
+  });
+  rec.onstart = () => {
+    listening = true;
+    btn.classList.add('is-on');
+    btn.setAttribute('aria-pressed', 'true');
+  };
+  rec.onend = stopLook;
+  rec.onerror = (e) => {
+    stopLook();
+    if (e.error === 'aborted') return;
+    toast(e.error === 'not-allowed' ? 'Allow the microphone to type by voice.' : 'Couldn’t hear that. Try again.');
+  };
+  rec.onresult = (e) => {
+    let said = '';
+    for (let i = 0; i < e.results.length; i++) said += e.results[i][0].transcript;
+    const gap = base && said && !/\s$/.test(base) ? ' ' : '';
+    input.value = base + gap + said;
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+  };
+}
+initCittaVoice();
 function toast(text) {
   const el = $('toast');
   el.textContent = text;
