@@ -127,8 +127,10 @@
   html[data-embed] .row.on, html[data-embed] .dm.on,
   html[data-embed] .row.on:hover, html[data-embed] .dm.on:hover { background: #f2f3f5; }
   html[data-embed] .face { border-radius: 50%; }
-  html[data-embed] .pane { background: #f5f6f7; border-left: 0; }
-  html[data-embed] .channel { background: #f5f6f7; }
+  html[data-embed] .pane { background: #fff; border-left: 0; }
+  html[data-embed] .channel { background: #fff; }
+  html[data-embed] .head, html[data-embed] .side-top, html[data-embed] .thread-h, html[data-embed] .topic { cursor: grab; }
+  html[data-embed] .head button, html[data-embed] .head input, html[data-embed] .side-top button, html[data-embed] .side-top input, html[data-embed] .thread-h button { cursor: pointer; }
   html[data-embed] .head, html[data-embed] .tabs, html[data-embed] .topic { background: #fff; }
   html[data-embed] .head { border-bottom: 1px solid #eceef1; }
   html[data-embed] .feed { background: transparent; padding: 12px 16px 8px; }
@@ -155,9 +157,9 @@
   html[data-embed] .bubble {
     max-width: min(100%, 520px);
     padding: 8px 12px;
-    background: #fff;
+    background: #f2f3f5;
     border-radius: 4px 12px 12px 12px;
-    box-shadow: 0 1px 2px rgba(31, 35, 41, .05);
+    box-shadow: none;
   }
   html[data-embed] .msg.is-mine { grid-template-columns: minmax(0, 1fr) 40px; }
   html[data-embed] .msg.is-mine .gutter { grid-column: 2; grid-row: 1; }
@@ -185,12 +187,117 @@
   }
   html[data-embed] .replies:hover { border: 0; background: transparent; }
   html[data-embed] .file { background: #f7f8fa; border-color: #e6e8ec; }
+  html[data-embed] .feed:has(.doc-list) { display: flex; flex-direction: column; padding: 0; overflow: hidden; background: #fff; }
+  html[data-embed] .channel:has(.doc-list) .topic,
+  html[data-embed] .channel:has(.doc-list) .cmp-wrap,
+  html[data-embed] .channel:has(.doc-list) .cmp-hint { display: none !important; }
+  html[data-embed] .doc-list { flex: 1; min-height: 0; display: flex; flex-direction: column; background: #fff; }
+  html[data-embed] .doc-search {
+    display: flex; align-items: center; gap: 8px; flex: none;
+    margin: 12px 16px 8px; height: 32px; padding: 0 10px;
+    border-radius: 6px; background: #f5f6f7; color: #8f959e;
+  }
+  html[data-embed] .doc-search svg { width: 14px; height: 14px; flex: none; }
+  html[data-embed] .doc-search input {
+    flex: 1; min-width: 0; border: 0; outline: none; background: transparent;
+    font: inherit; font-size: 13px; color: #1a1d21;
+  }
+  html[data-embed] .doc-search input::placeholder { color: #8f959e; }
+  html[data-embed] .doc-scroll { flex: 1; min-height: 0; overflow: auto; }
+  html[data-embed] .doc-head, html[data-embed] .doc-row {
+    display: grid; grid-template-columns: minmax(0, 1fr) 108px 84px 28px;
+    align-items: center; column-gap: 8px; padding: 0 8px 0 16px;
+  }
+  html[data-embed] .doc-head {
+    position: sticky; top: 0; z-index: 1; height: 32px;
+    background: #fff; color: #8f959e; font-size: 12px;
+  }
+  html[data-embed] .doc-row { position: relative; min-height: 56px; width: 100%; }
+  html[data-embed] .doc-row[hidden],
+  html[data-embed] .doc-empty[hidden] { display: none !important; }
+  html[data-embed] .doc-row:hover { background: #f7f8fa; }
+  html[data-embed] .doc-title { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  html[data-embed] .doc-ico {
+    width: 28px; height: 28px; flex: none; border-radius: 6px;
+    display: grid; place-items: center;
+  }
+  html[data-embed] .doc-ico svg { width: 16px; height: 16px; display: block; }
+  html[data-embed] .doc-ico.is-pdf { background: #fdecec; color: #d83931; }
+  html[data-embed] .doc-ico.is-csv { background: #e7f6ee; color: #1a7f4b; }
+  html[data-embed] .doc-ico.is-doc { background: #ebf5fa; color: #3c7a94; }
+  html[data-embed] .doc-name { min-width: 0; }
+  html[data-embed] .doc-name b {
+    display: block; font-size: 14px; font-weight: 500; color: #1a1d21;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  html[data-embed] .doc-name small { display: block; margin-top: 2px; color: #8f959e; font-size: 12px; font-weight: 400; }
+  html[data-embed] .doc-who {
+    display: flex; align-items: center; gap: 6px; min-width: 0;
+    color: #646a73; font-size: 13px;
+  }
+  html[data-embed] .doc-who b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 400; }
+  html[data-embed] .doc-who .face { width: 20px; height: 20px; font-size: 9px; }
+  html[data-embed] .doc-time { color: #8f959e; font-size: 12px; white-space: nowrap; }
+  html[data-embed] .doc-more {
+    width: 24px; height: 24px; border-radius: 6px; color: #646a73;
+    display: none; place-items: center;
+  }
+  html[data-embed] .doc-row:hover .doc-more,
+  html[data-embed] .doc-more[aria-expanded="true"] { display: grid; }
+  html[data-embed] .doc-more:hover,
+  html[data-embed] .doc-more[aria-expanded="true"] { background: #e6e8ec; }
+  html[data-embed] .doc-menu {
+    position: absolute; right: 8px; top: 44px; z-index: 4;
+    min-width: 132px; padding: 4px; background: #fff;
+    border: 1px solid #e6e8ec; border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(31, 35, 41, .12);
+  }
+  html[data-embed] .doc-menu button {
+    display: block; width: 100%; height: 32px; padding: 0 10px;
+    border-radius: 6px; text-align: left; font-size: 13px; color: #1a1d21;
+  }
+  html[data-embed] .doc-menu button:hover { background: #f5f6f7; }
+  html[data-embed] .doc-empty { padding: 28px 16px; color: #8f959e; font-size: 13px; }
   html[data-embed] .rich blockquote {
     margin: 8px 0; padding: 8px 10px; border: 1px solid #f0d7a2; border-left-width: 3px;
     border-radius: 8px; background: #fff8eb; color: #1a1d21;
   }
-  html[data-embed] .cmp-wrap { background: #f5f6f7; }
+  html[data-embed] .cmp-wrap { background: #fff; }
   html[data-embed] .cmp { border-color: #dee0e3; border-radius: 12px; background: #fff; }
+  html[data-embed] .cmp.has-quote {
+    grid-template-areas: "quote quote" "rec rec" "attach attach" "edit edit" "fmt fmt" "tools tools";
+  }
+  html[data-embed] .cmp.has-quote .cmp-quote {
+    display: flex; grid-area: quote; align-items: flex-start; gap: 8px;
+    min-width: 0; margin: 0 2px 8px;
+  }
+  html[data-embed] .cmp-quote { display: none; }
+  html[data-embed] .cmp-quote-x {
+    width: 16px; height: 16px; flex: none; margin-top: 2px; color: #8f959e;
+    display: grid; place-items: center;
+  }
+  html[data-embed] .cmp-quote-x svg { width: 12px; height: 12px; display: block; }
+  html[data-embed] .cmp-quote-x:hover { color: #1a1d21; }
+  html[data-embed] .cmp-quote-main { min-width: 0; flex: 1; }
+  html[data-embed] .cmp-quote-line {
+    margin: 0; color: #8f959e; font-size: 13px; line-height: 20px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  html[data-embed] .cmp-quote-line b { margin-right: 6px; color: #646a73; font-weight: 500; }
+  html[data-embed] .cmp-quote-who {
+    display: flex; align-items: center; gap: 6px; margin: 2px 0 0;
+    color: #646a73; font-size: 13px; font-weight: 500;
+  }
+  html[data-embed] .cmp-quote-who .face { width: 16px; height: 16px; font-size: 8px; }
+  html[data-embed] .cmp.has-quote.is-stacked.fmt-on {
+    grid-template-areas: "quote quote" "rec rec" "attach attach" "edit edit" "fmt fmt" "tools tools";
+  }
+  html[data-embed] .cmp.has-quote.is-stacked .cmp-tools { justify-self: stretch; }
+  html[data-embed] .cmp.has-quote.is-stacked .cmp-sendgrp { margin-left: auto; }
+  html[data-embed] .thread-ref.is-quote .q-txt { color: #8f959e; }
+  html[data-embed] .thread-ref.is-quote {
+    display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
   html[data-embed] .cmp.is-stacked:not(.fmt-on) .cmp-fmt { display: none; }
   html[data-embed] .cmp.is-stacked.fmt-on {
     grid-template-areas: "rec rec" "attach attach" "edit edit" "fmt fmt" "tools tools";
@@ -206,7 +313,7 @@
   html[data-embed] .pane { position: relative; }
   html[data-embed] .thread {
     position: absolute; inset: 0; width: auto; z-index: 8;
-    border-left: 0; background: #f5f6f7;
+    border-left: 0; background: #fff;
   }
   html[data-embed] .thread-h {
     height: 49px; padding: 0 12px 0 16px; background: #fff; border-bottom: 1px solid #eceef1;
@@ -223,7 +330,7 @@
   html[data-embed] .thread .countline i { display: none; }
   html[data-embed] .thread .feed > .cmp-wrap {
     margin-top: auto; position: sticky; bottom: 0; z-index: 2;
-    background: #f5f6f7; padding: 8px 0 4px;
+    background: #fff; padding: 8px 0 4px;
   }
   html[data-embed] .thread .cmp-also { margin-top: 8px; color: #646a73; font-size: 12px; }
   .side-scroll { flex: 1; min-height: 0; overflow: auto; padding-bottom: 12px; scrollbar-width: none; }
@@ -1002,7 +1109,7 @@ const directory = [
   { id: 'seminar', name: 'Heavy seminar', topic: 'Weekly seminar for Heavy-ion Physics.', members: ['chris'],
     messages: [{ who: 'chris', time: 'Yesterday', text: "This week's seminar is the jet quenching paper." }] }
 ];
-const state = { rail: 'home', id: 'hip', tab: 'messages', thread: null, q: '', shut: new Set(), drafts: {}, view: null, pick: '', details: null, detailQ: '', detailWho: 'all', editing: null, editVal: '', adder: null, notifyOpen: false, chanFind: false, findQ: '', findOn: {} };
+const state = { rail: 'home', id: 'hip', tab: 'messages', thread: null, reply: null, q: '', shut: new Set(), drafts: {}, view: null, pick: '', details: null, detailQ: '', detailWho: 'all', editing: null, editVal: '', adder: null, notifyOpen: false, chanFind: false, findQ: '', findOn: {}, fileQ: '' };
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const convo = () => convos.find((c) => c.id === state.id);
@@ -1035,6 +1142,12 @@ const snippet = (m) => {
   const s = m.file ? m.file.name : (m.plain || m.text || (m.attach && m.attach.length ? m.attach[0].name : ''));
   return s.length > 60 ? s.slice(0, 60) + '…' : s;
 };
+function quoteText(m) {
+  if (!m || m.deleted) return 'This message was deleted.';
+  if (m.file) return m.file.name;
+  const s = m.plain || m.text || (m.attach && m.attach.length ? m.attach[0].name : '');
+  return String(s).replace(/\s+/g, ' ').trim();
+}
 function repliesHTML(m, idx) {
   const list = m.replies;
   const last = list[list.length - 1];
@@ -1063,15 +1176,18 @@ function messageHTML(m, grouped, inThread, idx) {
     body += files.map((a) => fileCard({ name: a.name, meta: a.meta, kind: a.label })).join('');
   }
   const replies = !inThread && m.replies && m.replies.length ? repliesHTML(m, idx) : '';
-  const ref = !inThread && m.inThreadOf !== undefined
-    ? `<div class="thread-ref"><span class="q-k">Reply</span><button type="button" data-thread="${m.inThreadOf}">${esc(snippet(convo().messages[m.inThreadOf]))}</button></div>`
-    : '';
+  const quoted = !inThread && m.replyTo != null ? convo().messages[m.replyTo] : null;
+  const ref = quoted
+    ? `<div class="thread-ref is-quote"><span class="q-k">回复</span><span class="q-txt">${esc(quoteText(quoted))}</span></div>`
+    : (!inThread && m.inThreadOf !== undefined
+      ? `<div class="thread-ref"><span class="q-k">Reply</span><button type="button" data-thread="${m.inThreadOf}">${esc(snippet(convo().messages[m.inThreadOf]))}</button></div>`
+      : '');
   const also = inThread && m.alsoSent ? '<div class="also-note">Also sent to the channel</div>' : '';
   const ix = inThread ? (idx === undefined ? state.thread : null) : idx;
   const reacts = m.deleted ? '' : reactsHTML(m, ix);
   const bar = inThread || m.deleted ? '' : `<div class="bar">
       <button type="button" data-react="${idx}" aria-label="添加表情回应" data-tip="添加表情回应"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.4"/><path d="M5.5 9.2s.8 1.4 2.5 1.4 2.5-1.4 2.5-1.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="6" cy="6.6" r=".6" fill="currentColor"/><circle cx="10" cy="6.6" r=".6" fill="currentColor"/></svg></button>
-      <button type="button" data-thread="${m.inThreadOf !== undefined ? m.inThreadOf : idx}" aria-label="在话题中回复" data-tip="在话题中回复"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 4.2h10v6.2H7.2L4.2 12.6V10.4H3V4.2Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></button>
+      <button type="button" data-reply="${idx}" data-thread="${m.inThreadOf !== undefined ? m.inThreadOf : idx}" aria-label="在话题中回复" data-tip="在话题中回复"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 4.2h10v6.2H7.2L4.2 12.6V10.4H3V4.2Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></button>
       <button type="button" data-more="${idx}" aria-label="更多操作" data-tip="更多操作"><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="3.5" cy="8" r="1.1" fill="currentColor"/><circle cx="8" cy="8" r="1.1" fill="currentColor"/><circle cx="12.5" cy="8" r="1.1" fill="currentColor"/></svg></button>
     </div>`;
   const open = !inThread && state.thread !== null && state.thread === idx;
@@ -1103,7 +1219,7 @@ function feedHTML(list, inThread, indices) {
     if (m.system) { prev = null; return `<div class="sys">${esc(m.text)}</div>`; }
     if (m.deleted && !(m.replies && m.replies.length)) return '';
     const grouped = !!(prev && prev.who === m.who && !m.deleted && !prev.deleted && !m.file && !prev.file && !m.scheduled && !prev.scheduled && !m.title
-      && !(prev.replies && prev.replies.length) && m.inThreadOf === undefined && !(!inThread && state.thread === i));
+      && !(prev.replies && prev.replies.length) && m.inThreadOf === undefined && m.replyTo == null && !(!inThread && state.thread === i));
     prev = m;
     return messageHTML(m, grouped, inThread, i);
   }).join('');
@@ -1522,6 +1638,22 @@ function followOpen(go) {
   }
 }
 
+function fileBytes(meta) {
+  const parts = String(meta || '').split('·').map((part) => part.trim()).filter(Boolean);
+  return parts.length > 1 ? parts[parts.length - 1] : '';
+}
+function docsHTML(files) {
+  const q = state.fileQ.trim().toLowerCase();
+  const rows = files.filter((m) => !q || m.file.name.toLowerCase().includes(q));
+  const more = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="3.5" cy="8" r="1.2" fill="currentColor"/><circle cx="8" cy="8" r="1.2" fill="currentColor"/><circle cx="12.5" cy="8" r="1.2" fill="currentColor"/></svg>';
+  const row = (m) => {
+    const person = people[m.who];
+    const kind = m.file.kind === 'PDF' ? 'is-pdf' : m.file.kind === 'CSV' ? 'is-csv' : 'is-doc';
+    const size = fileBytes(m.file.meta);
+    return `<div class="doc-row" data-name="${esc(m.file.name.toLowerCase())}"><div class="doc-title"><span class="doc-ico ${kind}">${ICON.file}</span><span class="doc-name"><b>${esc(m.file.name)}</b>${size ? `<small>${esc(size)}</small>` : ''}</span></div><span class="doc-who">${face(m.who, 'sm')}<b>${esc(person.name)}</b></span><span class="doc-time">${esc(m.time)}</span><button type="button" class="doc-more" data-doc-more aria-label="更多" aria-expanded="false">${more}</button><div class="doc-menu" hidden><button type="button">转发副本</button><button type="button">下载</button></div></div>`;
+  };
+  return `<div class="doc-list"><label class="doc-search">${searchIcon}<input id="fileQ" type="search" placeholder="搜索会话内的文件" aria-label="搜索会话内的文件" value="${esc(state.fileQ)}"></label><div class="doc-scroll"><div class="doc-head"><span>标题</span><span>发送人</span><span>发送时间</span><span></span></div>${rows.map(row).join('') || ''}<p class="doc-empty"${rows.length ? ' hidden' : ''}>没有匹配的文件</p></div></div>`;
+}
 function renderPane() {
   if (state.view) { renderView(); return; }
   const c = convo();
@@ -1540,9 +1672,9 @@ function renderPane() {
   const files = c.messages.filter((m) => m.file && !m.system);
   let body = '';
   if (state.tab === 'files') {
-    body = files.length
+    body = document.documentElement.dataset.embed === '1' ? docsHTML(files) : (files.length
       ? `<div class="files">${files.map((m) => `<div class="frow">${fileCard(m.file).replace('class="file"', 'class="file" style="border:0;padding:0;margin:0;max-width:none"')}<small style="margin-left:auto;color:#616061">Shared by ${esc(people[m.who].name)}</small></div>`).join('')}</div>`
-      : '<p class="none">No files in this conversation.</p>';
+      : '<p class="none">No files in this conversation.</p>');
   } else {
     const shown = shownFeed(c);
     const sys = c.sys ? `<div class="sys">${esc(c.sys)}</div>` : '';
@@ -1586,7 +1718,7 @@ function renderKeep() {
   if (top !== null) $('feed').scrollTop = top;
 }
 function openThread(idx) {
-  state.thread = idx; state.tab = 'messages';
+  state.thread = idx; state.reply = null; state.tab = 'messages';
   state.details = null; state.editing = null; state.adder = null; state.notifyOpen = false;
   renderKeep();
   const row = $('feed').querySelector('.msg.is-open');
@@ -1599,6 +1731,7 @@ function open(id) {
   state.id = id;
   state.tab = 'messages';
   state.thread = null;
+  state.reply = null;
   closeChannelChrome();
   const c = convo();
   if (c.unread) c.unread = false;
@@ -1664,6 +1797,19 @@ document.addEventListener('keydown', (e) => {
   }
 });
 $('pane').addEventListener('input', (e) => {
+  if (e.target.id === 'fileQ') {
+    state.fileQ = e.target.value;
+    const q = state.fileQ.trim().toLowerCase();
+    let shown = 0;
+    document.querySelectorAll('.doc-row').forEach((row) => {
+      const hit = !q || (row.dataset.name || '').includes(q);
+      row.hidden = !hit;
+      if (hit) shown += 1;
+    });
+    const empty = document.querySelector('.doc-empty');
+    if (empty) empty.hidden = shown > 0;
+    return;
+  }
   if (e.target.id === 'pickQ') {
     state.pick = e.target.value;
     const list = $('pickList');
@@ -1694,6 +1840,27 @@ $('pane').addEventListener('keydown', (e) => {
   if (e.target.id === 'editField') { e.preventDefault(); saveEdit(); }
 });
 $('pane').addEventListener('click', (e) => {
+  const docMore = e.target.closest('[data-doc-more]');
+  if (!docMore && !e.target.closest('.doc-menu')) {
+    document.querySelectorAll('.doc-menu').forEach((menu) => { menu.hidden = true; });
+    document.querySelectorAll('[data-doc-more]').forEach((btn) => btn.setAttribute('aria-expanded', 'false'));
+  }
+  if (docMore) {
+    const menu = docMore.parentElement.querySelector('.doc-menu');
+    const open = docMore.getAttribute('aria-expanded') === 'true';
+    document.querySelectorAll('.doc-menu').forEach((node) => { node.hidden = true; });
+    document.querySelectorAll('[data-doc-more]').forEach((btn) => btn.setAttribute('aria-expanded', 'false'));
+    if (!open && menu) {
+      menu.hidden = false;
+      docMore.setAttribute('aria-expanded', 'true');
+    }
+    return;
+  }
+  if (e.target.closest('.doc-menu')) {
+    document.querySelectorAll('.doc-menu').forEach((menu) => { menu.hidden = true; });
+    document.querySelectorAll('[data-doc-more]').forEach((btn) => btn.setAttribute('aria-expanded', 'false'));
+    return;
+  }
   if (e.target.closest('#chatClose')) {
     if (window.parent && window.parent !== window) window.parent.postMessage({ type: 'symbion-close-chats' }, window.location.origin);
     return;
@@ -1784,11 +1951,51 @@ $('pane').addEventListener('click', (e) => {
   if (ra) { MsgActions.react(ra, +ra.dataset.react); return; }
   const mo = e.target.closest('[data-more]');
   if (mo) { MsgActions.more(mo, +mo.dataset.more); return; }
+  const replyBtn = e.target.closest('[data-reply]');
+  if (replyBtn && document.documentElement.dataset.embed === '1') {
+    state.reply = +replyBtn.dataset.reply;
+    state.thread = null;
+    renderKeep();
+    Composer.focus();
+    return;
+  }
   const th = e.target.closest('[data-thread]');
   if (th) { openThread(+th.dataset.thread); return; }
   const tab = e.target.closest('[data-tab]');
   if (tab) { state.tab = tab.dataset.tab; state.thread = null; render(); return; }
 });
+if (document.documentElement.dataset.embed === '1' && window.parent !== window) {
+  let chatsPull = null;
+  let chatsDragged = false;
+  document.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0) return;
+    const zone = e.target.closest('.head, .side-top, .thread-h, .topic');
+    if (!zone || e.target.closest('input, textarea, select')) return;
+    chatsPull = { x: e.screenX, y: e.screenY, id: e.pointerId, zone, dragged: false };
+  });
+  document.addEventListener('pointermove', (e) => {
+    if (!chatsPull || e.pointerId !== chatsPull.id) return;
+    if (!chatsPull.dragged) {
+      if (Math.hypot(e.screenX - chatsPull.x, e.screenY - chatsPull.y) < 4) return;
+      chatsPull.dragged = true;
+      chatsDragged = true;
+      try { chatsPull.zone.setPointerCapture(e.pointerId); } catch (err) {}
+      window.parent.postMessage({ type: 'symbion-chats-drag', x: chatsPull.x, y: chatsPull.y }, window.location.origin);
+    }
+    window.parent.postMessage({ type: 'symbion-chats-move', x: e.screenX, y: e.screenY }, window.location.origin);
+  });
+  document.addEventListener('pointerup', (e) => {
+    if (!chatsPull || e.pointerId !== chatsPull.id) return;
+    if (chatsPull.dragged) window.parent.postMessage({ type: 'symbion-chats-up' }, window.location.origin);
+    chatsPull = null;
+  });
+  document.addEventListener('click', (e) => {
+    if (!chatsDragged) return;
+    chatsDragged = false;
+    e.preventDefault();
+    e.stopPropagation();
+  }, true);
+}
 
 const ICON = {
   aa: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.4 15.6 6.9 4.4l4.5 11.2M4.1 11.5h5.6"/><path d="M17.8 10.2v5.4M17.8 12.9c0 1.5-1 2.7-2.3 2.7s-2.3-1.2-2.3-2.7 1-2.7 2.3-2.7 2.3 1.2 2.3 2.7z"/></svg>',
@@ -2027,6 +2234,7 @@ function createComposer(opts = {}) {
   wrap.className = opts.thread ? 'cmp-wrap is-thread' : 'cmp-wrap';
   wrap.innerHTML = `
     <div class="cmp">
+      <div class="cmp-quote"><button type="button" class="cmp-quote-x" data-cmp="unquote" aria-label="取消回复">${ICON.x}</button><div class="cmp-quote-main"><p class="cmp-quote-line"><b>回复</b><span data-quote="text"></span></p><p class="cmp-quote-who" data-quote="who"></p></div></div>
       <div class="cmp-rec" aria-live="polite"><i class="dot-rec"></i><span>录屏中</span><time>00:00</time><button type="button" data-cmp="rec-stop">结束录屏</button></div>
       <div class="cmp-attach"></div>
       <div class="cmp-fmt" role="toolbar" aria-label="格式">${FMT.map(([k, ico]) => `<button type="button" class="ib" data-fmt="${k}" aria-label="${TIPS[k].split('（')[0]}">${ICON[ico]}</button>`).join('')}</div>
@@ -2138,6 +2346,18 @@ function createComposer(opts = {}) {
   }
 
   /* ---------- state sync ---------- */
+  function syncQuote() {
+    const on = !opts.thread && document.documentElement.dataset.embed === '1' && state.reply != null;
+    const src = on ? convo().messages[state.reply] : null;
+    const show = !!(src && !src.deleted);
+    cmp.classList.toggle('has-quote', show);
+    const box = q('.cmp-quote');
+    if (!box) return;
+    if (!show) return;
+    const person = people[src.who];
+    q('[data-quote="text"]').textContent = quoteText(src);
+    q('[data-quote="who"]').innerHTML = `${face(src.who, 'xs')}<span>${esc(person.name)}</span>`;
+  }
   function hasText() { return !!edit.textContent.replace(/[\u200b\s]/g, '') || !!edit.querySelector('img'); }
   function hasContent() { return hasText() || attachments.length > 0; }
   function refresh() {
@@ -2148,7 +2368,10 @@ function createComposer(opts = {}) {
     if (empty) tall = false;
     else if (!expanded && edit.scrollHeight > 32) tall = true;
     if (blocks) tall = true;
-    cmp.classList.toggle('is-stacked', !expanded && (!!opts.thread || fmtOn || tall || attachments.length > 0 || !!recorder));
+    const quoteSrc = !opts.thread && document.documentElement.dataset.embed === '1' && state.reply != null && convo() ? convo().messages[state.reply] : null;
+    const quoting = !!(quoteSrc && !quoteSrc.deleted);
+    cmp.classList.toggle('is-stacked', !expanded && (!!opts.thread || fmtOn || tall || attachments.length > 0 || !!recorder || quoting));
+    syncQuote();
     const ready = hasContent();
     sendGrp.classList.toggle('is-ready', ready);
     sendBtn.setAttribute('aria-disabled', ready ? 'false' : 'true');
@@ -2869,11 +3092,13 @@ function createComposer(opts = {}) {
       html: hasText() ? cleanHTML(edit) : '',
       plain: edit.innerText.replace(/\s+/g, ' ').trim(),
       attach: attachments.slice(),
-      alsoChannel: !!opts.thread && alsoBox.checked
+      alsoChannel: !!opts.thread && alsoBox.checked,
+      replyTo: (!opts.thread && document.documentElement.dataset.embed === '1' && state.reply != null) ? state.reply : undefined
     };
   }
   function clearAll() {
     edit.innerHTML = ''; title.value = ''; attachments = []; tall = false; lastRange = null; alsoBox.checked = false;
+    if (!opts.thread) state.reply = null;
     state.drafts[convoId] = null;
     refresh();
   }
@@ -3065,7 +3290,8 @@ function createComposer(opts = {}) {
     const b = e.target.closest('[data-cmp]');
     if (!b) { if (e.target.closest('.cmp') && !e.target.closest('input, button, .cmp-edit, .cmp-attach')) restoreRange(); return; }
     const k = b.dataset.cmp;
-    if (k === 'fmt') { fmtOn = !fmtOn; refresh(); Tip.refresh(); restoreRange(); }
+    if (k === 'unquote') { state.reply = null; refresh(); restoreRange(); }
+    else if (k === 'fmt') { fmtOn = !fmtOn; refresh(); Tip.refresh(); restoreRange(); }
     else if (k === 'emoji') openEmoji();
     else if (k === 'at') { closeAll(); restoreRange(); const sel = getSelection(); const n = sel.anchorNode; const prev = n && n.nodeType === 3 ? n.data.slice(0, sel.anchorOffset).slice(-1) : ''; document.execCommand('insertText', false, prev && !/[\s\u00a0]/.test(prev) ? ' @' : '@'); }
     else if (k === 'shot') takeShot();

@@ -561,6 +561,18 @@
     100% { opacity: 0; }
   }
   html[data-theme="blue"] .osbar .osbar-ico { width: 16px; height: 16px; }
+  html[data-theme="blue"] .osbar > .osbar-bell > .osbar-nav-btn {
+    width: 28px;
+    height: 28px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  html[data-theme="blue"] .osbar > .osbar-bell .osbar-ico {
+    width: 18px;
+    height: 18px;
+    transform: none;
+  }
   html[data-theme="blue"] .osbar [data-osbar="reload"] .osbar-ico { transform: scale(0.89); }
   html[data-theme="blue"] .osbar [data-osbar="new"] .osbar-ico { transform: scale(1.45); }
   html[data-theme="blue"] .osbar .osbar-bm,
@@ -11615,17 +11627,31 @@
   html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .frame.team-on #teamHost {
     position: absolute;
     z-index: 30;
-    top: 12px;
-    bottom: 12px;
-    left: 12px;
-    width: calc(50% - 18px);
+    top: 24px;
+    left: var(--page-gutter);
+    width: calc(50% - var(--page-gutter));
+    height: calc(100% - 48px);
+    right: auto;
+    bottom: auto;
     flex: none;
-    height: auto;
     border-radius: 16px;
     overflow: hidden;
     background: #fff;
     box-shadow: 0 18px 48px rgba(20, 24, 28, .18), 0 0 0 1px rgba(20, 24, 28, .06);
   }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) #teamHost > .chats-resize {
+    position: absolute;
+    z-index: 40;
+    touch-action: none;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) #teamHost > .chats-resize[data-dir="n"] { top: 0; left: 12px; right: 12px; height: 8px; cursor: ns-resize; }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) #teamHost > .chats-resize[data-dir="s"] { bottom: 0; left: 12px; right: 12px; height: 8px; cursor: ns-resize; }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) #teamHost > .chats-resize[data-dir="e"] { right: 0; top: 12px; bottom: 12px; width: 8px; cursor: ew-resize; }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) #teamHost > .chats-resize[data-dir="w"] { left: 0; top: 12px; bottom: 12px; width: 8px; cursor: ew-resize; }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) #teamHost > .chats-resize[data-dir="nw"] { top: 0; left: 0; width: 14px; height: 14px; cursor: nwse-resize; }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) #teamHost > .chats-resize[data-dir="ne"] { top: 0; right: 0; width: 14px; height: 14px; cursor: nesw-resize; }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) #teamHost > .chats-resize[data-dir="sw"] { bottom: 0; left: 0; width: 14px; height: 14px; cursor: nesw-resize; }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) #teamHost > .chats-resize[data-dir="se"] { bottom: 0; right: 0; width: 14px; height: 14px; cursor: nwse-resize; }
   html[data-theme="blue"]:not([data-palette="green"]) .frame.team-on #teamHost > .team { display: none !important; }
   html[data-theme="blue"]:not([data-palette="green"]) .frame.team-float #teamHost > .slack-embed {
     border-radius: 16px;
@@ -24823,8 +24849,9 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     screen = 'team';
     applyTheme();
     const v2Float = document.documentElement.dataset.home === 'v2' && document.documentElement.dataset.palette !== 'green';
+    const freeChats = document.documentElement.dataset.theme === 'blue' && document.documentElement.dataset.palette !== 'green' && document.documentElement.dataset.home !== 'v2';
     frame.classList.remove('chat-float');
-    if (!v2Float) clearTeamHostBox();
+    if (!v2Float && !freeChats) clearTeamHostBox();
     frame.classList.add('team-on');
     frame.classList.toggle('team-float', v2Float);
     markTeamRail();
@@ -24832,6 +24859,7 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     if (window.renderTeamWorkspace) window.renderTeamWorkspace(true);
     syncHash();
     fit();
+    if (freeChats) placeChatsWindow();
   }
   window.openTeam = openTeam;
   window.leaveTeamPage = function () {
@@ -24851,12 +24879,132 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     });
   }
   document.getElementById('teamListClose')?.addEventListener('click', () => setScreen('home'));
+  let chatsGeom = null;
+  let chatsDrag = null;
+  function chatsMain() { return document.querySelector('.main'); }
+  function chatsScale() {
+    const main = chatsMain();
+    if (!main) return 1;
+    return main.getBoundingClientRect().width / main.clientWidth || 1;
+  }
+  function rememberChats(host) {
+    chatsGeom = {
+      l: parseFloat(host.style.left) || 0,
+      t: parseFloat(host.style.top) || 0,
+      w: host.offsetWidth,
+      h: host.offsetHeight
+    };
+  }
+  function clampChats(host) {
+    const main = chatsMain();
+    if (!main) return;
+    const maxL = Math.max(0, main.clientWidth - host.offsetWidth);
+    const maxT = Math.max(0, main.clientHeight - host.offsetHeight);
+    host.style.left = Math.min(maxL, Math.max(0, parseFloat(host.style.left) || 0)) + 'px';
+    host.style.top = Math.min(maxT, Math.max(0, parseFloat(host.style.top) || 0)) + 'px';
+  }
+  function placeChatsWindow() {
+    const host = document.getElementById('teamHost');
+    const main = chatsMain();
+    if (!host || !main) return;
+    if (!chatsGeom) {
+      const scale = main.getBoundingClientRect().width / main.clientWidth || 1;
+      const mainBox = main.getBoundingClientRect();
+      const card = document.querySelector('.composer');
+      const greet = document.querySelector('.greeting') || card;
+      const tail = document.querySelector('#tail-home') || card;
+      const left = card ? (card.getBoundingClientRect().left - mainBox.left) / scale : 56;
+      const top = greet ? (greet.getBoundingClientRect().top - mainBox.top) / scale : 24;
+      const bottom = tail ? (mainBox.bottom - tail.getBoundingClientRect().bottom) / scale : top;
+      chatsGeom = {
+        l: Math.round(left),
+        t: Math.round(top),
+        w: Math.max(440, Math.round(main.clientWidth * 0.5 - left)),
+        h: Math.max(360, Math.round(main.clientHeight - top - bottom))
+      };
+    }
+    host.style.left = chatsGeom.l + 'px';
+    host.style.top = chatsGeom.t + 'px';
+    host.style.width = chatsGeom.w + 'px';
+    host.style.height = chatsGeom.h + 'px';
+    host.style.right = 'auto';
+    host.style.bottom = 'auto';
+    if (host.dataset.chatsResize) return;
+    host.dataset.chatsResize = '1';
+    ['n', 's', 'e', 'w', 'nw', 'ne', 'sw', 'se'].forEach((dir) => {
+      const handle = document.createElement('div');
+      handle.className = 'chats-resize';
+      handle.dataset.dir = dir;
+      handle.setAttribute('aria-hidden', 'true');
+      host.appendChild(handle);
+    });
+    host.addEventListener('pointerdown', (e) => {
+      const handle = e.target.closest('.chats-resize');
+      if (!handle) return;
+      e.preventDefault();
+      e.stopPropagation();
+      try { handle.setPointerCapture(e.pointerId); } catch (err) {}
+      const dir = handle.dataset.dir;
+      const s = chatsScale();
+      const x = e.clientX;
+      const y = e.clientY;
+      const w = host.offsetWidth;
+      const h = host.offsetHeight;
+      const l = host.offsetLeft;
+      const t = host.offsetTop;
+      const bounds = chatsMain();
+      const move = (ev) => {
+        const dx = (ev.clientX - x) / s;
+        const dy = (ev.clientY - y) / s;
+        let nw = w;
+        let nh = h;
+        if (dir.includes('e')) nw = w + dx;
+        if (dir.includes('w')) nw = w - dx;
+        if (dir.includes('s')) nh = h + dy;
+        if (dir.includes('n')) nh = h - dy;
+        nw = Math.max(440, Math.min((bounds ? bounds.clientWidth : nw) - 8, nw));
+        nh = Math.max(320, Math.min((bounds ? bounds.clientHeight : nh) - 8, nh));
+        host.style.width = nw + 'px';
+        host.style.height = nh + 'px';
+        if (dir.includes('w')) host.style.left = (l + w - nw) + 'px';
+        if (dir.includes('n')) host.style.top = (t + h - nh) + 'px';
+        clampChats(host);
+      };
+      const up = () => {
+        rememberChats(host);
+        window.removeEventListener('pointermove', move);
+        window.removeEventListener('pointerup', up);
+      };
+      window.addEventListener('pointermove', move);
+      window.addEventListener('pointerup', up);
+    });
+  }
   window.addEventListener('message', (event) => {
     if (event.origin !== window.location.origin) return;
-    if (!event.data || event.data.type !== 'symbion-close-chats') return;
+    if (!event.data) return;
     const embed = document.querySelector('#teamHost > .slack-embed');
     if (!embed || event.source !== embed.contentWindow) return;
-    if (teamOpen) setScreen('home');
+    const host = document.getElementById('teamHost');
+    if (event.data.type === 'symbion-close-chats') {
+      if (teamOpen) setScreen('home');
+      return;
+    }
+    if (!host || !teamOpen) return;
+    if (event.data.type === 'symbion-chats-drag') {
+      chatsDrag = { x: event.data.x, y: event.data.y, l: host.offsetLeft, t: host.offsetTop };
+      return;
+    }
+    if (event.data.type === 'symbion-chats-move' && chatsDrag) {
+      const s = chatsScale();
+      host.style.left = chatsDrag.l + (event.data.x - chatsDrag.x) / s + 'px';
+      host.style.top = chatsDrag.t + (event.data.y - chatsDrag.y) / s + 'px';
+      clampChats(host);
+      return;
+    }
+    if (event.data.type === 'symbion-chats-up' && chatsDrag) {
+      chatsDrag = null;
+      rememberChats(host);
+    }
   });
     document.querySelector('.main')?.addEventListener('click', (e) => {
     const root = document.documentElement;
