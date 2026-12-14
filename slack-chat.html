@@ -191,6 +191,41 @@
   }
   html[data-embed] .cmp-wrap { background: #f5f6f7; }
   html[data-embed] .cmp { border-color: #dee0e3; border-radius: 12px; background: #fff; }
+  html[data-embed] .cmp.is-stacked:not(.fmt-on) .cmp-fmt { display: none; }
+  html[data-embed] .cmp.is-stacked.fmt-on {
+    grid-template-areas: "rec rec" "attach attach" "edit edit" "fmt fmt" "tools tools";
+  }
+  html[data-embed] .cmp.is-stacked.fmt-on .cmp-fmt { min-width: 0; flex-wrap: wrap; }
+  html[data-embed] .cmp.is-stacked.fmt-on .cmp-tools { justify-self: stretch; }
+  html[data-embed] .cmp.is-stacked.fmt-on .cmp-sendgrp { margin-left: auto; }
+  html[data-embed] .cmp-wrap.is-thread .cmp.is-stacked.fmt-on {
+    grid-template-areas: "rec rec" "attach attach" "edit edit" "also also" "fmt fmt" "tools tools";
+  }
+  html[data-embed] .cmp-wrap.is-thread .cmp.is-stacked .cmp-tools { justify-self: stretch; }
+  html[data-embed] .cmp-wrap.is-thread .cmp.is-stacked .cmp-sendgrp { margin-left: auto; }
+  html[data-embed] .pane { position: relative; }
+  html[data-embed] .thread {
+    position: absolute; inset: 0; width: auto; z-index: 8;
+    border-left: 0; background: #f5f6f7;
+  }
+  html[data-embed] .thread-h {
+    height: 49px; padding: 0 12px 0 16px; background: #fff; border-bottom: 1px solid #eceef1;
+  }
+  html[data-embed] .thread-h b { font-size: 16px; font-weight: 600; }
+  html[data-embed] .thread-h .where { color: #8f959e; font-weight: 400; }
+  html[data-embed] .thread-h .x { width: 28px; height: 28px; border-radius: 6px; color: #646a73; }
+  html[data-embed] .thread .feed {
+    display: flex; flex-direction: column; background: transparent; padding: 12px 16px 8px;
+  }
+  html[data-embed] .thread .countline {
+    margin: 2px 4px 8px; padding: 0; font-size: 12px; font-weight: 500; color: #8f959e;
+  }
+  html[data-embed] .thread .countline i { display: none; }
+  html[data-embed] .thread .feed > .cmp-wrap {
+    margin-top: auto; position: sticky; bottom: 0; z-index: 2;
+    background: #f5f6f7; padding: 8px 0 4px;
+  }
+  html[data-embed] .thread .cmp-also { margin-top: 8px; color: #646a73; font-size: 12px; }
   .side-scroll { flex: 1; min-height: 0; overflow: auto; padding-bottom: 12px; scrollbar-width: none; }
   .side-scroll::-webkit-scrollbar { display: none; }
   .sec, .row, .dm {
@@ -1208,7 +1243,7 @@ function renderView() {
   const title = state.view === 'people' ? 'Add a friend' : 'Join a channel';
   const ph = state.view === 'people' ? 'Search name or email' : 'Search channels';
   const list = state.view === 'people' ? peopleResults() : channelResults();
-  $('pane').innerHTML = `<section class="channel"><header class="head"><div class="title"><span class="who-name">${title}</span></div></header><label class="finder-q"><input id="pickQ" type="search" placeholder="${ph}" aria-label="${ph}" value="${esc(state.pick)}"></label><div class="feed view-feed" id="pickList">${list}</div></section>`;
+  $('pane').innerHTML = `<section class="channel"><header class="head"><div class="title"><span class="who-name">${title}</span></div>${embedCloseTools()}</header><label class="finder-q"><input id="pickQ" type="search" placeholder="${ph}" aria-label="${ph}" value="${esc(state.pick)}"></label><div class="feed view-feed" id="pickList">${list}</div></section>`;
 }
 function closeChannelChrome() {
   state.details = null;
@@ -1292,6 +1327,14 @@ function paintFeed() {
   feed.innerHTML = `${sys}<div class="day"><span>Today</span></div>${feedHTML(shown.list, false, shown.idxs)}`;
   feed.scrollTop = state.chanFind ? 0 : feed.scrollHeight;
 }
+function embedCloseBtn() {
+  if (document.documentElement.dataset.embed !== '1') return '';
+  return `<button type="button" class="iconbtn" id="chatClose" aria-label="Close">${closeIcon}</button>`;
+}
+function embedCloseTools() {
+  const btn = embedCloseBtn();
+  return btn ? `<span class="sp"></span><div class="head-tools">${btn}</div>` : '';
+}
 function channelTools(c) {
   const notify = c.notify || 'all';
   const item = (id, label) => `<button type="button" class="mi${notify === id ? ' is-active' : ''}" role="menuitemradio" aria-checked="${notify === id}" data-notify="${id}">${notify === id ? checkIcon : '<span class="chk"></span>'}${label}</button>`;
@@ -1301,6 +1344,7 @@ function channelTools(c) {
       <button type="button" class="members" id="memberBtn" aria-label="Members"><span class="stack">${c.members.slice(0, 3).map((id) => face(id, 'xs')).join('')}</span><span>${c.members.length}</span></button>
       <button type="button" class="iconbtn${notify !== 'all' ? ' is-on' : ''}" id="notifyBtn" aria-haspopup="menu" aria-expanded="${state.notifyOpen}" aria-label="Notifications">${bellIcon(notify === 'mute')}</button>
       <button type="button" class="iconbtn${state.chanFind ? ' is-on' : ''}" id="chanFindBtn" aria-pressed="${state.chanFind}" aria-label="Search this channel">${searchIcon}</button>
+      ${embedCloseBtn()}
       ${menu}
     </div>`;
 }
@@ -1490,7 +1534,7 @@ function renderPane() {
     ? `<button type="button" class="title title-btn" id="aboutBtn">${titleInner}</button>`
     : `<div class="title">${titleInner}</div>`;
   const star = isCh ? `<button type="button" class="star-btn${c.starred ? ' is-on' : ''}" id="starBtn" aria-pressed="${c.starred ? 'true' : 'false'}" aria-label="${c.starred ? 'Unstar channel' : 'Star channel'}">${starIcon(!!c.starred)}</button>` : '';
-  const tools = isCh ? channelTools(c) : '<span class="sp"></span>';
+  const tools = isCh ? channelTools(c) : embedCloseTools() || '<span class="sp"></span>';
   const topic = isCh && c.topic ? `<div class="topic">${esc(c.topic)}</div>` : '';
   const findBar = isCh && state.chanFind ? channelFindBar() : '';
   const files = c.messages.filter((m) => m.file && !m.system);
@@ -1508,9 +1552,10 @@ function renderPane() {
   }
   const parent = state.thread !== null && state.tab === 'messages' && c.messages[state.thread] && !c.messages[state.thread].system ? c.messages[state.thread] : null;
   const n = parent && parent.replies ? parent.replies.length : 0;
-  const threadHTML = parent ? `<aside class="thread" aria-label="Thread">
-      <div class="thread-h"><b>Thread</b><span class="where">${isCh ? `# ${esc(c.name)}` : esc(p.name)}</span><button type="button" class="x" data-close-thread aria-label="Close thread" data-tip="关闭">${closeIcon}</button></div>
-      <div class="feed" id="threadFeed">${messageHTML(parent, false, true)}${n ? `<div class="countline"><span>${n === 1 ? '1 reply' : n + ' replies'}</span><i></i></div>${feedHTML(parent.replies, true)}` : ''}<div id="threadSlot"></div></div>
+  const threadTitle = document.documentElement.dataset.embed === '1' ? '回复' : 'Thread';
+  const threadHTML = parent ? `<aside class="thread" aria-label="${threadTitle}">
+      <div class="thread-h"><b>${threadTitle}</b><span class="where">${isCh ? `# ${esc(c.name)}` : esc(p.name)}</span><button type="button" class="x" data-close-thread aria-label="Close thread" data-tip="关闭">${closeIcon}</button></div>
+      <div class="feed" id="threadFeed">${messageHTML(parent, false, true)}${n ? `<div class="countline"><span>${document.documentElement.dataset.embed === '1' ? (n === 1 ? '1 条回复' : n + ' 条回复') : (n === 1 ? '1 reply' : n + ' replies')}</span><i></i></div>${feedHTML(parent.replies, true)}` : ''}<div id="threadSlot"></div></div>
     </aside>` : '';
   const sheets = isCh ? `${detailsHTML(c)}${adderHTML(c)}` : '';
   $('pane').innerHTML = `<section class="channel">
@@ -1649,6 +1694,10 @@ $('pane').addEventListener('keydown', (e) => {
   if (e.target.id === 'editField') { e.preventDefault(); saveEdit(); }
 });
 $('pane').addEventListener('click', (e) => {
+  if (e.target.closest('#chatClose')) {
+    if (window.parent && window.parent !== window) window.parent.postMessage({ type: 'symbion-close-chats' }, window.location.origin);
+    return;
+  }
   if (e.target.closest('#starBtn')) {
     const c = convo();
     c.starred = !c.starred;

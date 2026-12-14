@@ -24851,6 +24851,13 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     });
   }
   document.getElementById('teamListClose')?.addEventListener('click', () => setScreen('home'));
+  window.addEventListener('message', (event) => {
+    if (event.origin !== window.location.origin) return;
+    if (!event.data || event.data.type !== 'symbion-close-chats') return;
+    const embed = document.querySelector('#teamHost > .slack-embed');
+    if (!embed || event.source !== embed.contentWindow) return;
+    if (teamOpen) setScreen('home');
+  });
     document.querySelector('.main')?.addEventListener('click', (e) => {
     const root = document.documentElement;
     if (root.dataset.theme !== 'blue' || root.dataset.palette === 'green') return;
@@ -28056,20 +28063,31 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     fit();
   }
   function openSymbion(tab) {
+    const v2 = document.documentElement.dataset.home === 'v2' && document.documentElement.dataset.palette !== 'green';
     if (teamOpen) closeTeam();
     if (dirOpen) closeDir();
     if (deskOpen) closeDesk();
     if (settingsOpen) closeSettings();
     if (cosmoAdminOpen) closeCosmoAdmin();
+    if (!v2 && window.closePaneFloat) window.closePaneFloat();
     const meTabs = { know: 'portal', portal: 'portal', memory: 'memory', skill: 'training', training: 'training', loop: 'look', look: 'look' };
     if (meTabs[tab]) meTab = meTabs[tab];
     if (!symbionCan(meTab) && meTab !== 'portal') meTab = 'memory';
     symbionOpen = true;
     screen = 'home';
     applyTheme();
-    frame.classList.remove('symbion-on');
     const host = document.getElementById('symbionHost');
-    usePaneFloat(host);
+    if (v2) {
+      frame.classList.remove('symbion-on');
+      usePaneFloat(host);
+    } else {
+      frame.classList.remove('pane-float');
+      frame.classList.add('symbion-on');
+      if (host) {
+        host.hidden = false;
+        ['left', 'top', 'right', 'bottom', 'width', 'height', 'transform'].forEach((key) => { host.style[key] = ''; });
+      }
+    }
     paintMe();
     const scroll = host && host.querySelector('.me-scroll');
     if (scroll) scroll.scrollTop = 0;
