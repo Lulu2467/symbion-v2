@@ -119,17 +119,28 @@
   }
   .side-plus svg { width: 22px; height: 22px; display: block; }
   .side-plus:hover, .side-plus[aria-expanded="true"] { color: #1a1d21; }
-  .ws-menu { position: absolute; top: 48px; right: 8px; min-width: 168px; z-index: 6; }
+  .ws-menu { position: absolute; top: calc(100% + 8px); right: 8px; min-width: 168px; z-index: 6; }
   html[data-embed] .top, html[data-embed] .rail { display: none; }
   html[data-embed] .app { min-width: 0; height: 100%; }
   html[data-embed] .side { width: 240px; background: #fff; border-right: 1px solid #eceef1; }
+  html[data-embed] .side-top { height: auto; padding: 10px 12px 4px; }
   html[data-embed] .side-top .search { background: #f5f6f7; }
+  html[data-embed] .side-scroll .sec:first-child { margin-top: 2px; }
   html[data-embed] .row.on, html[data-embed] .dm.on,
   html[data-embed] .row.on:hover, html[data-embed] .dm.on:hover { background: #f2f3f5; }
   html[data-embed] .face { border-radius: 50%; }
   html[data-embed] .pane { background: #fff; border-left: 0; }
   html[data-embed] .channel { background: #fff; }
+  html[data-embed] #enterCosmo {
+    flex: none; height: 32px; margin-right: 2px; padding: 0 10px;
+    border: 0; border-radius: 8px; background: transparent;
+    color: #1d1d1f; font-size: 13px; font-weight: 500;
+  }
+  html[data-embed] #enterCosmo:hover { background: #f2f3f5; color: #1a1d21; }
+  html[data-embed] #enterCosmo:focus,
+  html[data-embed] #enterCosmo:focus-visible { outline: none; }
   html[data-embed] .head, html[data-embed] .side-top, html[data-embed] .thread-h, html[data-embed] .topic { cursor: grab; }
+  html[data-embed][data-dock] .head, html[data-embed][data-dock] .side-top, html[data-embed][data-dock] .thread-h, html[data-embed][data-dock] .topic { cursor: default; }
   html[data-embed] .head button, html[data-embed] .head input, html[data-embed] .side-top button, html[data-embed] .side-top input, html[data-embed] .thread-h button { cursor: pointer; }
   html[data-embed] .head, html[data-embed] .tabs, html[data-embed] .topic { background: #fff; }
   html[data-embed] .head { border-bottom: 1px solid #eceef1; }
@@ -155,12 +166,66 @@
   html[data-embed] .meta .who { font-size: 12px; font-weight: 500; color: #8f959e; }
   html[data-embed] .meta .time { font-size: 12px; font-weight: 400; color: #bbbfc4; }
   html[data-embed] .bubble {
+    position: relative;
     max-width: min(100%, 520px);
     padding: 8px 12px;
     background: #f2f3f5;
     border-radius: 4px 12px 12px 12px;
     box-shadow: none;
   }
+  html[data-embed] .msg.is-ai .bubble {
+    width: min(100%, 520px);
+    padding: 10px 12px 12px;
+    background: #f6f7f8;
+  }
+  html[data-embed] .ai-tools { display: flex; flex-direction: column; gap: 8px; }
+  html[data-embed] .ai-tools .tool-call { position: relative; display: flex; align-items: center; min-width: 0; font-size: 13px; line-height: 20px; }
+  html[data-embed] .ai-tools .ink,
+  html[data-embed] .ai-tools .glint { display: flex; align-items: center; gap: 8px; width: 100%; min-width: 0; color: #656d76; }
+  html[data-embed] .ai-tools .lbl { display: flex; align-items: center; gap: .35em; flex: 1; min-width: 0; overflow: hidden; }
+  html[data-embed] .ai-tools .lbl b { font-weight: 500; flex: none; }
+  html[data-embed] .ai-tools .detail { display: block; flex: 1; min-width: 0; height: 20px; overflow: hidden; font-weight: 400; }
+  html[data-embed] .ai-tools .detail-view { display: block; height: 20px; overflow: hidden; }
+  html[data-embed] .ai-tools .detail-view:has(.detail-track.is-sliding) {
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 12px, #000 calc(100% - 6px), transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0, #000 12px, #000 calc(100% - 6px), transparent 100%);
+  }
+  html[data-embed] .ai-tools .detail-line {
+    display: block; height: 20px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 20px;
+  }
+  html[data-embed] .ai-tools .detail-track.is-sliding { animation: ai-detail-up .42s cubic-bezier(.22, .8, .3, 1) forwards; }
+  html[data-embed] .ai-tools .detail-track.is-sliding > .detail-line:first-child { animation: ai-detail-fade .42s linear forwards; }
+  html[data-embed] .ai-tools .glint {
+    position: absolute; left: 0; top: 0; color: #fff; pointer-events: none;
+    -webkit-mask-image: linear-gradient(100deg, transparent 0%, transparent 38%, rgba(0, 0, 0, .8) 50%, transparent 62%, transparent 100%);
+    mask-image: linear-gradient(100deg, transparent 0%, transparent 38%, rgba(0, 0, 0, .8) 50%, transparent 62%, transparent 100%);
+    -webkit-mask-size: 220% 100%; mask-size: 220% 100%;
+    -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+    animation: ai-tool-sweep 5.4s linear infinite;
+  }
+  html[data-embed] .ai-tools .glint .detail { visibility: hidden; }
+  html[data-embed] .ai-tools svg { width: 16px; height: 16px; flex: none; display: block; }
+  html[data-embed] .ai-tools svg path[stroke] { stroke: currentColor; }
+  html[data-embed] .ai-tools svg path[fill="black"] { fill: currentColor; }
+  html[data-embed] .ai-reply { color: #1d1d1f; font-size: 14px; line-height: 1.45; overflow-wrap: anywhere; }
+  html[data-embed] .ai-reply.is-in { animation: ai-reply-in .35s ease; }
+  @keyframes ai-tool-sweep {
+    0% { -webkit-mask-position: 100% 0; mask-position: 100% 0; }
+    18% { -webkit-mask-position: 0% 0; mask-position: 0% 0; }
+    100% { -webkit-mask-position: 0% 0; mask-position: 0% 0; }
+  }
+  @keyframes ai-detail-up { from { transform: translateY(0); } to { transform: translateY(-20px); } }
+  @keyframes ai-detail-fade { from { opacity: 1; } to { opacity: 0; } }
+  @keyframes ai-reply-in { from { opacity: 0; } to { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) {
+    html[data-embed] .ai-tools .glint,
+    html[data-embed] .ai-tools .detail-track,
+    html[data-embed] .ai-tools .detail-track .detail-line,
+    html[data-embed] .ai-reply.is-in { animation: none; }
+    html[data-embed] .ai-tools .glint { visibility: hidden; }
+  }
+  html[data-embed] .bar { top: 0; right: auto; left: calc(100% + 8px); z-index: 2; }
+  html[data-embed] .msg.is-mine .bar { left: auto; right: calc(100% + 8px); }
   html[data-embed] .msg.is-mine { grid-template-columns: minmax(0, 1fr) 40px; }
   html[data-embed] .msg.is-mine .gutter { grid-column: 2; grid-row: 1; }
   html[data-embed] .msg.is-mine .msg-col { grid-column: 1; grid-row: 1; align-items: flex-end; }
@@ -176,12 +241,20 @@
   html[data-embed] .mention, html[data-embed] .rich .mention {
     background: none; padding: 0; color: #3c7a94; font-weight: 600;
   }
-  html[data-embed] .thread-ref {
-    margin: 0 0 6px; padding: 1px 0 1px 8px;
-    border-left: 2px solid #c9cdd4; color: #8f959e; font-size: 13px; line-height: 18px;
+  html[data-embed] .reply-line {
+    display: flex; align-items: center; gap: 4px; min-width: 0;
+    margin: 8px 0 0; padding: 0 0 0 8px;
+    border-left: 2px solid #c9cdd4; color: #8f959e;
+    font-size: 13px; line-height: 20px; cursor: default;
   }
-  html[data-embed] .thread-ref .q-k { margin-right: 6px; color: #646a73; font-weight: 500; }
-  html[data-embed] .thread-ref button { color: #646a73; font-size: 13px; }
+  html[data-embed] .bubble > .reply-line:first-child { margin: 0 0 6px; }
+  html[data-embed] .reply-line .reply-k { flex: none; font-weight: 400; }
+  html[data-embed] .reply-line .face { width: 16px; height: 16px; border-radius: 50%; font-size: 8px; }
+  html[data-embed] .reply-line .reply-name { flex: none; color: #1f2329; font-weight: 500; }
+  html[data-embed] .reply-line .reply-name::after { content: ":"; }
+  html[data-embed] .reply-line .reply-txt {
+    min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 400;
+  }
   html[data-embed] .replies {
     width: auto; margin: 6px 0 0; padding: 0; border: 0; background: transparent;
   }
@@ -247,7 +320,7 @@
   html[data-embed] .doc-more:hover,
   html[data-embed] .doc-more[aria-expanded="true"] { background: #e6e8ec; }
   html[data-embed] .doc-menu {
-    position: absolute; right: 8px; top: 44px; z-index: 4;
+    position: absolute; right: 8px; top: calc(50% + 20px); z-index: 4;
     min-width: 132px; padding: 4px; background: #fff;
     border: 1px solid #e6e8ec; border-radius: 8px;
     box-shadow: 0 8px 24px rgba(31, 35, 41, .12);
@@ -268,12 +341,12 @@
     grid-template-areas: "quote quote" "rec rec" "attach attach" "edit edit" "fmt fmt" "tools tools";
   }
   html[data-embed] .cmp.has-quote .cmp-quote {
-    display: flex; grid-area: quote; align-items: flex-start; gap: 8px;
-    min-width: 0; margin: 0 2px 8px;
+    display: flex; grid-area: quote; align-items: center; gap: 6px;
+    min-width: 0; height: 22px; margin: 0 0 4px;
   }
   html[data-embed] .cmp-quote { display: none; }
   html[data-embed] .cmp-quote-x {
-    width: 16px; height: 16px; flex: none; margin-top: 2px; color: #8f959e;
+    width: 16px; height: 16px; flex: none; margin: 0; color: #8f959e;
     display: grid; place-items: center;
   }
   html[data-embed] .cmp-quote-x svg { width: 12px; height: 12px; display: block; }
@@ -284,11 +357,14 @@
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
   html[data-embed] .cmp-quote-line b { margin-right: 6px; color: #646a73; font-weight: 500; }
-  html[data-embed] .cmp-quote-who {
-    display: flex; align-items: center; gap: 6px; margin: 2px 0 0;
-    color: #646a73; font-size: 13px; font-weight: 500;
+  html[data-embed] .cmp-quote-line [data-quote="name"] { color: #1f2329; font-weight: 500; }
+  html[data-embed] .cmp-quote-line [data-quote="text"] { color: #8f959e; font-weight: 400; }
+  html[data-embed] .cmp-quote-who { display: none; }
+  html[data-embed] .cmp-edit .at.is-reply {
+    display: inline-flex; align-items: center; gap: 4px; vertical-align: middle;
+    color: var(--accent); font-weight: 500;
   }
-  html[data-embed] .cmp-quote-who .face { width: 16px; height: 16px; font-size: 8px; }
+  html[data-embed] .cmp-edit .at.is-reply .face { width: 16px; height: 16px; font-size: 8px; }
   html[data-embed] .cmp.has-quote.is-stacked.fmt-on {
     grid-template-areas: "quote quote" "rec rec" "attach attach" "edit edit" "fmt fmt" "tools tools";
   }
@@ -379,7 +455,6 @@
     flex: none; display: flex; align-items: center; height: 36px; margin: 12px 20px 4px; padding: 0 12px;
     border: 1px solid var(--line-2); border-radius: 8px; background: #fff;
   }
-  .finder-q:focus-within { border-color: var(--accent); }
   .finder-q input { flex: 1; min-width: 0; border: 0; outline: none; background: transparent; font: inherit; font-size: 14px; }
   .finder-q input::placeholder { color: var(--ink-3); }
   .finder-empty { padding: 28px 20px; color: var(--ink-2); font-size: 14px; }
@@ -392,8 +467,8 @@
   .finder-card small { color: var(--ink-2); font-size: 12px; }
   .finder-card .hash { width: 20px; flex: none; text-align: center; font-weight: 700; color: var(--ink-2); }
   .act {
-    flex: none; height: 28px; padding: 0 12px; border-radius: 6px; border: 1px solid var(--line-2);
-    font-size: 13px; font-weight: 600; color: var(--ink); background: #fff;
+    flex: none; height: 32px; padding: 0 14px; border-radius: 8px; border: 1px solid var(--line);
+    font: inherit; font-size: 13px; font-weight: 500; line-height: 1; color: #1a1d21; background: #fff;
   }
   .act:hover { background: var(--hover); }
   .act.go { background: var(--accent); border-color: var(--accent); color: #fff; }
@@ -414,16 +489,23 @@
   .twin-h { font-size: 12px; font-weight: 600; color: var(--accent); }
   .head .sp { flex: 1; }
   .members {
-    height: 28px; display: flex; align-items: center; gap: 6px; padding: 0 8px 0 4px;
-    border: 1px solid var(--line-2); border-radius: 6px; color: var(--ink-2); font-size: 13px; font-weight: 700;
+    height: 32px; display: flex; align-items: center; gap: 6px; padding: 0 8px 0 4px;
+    border: 0; border-radius: 8px; color: #646a73; font-size: 13px; font-weight: 500;
   }
   .members:hover, .iconbtn:hover { background: var(--hover); }
   .stack { display: flex; }
   .stack .face + .face { margin-left: -6px; box-shadow: 0 0 0 2px #fff; }
+  .head .iconbtn {
+    width: 32px; height: 32px; border: 0; border-radius: 8px; color: #646a73; background: transparent;
+    display: grid; place-items: center;
+  }
   .iconbtn {
     width: 28px; height: 28px; border: 1px solid var(--line-2); border-radius: 6px; color: var(--ink-2);
     display: grid; place-items: center;
   }
+  #chatClose { border: 0; background: transparent; box-shadow: none; }
+  #chatClose:hover { background: var(--hover); }
+  #chatClose:focus-visible { box-shadow: none; }
   .tabs { height: 38px; flex: none; display: flex; gap: 4px; padding: 0 12px; border-bottom: 1px solid var(--line); }
   .tabs button {
     height: 100%; padding: 0 8px; font-size: 13px; font-weight: 700; color: var(--ink-2);
@@ -619,7 +701,7 @@
     border-color: var(--accent); background-color: var(--accent);
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 5.2 4.1 7.2 8 2.9' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   }
-  .cmp-also input:focus-visible { outline: none; box-shadow: 0 0 0 2px #d0d4d8; }
+  .cmp-also input:focus-visible { outline: none; box-shadow: none; }
   .cmp-also span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
   .cmp-attach { grid-area: attach; display: none; flex-wrap: wrap; gap: 8px; padding: 2px 0 6px; }
@@ -718,7 +800,9 @@
     border-radius: 6px; font-size: 14px; color: #1a1d21; text-align: left; white-space: nowrap;
   }
   .pop-menu .mi svg { width: 16px; height: 16px; flex: none; color: #646a73; }
-  .pop-menu .mi:hover, .pop-menu .mi.is-active { background: #f2f3f5; }
+  .pop-menu .mi:hover { background: #f2f3f5; }
+  .pop-menu .mi.is-active { background: #f2f3f5; color: var(--accent); }
+  .pop-menu .mi.is-active svg { color: var(--accent); }
 
   .emo {
     position: fixed; z-index: 60; width: 420px; height: 404px; display: flex; flex-direction: column;
@@ -760,7 +844,7 @@
     width: 100%; height: 36px; display: flex; align-items: center; gap: 8px; padding: 0 8px;
     border-radius: 6px; font-size: 14px; color: #1a1d21; text-align: left;
   }
-  .ment-row.is-active { background: #f2f3f5; }
+  .ment-row.is-active { background: #f2f3f5; color: var(--accent); }
   .ment-row small { font-size: 12px; color: #8f959e; }
   .ment-row .all {
     width: 24px; height: 24px; border-radius: 6px; display: grid; place-items: center; background: var(--tint); color: var(--accent);
@@ -777,7 +861,7 @@
     font: inherit; font-size: 14px; color: #1a1d21; background: #fff;
   }
   .field:hover { border-color: #b0b5bb; }
-  .field:focus { border-color: #8b9198; }
+  .field:focus { border-color: #d0d3d6; }
   .field.is-bad { border-color: #d93025; }
   .btns { display: flex; justify-content: flex-end; gap: 12px; }
   .btn {
@@ -792,14 +876,14 @@
   .btn:disabled:hover { background: #fff; border-color: #c5d4de; }
 
   .modal-mask {
-    position: fixed; inset: 0; z-index: 80; background: rgba(0, 0, 0, .45); display: grid; place-items: center;
+    position: fixed; inset: 0; z-index: 80; background: transparent; display: grid; place-items: center;
     animation: fadeIn .15s ease;
   }
   .modal-mask[hidden] { display: none; }
   @keyframes fadeIn { from { opacity: 0; } }
   .modal {
     position: relative; width: 420px; padding: 20px 24px 24px; border-radius: 10px; background: #fff;
-    box-shadow: 0 12px 32px rgba(31, 35, 41, .16); outline: none;
+    box-shadow: 0 16px 40px rgba(20, 24, 28, .16); outline: none;
   }
   .modal h3 { margin: 0 0 20px; font-size: 16px; line-height: 24px; font-weight: 600; }
   .modal .x {
@@ -819,50 +903,50 @@
   .sch-f .ico svg { width: 16px; height: 16px; }
   .sch-err { margin: -12px 0 14px; font-size: 12px; color: #d93025; min-height: 0; }
   .cal, .times {
-    position: absolute; top: calc(100% + 4px); left: 0; z-index: 2; border: 1px solid #dee0e3; border-radius: 8px;
-    background: #fff; box-shadow: 0 6px 24px rgba(31, 35, 41, .12);
+    position: absolute; top: calc(100% + 4px); left: 0; z-index: 2; border: 0; border-radius: 8px;
+    background: #fff; box-shadow: 0 8px 24px rgba(31, 35, 41, .12);
   }
   .cal[hidden], .times[hidden] { display: none; }
-  .cal { width: 276px; padding: 8px 12px 12px; }
-  .cal-h { height: 36px; display: flex; align-items: center; gap: 2px; }
+  .cal { width: 276px; padding: 8px 12px 14px; }
+  .cal-h { height: 40px; display: flex; align-items: center; gap: 0; }
   .cal-h .ttl {
-    height: 28px; display: inline-flex; align-items: center; gap: 4px; padding: 0 6px; margin-left: -6px; border-radius: 6px;
-    font-size: 14px; font-weight: 500; color: #1a1d21;
+    height: 28px; display: inline-flex; align-items: center; gap: 2px; padding: 0 6px; margin-left: -6px; border-radius: 6px;
+    font-size: 14px; font-weight: 500; color: #1f2329;
   }
-  .cal-h .ttl:hover, .cal-h .nav:hover { background: rgba(31, 35, 41, .08); }
+  .cal-h .ttl:hover, .cal-h .nav:hover { background: #f2f3f5; }
   .cal-h .ttl svg { width: 10px; height: 10px; color: #646a73; }
   .cal-h .sp { flex: 1; }
-  .cal-h .nav { width: 28px; height: 28px; border-radius: 6px; display: grid; place-items: center; color: #1a1d21; }
-  .cal-h .nav svg { width: 14px; height: 14px; }
+  .cal-h .nav { width: 28px; height: 28px; border-radius: 6px; display: grid; place-items: center; color: #1f2329; }
+  .cal-h .nav svg { width: 12px; height: 12px; }
   .cal-w, .cal-d { display: grid; grid-template-columns: repeat(7, 36px); }
-  .cal-w span { height: 32px; display: grid; place-items: center; font-size: 13px; color: #8f959e; }
+  .cal-w span { height: 32px; display: grid; place-items: center; font-size: 12px; font-weight: 400; color: #8f959e; }
   .cal-d button {
-    position: relative; height: 36px; display: grid; place-items: center; font-size: 14px; color: #1a1d21;
+    position: relative; height: 36px; display: grid; place-items: center; font-size: 14px; font-weight: 400; color: #1f2329;
   }
-  .cal-d button span { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; }
-  .cal-d button:not(:disabled):hover span { background: #f2f3f5; }
-  .cal-d button.out { color: #bbbfc4; }
-  .cal-d button:disabled { color: #bbbfc4; cursor: default; }
+  .cal-d button span { position: relative; z-index: 1; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; }
+  .cal-d button:not(:disabled):not(.sel):hover span { background: #f2f3f5; }
+  .cal-d button.out { color: #c9cdd4; }
+  .cal-d button:disabled { color: #aeb3bb; cursor: default; }
+  .cal-d button.out:disabled { color: #c9cdd4; }
   .cal-d button.band::before {
-    content: ""; position: absolute; left: 0; right: 0; top: 2px; bottom: 2px; background: #f2f3f5; z-index: -1;
+    content: ""; position: absolute; left: 0; right: 0; top: 4px; height: 28px; background: #f2f3f5; z-index: 0;
   }
-  .cal-d button.band-l::before { left: 2px; border-radius: 16px 0 0 16px; }
-  .cal-d button.band-r::before { right: 2px; border-radius: 0 16px 16px 0; }
-  .cal-d button.band-l.band-r::before { border-radius: 16px; }
-  .cal-d { isolation: isolate; }
-  .cal-d button.today span { color: var(--accent); font-weight: 600; }
+  .cal-d button.band-l::before { left: 4px; border-radius: 14px 0 0 14px; }
+  .cal-d button.band-r::before { right: 4px; border-radius: 0 14px 14px 0; }
+  .cal-d button.band-l.band-r::before { left: 4px; right: 4px; border-radius: 14px; }
+  .cal-d button.today:not(.sel) span { color: var(--accent); font-weight: 500; }
   .cal-d button.sel span, .cal-d button.sel:hover span { background: var(--accent); color: #fff; font-weight: 500; }
-  .cal-m { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding-top: 6px; }
-  .cal-m button { height: 40px; border-radius: 6px; font-size: 14px; color: #1a1d21; }
+  .cal-m { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px 0 8px; }
+  .cal-m button { height: 36px; border-radius: 6px; font-size: 14px; color: #1f2329; }
   .cal-m button:not(:disabled):hover { background: #f2f3f5; }
-  .cal-m button:disabled { color: #bbbfc4; cursor: default; }
-  .cal-m button.sel { background: var(--tint); color: var(--accent); font-weight: 600; }
-  .times { width: 100%; max-height: 244px; overflow-y: auto; padding: 4px; scrollbar-width: none; }
+  .cal-m button:disabled { color: #c9cdd4; cursor: default; }
+  .cal-m button.sel, .cal-m button.sel:hover { background: #f2f3f5; color: var(--accent); font-weight: 500; }
+  .times { width: 100%; max-height: 248px; overflow-y: auto; padding: 4px; scrollbar-width: none; }
   .times::-webkit-scrollbar { display: none; }
-  .times button { width: 100%; height: 32px; padding: 0 10px; border-radius: 6px; text-align: left; font-size: 14px; color: #1a1d21; }
-  .times button:hover { background: #f2f3f5; }
-  .times button.sel { background: #f2f3f5; color: var(--accent); }
-  .times .none { padding: 8px 10px; font-size: 13px; color: #8f959e; }
+  .times button { width: 100%; height: 36px; padding: 0 12px; border-radius: 6px; text-align: left; font-size: 14px; font-weight: 400; color: #1f2329; }
+  .times button:hover { background: #f7f8fa; }
+  .times button.sel, .times button.sel:hover { background: #f2f3f5; color: var(--accent); }
+  .times .none { padding: 8px 12px; font-size: 13px; color: #8f959e; }
 
   .toast {
     position: fixed; left: 50%; bottom: 96px; z-index: 120; transform: translateX(-50%);
@@ -928,23 +1012,43 @@
   }
   .star-btn:hover { background: var(--hover); color: var(--ink); }
   .star-btn.is-on, .iconbtn.is-on { color: var(--accent); background: var(--tint); }
-  .head-tools { position: relative; display: flex; align-items: center; gap: 6px; flex: none; }
-  .head-tools .pop-menu { position: absolute; top: 36px; right: 0; min-width: 196px; }
-  .head-tools .pop-menu .chk { width: 14px; height: 14px; flex: none; }
-  .chan-find {
-    flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
-    padding: 8px 16px; border-bottom: 1px solid var(--line);
+  .head-tools { position: relative; display: flex; align-items: center; gap: 2px; flex: none; }
+  .head-tools .pop-menu {
+    position: absolute; top: calc(100% + 8px); right: 0; min-width: 180px;
+    padding: 4px; border: 0; border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(31, 35, 41, .12);
   }
-  .chan-find .finder-q { flex: 1; min-width: 180px; margin: 0; }
+  .head-tools .pop-menu .mi {
+    height: 36px; gap: 10px; padding: 0 12px; border-radius: 6px;
+    font-size: 14px; font-weight: 400; color: #1f2329;
+  }
+  .head-tools .pop-menu .mi svg { width: 16px; height: 16px; color: #646a73; }
+  .head-tools .pop-menu .mi.is-active { background: transparent; color: #1f2329; }
+  .head-tools .pop-menu .mi.is-active svg { color: #646a73; }
+  .head-tools .pop-menu .mi .on { margin-left: auto; display: flex; color: #646a73; }
+  .head-tools .pop-menu .rule { height: 1px; margin: 4px 8px; background: #e6e8ec; }
+  .head-tools .pop-menu .mi > span:last-child { margin-left: auto; color: #8b919a; font-size: 13px; font-weight: 400; }
+  .chan-find {
+    position: absolute; top: calc(100% + 8px); right: 12px; z-index: 16;
+    width: min(560px, calc(100% - 24px));
+    display: flex; flex-direction: column; align-items: stretch; gap: 10px;
+    padding: 12px; border-radius: 12px; background: #fff;
+    box-shadow: 0 16px 40px rgba(20, 24, 28, .16);
+  }
+  .chan-find .finder-q { width: 100%; min-width: 0; margin: 0; }
+  .chan-find .chips { width: 100%; align-items: center; }
+  .chan-find .chips .act { margin-left: auto; }
   .chips { display: flex; flex-wrap: wrap; gap: 6px; }
   .chips button, .chip {
-    height: 28px; padding: 0 10px; border-radius: 999px; border: 1px solid var(--line-2);
-    font-size: 12px; font-weight: 600; color: var(--ink-2); background: #fff;
+    height: 32px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line);
+    font: inherit; font-size: 13px; font-weight: 500; line-height: 1; color: #1a1d21; background: #fff;
   }
+  .chips button:hover, .chip:hover { background: var(--hover); }
   .chips button.on, .chip.on { background: var(--tint); border-color: var(--accent); color: var(--accent); }
+  .chips button.on:hover, .chip.on:hover { background: var(--tint); }
   .sheet-back {
     position: absolute; inset: 0; z-index: 20; display: flex; justify-content: center;
-    align-items: flex-start; padding: 40px 16px 16px; background: rgba(26, 29, 33, .45);
+    align-items: flex-start; padding: 40px 16px 16px; background: transparent;
   }
   #adderBack { z-index: 30; }
   .sheet {
@@ -952,6 +1056,101 @@
     border-radius: 12px; background: #fff; box-shadow: 0 16px 40px rgba(20, 24, 28, .16); overflow: hidden;
   }
   .sheet-sm { width: min(440px, 100%); }
+  .sheet-set {
+    width: min(400px, 100%);
+    height: min(480px, calc(100% - 56px));
+    max-height: calc(100% - 56px);
+    flex: 0 1 auto; min-height: 0; cursor: grab;
+  }
+  .sheet-set.is-moved { position: absolute; margin: 0; }
+  .sheet-set.is-dragging { cursor: grabbing; user-select: none; }
+  .sheet-set :is(button, input, label, a) { cursor: pointer; }
+  .set-top { display: flex; align-items: center; height: 52px; padding: 0 8px 0 16px; }
+  .set-top h2 {
+    margin: 0; min-width: 0; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    font-size: 17px; font-weight: 600; color: #1f2329;
+  }
+  .set-back {
+    width: 32px; height: 32px; margin-right: 4px; border-radius: 6px; color: #646a73; flex: none;
+    display: grid; place-items: center;
+  }
+  .set-back:hover { background: #f2f3f5; color: #1f2329; }
+  .set-body { flex: 1; min-height: 0; overflow: auto; }
+  .set-body:has(.set-view) { display: flex; flex-direction: column; overflow: hidden; }
+  .set-slot { min-height: 52px; }
+  .sheet-set .set-hits { padding: 0; }
+  .sheet-set .set-slot:not(:has(.set-hit)) { height: 52px; overflow: hidden; }
+  .sheet-set .set-empty { margin: 0 16px; height: 52px; min-height: 0; display: flex; align-items: center; }
+  .sheet-set .set-view { display: flex; flex-direction: column; height: 100%; min-height: 0; }
+  .sheet-set .member-tools .finder-q { flex: 1 1 100%; }
+  .set-top .x {
+    margin-left: auto; width: 32px; height: 32px; border-radius: 6px; color: #646a73;
+    display: grid; place-items: center;
+  }
+  .set-top .x:hover { background: #f2f3f5; color: #1f2329; }
+  .set-id, .set-line {
+    width: 100%; display: flex; align-items: center; gap: 12px;
+    padding: 12px 16px; background: transparent; text-align: left; color: #1f2329;
+  }
+  .set-id:hover, .set-line:hover { background: #f7f8f9; }
+  .set-hash {
+    width: 40px; height: 40px; border-radius: 50%; background: #f2f3f5; flex: none;
+    display: grid; place-items: center; font-size: 16px; font-weight: 700;
+  }
+  .set-id-txt { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 2px; }
+  .set-id-txt b, .set-id-txt small {
+    min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .set-id-txt b { font-size: 15px; font-weight: 600; }
+  .set-id-txt small { font-size: 12px; font-weight: 400; color: #8f959e; }
+  .set-id svg, .set-line svg { flex: none; color: #8f959e; }
+  .set-line { height: 48px; padding-top: 0; padding-bottom: 0; font-size: 15px; }
+  .set-line > span:first-child { flex: 1; text-align: left; }
+  .set-meta { color: #8f959e; font-size: 14px; }
+  .set-q {
+    display: flex; align-items: center; gap: 8px; height: 36px; margin: 0 16px 12px; padding: 0 12px;
+    border: 1px solid #e6e8ec; border-radius: 8px; background: #fff; color: #8f959e;
+  }
+  .set-q input {
+    flex: 1; min-width: 0; border: 0; outline: none; background: transparent;
+    font: inherit; font-size: 14px; color: #1f2329;
+  }
+  .set-q input::placeholder { color: #8f959e; }
+  .set-hits { padding: 0 8px 8px; }
+  .set-hit {
+    display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 8px;
+    border-radius: 6px; font-size: 14px; color: #1f2329;
+  }
+  .set-hit span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .set-empty { margin: 0 16px 12px; font-size: 13px; color: #8f959e; }
+  .set-faces { display: flex; align-items: center; gap: 8px; padding: 0 16px 16px; }
+  .set-faces[hidden] { display: none; }
+  .set-faces .face.lg { width: 36px; height: 36px; font-size: 13px; }
+  .set-plus {
+    width: 36px; height: 36px; border-radius: 50%; border: 1px solid #e6e8ec; flex: none;
+    color: #8f959e; background: #fff; display: grid; place-items: center;
+  }
+  .set-plus:hover { background: #f7f8f9; color: #1f2329; }
+  .set-split { height: 8px; margin: 4px 0; background: #f5f6f7; }
+  .set-k { margin: 0; padding: 10px 16px 2px; font-size: 12px; font-weight: 500; color: #8f959e; }
+  .set-check {
+    width: 100%; display: flex; align-items: center; gap: 10px;
+    height: 44px; padding: 0 16px; background: transparent; text-align: left;
+    font-size: 15px; color: #1f2329;
+  }
+  .set-check:hover { background: #f7f8f9; }
+  .set-box {
+    width: 16px; height: 16px; border-radius: 4px; border: 1.5px solid #c5cdd4; flex: none;
+    display: grid; place-items: center; color: #fff; background: #fff;
+  }
+  .set-check[aria-checked="true"] .set-box { background: #3c7a94; border-color: #3c7a94; }
+  .set-check[role="radio"] .set-box { border-radius: 50%; }
+  .set-check[role="radio"][aria-checked="true"] .set-box { background: #fff; border-color: #3c7a94; }
+  .set-check[role="radio"][aria-checked="true"] .set-box::after {
+    content: ""; width: 8px; height: 8px; border-radius: 50%; background: #3c7a94;
+  }
+  .set-box svg { width: 12px; height: 12px; }
+  .set-check:last-child { margin-bottom: 8px; }
   .sheet-h { display: flex; align-items: center; gap: 8px; padding: 14px 8px 0 16px; }
   .sheet-h h2 {
     margin: 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
@@ -976,13 +1175,29 @@
     width: 100%; margin-top: 6px; padding: 8px 10px; border: 1px solid var(--line-2);
     border-radius: 8px; font: inherit; font-size: 14px; resize: vertical;
   }
-  .about-row input:focus, .about-row textarea:focus { outline: none; border-color: var(--accent); }
+  .about-row input:focus, .about-row textarea:focus { outline: none; border-color: var(--line-2); }
   .member-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px 16px 4px; }
+  .member-tools .chips { width: 100%; align-items: center; }
+  .member-tools .add-person {
+    margin-left: auto; width: 32px; height: 32px; padding: 0; border-radius: 8px;
+    border: 1px solid var(--line); background: #fff; color: #1a1d21;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .member-tools .add-person:hover { background: #f6f7f8; }
   .member-tools .finder-q, .sheet .finder-q.add-q { flex: 1; min-width: 160px; margin: 0 16px 8px; }
   .member-tools .finder-q { margin: 0; }
   .sheet .lead { margin: 4px 16px; font-size: 12px; font-weight: 600; color: var(--ink-3); }
   .pick-chips { padding: 0 16px 8px; }
   .finder-card .role { flex: none; margin-right: 8px; font-size: 12px; font-weight: 600; color: var(--ink-3); }
+  .member-list .finder-card > .act {
+    box-sizing: border-box;
+    width: 108px;
+    height: 32px;
+    padding: 0 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
   .finder-empty span { display: block; }
   .finder-empty .act { margin-top: 10px; }
   .add-note {
@@ -1044,9 +1259,9 @@ const people = {
   hannah: { name: 'Hannah Cho', short: 'HC', hue: 'purple', email: 'hannah@symbion.test' },
   noah: { name: 'Noah Berg', short: 'NB', hue: 'slate', email: 'noah@symbion.test' },
   iris: { name: 'Iris Lang', short: 'IL', hue: 'green', email: 'iris@symbion.test' },
-  roland: { name: "Prof. Roland's twin", short: 'GR', hue: 'twin', twin: true, online: true },
-  citta: { name: 'Citta', short: 'Ct', hue: 'twin', twin: true, online: true },
-  coach: { name: 'Lab Report Coach', short: 'LR', hue: 'twin', twin: true }
+  roland: { name: "Prof. Roland's twin", short: 'GR', hue: 'twin', twin: true, ai: 'roland', online: true },
+  citta: { name: 'Citta', short: 'Ct', hue: 'twin', twin: true, ai: 'citta', online: true },
+  luo: { name: '骆王宇', short: '骆', hue: 'twin', twin: true, ai: 'luo', online: true }
 };
 const convos = [
   { id: 'hip', kind: 'channel', name: 'Heavy-ion Physics', topic: 'Lecture 5 is at 2:30 in 6-120. Slides are in Files. Three quiz questions at the end.', owner: 'chris', members: ['chris','maya','alex','priya','jonah','elena','roland','lulu'], sys: 'Chris Dalton invited you',
@@ -1073,20 +1288,9 @@ const convos = [
       { who: 'jonah', time: 'Yesterday', text: 'The sPHENIX sample plot is ready in Numbers.' },
       { who: 'priya', time: 'Yesterday', file: { name: 'sPHENIX-sample.csv', meta: 'CSV · 180 KB', kind: 'CSV' } }
     ] },
-  { id: 'dm-roland', kind: 'dm', person: 'roland',
-    messages: [
-      { who: 'lulu', time: '1:58 PM', text: 'Can you turn the lecture 5 slides into study notes?' },
-      { who: 'roland', time: '2:02 PM', text: 'I can turn those slides into study notes if you want them beside the deck.' }
-    ] },
-  { id: 'dm-citta', kind: 'dm', person: 'citta',
-    messages: [
-      { who: 'lulu', time: '2:08 PM', text: 'Prep me for lecture 5' },
-      { who: 'citta', time: '2:09 PM', text: "I drafted a 10-slide deck from Prof. Roland's lecture 5 slides, with 3 quiz questions at the end." }
-    ] },
-  { id: 'dm-coach', kind: 'dm', person: 'coach',
-    messages: [
-      { who: 'coach', time: 'Monday', text: 'Bring the lab notes and I will walk the report one section at a time.' }
-    ] },
+  { id: 'dm-citta', kind: 'dm', person: 'citta', messages: [] },
+  { id: 'dm-roland', kind: 'dm', person: 'roland', messages: [] },
+  { id: 'dm-luo', kind: 'dm', person: 'luo', messages: [] },
   { id: 'dm-maya', kind: 'dm', person: 'maya',
     messages: [
       { who: 'maya', time: 'Yesterday', text: 'Slides, not the notes. The notes skip the phase diagram.' },
@@ -1109,7 +1313,7 @@ const directory = [
   { id: 'seminar', name: 'Heavy seminar', topic: 'Weekly seminar for Heavy-ion Physics.', members: ['chris'],
     messages: [{ who: 'chris', time: 'Yesterday', text: "This week's seminar is the jet quenching paper." }] }
 ];
-const state = { rail: 'home', id: 'hip', tab: 'messages', thread: null, reply: null, q: '', shut: new Set(), drafts: {}, view: null, pick: '', details: null, detailQ: '', detailWho: 'all', editing: null, editVal: '', adder: null, notifyOpen: false, chanFind: false, findQ: '', findOn: {}, fileQ: '' };
+const state = { rail: 'home', id: 'hip', tab: 'messages', thread: null, reply: null, q: '', shut: new Set(), drafts: {}, view: null, pick: '', details: null, detailQ: '', detailWho: 'all', editing: null, editVal: '', adder: null, notifyOpen: false, setView: '', setQ: '', setPos: null, chanFind: false, findQ: '', findOn: {}, fileQ: '' };
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const convo = () => convos.find((c) => c.id === state.id);
@@ -1148,11 +1352,58 @@ function quoteText(m) {
   const s = m.plain || m.text || (m.attach && m.attach.length ? m.attach[0].name : '');
   return String(s).replace(/\s+/g, ' ').trim();
 }
-function repliesHTML(m, idx) {
-  const list = m.replies;
-  const last = list[list.length - 1];
-  const who = [...new Set(list.map((r) => r.who))].slice(-3);
-  return `<button type="button" class="replies" data-thread="${idx}"><span class="rp-faces">${who.map((id) => face(id, 'md')).join('')}</span><span class="rp-count">${list.length === 1 ? '1 reply' : list.length + ' replies'}</span><span class="when">${last.scheduled ? 'Reply scheduled' : `Last reply today at ${esc(last.time)}`}</span><span class="view">View thread</span><svg class="chev" width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M4.5 2.5 8 6l-3.5 3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`;
+function replyLine(who, text) {
+  const person = people[who];
+  const full = String(text || '').replace(/\s+/g, ' ').trim();
+  const name = person ? person.name : '';
+  return `<div class="reply-line"><span class="reply-k">回复</span>${person ? face(who, 'xs') : ''}<span class="reply-name">${esc(name)}</span><span class="reply-txt">${esc(full)}</span></div>`;
+}
+function repliesHTML(m) {
+  return m.replies.map((row) => replyLine(row.who, quoteText(row))).join('');
+}
+function aiToolsHTML(m) {
+  const rows = (m.tools || []).map((item) => {
+    const svg = typeof item.svg === 'string' && item.svg.trim().startsWith('<svg') ? item.svg : '';
+    const line = esc((item.lines && item.lines[0]) || '');
+    const lines = esc(JSON.stringify(item.lines || []));
+    return `<div class="tool-call" data-lines="${lines}"><span class="ink">${svg}<span class="lbl"><b>${esc(item.verb || '')}</b><span class="detail"><span class="detail-view"><span class="detail-track"><span class="detail-line">${line}</span></span></span></span></span></span><span class="glint" aria-hidden="true">${svg}<span class="lbl"><b>${esc(item.verb || '')}</b><span class="detail"></span></span></span></div>`;
+  }).join('');
+  const reply = m.text ? `<div class="ai-reply">${fmt(m.text)}</div>` : '';
+  return `<div class="ai-tools${m.pending ? ' is-live' : ' is-done'}">${rows}${reply}</div>`;
+}
+function startAiTools() {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.ai-tools').forEach((card) => {
+    if (card._aiTools || reduce) return;
+    const ids = [];
+    card.querySelectorAll('.tool-call').forEach((row, index, list) => {
+      let lines = [];
+      try { lines = JSON.parse(row.dataset.lines || '[]'); } catch (e) { lines = []; }
+      if (lines.length < 2) return;
+      let step = 0;
+      const tick = () => {
+        if (!row.isConnected) return;
+        step = (step + 1) % lines.length;
+        const track = row.querySelector('.detail-track');
+        if (!track) return;
+        const next = document.createElement('span');
+        next.className = 'detail-line';
+        next.textContent = lines[step];
+        track.appendChild(next);
+        track.classList.add('is-sliding');
+        window.setTimeout(() => {
+          if (!track.isConnected) return;
+          [...track.querySelectorAll('.detail-line')].slice(0, -1).forEach((node) => node.remove());
+          track.classList.remove('is-sliding');
+        }, 420);
+      };
+      ids.push(window.setTimeout(() => {
+        tick();
+        ids.push(window.setInterval(tick, 2200));
+      }, 2200 + index * Math.round(2200 / list.length)));
+    });
+    card._aiTools = () => ids.forEach((id) => { window.clearTimeout(id); window.clearInterval(id); });
+  });
 }
 function messageHTML(m, grouped, inThread, idx) {
   const p = people[m.who];
@@ -1166,6 +1417,7 @@ function messageHTML(m, grouped, inThread, idx) {
   let body = '';
   if (m.deleted) body = '<p class="text is-deleted">This message was deleted.</p>';
   else if (m.file) body = fileCard(m.file);
+  else if (m.tools && m.tools.length) body = aiToolsHTML(m);
   else if (m.html !== undefined) {
     body = `${m.title ? `<div class="msg-title">${esc(m.title)}</div>` : ''}${m.html ? `<div class="rich">${m.html}</div>` : ''}`;
   } else body = `<p class="text">${fmt(m.text)}</p>`;
@@ -1175,13 +1427,12 @@ function messageHTML(m, grouped, inThread, idx) {
     if (media.length) body += `<div class="shots">${media.map((a) => a.kind === 'image' ? `<img src="${a.url}" alt="${esc(a.name)}">` : `<video src="${a.url}" controls preload="metadata"></video>`).join('')}</div>`;
     body += files.map((a) => fileCard({ name: a.name, meta: a.meta, kind: a.label })).join('');
   }
-  const replies = !inThread && m.replies && m.replies.length ? repliesHTML(m, idx) : '';
+  const replies = !inThread && m.replies && m.replies.length ? repliesHTML(m) : '';
   const quoted = !inThread && m.replyTo != null ? convo().messages[m.replyTo] : null;
+  const threadParent = !quoted && !inThread && m.inThreadOf !== undefined ? convo().messages[m.inThreadOf] : null;
   const ref = quoted
-    ? `<div class="thread-ref is-quote"><span class="q-k">回复</span><span class="q-txt">${esc(quoteText(quoted))}</span></div>`
-    : (!inThread && m.inThreadOf !== undefined
-      ? `<div class="thread-ref"><span class="q-k">Reply</span><button type="button" data-thread="${m.inThreadOf}">${esc(snippet(convo().messages[m.inThreadOf]))}</button></div>`
-      : '');
+    ? replyLine(quoted.who, quoteText(quoted))
+    : (threadParent ? replyLine(threadParent.who, quoteText(threadParent)) : '');
   const also = inThread && m.alsoSent ? '<div class="also-note">Also sent to the channel</div>' : '';
   const ix = inThread ? (idx === undefined ? state.thread : null) : idx;
   const reacts = m.deleted ? '' : reactsHTML(m, ix);
@@ -1192,10 +1443,11 @@ function messageHTML(m, grouped, inThread, idx) {
     </div>`;
   const open = !inThread && state.thread !== null && state.thread === idx;
   const mine = m.who === 'lulu' ? ' is-mine' : '';
+  const aiCard = m.tools && m.tools.length ? ' is-ai' : '';
   const fileOnly = !m.deleted && !m.text && !m.title && (m.html === undefined || m.html === '') && (
     !!m.file || (m.attach && m.attach.length && m.attach.every((a) => a.kind === 'file'))
   );
-  return `<article class="msg${grouped ? ' cont' : ''}${mine}${fileOnly ? ' is-file' : ''}${m.scheduled ? ' is-sched' : ''}${open ? ' is-open' : ''}"${idx !== undefined ? ` data-i="${idx}"` : ''}>${gutter}<div class="msg-col">${meta}<div class="bubble">${ref}${body}${also}${reacts}${replies}</div></div>${bar}</article>`;
+  return `<article class="msg${grouped ? ' cont' : ''}${mine}${aiCard}${fileOnly ? ' is-file' : ''}${m.scheduled ? ' is-sched' : ''}${open ? ' is-open' : ''}"${idx !== undefined ? ` data-i="${idx}"` : ''}>${gutter}<div class="msg-col">${meta}<div class="bubble">${ref}${body}${also}${reacts}${replies}${bar}</div></div></article>`;
 }
 function reactsHTML(m, ix) {
   const list = (m.reactions || []).filter((r) => r.who.length);
@@ -1259,15 +1511,17 @@ function renderSide() {
   const q = state.q.trim().toLowerCase();
   const match = (c) => !q || labelOf(c).toLowerCase().includes(q);
   const channels = convos.filter((c) => c.kind === 'channel' && match(c)).sort((a, b) => Number(!!b.starred) - Number(!!a.starred) || byName(a, b));
-  const twins = convos.filter((c) => c.kind === 'dm' && people[c.person].twin && match(c));
+  const twinOrder = ['citta', 'roland', 'luo'];
+  const twins = convos.filter((c) => c.kind === 'dm' && people[c.person].twin && match(c))
+    .sort((a, b) => twinOrder.indexOf(a.person) - twinOrder.indexOf(b.person));
   const friends = convos.filter((c) => c.kind === 'dm' && !people[c.person].twin && match(c));
   let html = '';
   if (!q && state.rail === 'home') {
-    const messages = [...twins, ...friends].sort(byRecent);
+    const messages = [...twins, ...friends.sort(byRecent)];
     html += section('messages', 'Direct messages', messages.map((c) => rowPerson(c, false)).join(''));
     html += section('channels', 'Channels', channels.map(rowChannel).join(''));
   } else if (state.rail === 'dms' || q) {
-    const peopleRows = [...twins, ...friends].sort(byRecent);
+    const peopleRows = [...twins, ...friends.sort(byRecent)];
     html += peopleRows.map((c) => rowPerson(c, true)).join('') || '<p class="empty-side">No matches</p>';
     if (state.rail === 'home' && q) html += channels.map(rowChannel).join('');
   } else if (state.rail === 'activity') {
@@ -1369,6 +1623,7 @@ function closeChannelChrome() {
   state.editVal = '';
   state.adder = null;
   state.notifyOpen = false;
+  state.setView = '';
   state.chanFind = false;
   state.findQ = '';
   state.findOn = {};
@@ -1384,9 +1639,6 @@ function openFinder(kind, q) {
   const input = $('pickQ');
   if (input) input.focus();
 }
-const starIcon = (on) => on
-  ? '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 1.8 9.7 5.7l4.2.4-3.2 2.8.9 4.1L8 11.1 4.4 13l.9-4.1L2.1 6.1l4.2-.4L8 1.8Z"/></svg>'
-  : '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2.2 9.5 5.8l3.9.4-2.9 2.6.8 3.8L8 10.7 4.7 12.6l.8-3.8L2.6 6.2l3.9-.4L8 2.2Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>';
 const bellIcon = (mute) => mute
   ? '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6.2 12.6a1.8 1.8 0 0 0 3.6 0" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="M4.2 6.6a3.8 3.8 0 0 1 7.6 0c0 2.4.7 3.4.7 3.4H3.5S4.2 9 4.2 6.6Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M3 3.2 13 12.8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>'
   : '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2.2a3.6 3.6 0 0 1 3.6 3.6c0 2.5.8 3.6.8 3.6H3.6S4.4 8.3 4.4 5.8A3.6 3.6 0 0 1 8 2.2Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M6.6 12.4a1.4 1.4 0 0 0 2.8 0" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>';
@@ -1453,20 +1705,60 @@ function embedCloseTools() {
 }
 function channelTools(c) {
   const notify = c.notify || 'all';
-  const item = (id, label) => `<button type="button" class="mi${notify === id ? ' is-active' : ''}" role="menuitemradio" aria-checked="${notify === id}" data-notify="${id}">${notify === id ? checkIcon : '<span class="chk"></span>'}${label}</button>`;
-  const menu = state.notifyOpen ? `<div class="pop-menu" id="notifyMenu" role="menu" aria-label="Notifications">${item('all', 'All new posts')}${item('mentions', 'Mentions')}${item('mute', 'Mute')}</div>` : '';
+  const dots = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="3.5" cy="8" r="1.2" fill="currentColor"/><circle cx="8" cy="8" r="1.2" fill="currentColor"/><circle cx="12.5" cy="8" r="1.2" fill="currentColor"/></svg>';
   return `<span class="sp"></span><div class="head-tools">
-      <button type="button" class="iconbtn" id="addPeopleBtn" aria-label="Add people">${addPeopleIcon}</button>
-      <button type="button" class="members" id="memberBtn" aria-label="Members"><span class="stack">${c.members.slice(0, 3).map((id) => face(id, 'xs')).join('')}</span><span>${c.members.length}</span></button>
-      <button type="button" class="iconbtn${notify !== 'all' ? ' is-on' : ''}" id="notifyBtn" aria-haspopup="menu" aria-expanded="${state.notifyOpen}" aria-label="Notifications">${bellIcon(notify === 'mute')}</button>
-      <button type="button" class="iconbtn${state.chanFind ? ' is-on' : ''}" id="chanFindBtn" aria-pressed="${state.chanFind}" aria-label="Search this channel">${searchIcon}</button>
+      <button type="button" class="iconbtn${notify !== 'all' ? ' is-on' : ''}" id="headMoreBtn" aria-haspopup="dialog" aria-expanded="${state.notifyOpen}" aria-label="Settings">${dots}</button>
       ${embedCloseBtn()}
-      ${menu}
     </div>`;
+}
+function setHead(title, back) {
+  const backBtn = back ? `<button type="button" class="set-back" data-set-back aria-label="返回"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 3.5 5.5 8 10 12.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>` : '';
+  return `<div class="set-top">${backBtn}<h2>${title}</h2><button type="button" class="x" data-close-settings aria-label="Close">${closeIcon}</button></div>`;
+}
+function settingsMenu(c) {
+  const notify = c.notify || 'all';
+  const box = (on) => `<i class="set-box" aria-hidden="true">${on ? checkIcon : ''}</i>`;
+  const radio = (id, label, on) => `<button type="button" class="set-check" role="radio" aria-checked="${on}" data-notify="${id}"><i class="set-box" aria-hidden="true"></i><span>${label}</span></button>`;
+  const chev = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const topic = c.topic ? `<small>${esc(c.topic)}</small>` : '';
+  return `${setHead('设置', false)}<div class="set-body"><button type="button" class="set-id" data-open-about><span class="set-hash">#</span><span class="set-id-txt"><b>${esc(c.name)}</b>${topic}</span>${chev}</button><button type="button" class="set-line" id="memberBtn"><span>成员</span><span class="set-meta">${c.members.length}</span>${chev}</button><div class="set-split"></div><div class="set-group" role="radiogroup" aria-label="消息通知"><p class="set-k">消息通知</p>${radio('all', '全部新消息', notify === 'all')}${radio('mentions', '仅提醒提及', notify === 'mentions')}${radio('mute', '消息免打扰', notify === 'mute')}</div><div class="set-split"></div><button type="button" class="set-check" role="checkbox" aria-checked="${c.starred ? 'true' : 'false'}" data-star-set>${box(!!c.starred)}<span>置顶会话</span></button></div>`;
+}
+function settingsAbout(c) {
+  const body = `<div class="about-list">${aboutField('name', 'Channel name', c.name, 'Add a name', false)}${aboutField('topic', 'Topic', c.topic || '', 'Add a topic', false)}${aboutField('about', 'Description', c.about || '', 'Add a description', true)}<div class="about-row"><div><b>Channel manager</b><p>${esc(managerName(c))}</p></div></div></div>`;
+  return `${setHead('关于', true)}<div class="set-body">${body}</div>`;
+}
+function settingsAdd(c) {
+  if (state.adder && state.adder.confirm) {
+    return `${setHead('添加成员', true)}<div class="set-body"><p class="skip-copy">You can add people later. This channel is more useful once the people who need it are here.</p><div class="sheet-foot"><button type="button" class="act" data-add-back>Back</button><button type="button" class="act go" data-add-skip>Skip for now</button></div></div>`;
+  }
+  return `${setHead('添加成员', true)}<div class="set-body set-view"><p class="add-note">You can add people who are already in Symbion.</p><label class="finder-q add-q"><input id="addQ" type="search" placeholder="Name or email" aria-label="Name or email" value="${esc(state.adder ? state.adder.q : '')}"></label>${pickRowHTML()}<div class="member-list" id="addList">${addRows(c)}</div><div class="sheet-foot"><button type="button" class="act go" id="addGo"${state.adder && state.adder.picked.length ? '' : ' disabled'}>Add</button></div></div>`;
+}
+function settingsHTML(c) {
+  if (!state.notifyOpen) { state.setPos = null; state.setView = ''; return ''; }
+  const placed = state.setPos ? ` is-moved" style="left:${state.setPos.x}px;top:${state.setPos.y}px` : '';
+  const view = state.setView === 'about'
+    ? settingsAbout(c)
+    : state.setView === 'members'
+      ? `${setHead('成员', true)}<div class="set-body set-view">${membersBody(c)}</div>`
+      : state.setView === 'add'
+        ? settingsAdd(c)
+        : settingsMenu(c);
+  return `<div class="sheet-back" id="settingsBack"><div class="sheet sheet-set${placed}" id="notifyMenu" role="dialog" aria-label="设置">${view}</div></div>`;
+}
+function setMemberHits(c) {
+  const q = (state.setQ || '').trim().toLowerCase();
+  if (!q) return '';
+  const ids = c.members.filter((id) => {
+    const person = people[id];
+    if (!person) return false;
+    return person.name.toLowerCase().includes(q) || (person.email || '').toLowerCase().includes(q);
+  });
+  if (!ids.length) return '<p class="set-empty">没有匹配的成员</p>';
+  return ids.map((id) => `<div class="set-hit">${face(id, 'sm')}<span>${esc(people[id].name)}</span></div>`).join('');
 }
 function channelFindBar() {
   const chip = (id, label) => `<button type="button" class="${state.findOn[id] ? 'on' : ''}" data-chip="${id}" aria-pressed="${!!state.findOn[id]}">${label}</button>`;
-  return `<div class="chan-find"><label class="finder-q">${searchIcon}<input id="chanQ" type="search" placeholder="Search this channel" aria-label="Search this channel" value="${esc(state.findQ)}"></label><div class="chips">${chip('me', 'From me')}${chip('mention', 'Mentions me')}${chip('file', 'Has a file')}${chip('thread', 'Has a thread')}</div><button type="button" class="act" data-find-clear>Clear</button></div>`;
+  return `<div class="chan-find" role="dialog" aria-label="Search this channel"><label class="finder-q">${searchIcon}<input id="chanQ" type="search" placeholder="Search this channel" aria-label="Search this channel" value="${esc(state.findQ)}"></label><div class="chips">${chip('me', 'From me')}${chip('mention', 'Mentions me')}${chip('file', 'Has a file')}${chip('thread', 'Has a thread')}<button type="button" class="act" data-find-clear>Clear</button></div></div>`;
 }
 function aboutField(key, label, value, placeholder, multi) {
   if (state.editing === key) {
@@ -1506,15 +1798,7 @@ function memberRows(c) {
 }
 function membersBody(c) {
   const who = (id, label) => `<button type="button" class="${state.detailWho === id ? 'on' : ''}" data-who="${id}">${label}</button>`;
-  return `<div class="member-tools"><label class="finder-q"><input id="detailQ" type="search" placeholder="Find members" aria-label="Find members" value="${esc(state.detailQ)}"></label><div class="chips">${who('all', 'All')}${who('managers', 'Managers')}</div><button type="button" class="act go" data-open-add>Add people</button></div><div class="member-list" id="memberList">${memberRows(c)}</div>`;
-}
-function detailsHTML(c) {
-  if (!state.details) return '';
-  const tab = (id, label) => `<button type="button" class="${state.details === id ? 'on' : ''}" data-detail="${id}" role="tab" aria-selected="${state.details === id}">${label}</button>`;
-  const body = state.details === 'about'
-    ? `<div class="about-list">${aboutField('name', 'Channel name', c.name, 'Add a name', false)}${aboutField('topic', 'Topic', c.topic || '', 'Add a topic', false)}${aboutField('about', 'Description', c.about || '', 'Add a description', true)}<div class="about-row"><div><b>Channel manager</b><p>${esc(managerName(c))}</p></div></div></div>`
-    : membersBody(c);
-  return `<div class="sheet-back" id="detailsBack"><div class="sheet" role="dialog" aria-labelledby="detailsTitle"><div class="sheet-h"><h2 id="detailsTitle"><span class="hash"># </span>${esc(c.name)}</h2><button type="button" class="x" data-close-details aria-label="Close">${closeIcon}</button></div><div class="tabs" role="tablist">${tab('about', 'About')}${tab('members', 'Members ' + c.members.length)}</div><div class="sheet-body">${body}</div></div></div>`;
+  return `<div class="member-tools"><label class="finder-q"><input id="detailQ" type="search" placeholder="Find members" aria-label="Find members" value="${esc(state.detailQ)}"></label><div class="chips">${who('all', 'All')}${who('managers', 'Managers')}<button type="button" class="add-person" data-open-add aria-label="Add people">${plusMini}</button></div></div><div class="member-list" id="memberList">${memberRows(c)}</div>`;
 }
 function addRows(c) {
   const q = (state.adder.q || '').trim().toLowerCase();
@@ -1546,13 +1830,6 @@ function pickRowHTML() {
   const picked = state.adder.picked.map((id) => `<button type="button" class="chip on" data-pick="${id}">${esc(people[id].name)} ×</button>`).join('');
   return `<div class="chips pick-chips" id="pickRow"${picked ? '' : ' hidden'}>${picked}</div>`;
 }
-function adderHTML(c) {
-  if (!state.adder) return '';
-  if (state.adder.confirm) {
-    return `<div class="sheet-back" id="adderBack"><div class="sheet sheet-sm" role="dialog" aria-labelledby="addTitle"><div class="sheet-h"><h2 id="addTitle">Skip without adding?</h2></div><p class="skip-copy">You can add people later. This channel is more useful once the people who need it are here.</p><div class="sheet-foot"><button type="button" class="act" data-add-back>Back</button><button type="button" class="act go" data-add-skip>Skip for now</button></div></div></div>`;
-  }
-  return `<div class="sheet-back" id="adderBack"><div class="sheet sheet-sm" role="dialog" aria-labelledby="addTitle"><div class="sheet-h"><h2 id="addTitle">Add people to #${esc(c.name)}</h2><button type="button" class="x" data-close-add aria-label="Close">${closeIcon}</button></div><p class="add-note">You can add people who are already in Symbion.</p><label class="finder-q add-q"><input id="addQ" type="search" placeholder="Name or email" aria-label="Name or email" value="${esc(state.adder.q)}"></label>${pickRowHTML()}<div class="member-list" id="addList">${addRows(c)}</div><div class="sheet-foot"><button type="button" class="act go" id="addGo"${state.adder.picked.length ? '' : ' disabled'}>Add</button></div></div></div>`;
-}
 function refreshAdd() {
   const c = convo();
   const list = $('addList');
@@ -1565,20 +1842,21 @@ function refreshAdd() {
   const go = $('addGo');
   if (go && state.adder) go.disabled = !state.adder.picked.length;
 }
-function openDetails(tab) {
-  state.details = tab;
+function openSettingsView(view) {
+  state.notifyOpen = true;
+  state.setView = view || '';
+  state.details = null;
   state.editing = null;
-  state.notifyOpen = false;
+  if (view === 'add' && !state.adder) state.adder = { q: '', picked: [], confirm: false };
   render();
-  const input = $('detailQ');
+  const input = view === 'members' ? $('detailQ') : view === 'add' ? $('addQ') : null;
   if (input) input.focus();
 }
+function openDetails(tab) {
+  openSettingsView(tab === 'members' ? 'members' : 'about');
+}
 function openAdd() {
-  state.adder = { q: '', picked: [], confirm: false };
-  state.notifyOpen = false;
-  render();
-  const input = $('addQ');
-  if (input) input.focus();
+  openSettingsView('add');
 }
 function requestCloseAdd() {
   if (!state.adder) return;
@@ -1588,6 +1866,8 @@ function requestCloseAdd() {
     return;
   }
   state.adder = null;
+  state.setView = 'members';
+  state.notifyOpen = true;
   render();
 }
 function beginEdit(key) {
@@ -1622,6 +1902,8 @@ function commitAdd() {
   ids.forEach((id) => c.members.push(id));
   c.messages.push({ system: true, text: 'You added ' + peopleLabel(ids) + '.' });
   state.adder = null;
+  state.setView = 'members';
+  state.notifyOpen = true;
   render();
   showToast(ids.length === 1 ? 'Added ' + people[ids[0]].name + '.' : 'Added ' + ids.length + ' people.');
 }
@@ -1665,8 +1947,10 @@ function renderPane() {
   const title = isCh
     ? `<button type="button" class="title title-btn" id="aboutBtn">${titleInner}</button>`
     : `<div class="title">${titleInner}</div>`;
-  const star = isCh ? `<button type="button" class="star-btn${c.starred ? ' is-on' : ''}" id="starBtn" aria-pressed="${c.starred ? 'true' : 'false'}" aria-label="${c.starred ? 'Unstar channel' : 'Star channel'}">${starIcon(!!c.starred)}</button>` : '';
-  const tools = isCh ? channelTools(c) : embedCloseTools() || '<span class="sp"></span>';
+  const cosmoEnter = !isCh && p.twin && document.documentElement.dataset.embed === '1'
+    ? '<button type="button" id="enterCosmo" aria-label="Cosmo">Cosmo</button>'
+    : '';
+  const tools = isCh ? channelTools(c) : `<span class="sp"></span><div class="head-tools">${cosmoEnter}${embedCloseBtn()}</div>`;
   const topic = isCh && c.topic ? `<div class="topic">${esc(c.topic)}</div>` : '';
   const findBar = isCh && state.chanFind ? channelFindBar() : '';
   const files = c.messages.filter((m) => m.file && !m.system);
@@ -1689,10 +1973,9 @@ function renderPane() {
       <div class="thread-h"><b>${threadTitle}</b><span class="where">${isCh ? `# ${esc(c.name)}` : esc(p.name)}</span><button type="button" class="x" data-close-thread aria-label="Close thread" data-tip="关闭">${closeIcon}</button></div>
       <div class="feed" id="threadFeed">${messageHTML(parent, false, true)}${n ? `<div class="countline"><span>${document.documentElement.dataset.embed === '1' ? (n === 1 ? '1 条回复' : n + ' 条回复') : (n === 1 ? '1 reply' : n + ' replies')}</span><i></i></div>${feedHTML(parent.replies, true)}` : ''}<div id="threadSlot"></div></div>
     </aside>` : '';
-  const sheets = isCh ? `${detailsHTML(c)}${adderHTML(c)}` : '';
+  const sheets = isCh ? settingsHTML(c) : '';
   $('pane').innerHTML = `<section class="channel">
-      <header class="head">${star}${title}${tools}</header>
-      ${findBar}
+      <header class="head">${title}${tools}${findBar}</header>
       <div class="tabs" role="tablist"><button type="button" class="${state.tab === 'messages' ? 'on' : ''}" data-tab="messages">Messages</button><button type="button" class="${state.tab === 'files' ? 'on' : ''}" data-tab="files">Files</button></div>
       ${topic}
       <div class="feed" id="feed">${body}</div>
@@ -1710,6 +1993,7 @@ function renderPane() {
   feed.scrollTop = state.chanFind ? 0 : feed.scrollHeight;
   $('meFace').className = 'face lg hue-green';
   $('meFace').textContent = people.lulu.short;
+  startAiTools();
 }
 function render() { renderSide(); renderPane(); }
 function renderKeep() {
@@ -1775,21 +2059,56 @@ document.addEventListener('mousedown', (e) => {
     $('wsMenu').hidden = true;
     $('wsBtn').setAttribute('aria-expanded', 'false');
   }
-  if (state.notifyOpen && !e.target.closest('#notifyBtn') && !e.target.closest('#notifyMenu')) {
+  if (state.notifyOpen && !e.target.closest('#headMoreBtn') && !e.target.closest('#notifyMenu')) {
     state.notifyOpen = false;
-    const menu = $('notifyMenu');
-    if (menu) menu.remove();
-    const btn = $('notifyBtn');
+    state.setView = '';
+    state.setQ = '';
+    state.setPos = null;
+    state.adder = null;
+    const back = $('settingsBack');
+    if (back) back.remove();
+    const btn = $('headMoreBtn');
     if (btn) btn.setAttribute('aria-expanded', 'false');
   }
+});
+document.addEventListener('pointerdown', (e) => {
+  const sheet = e.target.closest('#notifyMenu');
+  if (!sheet || e.button !== 0) return;
+  if (e.target.closest('button, input, label, a, textarea')) return;
+  const rect = sheet.getBoundingClientRect();
+  const drag = { id: e.pointerId, ox: e.clientX - rect.left, oy: e.clientY - rect.top };
+  const move = (ev) => {
+    if (ev.pointerId !== drag.id) return;
+    const box = sheet.parentElement.getBoundingClientRect();
+    const pad = 16;
+    const x = Math.min(Math.max(pad, ev.clientX - box.left - drag.ox), Math.max(pad, box.width - sheet.offsetWidth - pad));
+    const y = Math.min(Math.max(pad, ev.clientY - box.top - drag.oy), Math.max(pad, box.height - sheet.offsetHeight - pad));
+    sheet.classList.add('is-moved', 'is-dragging');
+    sheet.style.left = x + 'px';
+    sheet.style.top = y + 'px';
+    state.setPos = { x: Math.round(x), y: Math.round(y) };
+  };
+  const end = (ev) => {
+    if (ev.pointerId !== drag.id) return;
+    sheet.classList.remove('is-dragging');
+    document.removeEventListener('pointermove', move);
+    document.removeEventListener('pointerup', end);
+    document.removeEventListener('pointercancel', end);
+  };
+  try { sheet.setPointerCapture(e.pointerId); } catch (err) {}
+  sheet.classList.add('is-dragging');
+  e.preventDefault();
+  document.addEventListener('pointermove', move);
+  document.addEventListener('pointerup', end);
+  document.addEventListener('pointercancel', end);
 });
 document.addEventListener('keydown', (e) => {
   if (e.key !== 'Escape') return;
   if (state.adder && state.adder.confirm) { state.adder.confirm = false; render(); return; }
-  if (state.adder) { requestCloseAdd(); return; }
+  if (state.setView === 'add') { requestCloseAdd(); return; }
   if (state.editing) { state.editing = null; render(); return; }
-  if (state.details) { state.details = null; state.detailQ = ''; render(); return; }
-  if (state.notifyOpen) { state.notifyOpen = false; render(); return; }
+  if (state.setView) { state.setView = ''; state.detailQ = ''; state.editing = null; render(); return; }
+  if (state.notifyOpen) { state.notifyOpen = false; state.setView = ''; state.setQ = ''; render(); return; }
   if (state.chanFind) { state.chanFind = false; state.findQ = ''; state.findOn = {}; render(); return; }
   if (!$('wsMenu').hidden) {
     $('wsMenu').hidden = true;
@@ -1825,6 +2144,15 @@ $('pane').addEventListener('input', (e) => {
   if (e.target.id === 'addQ' && state.adder) {
     state.adder.q = e.target.value;
     refreshAdd();
+    return;
+  }
+  if (e.target.id === 'setMemberQ') {
+    state.setQ = e.target.value;
+    const hits = $('setHits');
+    const faces = document.querySelector('.set-faces');
+    const c = convo();
+    if (hits && c) hits.innerHTML = setMemberHits(c);
+    if (faces) faces.hidden = !!state.setQ.trim();
     return;
   }
   if (e.target.id === 'chanQ') {
@@ -1865,24 +2193,47 @@ $('pane').addEventListener('click', (e) => {
     if (window.parent && window.parent !== window) window.parent.postMessage({ type: 'symbion-close-chats' }, window.location.origin);
     return;
   }
-  if (e.target.closest('#starBtn')) {
+  if (e.target.closest('#enterCosmo')) {
+    if (window.parent && window.parent !== window) window.parent.postMessage({ type: 'symbion-open-cosmo' }, window.location.origin);
+    return;
+  }
+  if (e.target.closest('#aboutBtn') || e.target.closest('[data-open-about]')) { openDetails('about'); return; }
+  if (e.target.closest('#memberBtn')) { openDetails('members'); return; }
+  if (e.target.closest('[data-open-add]')) { openAdd(); return; }
+  if (e.target.closest('[data-set-back]')) {
+    if (state.adder && state.adder.confirm) { state.adder.confirm = false; render(); return; }
+    if (state.setView === 'add') { state.adder = null; state.setView = 'members'; render(); const input = $('detailQ'); if (input) input.focus(); return; }
+    state.setView = '';
+    state.editing = null;
+    state.detailQ = '';
+    render();
+    return;
+  }
+  if (e.target.closest('[data-close-settings]') || e.target.id === 'settingsBack') {
+    state.notifyOpen = false;
+    state.setView = '';
+    state.setQ = '';
+    state.adder = null;
+    render();
+    return;
+  }
+  if (e.target.closest('[data-star-set]')) {
     const c = convo();
     c.starred = !c.starred;
     render();
     return;
   }
-  if (e.target.closest('#aboutBtn')) { openDetails('about'); return; }
-  if (e.target.closest('#memberBtn')) { openDetails('members'); return; }
-  if (e.target.closest('#addPeopleBtn') || e.target.closest('[data-open-add]')) { openAdd(); return; }
-  if (e.target.closest('#notifyBtn')) { state.notifyOpen = !state.notifyOpen; render(); return; }
+  if (e.target.closest('#headMoreBtn')) {
+    state.notifyOpen = !state.notifyOpen;
+    if (!state.notifyOpen) { state.setQ = ''; state.setView = ''; state.adder = null; }
+    render();
+    return;
+  }
   const note = e.target.closest('[data-notify]');
   if (note) {
     const c = convo();
     c.notify = note.dataset.notify;
-    state.notifyOpen = false;
     render();
-    const said = { all: "You'll see all new posts.", mentions: "You'll only be notified for mentions.", mute: 'This channel is muted.' };
-    showToast(said[c.notify]);
     return;
   }
   if (e.target.closest('#chanFindBtn')) {
@@ -1916,7 +2267,7 @@ $('pane').addEventListener('click', (e) => {
     state.detailWho = who.dataset.who;
     const list = $('memberList');
     if (list) list.innerHTML = memberRows(convo());
-    document.querySelectorAll('#detailsBack [data-who]').forEach((b) => b.classList.toggle('on', b.dataset.who === state.detailWho));
+    document.querySelectorAll('#notifyMenu [data-who]').forEach((b) => b.classList.toggle('on', b.dataset.who === state.detailWho));
     return;
   }
   const edit = e.target.closest('[data-edit]');
@@ -1925,7 +2276,7 @@ $('pane').addEventListener('click', (e) => {
   if (e.target.closest('[data-edit-save]')) { saveEdit(); return; }
   if (e.target.id === 'adderBack' || e.target.closest('[data-close-add]')) { requestCloseAdd(); return; }
   if (e.target.closest('[data-add-back]')) { state.adder.confirm = false; render(); const input = $('addQ'); if (input) input.focus(); return; }
-  if (e.target.closest('[data-add-skip]')) { state.adder = null; render(); return; }
+  if (e.target.closest('[data-add-skip]')) { state.adder = null; state.setView = ''; render(); return; }
   if (e.target.closest('#addGo')) { commitAdd(); return; }
   const pick = e.target.closest('[data-pick]');
   if (pick && state.adder) {
@@ -1956,7 +2307,7 @@ $('pane').addEventListener('click', (e) => {
     state.reply = +replyBtn.dataset.reply;
     state.thread = null;
     renderKeep();
-    Composer.focus();
+    Composer.seedReply();
     return;
   }
   const th = e.target.closest('[data-thread]');
@@ -1968,6 +2319,7 @@ if (document.documentElement.dataset.embed === '1' && window.parent !== window) 
   let chatsPull = null;
   let chatsDragged = false;
   document.addEventListener('pointerdown', (e) => {
+    if (document.documentElement.dataset.dock === '1') return;
     if (e.button !== 0) return;
     const zone = e.target.closest('.head, .side-top, .thread-h, .topic');
     if (!zone || e.target.closest('input, textarea, select')) return;
@@ -2234,7 +2586,7 @@ function createComposer(opts = {}) {
   wrap.className = opts.thread ? 'cmp-wrap is-thread' : 'cmp-wrap';
   wrap.innerHTML = `
     <div class="cmp">
-      <div class="cmp-quote"><button type="button" class="cmp-quote-x" data-cmp="unquote" aria-label="取消回复">${ICON.x}</button><div class="cmp-quote-main"><p class="cmp-quote-line"><b>回复</b><span data-quote="text"></span></p><p class="cmp-quote-who" data-quote="who"></p></div></div>
+      <div class="cmp-quote"><button type="button" class="cmp-quote-x" data-cmp="unquote" aria-label="取消回复">${ICON.x}</button><div class="cmp-quote-main"><p class="cmp-quote-line"><b>回复</b><span data-quote="name"></span><span data-quote="text"></span></p><p class="cmp-quote-who" data-quote="who"></p></div></div>
       <div class="cmp-rec" aria-live="polite"><i class="dot-rec"></i><span>录屏中</span><time>00:00</time><button type="button" data-cmp="rec-stop">结束录屏</button></div>
       <div class="cmp-attach"></div>
       <div class="cmp-fmt" role="toolbar" aria-label="格式">${FMT.map(([k, ico]) => `<button type="button" class="ib" data-fmt="${k}" aria-label="${TIPS[k].split('（')[0]}">${ICON[ico]}</button>`).join('')}</div>
@@ -2261,7 +2613,20 @@ function createComposer(opts = {}) {
   const q = (s) => wrap.querySelector(s);
   const cmp = q('.cmp'), edit = q('.cmp-edit'), title = q('.cmp-title'), attachBox = q('.cmp-attach'), recBar = q('.cmp-rec');
   const sendGrp = q('.cmp-sendgrp'), sendBtn = q('[data-cmp="send"]'), schedBtn = q('[data-cmp="schedule"]'), alsoBox = q('[data-also]');
-  const deliver = opts.deliver || ((m) => { const c = convo(); c.messages.push(m); c.unread = false; c.openedAt = Date.now(); return [m]; });
+  const deliver = opts.deliver || ((m) => {
+    const c = convo();
+    const ai = c && c.kind === 'dm' && people[c.person] && people[c.person].ai;
+    c.unread = false;
+    c.openedAt = Date.now();
+    if (!opts.thread && ai && document.documentElement.dataset.embed === '1' && window.parent !== window) {
+      const text = (m.plain || m.text || '').trim();
+      c.messages.push({ who: 'lulu', time: m.time, text });
+      window.parent.postMessage({ type: 'symbion-ai-send', ai, text }, window.location.origin);
+      return [m];
+    }
+    c.messages.push(m);
+    return [m];
+  });
   const fmtBtn = q('[data-cmp="fmt"]'), emojiBtn = q('[data-cmp="emoji"]'), moreBtn = q('[data-cmp="more"]'), shotGrp = q('.cmp-shot'), shotCaret = q('[data-cmp="shot-menu"]');
   const tipOf = { emoji: 'emoji', at: 'at', more: 'more', expand: 'expand', collapse: 'collapse', image: 'image', schedule: 'schedule' };
   Object.entries(tipOf).forEach(([k, t]) => { const b = q(`[data-cmp="${k}"]`); if (b) b.dataset.tip = TIPS[t]; });
@@ -2355,8 +2720,47 @@ function createComposer(opts = {}) {
     if (!box) return;
     if (!show) return;
     const person = people[src.who];
+    const name = person ? person.name : '';
+    q('[data-quote="name"]').textContent = name ? `${name}: ` : '';
     q('[data-quote="text"]').textContent = quoteText(src);
-    q('[data-quote="who"]').innerHTML = `${face(src.who, 'xs')}<span>${esc(person.name)}</span>`;
+  }
+  function clearReplySeed() {
+    const chip = edit.querySelector('[data-reply-seed]');
+    if (!chip) return;
+    const next = chip.nextSibling;
+    chip.remove();
+    if (next && next.nodeType === 3 && /^[\u00a0\s]*$/.test(next.data)) next.remove();
+  }
+  function seedReply() {
+    if (opts.thread || document.documentElement.dataset.embed !== '1' || state.reply == null) return;
+    const src = convo()?.messages[state.reply];
+    const person = src && !src.deleted && people[src.who];
+    if (!person) return;
+    if (edit.querySelector('[data-reply-seed]') || hasText() || attachments.length) {
+      const chip = edit.querySelector('[data-reply-seed]');
+      if (chip) placeCaretAfter(chip);
+      return;
+    }
+    const chip = document.createElement('span');
+    chip.className = 'at is-reply';
+    chip.contentEditable = 'false';
+    chip.dataset.who = src.who;
+    chip.dataset.replySeed = '1';
+    chip.innerHTML = '@' + face(src.who, 'xs') + '<span>' + esc(person.name) + '</span>';
+    edit.append(chip, document.createTextNode('\u00a0'));
+    refresh();
+    placeCaretAfter(chip);
+  }
+  function placeCaretAfter(node) {
+    const space = node.nextSibling;
+    const sel = getSelection();
+    const range = document.createRange();
+    if (space) range.setStartAfter(space);
+    else range.setStartAfter(node);
+    range.collapse(true);
+    sel.removeAllRanges();
+    sel.addRange(range);
+    lastRange = range.cloneRange();
   }
   function hasText() { return !!edit.textContent.replace(/[\u200b\s]/g, '') || !!edit.querySelector('img'); }
   function hasContent() { return hasText() || attachments.length > 0; }
@@ -3177,7 +3581,7 @@ function createComposer(opts = {}) {
     const t0 = today0();
     const nav = (dir, label) => `<button type="button" class="nav" data-cal="${dir}" aria-label="${label}">${dir === 'prev' ? ICON.chevL : ICON.chevR}</button>`;
     if (sch.monthView) {
-      calBox.innerHTML = `<div class="cal-h"><button type="button" class="ttl" data-cal="days">${sch.viewY}年 ${ICON.chevD}</button><span class="sp"></span>${nav('prev', '上一年')}${nav('next', '下一年')}</div>
+      calBox.innerHTML = `<div class="cal-h"><button type="button" class="ttl" data-cal="days">${sch.viewY}年${ICON.chevD}</button><span class="sp"></span>${nav('prev', '上一年')}${nav('next', '下一年')}</div>
         <div class="cal-m">${Array.from({ length: 12 }, (_, i) => {
           const past = new Date(sch.viewY, i + 1, 0) < t0;
           return `<button type="button" data-month="${i}" ${past ? 'disabled' : ''} class="${sch.viewY === sch.y && i === sch.m ? 'sel' : ''}">${i + 1}月</button>`;
@@ -3197,7 +3601,7 @@ function createComposer(opts = {}) {
       if (dis[i]) { cls.push('band'); if (col === 0 || !dis[i - 1]) cls.push('band-l'); if (col === 6 || !dis[i + 1]) cls.push('band-r'); }
       return `<button type="button" class="${cls.filter(Boolean).join(' ')}" data-day="${d.getFullYear()}-${d.getMonth()}-${d.getDate()}" ${dis[i] ? 'disabled' : ''}><span>${d.getDate()}</span></button>`;
     }).join('');
-    calBox.innerHTML = `<div class="cal-h"><button type="button" class="ttl" data-cal="months">${sch.viewY}年 ${sch.viewM + 1}月 ${ICON.chevD}</button><span class="sp"></span>${nav('prev', '上个月')}${nav('next', '下个月')}</div>
+    calBox.innerHTML = `<div class="cal-h"><button type="button" class="ttl" data-cal="months">${sch.viewY}年${sch.viewM + 1}月${ICON.chevD}</button><span class="sp"></span>${nav('prev', '上个月')}${nav('next', '下个月')}</div>
       <div class="cal-w">${'日一二三四五六'.split('').map((w) => `<span>${w}</span>`).join('')}</div><div class="cal-d">${days}</div>`;
   }
   function paintTimes() {
@@ -3212,7 +3616,7 @@ function createComposer(opts = {}) {
     const cur = `${pad2(sch.hh)}:${pad2(sch.mm)}`;
     timesBox.innerHTML = slots.length ? slots.map((s) => `<button type="button" data-time="${s}" class="${s === cur ? 'sel' : ''}">${s}</button>`).join('') : '<div class="none">今天没有可选的时间了</div>';
     const selT = timesBox.querySelector('.sel');
-    if (selT) timesBox.scrollTop += selT.getBoundingClientRect().top - timesBox.getBoundingClientRect().top - (timesBox.clientHeight - selT.offsetHeight) / 2;
+    if (selT) timesBox.scrollTop = Math.max(0, selT.offsetTop - 4);
   }
   mask.addEventListener('click', (e) => {
     const t = e.target;
@@ -3290,7 +3694,7 @@ function createComposer(opts = {}) {
     const b = e.target.closest('[data-cmp]');
     if (!b) { if (e.target.closest('.cmp') && !e.target.closest('input, button, .cmp-edit, .cmp-attach')) restoreRange(); return; }
     const k = b.dataset.cmp;
-    if (k === 'unquote') { state.reply = null; refresh(); restoreRange(); }
+    if (k === 'unquote') { state.reply = null; clearReplySeed(); refresh(); restoreRange(); }
     else if (k === 'fmt') { fmtOn = !fmtOn; refresh(); Tip.refresh(); restoreRange(); }
     else if (k === 'emoji') openEmoji();
     else if (k === 'at') { closeAll(); restoreRange(); const sel = getSelection(); const n = sel.anchorNode; const prev = n && n.nodeType === 3 ? n.data.slice(0, sel.anchorOffset).slice(-1) : ''; document.execCommand('insertText', false, prev && !/[\s\u00a0]/.test(prev) ? ' @' : '@'); }
@@ -3406,7 +3810,7 @@ function createComposer(opts = {}) {
     refresh();
   }
   function park() { saveDraft(); closeAll(); }
-  return { mount, saveDraft, park, focus() { restoreRange(); } };
+  return { mount, saveDraft, park, seedReply, focus() { restoreRange(); } };
 }
 const Composer = createComposer();
 const ThreadComposer = createComposer({
@@ -3426,7 +3830,43 @@ const ThreadComposer = createComposer({
   }
 });
 
+window.addEventListener('message', (event) => {
+  if (event.origin !== window.location.origin || !event.data) return;
+  if (event.data.type !== 'symbion-ai-thread') return;
+  const ai = event.data.ai;
+  const c = convos.find((row) => row.kind === 'dm' && people[row.person] && people[row.person].ai === ai);
+  if (!c || !Array.isArray(event.data.messages)) return;
+  const next = event.data.messages.map((m) => ({
+    who: m.who === 'lulu' ? 'lulu' : ai,
+    time: m.time || '',
+    text: m.text || '',
+    pending: !!m.pending,
+    tools: Array.isArray(m.tools) ? m.tools : undefined
+  }));
+  const lastOld = c.messages[c.messages.length - 1];
+  const lastNew = next[next.length - 1];
+  const card = state.id === c.id ? document.querySelector('#feed .ai-tools.is-live') : null;
+  if (card && lastOld && lastNew && lastOld.pending && !lastNew.pending && c.messages.length === next.length) {
+    c.messages = next;
+    let reply = card.querySelector('.ai-reply');
+    if (!reply) {
+      reply = document.createElement('div');
+      reply.className = 'ai-reply is-in';
+      card.appendChild(reply);
+    }
+    reply.textContent = lastNew.text || '';
+    card.classList.remove('is-live');
+    renderSide();
+    return;
+  }
+  c.messages = next;
+  if (state.id === c.id) render();
+  else renderSide();
+});
 render();
+if (document.documentElement.dataset.embed === '1' && window.parent !== window) {
+  window.parent.postMessage({ type: 'symbion-ai-sync' }, window.location.origin);
+}
 </script>
 </body>
 </html>

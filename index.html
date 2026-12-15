@@ -322,10 +322,10 @@
     gap: 12px;
     min-height: 48px;
     box-sizing: border-box;
-    padding: 9px var(--page-gutter) 9px 20px;
+    padding: 9px 16px 9px 20px;
     font-size: 13px;
     position: relative;
-    z-index: 40;
+    z-index: 50;
     background: rgba(255, 255, 255, .46);
     border-bottom: 0;
     backdrop-filter: blur(22px) saturate(1.45);
@@ -441,57 +441,183 @@
     bottom: 0;
     right: auto;
     left: calc(100% + 8px);
-    width: 440px;
+    width: 400px;
     max-height: none;
-    overflow: visible;
-    padding: 14px 14px 16px;
+    overflow: hidden;
+    padding: 0;
     background: #fff;
     border: 1px solid #e6e6e8;
     border-radius: 16px;
-    box-shadow: 0 10px 28px rgba(20, 24, 28, .12);
+    box-shadow: 0 12px 32px rgba(20, 24, 28, .12);
     z-index: 80;
   }
-  html[data-theme="blue"] .osbar-bell.is-open .osbar-bell-menu { display: flex; flex-direction: column; gap: 12px; }
-  html[data-theme="blue"] .osbar-bell-hd { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 4px; }
-  html[data-theme="blue"] .osbar-bell-hd b { font-size: 16px; font-weight: 650; line-height: 22px; color: #1a1d21; }
+  html[data-theme="blue"] .osbar-bell.is-open .osbar-bell-menu { display: flex; flex-direction: column; }
+  html[data-theme="blue"] .osbar-bell-hd {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 14px 12px 10px 20px;
+  }
+  html[data-theme="blue"] .osbar-bell-hd b { margin-right: auto; font-size: 16px; font-weight: 650; line-height: 22px; color: #1d1d1f; }
+  html[data-theme="blue"] .osbar-bell-mark {
+    height: 28px;
+    padding: 0 10px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: #656d76;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 550;
+    cursor: pointer;
+  }
+  html[data-theme="blue"] .osbar-bell-mark:hover:not(:disabled) { background: #f2f2f4; color: #1d1d1f; }
+  html[data-theme="blue"] .osbar-bell-mark:disabled { color: #b4b8bd; cursor: default; }
   html[data-theme="blue"] .osbar-bell-x {
-    width: 32px;
-    height: 32px;
+    width: 28px;
+    height: 28px;
     margin: 0;
     padding: 0;
     border: 0;
-    border-radius: 8px;
+    border-radius: 999px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     flex: none;
     background: transparent;
-    color: #71777d;
+    color: #8e8e93;
     cursor: pointer;
   }
-  html[data-theme="blue"] .osbar-bell-x svg { width: 22px; height: 22px; display: block; }
-  html[data-theme="blue"] .osbar-bell-x:hover { background: #ececee; color: #1f1f1f; }
-  html[data-theme="blue"] .osbar-bell-card {
-    border: 1px solid #eceef1;
-    border-radius: 16px;
-    padding: 16px 14px;
+  html[data-theme="blue"] .osbar-bell-x svg { width: 14px; height: 14px; display: block; }
+  html[data-theme="blue"] .osbar-bell-x:hover { background: #f2f2f4; color: #1d1d1f; }
+  html[data-theme="blue"] .osbar-bell-tabs {
+    position: relative;
+    display: inline-flex;
+    align-self: flex-start;
+    align-items: center;
+    height: 32px;
+    margin: 0 20px 12px;
+    padding: 3px;
+    border-radius: 999px;
+    background: #f2f2f4;
   }
-  html[data-theme="blue"] .osbar-bell-list { display: flex; flex-direction: column; gap: 18px; }
-  html[data-theme="blue"] .osbar-bell-list .act-item { display: flex; gap: 12px; align-items: flex-start; }
-  html[data-theme="blue"] .osbar-bell-list .aav {
-    width: 32px; height: 32px; border-radius: 50%; flex: none;
-    display: flex; align-items: center; justify-content: center;
-    background: #f3f4f6; border: 0; font-size: 12px; font-weight: 600; color: #8b919a;
+  html[data-theme="blue"] .osbar-bell-tabs button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 26px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: #8e8e93;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 550;
+    cursor: pointer;
   }
-  html[data-theme="blue"] .osbar-bell-list .t { font-size: 14px; font-weight: 600; line-height: 20px; color: #1a1d21; }
-  html[data-theme="blue"] .osbar-bell-list small { display: block; margin-top: 2px; font-size: 12px; line-height: 16px; color: #8b919a; }
-  html[data-theme="blue"] .osbar-bell-list .act-link {
-    display: inline-flex; align-items: center; margin-top: 2px; padding: 0;
-    border: 0; background: none; font: inherit; font-size: 12px; font-weight: 500; color: #8b919a; cursor: pointer;
+  html[data-theme="blue"] .osbar-bell-tabs::before {
+    content: "";
+    position: absolute;
+    top: 3px;
+    bottom: 3px;
+    left: 0;
+    width: var(--seg-w, 0px);
+    border-radius: 999px;
+    background: #fff;
+    box-shadow: 0 1px 3px rgba(20, 24, 28, .12);
+    transform: translateX(var(--seg-x, 3px));
+    transition: --seg-x .42s cubic-bezier(.22, 1, .36, 1), --seg-w .42s cubic-bezier(.22, 1, .36, 1), transform .42s cubic-bezier(.22, 1, .36, 1), width .42s cubic-bezier(.22, 1, .36, 1);
+    pointer-events: none;
   }
-  html[data-theme="blue"] .osbar-bell-list .act-link:hover { color: var(--green); }
-  html[data-theme="blue"] .osbar-bell-list .act-link .ico-ne { width: 12px; height: 12px; margin-left: 4px; }
-  html[data-theme="blue"] .osbar-bell-list .act-link .ico-ne svg { width: 12px; height: 12px; display: block; }
+  html[data-theme="blue"] .osbar-bell-tabs.is-set::before { transition: none; }
+  html[data-theme="blue"] .osbar-bell-tabs button { position: relative; z-index: 1; }
+  html[data-theme="blue"] .osbar-bell-tabs button:hover { color: #1d1d1f; }
+  html[data-theme="blue"] .osbar-bell-tabs button[aria-selected="true"] {
+    background: transparent;
+    color: #1d1d1f;
+    font-weight: 650;
+    box-shadow: none;
+  }
+  html[data-theme="blue"] .osbar-bell-tabs button span {
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    box-sizing: border-box;
+    border-radius: 9px;
+    background: #f2f3f5;
+    color: #8b919a;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 18px;
+    text-align: center;
+  }
+  html[data-theme="blue"] .osbar-bell-tabs button[aria-selected="true"] span { background: #ebf5fa; color: #3c7a94; }
+  html[data-theme="blue"] .osbar-bell-tabs button span[hidden] { display: none; }
+  html[data-theme="blue"] .osbar-bell-list {
+    max-height: 432px;
+    overflow-y: auto;
+    border-top: 1px solid #eceef1;
+    scrollbar-width: none;
+  }
+  html[data-theme="blue"] .osbar-bell-list::-webkit-scrollbar { display: none; }
+  html[data-theme="blue"] .osbar-bell-list.is-more {
+    -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 56px), transparent);
+    mask-image: linear-gradient(to bottom, #000 calc(100% - 56px), transparent);
+  }
+  html[data-theme="blue"] .osbar-bell-row {
+    position: relative;
+    display: grid;
+    grid-template-columns: 32px minmax(0, 1fr) 8px;
+    column-gap: 12px;
+    padding: 14px 20px;
+    cursor: default;
+    transition: background-color .16s ease;
+  }
+  html[data-theme="blue"] .osbar-bell-row + .osbar-bell-row { border-top: 1px solid #f0f1f3; }
+  html[data-theme="blue"] .osbar-bell-row.is-unread { background: #f5fafc; }
+  html[data-theme="blue"]:not([data-palette="green"]) .osbar-bell-row.is-unread { background: #fff; }
+  html[data-theme="blue"]:not([data-palette="green"]) .osbar-bell-tabs button[aria-selected="true"] span { background: #f2f3f5; color: #656d76; }
+  html[data-theme="blue"] .osbar-bell-row:hover { background: #f6f7f8; }
+  html[data-theme="blue"] .osbar-bell-row .aav {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f2f3f5;
+    font-size: 12px;
+    font-weight: 600;
+    color: #71777d;
+  }
+  html[data-theme="blue"] .osbar-bell-copy { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+  html[data-theme="blue"] .osbar-bell-copy b { font-size: 14px; font-weight: 500; line-height: 20px; color: #1d1d1f; }
+  html[data-theme="blue"] .osbar-bell-row.is-unread .osbar-bell-copy b { font-weight: 600; }
+  html[data-theme="blue"] .osbar-bell-copy small { font-size: 12px; line-height: 16px; color: #8b919a; }
+  html[data-theme="blue"]:not([data-palette="green"]) .osbar-bell-copy b { color: #1d1d1f; font-weight: 500; }
+  html[data-theme="blue"]:not([data-palette="green"]) .osbar-bell-copy small { color: #656d76; }
+  html[data-theme="blue"]:not([data-palette="green"]) .osbar-bell-row.is-unread .osbar-bell-copy b { color: #1d1d1f; font-weight: 650; }
+  html[data-theme="blue"]:not([data-palette="green"]) .osbar-bell-row.is-unread .osbar-bell-copy small { color: #656d76; }
+  html[data-theme="blue"] .osbar-bell-row.is-link { cursor: pointer; }
+  html[data-theme="blue"] .osbar-bell-row:focus-visible { outline: none; background: #f6f7f8; }
+  html[data-theme="blue"] .osbar-bell-dot {
+    width: 8px;
+    height: 8px;
+    margin-top: 6px;
+    border-radius: 50%;
+    background: #3c7a94;
+    visibility: hidden;
+  }
+  html[data-theme="blue"] .osbar-bell-row.is-unread .osbar-bell-dot { visibility: visible; }
+  html[data-theme="blue"] .osbar-bell-empty {
+    margin: 0;
+    padding: 36px 20px 40px;
+    font-size: 13px;
+    line-height: 20px;
+    color: #8b919a;
+    text-align: center;
+  }
   html[data-theme="blue"] .osbar .sp { flex: 1; min-width: 12px; }
   .osbar-plus { display: none; }
   .osbar-tabs { display: none; }
@@ -1507,6 +1633,8 @@
   html[data-theme="blue"]:not([data-palette="green"]) .hub:has(#screen-home.on) #tail-home .two-grid > .two-col:first-child > .rem-card { grid-column: 1; grid-row: 2; }
   html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .hub:has(#screen-home.on) #tail-home .two-grid > .two-col:first-child {
     grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 32px minmax(0, auto);
+    row-gap: 8px;
   }
   .home-follow-col { display: none; }
   html[data-theme="blue"][data-home="v2"]:not([data-palette="green"]) .hub:has(#screen-home.on) #tail-home .home-follow-col {
@@ -1975,6 +2103,17 @@
   html[data-theme="blue"] .hub:has(#screen-home.on) .menu .item[data-ai="citta"][aria-checked="true"] { display: none; }
   html[data-theme="blue"] .menu .hd.agents,
   html[data-theme="blue"] .menu .item[data-ai="lr"] { display: none; }
+  html[data-theme="blue"]:not([data-palette="green"]) .menu .item[data-ai="pajer"],
+  html[data-theme="blue"]:not([data-palette="green"]) .menu .item[data-ai="xu"] { display: none; }
+  html[data-theme="blue"]:not([data-palette="green"]) .menu > .rule,
+  html[data-theme="blue"]:not([data-palette="green"]) .menu .browse { display: none; }
+  html[data-theme="blue"]:not([data-palette="green"]) .menu.can-add-avatar > .rule { display: block; }
+  html[data-theme="blue"]:not([data-palette="green"]) .menu.can-add-avatar .browse { display: flex; }
+  html[data-theme="blue"]:not([data-palette="green"]) .menu .browse-add { display: none; }
+  html[data-theme="blue"]:not([data-palette="green"]) .menu.can-add-avatar .browse-lab { display: none; }
+  html[data-theme="blue"]:not([data-palette="green"]) .menu.can-add-avatar .browse-add { display: inline; }
+  .menu .item[data-ai="luo"] { display: none; }
+  html[data-theme="blue"]:not([data-palette="green"]) .menu .item[data-ai="luo"] { display: flex; }
   html[data-theme="blue"] .hub:has(#screen-home.on) .ask-bar .picker .pav,
   html[data-theme="blue"] .hub:has(#screen-home.on) .ask-bar .picker .twin-badge { display: none; }
   html[data-theme="blue"] .hub:has(#screen-home.on) .ask-bar .picker .pname {
@@ -2032,7 +2171,26 @@
     align-items: flex-start;
     padding: 6px 4px 0 8px;
   }
-  html[data-theme="blue"] .hub:has(#screen-home.on) .composer-input { font-size: 14px; font-weight: 400; }
+  html[data-theme="blue"] .hub:has(#screen-home.on) .composer-input {
+    max-height: calc(1.45em * 5);
+    font-size: 14px;
+    font-weight: 400;
+    overflow-y: auto;
+    scrollbar-width: none;
+  }
+  html[data-theme="blue"] .hub:has(#screen-home.on) .composer-input::-webkit-scrollbar { width: 0; height: 0; display: none; }
+  html[data-theme="blue"] .hub:has(#screen-home.on) .composer-input.is-fade-top {
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 16px);
+    mask-image: linear-gradient(to bottom, transparent, #000 16px);
+  }
+  html[data-theme="blue"] .hub:has(#screen-home.on) .composer-input.is-fade-bottom {
+    -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 16px), transparent);
+    mask-image: linear-gradient(to bottom, #000 calc(100% - 16px), transparent);
+  }
+  html[data-theme="blue"] .hub:has(#screen-home.on) .composer-input.is-fade-top.is-fade-bottom {
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 16px, #000 calc(100% - 16px), transparent);
+    mask-image: linear-gradient(to bottom, transparent, #000 16px, #000 calc(100% - 16px), transparent);
+  }
   html[data-theme="blue"] .hub:has(#screen-home.on) .composer-input::placeholder { color: #b0b4ba; }
   html[data-theme="blue"] .hub:has(#screen-home.on) .composer .ask-row {
     background: #fff;
@@ -2600,6 +2758,8 @@
     max-height: 32px;
     padding: 0;
   }
+  @property --seg-x { syntax: "<length>"; inherits: true; initial-value: 0px; }
+  @property --seg-w { syntax: "<length>"; inherits: true; initial-value: 0px; }
   html[data-theme="blue"] .hub:has(#screen-home.on) #tail-home .home-canvas {
     position: relative;
     display: flex;
@@ -2623,10 +2783,14 @@
     background: #fff;
     box-shadow: 0 1px 3px rgba(20, 24, 28, .12);
     transform: translateX(var(--seg-x, 3px));
-    transition: transform .46s cubic-bezier(.22, 1, .36, 1), width .46s cubic-bezier(.22, 1, .36, 1);
+    transition: --seg-x .46s cubic-bezier(.22, 1, .36, 1), --seg-w .46s cubic-bezier(.22, 1, .36, 1), transform .46s cubic-bezier(.22, 1, .36, 1), width .46s cubic-bezier(.22, 1, .36, 1);
     pointer-events: none;
   }
   html[data-theme="blue"] .hub:has(#screen-home.on) #tail-home .home-canvas.is-set::before { transition: none; }
+  @media (prefers-reduced-motion: reduce) {
+    html[data-theme="blue"] .hub:has(#screen-home.on) #tail-home .home-canvas::before,
+    html[data-theme="blue"] .osbar-bell-tabs::before { transition: none; }
+  }
   html[data-theme="blue"] .hub:has(#screen-home.on) #tail-home .home-canvas button {
     position: relative;
     z-index: 1;
@@ -2664,6 +2828,575 @@
   }
   html[data-theme="blue"] .hub:has(#screen-home.on) #tail-home .home-add svg { width: 32px; height: 32px; display: block; }
   html[data-theme="blue"] .hub:has(#screen-home.on) #tail-home .home-add:hover { background: transparent; color: #1d1d1f; }
+  .home-dock { display: none; }
+  .home-widget-x { display: none; }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .hub:has(#screen-home.on) #tail-home:not([data-widgets~="kanban"]) .two { display: none; }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .hub:has(#screen-home.on) #tail-home[data-widgets~="kanban"] .two {
+    display: flex;
+    flex-direction: column;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .content.is-home-pinned:has(#screen-home.on):has(#tail-home[data-widgets]:not([data-widgets=""])) {
+    justify-content: safe center;
+    overflow-y: auto;
+    padding-top: 24px;
+    scrollbar-width: none;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .content.is-home-pinned:has(#screen-home.on):has(#tail-home[data-widgets]:not([data-widgets=""]))::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+    display: none;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .hub:has(#screen-home.on) .home-dock {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    margin-top: 16px;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-dock-stack {
+    display: flex;
+    align-items: stretch;
+    gap: 20px;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .hub:has(#screen-home.on) .home-dock-stack > .two {
+    flex: 1 1 0;
+    min-width: 0;
+    order: 0;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-dock-stack > .home-mail {
+    flex: 0 0 320px;
+    order: 1;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-dock-stack:not(:has(> :not([hidden]))) { display: none; }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-dock { position: static; }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .content.is-home-pinned:has(#screen-home.on) { position: static; }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-dock-bar {
+    position: absolute;
+    top: auto;
+    right: 0;
+    bottom: 14px;
+    left: 0;
+    z-index: 6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    width: 100%;
+    height: 32px;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .hub:has(#screen-home.on) #composer .top {
+    padding-top: 22px;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .hub:has(#screen-home.on) #composerTools {
+    margin-top: 14px;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .content.is-home-pinned:has(#screen-home.on):has(.home-dock:not(:has(#homeDockStack > :not([hidden])))) {
+    padding-bottom: 104px;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-dock:not(:has(#homeDockStack > :not([hidden]))) {
+    margin-top: 0;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-dock:not(:has(#homeDockStack > :not([hidden]))) .home-dock-menu {
+    top: auto;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+  }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .hub:has(#screen-home.on) #tail-home[data-widgets~="kanban"] .two-title-l { padding-right: 12px; }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-dock-add[hidden] { display: none !important; }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-dock-add {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    box-sizing: border-box;
+    height: 32px;
+    padding: 0 14px;
+    line-height: 1;
+    text-align: center;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    background: transparent;
+    color: #8e8e93;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 550;
+    cursor: pointer;
+    transition: background-color .16s ease, border-color .16s ease, color .16s ease, box-shadow .16s ease;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-dock-add svg { width: 14px; height: 14px; display: block; flex: none; }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-dock-add:hover,
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-dock-add[aria-expanded="true"],
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-dock-add[aria-pressed="true"] {
+    background: #f6f7f8;
+    border-color: transparent;
+    color: #1d1d1f;
+    box-shadow: none;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) #homeDockEdit {
+    padding: 0 12px;
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+    color: #8b919a;
+    font-weight: 450;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) #homeDockEdit:hover {
+    background: #f2f3f5;
+    color: #1a1d21;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) #homeDockEdit .home-dock-edit-ico { width: 14px; height: 14px; }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) #homeDockEdit[aria-pressed="true"] .home-dock-edit-ico { display: none; }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) #homeDockAdd:active { transform: scale(.98); }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-dock:not(:has(#homeDockStack > :not([hidden]))) #homeDockAdd {
+    padding: 0 12px;
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+    color: #8b919a;
+    font-weight: 450;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-dock:not(:has(#homeDockStack > :not([hidden]))) #homeDockAdd:hover,
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-dock:not(:has(#homeDockStack > :not([hidden]))) #homeDockAdd[aria-expanded="true"] {
+    background: #f6f7f8;
+    border-color: transparent;
+    box-shadow: none;
+    color: #1d1d1f;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-dock-menu {
+    position: absolute;
+    top: auto;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    width: 264px;
+    padding: 6px;
+    background: #fff;
+    border: 1px solid #e6e6e8;
+    border-radius: 14px;
+    box-shadow: 0 12px 32px rgba(20, 24, 28, .12);
+  }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-dock-menu[hidden] { display: none; }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-dock-menu button {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 12px;
+    row-gap: 2px;
+    width: 100%;
+    padding: 9px 12px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-dock-menu button:hover:not(:disabled) { background: #f6f7f8; }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-dock-menu b {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 20px;
+    color: #000;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-dock-menu small {
+    grid-column: 1;
+    font-size: 12px;
+    line-height: 16px;
+    color: #656d76;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-dock-menu .hw-state {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    font-size: 12px;
+    color: #8b919a;
+    visibility: hidden;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-dock-menu button:disabled { cursor: default; }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-dock-menu button:disabled :is(b, small) { color: #8b919a; }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-dock-menu button:disabled .hw-state { visibility: visible; }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-widget {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-widget[hidden] { display: none !important; }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-dock-stack > .home-widget { gap: 8px; }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-widget-hd {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 32px;
+    padding: 0 12px 0 0;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-widget-hd h3 {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 650;
+    line-height: 16px;
+    color: #1d1d1f;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-widget-count {
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    box-sizing: border-box;
+    border-radius: 9px;
+    background: #f2f3f5;
+    color: #8b919a;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 18px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-widget-count[hidden] { display: none; }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-dock.is-editing :is(.two, .home-mail) { position: relative; }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-dock.is-editing .home-widget-x {
+    position: absolute;
+    right: 16px;
+    bottom: 16px;
+    z-index: 4;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 28px;
+    height: 28px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: #fff;
+    color: #1d1d1f;
+    box-shadow: 0 8px 20px rgba(20, 24, 28, .18), 0 0 0 1px rgba(20, 24, 28, .06);
+    cursor: pointer;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-widget-x svg { width: 14px; height: 14px; display: block; }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-widget-x:hover { background: #f6f7f8; color: #1d1d1f; }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-dock.is-editing :is(.rem-card, .home-mail-card) {
+    transition: filter .16s ease, opacity .16s ease;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-dock.is-editing .two:has(.home-widget-x:hover) .rem-card,
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-dock.is-editing .home-mail:has(.home-widget-x:hover) .home-mail-card {
+    filter: grayscale(1);
+    opacity: .45;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-dock.is-editing .two-title-l > .home-add { visibility: hidden; }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-mail-card {
+    flex: 1 1 0;
+    height: 0;
+    min-height: 280px;
+    display: flex;
+    flex-direction: column;
+    padding: 16px;
+    box-sizing: border-box;
+    background: #fff;
+    border-radius: 22px;
+    box-shadow:
+      0 10px 28px rgba(20, 24, 28, 0.06),
+      0 2px 6px rgba(20, 24, 28, 0.04),
+      0 0 0 1px rgba(20, 24, 28, 0.06);
+  }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-mail-list {
+    flex: 1 1 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin: -6px -4px -16px -6px;
+    padding: 6px 4px 18px 6px;
+    overflow-y: auto;
+    scrollbar-width: none;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-mail-list::-webkit-scrollbar { display: none; }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-mail-list.is-more {
+    -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 64px), transparent);
+    mask-image: linear-gradient(to bottom, #000 calc(100% - 64px), transparent);
+  }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-mail-row {
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 16px 14px 14px;
+    border: 1px solid #e6e8ec;
+    border-radius: 16px;
+    background: #fff;
+    color: #1f1f1f;
+    box-shadow: 0 16px 22px -14px rgba(20, 24, 28, .12), 0 4px 8px -6px rgba(20, 24, 28, .06);
+  }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-mail-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-mail-when {
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 15.6px;
+    color: #71777d;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-mail-dot {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #3c7a94;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-mail-subj {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 18.2px;
+    color: #1f1f1f;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-mail-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 8px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(20, 24, 28, .05);
+  }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-mail-time {
+    font-size: 12px;
+    line-height: 17px;
+    color: #8b919a;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-mail-act {
+    flex: none;
+    height: 28px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 999px;
+    background: #eef5f8;
+    color: #3c7a94;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 550;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-mail-act:hover { background: #e3eff4; }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-mail-slot {
+    flex: none;
+    box-sizing: border-box;
+    border: 1px dashed #e1e4e8;
+    border-radius: 16px;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) #tail-home:not([data-widgets~="kanban"]) .home-dock-stack > .home-mail { flex: 1 1 auto; min-width: 0; }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) #tail-home:not([data-widgets~="kanban"]) .home-mail-card {
+    flex: none;
+    height: 496px;
+    min-height: 496px;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) #tail-home:not([data-widgets~="kanban"]) .home-mail-list { gap: 10px; }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) #tail-home:not([data-widgets~="kanban"]) .home-mail-row {
+    display: grid;
+    grid-template-columns: 8px 72px minmax(0, 1fr) auto auto;
+    align-items: center;
+    column-gap: 16px;
+    padding: 12px 12px 12px 18px;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) #tail-home:not([data-widgets~="kanban"]) :is(.home-mail-top, .home-mail-meta) { display: contents; }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) #tail-home:not([data-widgets~="kanban"]) .home-mail-dot { order: -1; }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) #tail-home:not([data-widgets~="kanban"]) .home-mail-subj { -webkit-line-clamp: 1; }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) #tail-home:not([data-widgets~="kanban"]) .home-widget-empty { padding: 24px 0; }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-widget-empty {
+    margin: auto 0;
+    font-size: 13px;
+    line-height: 20px;
+    color: #8b919a;
+    text-align: center;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-mail-connect {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 0;
+    padding: 24px 20px;
+    text-align: center;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-mail-connect b {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 18px;
+    color: #1f1f1f;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-mail-connect p {
+    margin: 0;
+    max-width: 280px;
+    font-size: 13px;
+    line-height: 18px;
+    color: #656d76;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-mail-connect button {
+    margin-top: 8px;
+    height: 32px;
+    padding: 0 14px;
+    border: 1px solid #e6e8ec;
+    border-radius: 999px;
+    background: #fff;
+    color: #1a1d21;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-mail-connect button:hover { background: #f6f7f8; }
+  html[data-theme="blue"]:not([data-palette="green"]) .mail-browser {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    display: grid;
+    place-items: center;
+    background: rgba(20, 24, 28, .28);
+  }
+  html[data-theme="blue"]:not([data-palette="green"]) .mail-browser[hidden] { display: none; }
+  html[data-theme="blue"]:not([data-palette="green"]) .mail-browser-win {
+    width: 440px;
+    height: 520px;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    background: #fff;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 18px 48px rgba(20, 24, 28, .18);
+  }
+  html[data-theme="blue"]:not([data-palette="green"]) .mail-browser-chrome {
+    flex: none;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 12px;
+    border-bottom: 1px solid #e6e8ec;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]) .mail-browser-back,
+  html[data-theme="blue"]:not([data-palette="green"]) .mail-browser-x {
+    width: 32px;
+    height: 32px;
+    flex: none;
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: #656d76;
+    cursor: pointer;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]) .mail-browser-back[hidden] { display: none; }
+  html[data-theme="blue"]:not([data-palette="green"]) .mail-browser-back:hover,
+  html[data-theme="blue"]:not([data-palette="green"]) .mail-browser-x:hover { background: #f6f7f8; color: #1a1d21; }
+  html[data-theme="blue"]:not([data-palette="green"]) .mail-browser-url {
+    flex: 1;
+    min-width: 0;
+    height: 32px;
+    padding: 0 12px;
+    border-radius: 8px;
+    background: #f2f3f5;
+    color: #656d76;
+    font-size: 13px;
+    line-height: 32px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]) .mail-browser-page {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    scrollbar-width: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 28px 28px 24px;
+    box-sizing: border-box;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]) .mail-browser-page::-webkit-scrollbar { display: none; }
+  html[data-theme="blue"]:not([data-palette="green"]) .mail-browser-page[hidden] { display: none; }
+  html[data-theme="blue"]:not([data-palette="green"]) .mail-browser-page h2 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 650;
+    color: #1a1d21;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]) .mail-browser-page p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.45;
+    color: #656d76;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]) .mail-browser-page label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 8px;
+    font-size: 13px;
+    font-weight: 550;
+    color: #1a1d21;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]) .mail-browser-page input {
+    height: 40px;
+    padding: 0 12px;
+    border: 1px solid #e6e8ec;
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: none;
+    color: #1a1d21;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 400;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]) .mail-browser-page input:focus {
+    outline: none;
+    border-color: #e6e8ec;
+    background: #fff;
+    box-shadow: none;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]) .mail-browser-page ul {
+    margin: 0;
+    padding-left: 18px;
+    color: #1a1d21;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]) .mail-browser-go {
+    margin-top: auto;
+    height: 40px;
+    border: 0;
+    border-radius: 8px;
+    background: #3c7a94;
+    color: #fff;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 550;
+    cursor: pointer;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]) .mail-browser-go:hover { background: #316479; }
+  html[data-theme="blue"]:not([data-palette="green"]) .mail-browser-go:disabled {
+    background: #f2f3f5;
+    color: #8b919a;
+    cursor: default;
+  }
   html[data-theme="blue"] .frame:not(.team-on) #teamHost:has(#giModal:not([hidden])) {
     display: block;
     position: fixed;
@@ -2847,7 +3580,7 @@
   html[data-theme="blue"]:not([data-palette="green"]) .hub:has(#screen-home.on) #homeTaskBoard .tk-file-card,
   html[data-theme="blue"]:not([data-palette="green"]) .hub:has(#screen-home.on) #homeTaskBoard .tk-meet-go,
   html[data-theme="blue"]:not([data-palette="green"]) .hub:has(#screen-home.on) #homeTaskBoard .tk-meet-url { max-width: 100%; min-width: 0; box-sizing: border-box; }
-  html[data-theme="blue"]:not([data-palette="green"]) .hub:has(#screen-home.on) #homeTaskBoard .tk-meet-go { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  html[data-theme="blue"]:not([data-palette="green"]) .hub:has(#screen-home.on) #homeTaskBoard .tk-meet-go { display: block; line-height: 28px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   html[data-theme="blue"]:not([data-palette="green"]) .hub:has(#screen-home.on) #homeTaskBoard .tk-meet-url { display: block; width: 100%; }
   html[data-theme="blue"]:not([data-palette="green"]) .hub:has(#screen-home.on) #homeTaskBoard .tk-meta {
     margin-top: 8px;
@@ -5380,6 +6113,7 @@
   .menu .item[aria-checked="true"] .ck { visibility: visible; }
   .menu .rule { height: 1px; background: var(--line); margin: 0 0; }
   .menu .browse { display: flex; align-items: center; gap: 8px; width: 100%; padding: 8px; font-size: 13px; font-weight: 500; line-height: 1.4; color: var(--green); text-align: left; }
+  .menu .browse-add { display: none; }
   .menu .browse .plus { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 14px; height: 14px; font-size: 14px; font-weight: 500; line-height: 1; transform: translateY(-0.5px); }
 
   /* Discover — left topics capped so .vr stays put; right cards take the rest. */
@@ -6494,6 +7228,14 @@
     scrollbar-width: thin;
     scrollbar-color: rgba(0, 0, 0, .14) transparent;
   }
+  html[data-theme="blue"]:not([data-palette="green"]) .citta-panel .citta-scroll {
+    scrollbar-width: none;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]) .citta-panel .citta-scroll::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+    display: none;
+  }
   html[data-theme="blue"] #deskHost .desk-board {
     scrollbar-color: rgba(0, 0, 0, .14) transparent;
   }
@@ -6537,16 +7279,9 @@
   }
   html[data-theme="blue"] .citta-panel .citta-lines svg { width: 16px; height: 16px; display: block; }
   html[data-theme="blue"] .citta-panel .citta-lines:hover { color: #000; background: transparent; }
-  /* Chat chrome (hamburger left, Citta+avatar, no switch) — Daily + v2. Float stays v2-only. */
+  /* New chat and history live in Chats. The panel header keeps the person switch and close. */
   html[data-theme="blue"]:not([data-palette="green"]) .citta-panel:not(.is-hist) .citta-chatbar {
-    position: absolute;
-    top: 0;
-    left: 0;
-    z-index: 7;
-    width: 44px;
-    height: 63px;
-    padding: 0;
-    justify-content: center;
+    display: none;
   }
   html[data-theme="blue"]:not([data-palette="green"]) .citta-panel:not(.is-hist) .citta-chatbar-row {
     justify-content: center;
@@ -6561,22 +7296,40 @@
   html[data-theme="blue"]:not([data-palette="green"]) .citta-panel:not(.is-hist) .ph .citta-id {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    margin-left: 32px;
-    padding: 4px 8px 4px 6px;
+    gap: 6px;
+    margin-left: 0;
+    padding: 4px 8px 4px 2px;
     border-radius: 10px;
     cursor: pointer;
   }
-  html[data-theme="blue"]:not([data-palette="green"]) .citta-panel:not(.is-hist) .ph .citta-id:hover,
-  html[data-theme="blue"][data-home="v2"]:not([data-palette="green"]) .citta-panel.is-hist .ph .citta-id:hover {
-    background: #ebf5fa;
+  .citta-id-chev { display: none; }
+  html[data-theme="blue"]:not([data-palette="green"]) .citta-panel .ph .citta-id-chev {
+    display: block;
+    order: 3;
+    width: 9px;
+    height: 6px;
+    margin-left: 0;
+    color: #8b919a;
+    flex: none;
+    transition: transform .2s ease, color .15s ease;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]) .citta-panel .ph .citta-id:hover,
+  html[data-theme="blue"]:not([data-palette="green"]) .citta-panel .ph .citta-id[aria-expanded="true"] {
+    background: #f6f7f8;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]) .citta-panel .ph .citta-id:hover .citta-id-chev,
+  html[data-theme="blue"]:not([data-palette="green"]) .citta-panel .ph .citta-id[aria-expanded="true"] .citta-id-chev {
+    color: #1d1d1f;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]) .citta-panel .ph .citta-id[aria-expanded="true"] .citta-id-chev {
+    transform: rotate(180deg);
   }
   html[data-theme="blue"][data-home="v2"]:not([data-palette="green"]) .citta-panel.is-hist .ph .citta-id {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
     margin-left: 32px;
-    padding: 4px 8px 4px 6px;
+    padding: 3px 6px 3px 4px;
     border-radius: 10px;
     cursor: pointer;
   }
@@ -7026,6 +7779,8 @@
     padding: 12px 14px;
     border: 1px solid transparent;
     box-sizing: border-box;
+    overflow-wrap: anywhere;
+    word-break: break-word;
   }
   .citta-panel .user-bubble {
     align-self: flex-end;
@@ -7280,32 +8035,49 @@
     line-height: 1.45;
     color: var(--ink);
   }
+  /* Neutral gray bubble like before; subtle Symbion-blue motion connects thinking, tools, and streaming output. */
+  html[data-theme="blue"]:not([data-palette="green"]) .citta-panel .asst-card,
   html[data-theme="blue"]:not([data-palette="green"]) .citta-panel .asst-card.is-tools,
   html[data-theme="blue"]:not([data-palette="green"]) .citta-panel .asst-card.is-thinking {
     background: #f6f7f8;
     border-color: #f6f7f8;
-    color: #656d76;
+    color: #1d1d1f;
   }
   html[data-theme="blue"]:not([data-palette="green"]) .asst-card.is-thinking,
   html[data-theme="blue"]:not([data-palette="green"]) .think-row,
   html[data-theme="blue"]:not([data-palette="green"]) .tool-call,
   html[data-theme="blue"]:not([data-palette="green"]) .tool-call .ink,
   html[data-theme="blue"]:not([data-palette="green"]) .tool-call .lbl,
-  html[data-theme="blue"]:not([data-palette="green"]) .tool-call .lbl b,
-  html[data-theme="blue"]:not([data-palette="green"]) .tool-reply {
+  html[data-theme="blue"]:not([data-palette="green"]) .tool-call .lbl b {
     color: #656d76;
     font-weight: 500;
   }
-  html[data-theme="blue"]:not([data-palette="green"]) .tool-call .lbl .detail,
+  html[data-theme="blue"]:not([data-palette="green"]) .tool-call .lbl .detail {
+    color: #656d76;
+    font-weight: 400;
+  }
   html[data-theme="blue"]:not([data-palette="green"]) .tool-reply {
+    color: #1d1d1f;
     font-weight: 400;
   }
   html[data-theme="blue"]:not([data-palette="green"]) .think-dots span {
     background: #656d76;
+    animation-name: think-drift-blue;
+  }
+  @keyframes think-drift-blue {
+    0%, 100% { opacity: 0.16; background: #656d76; box-shadow: none; }
+    14% { opacity: 0.92; background: #5a90a8; box-shadow: 0 0 2px rgba(60, 122, 148, .35); }
+    30% { opacity: 0.18; background: #656d76; box-shadow: none; }
+  }
+  html[data-theme="blue"] .tool-reply {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    word-break: break-word;
   }
   html[data-theme="blue"] .tool-reply.is-streaming { white-space: pre-wrap; }
   html[data-theme="blue"] .tool-reply .w { white-space: nowrap; }
-  html[data-theme="blue"] .tool-reply .ch { white-space: pre; }
+  html[data-theme="blue"] .tool-reply .ch { white-space: inherit; }
+  html[data-theme="blue"] .tool-reply .ch.is-sp { white-space: pre-wrap; }
   html[data-theme="blue"] #cittaStreamStatus {
     position: absolute;
     width: 1px;
@@ -8873,7 +9645,7 @@
     border: 1px solid #e8e8ed; border-radius: 8px; background: #fff; color: #86868b;
   }
   html[data-theme="blue"] #deskHost #desk-drive .drive-search:focus-within {
-    background: #fff; box-shadow: 0 0 0 3px rgba(var(--brand-rgb),.12); border-color: var(--green);
+    background: #fff; box-shadow: none; border-color: #e8e8ed;
   }
   html[data-theme="blue"] #deskHost #desk-drive .drive-views {
     position: relative; display: flex; align-items: center; height: 32px; padding: 3px; gap: 0;
@@ -9392,6 +10164,48 @@
   html[data-theme="blue"] #setHost .set-back:hover { color: #1a1d21; }
   html[data-theme="blue"]:not([data-palette="green"]) #setHost .set-back { display: none; }
   html[data-theme="blue"]:not([data-palette="green"]) #setHost .set-nav-head { padding-left: 22px; }
+  .set-bar { display: none; }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) #setHost { flex-direction: column; }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .set-bar {
+    display: flex;
+    align-items: center;
+    flex: none;
+    box-sizing: border-box;
+    height: 48px;
+    padding: 0 10px 0 20px;
+    background: #fff;
+    border-bottom: 1px solid #e6e8ec;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .set-bar h2 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 24px;
+    letter-spacing: 0;
+    color: #1d1d1f;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .set-close {
+    margin-left: auto;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    color: #646a73;
+    cursor: pointer;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .set-close svg { width: 16px; height: 16px; display: block; }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .set-close:hover { background: #f2f3f5; color: #1d1d1f; }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .set-close:focus,
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .set-close:focus-visible { outline: none; }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .set-nav-head,
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .set-top { display: none; }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .set-nav { padding-top: 8px; }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .set-main { padding-top: 20px; }
   .set-card {
     background: #fff;
     border: 1px solid var(--line);
@@ -11616,33 +12430,24 @@
   }
   html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .frame.team-on .main {
     position: relative;
-    overflow: visible;
-  }
-  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .frame.team-on .main::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 24;
   }
   html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .frame.team-on #teamHost {
     position: absolute;
     z-index: 30;
-    top: 24px;
-    left: var(--page-gutter);
-    width: calc(50% - var(--page-gutter));
-    height: calc(100% - 48px);
+    top: 0;
+    left: 0;
     right: auto;
     bottom: auto;
-    flex: none;
-    border-radius: 16px;
-    overflow: hidden;
+    width: 72%;
+    height: 100%;
+    border-radius: 0;
+    overflow: visible;
     background: #fff;
-    box-shadow: 0 18px 48px rgba(20, 24, 28, .18), 0 0 0 1px rgba(20, 24, 28, .06);
+    border-right: 1px solid #e6e8ec;
+    box-shadow: 12px 0 32px rgba(20, 24, 28, .16);
   }
   html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) #teamHost > .chats-resize {
-    position: absolute;
-    z-index: 40;
-    touch-action: none;
+    display: none;
   }
   html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) #teamHost > .chats-resize[data-dir="n"] { top: 0; left: 12px; right: 12px; height: 8px; cursor: ns-resize; }
   html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) #teamHost > .chats-resize[data-dir="s"] { bottom: 0; left: 12px; right: 12px; height: 8px; cursor: ns-resize; }
@@ -11829,7 +12634,7 @@
     position: absolute; top: 3px; bottom: 3px; left: 0; width: var(--seg-w, 0px);
     border-radius: 999px; background: #fff; box-shadow: 0 1px 3px rgba(20, 24, 28, .12);
     transform: translateX(var(--seg-x, 3px));
-    transition: transform .46s cubic-bezier(.22, 1, .36, 1), width .46s cubic-bezier(.22, 1, .36, 1);
+    transition: --seg-x .46s cubic-bezier(.22, 1, .36, 1), --seg-w .46s cubic-bezier(.22, 1, .36, 1), transform .46s cubic-bezier(.22, 1, .36, 1), width .46s cubic-bezier(.22, 1, .36, 1);
     pointer-events: none;
   }
   .ws-kanban .desk-views:is([aria-label="Canvas"], [aria-label="Range"]).is-set::before { transition: none; }
@@ -12533,9 +13338,9 @@
   #teamHost .composer:focus-within { border: 0; box-shadow: none; }
   #teamHost .toast { top: auto; bottom: 24px; opacity: 0; transform: translateX(-50%) translateY(6px); }
   #teamHost .toast.on { opacity: 1; transform: translateX(-50%); }
-  html[data-theme="blue"] #frame > .toast.show {
+  html[data-theme="blue"] #frame > .toast {
     top: auto;
-    bottom: 24px;
+    bottom: 58px;
     z-index: 70;
     max-width: min(560px, calc(100% - 48px));
     white-space: normal;
@@ -13623,10 +14428,21 @@ html[data-theme="blue"] #blueAuth input:hover { border-color: var(--line-strong)
 html[data-theme="blue"] #blueAuth input:focus,
 html[data-theme="blue"] #blueAuth input:focus-visible {
   outline: none;
-  border-color: var(--ui-ring);
+  border-color: var(--line);
   background: #fff;
-  box-shadow: 0 0 0 3px rgba(var(--ui-ring-rgb), .28);
+  box-shadow: none;
 }
+html[data-theme="blue"]:not([data-palette="green"]) .search-wrap .search:focus { box-shadow: none; }
+html[data-theme="blue"]:not([data-palette="green"]) .drive-name input:focus,
+html[data-theme="blue"]:not([data-palette="green"]) .kanban-sheet input:focus,
+html[data-theme="blue"]:not([data-palette="green"]) .kanban-sheet textarea:focus,
+html[data-theme="blue"]:not([data-palette="green"]) .set-card input:focus,
+html[data-theme="blue"]:not([data-palette="green"]) .set-card select:focus,
+html[data-theme="blue"]:not([data-palette="green"]) .field input:focus,
+html[data-theme="blue"]:not([data-palette="green"]) .history-search:focus-within { border-color: var(--line); outline: none; box-shadow: none; }
+html[data-theme="blue"]:not([data-palette="green"]) .gi-meet-input:focus { border-color: #e6e8ec; outline: none; box-shadow: none; }
+html[data-theme="blue"]:not([data-palette="green"]) .gi-when-line input[type="date"]:focus { outline: none; }
+html[data-theme="blue"]:not([data-palette="green"]) .gi-time .gi-part:focus { background: transparent; outline: none; }
 html[data-theme="blue"] #blueAuth input[aria-invalid="true"],
 html[data-theme="blue"] #blueAuth input[aria-invalid="true"]:hover,
 html[data-theme="blue"] #blueAuth input[aria-invalid="true"]:focus,
@@ -13946,7 +14762,7 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
         <span class="sp"></span>
         <div class="osbar-bell" id="osbarBell">
           <button type="button" class="osbar-nav-btn" aria-label="Notifications" aria-expanded="false" data-osbar="bell"><svg class="osbar-ico" viewBox="70.28 66.28 881.45 881.45" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M808 712l-48-108.8V448c0-102.4-65.6-195.2-160-232-3.2-44.8-41.6-80-88-80s-83.2 35.2-88 80c-96 36.8-160 129.6-160 232v155.2l-48 108.8c-6.4 14.4-4.8 30.4 3.2 43.2 8 12.8 22.4 20.8 38.4 20.8h508.8c16 0 30.4-8 38.4-20.8s9.6-30.4 3.2-43.2z m-547.2 16l51.2-115.2V448c0-88 59.2-166.4 144-192l19.2-6.4-3.2-20.8V224c0-22.4 17.6-40 40-40s40 17.6 40 40v6.4l-3.2 20.8 19.2 6.4c84.8 25.6 144 104 144 192v164.8l51.2 115.2H260.8zM512 880c44.8 0 80-35.2 80-80H432c0 44.8 35.2 80 80 80z"/></svg></button>
-          <div class="osbar-bell-menu" role="region" aria-label="Notifications"><div class="osbar-bell-hd"><b>Notifications</b><button type="button" class="osbar-bell-x" data-osbar="bell-close" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.25 3.25 12.75 12.75M12.75 3.25 3.25 12.75" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button></div><div class="osbar-bell-card"><div class="osbar-bell-list"></div></div></div>
+          <div class="osbar-bell-menu" role="region" aria-label="Notifications"><div class="osbar-bell-hd"><b>Notifications</b><button type="button" class="osbar-bell-mark" data-bell-mark>Mark all as read</button><button type="button" class="osbar-bell-x" data-osbar="bell-close" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.25 3.25 12.75 12.75M12.75 3.25 3.25 12.75" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button></div><div class="osbar-bell-tabs" role="tablist" aria-label="Filter notifications"><button type="button" role="tab" data-bell-tab="all" aria-selected="true">All<span hidden></span></button><button type="button" role="tab" data-bell-tab="unread" aria-selected="false">Unread<span hidden></span></button></div><div class="osbar-bell-list"></div></div>
         </div>
         <div class="osbar-mine-wrap">
           <button type="button" class="osbar-mine" aria-label="My Symbion" aria-haspopup="menu" aria-expanded="false" aria-controls="osbarMineMenu"><span class="osbar-mine-av" id="osbarMineAv" aria-hidden="true">LU</span>My Symbion</button>
@@ -14324,30 +15140,48 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
               </div>
 
               <div class="menu" id="menu" role="menu" aria-label="Work with">
-                <div class="hd">WORK WITH · switch anytime</div>
                 <button type="button" class="item" role="menuitemradio" data-ai="citta" aria-checked="true">
                   <span class="mav citta"><span class="spark-icon" aria-hidden="true"></span></span><span class="tx"><b>Citta</b><small>Default · works in every tool</small></span><span class="ck">✓</span>
                 </button>
+                <button type="button" class="item" role="menuitemradio" data-ai="luo" aria-checked="false">
+                  <span class="mav">骆</span><span class="tx"><b>骆王宇</b><small>Skincare</small></span><span class="ck">✓</span>
+                </button>
                 <button type="button" class="item" role="menuitemradio" data-ai="roland" aria-checked="false">
-                  <span class="mav">GR</span><span class="tx"><b>Prof. Roland’s twin</b><small>✦ Heavy-ion physics · your course</small></span><span class="ck">✓</span>
+                  <span class="mav">GR</span><span class="tx"><b>Prof. Roland</b><small>Heavy-ion physics</small></span><span class="ck">✓</span>
                 </button>
                 <button type="button" class="item" role="menuitemradio" data-ai="pajer" aria-checked="false">
-                  <span class="mav">EP</span><span class="tx"><b>Prof. Pajer’s twin</b><small>✦ Cosmology</small></span><span class="ck">✓</span>
+                  <span class="mav">EP</span><span class="tx"><b>Prof. Pajer</b><small>✦ Cosmology</small></span><span class="ck">✓</span>
                 </button>
                 <button type="button" class="item" role="menuitemradio" data-ai="xu" aria-checked="false">
-                  <span class="mav">HX</span><span class="tx"><b>Prof. Xu’s twin</b><small>✦ AI &amp; decisions · data, pricing</small></span><span class="ck">✓</span>
+                  <span class="mav">HX</span><span class="tx"><b>Prof. Xu</b><small>✦ AI &amp; decisions · data, pricing</small></span><span class="ck">✓</span>
                 </button>
                 <div class="hd agents">AI AGENTS</div>
                 <button type="button" class="item" role="menuitemradio" data-ai="lr" aria-checked="false">
                   <span class="mav agent">LR</span><span class="tx"><b>Lab Report Coach</b><small>AI agent · drafts lab reports in Doc</small></span><span class="ck">✓</span>
                 </button>
                 <div class="rule"></div>
-                <button type="button" class="browse"><span class="plus" aria-hidden="true">+</span><span>Browse digital twins</span></button>
+                <button type="button" class="browse"><span class="plus" aria-hidden="true">+</span><span class="browse-lab">Browse digital twins</span><span class="browse-add">Add avatar</span></button>
               </div>
             </section>
 
             <!-- Daily use: continue tools + Goal; no Try (trial ended) -->
             <div class="screen on" id="tail-home" data-tail="home">
+            <div class="home-dock" id="homeDock">
+              <div class="home-dock-bar">
+                <button type="button" class="home-dock-add" id="homeDockEdit" aria-pressed="false" aria-label="Edit widgets" hidden><svg class="home-dock-edit-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3Z"/><path d="m13.5 6.5 3 3"/></svg><span class="home-dock-edit-label">Edit widgets</span></button>
+                <button type="button" class="home-dock-add" id="homeDockAdd" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3.25v9.5M3.25 8h9.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg>Add widget</button>
+                <div class="home-dock-menu" id="homeDockMenu" hidden role="menu" aria-label="Add widget">
+                  <button type="button" role="menuitem" data-add-widget="kanban"><b>Kanban</b><small>Tasks and meetings by status</small><span class="hw-state">Added</span></button>
+                  <button type="button" role="menuitem" data-add-widget="email"><b>Email</b><small>Connect a mailbox, then see replies</small><span class="hw-state">Added</span></button>
+                </div>
+              </div>
+              <div class="home-dock-stack" id="homeDockStack">
+                <section class="home-widget home-mail" data-home-widget="email" hidden>
+                  <div class="home-widget-hd"><h3>Email</h3><span class="home-widget-count" id="homeEmailCount" hidden></span><button type="button" class="home-widget-x" data-remove-widget="email" aria-label="Remove Email"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.25 3.25 12.75 12.75M12.75 3.25 3.25 12.75" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button></div>
+                  <div class="home-mail-card"><div class="home-mail-list" id="homeEmailBody"></div></div>
+                </section>
+              </div>
+            </div>
             <section class="week-tools-panel" id="sec-tools-week">
               <div class="week-tools-hd">
                 <h3><span class="tools-title-week">Your tools this week</span><span class="tools-title-usual">Quick start</span></h3>
@@ -14401,10 +15235,10 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
               <button type="button" class="browse-all" data-action="browse-discover" aria-label="Browse all"><svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M512 688a80 80 0 1 1 0 160 80 80 0 0 1 0-160z m0-256a80 80 0 1 1 0 160 80 80 0 0 1 0-160z m0-256a80 80 0 1 1 0 160 80 80 0 0 1 0-160z" fill="currentColor"/></svg></button>
             </section>
 
-            <section class="two">
+            <section class="two" data-home-widget="kanban">
               <div class="two-grid">
                 <div class="two-col">
-                  <div class="sec two-title-l"><h3 id="homeBoardTitle">Reminders</h3><span class="sub">Course · Email · Yours</span><span class="sp"></span><button type="button" class="act-add" data-action="add-reminder" data-tip="Add a reminder with Citta — tell it what and when" aria-label="Add reminder with Citta"><svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M8 3.25v9.5M3.25 8h9.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg></button></div>
+                  <div class="sec two-title-l"><h3 id="homeBoardTitle">Reminders</h3><span class="sub">Course · Email · Yours</span><span class="sp"></span><button type="button" class="act-add" data-action="add-reminder" data-tip="Add a reminder with Citta — tell it what and when" aria-label="Add reminder with Citta"><svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M8 3.25v9.5M3.25 8h9.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg></button><button type="button" class="home-widget-x" data-remove-widget="kanban" aria-label="Remove Kanban"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.25 3.25 12.75 12.75M12.75 3.25 3.25 12.75" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button></div>
                   <div class="rem-card">
                   <button type="button" class="tl-fab" id="tlFab" aria-label="Add"><svg viewBox="0 0 1024 1024" aria-hidden="true"><path fill="currentColor" d="M668.734694 532.897959H355.265306c-11.493878 0-20.897959-9.404082-20.897959-20.897959s9.404082-20.897959 20.897959-20.897959h313.469388c11.493878 0 20.897959 9.404082 20.897959 20.897959s-9.404082 20.897959-20.897959 20.897959z"/><path fill="currentColor" d="M512 689.632653c-11.493878 0-20.897959-9.404082-20.897959-20.897959V355.265306c0-11.493878 9.404082-20.897959 20.897959-20.897959s20.897959 9.404082 20.897959 20.897959v313.469388c0 11.493878-9.404082 20.897959-20.897959 20.897959z"/><path fill="currentColor" fill-rule="evenodd" d="M512 929.959184c-230.4 0-417.959184-187.559184-417.959184-417.959184s187.559184-417.959184 417.959184-417.959184 417.959184 187.559184 417.959184 417.959184-187.559184 417.959184-417.959184 417.959184z m0-794.122449c-207.412245 0-376.163265 168.75102-376.163265 376.163265s168.75102 376.163265 376.163265 376.163265 376.163265-168.75102 376.163265-376.163265-168.75102-376.163265-376.163265-376.163265z"/></svg></button>
                   <div class="rem-board">
@@ -14721,6 +15555,10 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
             </div>
           </div>
           <section id="setHost" aria-label="Settings" hidden>
+            <header class="set-bar">
+              <h2>Account Hub</h2>
+              <button type="button" class="set-close" data-set-act="back" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.25 3.25 12.75 12.75M12.75 3.25 3.25 12.75" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+            </header>
             <div class="set-shell">
               <nav class="set-nav" aria-label="Account settings">
                 <div class="set-nav-head"><button type="button" class="set-back" data-set-act="back" aria-label="Back"><svg viewBox="0 0 1024 1024" aria-hidden="true"><path d="M679.13916 138.387837c10.304693 0 20.602224 3.941775 28.457122 11.791557 15.733333 15.733333 15.733333 41.172725 0 56.906058L397.262304 517.418406l314.834478 314.836525c15.733333 15.733333 15.733333 41.171702 0 56.905034s-41.171702 15.733333-56.905034 0L311.900148 545.868365c-15.734356-15.733333-15.734356-41.172725 0-56.906058L650.683061 150.179394C658.532843 142.335752 668.830373 138.387837 679.13916 138.387837L679.13916 138.387837zM679.13916 138.387837" fill="#272636"/></svg></button><h2>Account Hub</h2></div>
@@ -14832,7 +15670,8 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
                   <div data-app-panel="email" hidden>
                     <h3>Mail</h3>
                     <p class="sub">Mail can use this account. It is optional, and nothing is marked connected.</p>
-                    <div class="set-line"><b>Account</b><span>lulu@symbion.test</span></div>
+                    <div class="set-line"><b>Account</b><span>Not connected</span></div>
+                    <div class="set-actions"><button type="button" class="set-quiet" data-set-act="connect-mail">Connect email</button></div>
                   </div>
                   <div data-app-panel="calendar" hidden>
                     <h3>Calendar</h3>
@@ -15016,6 +15855,10 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
           <section id="noteHost" aria-label="Notifications" hidden><div class="note-body"><h2>Notifications</h2><div id="railNotes" class="rail-notes"></div></div></section>
           <section id="editHost" aria-label="Editor" hidden><div class="edit-body"><h2 id="editTitle">Doc</h2><button type="button" class="edit-new" id="editNew"><i aria-hidden="true">+</i><span id="editNewLabel">New Doc</span></button><p class="edit-k">Recent</p><div id="editRecent"></div><div class="edit-sheet" id="editSheet" hidden><h3 id="editSheetName"></h3><div class="edit-page"></div></div></div></section>
           <section id="symbionHost" aria-label="My Symbion" hidden>
+            <header class="set-bar">
+              <h2>My Cosmo</h2>
+              <button type="button" class="set-close" id="symbionClose" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.25 3.25 12.75 12.75M12.75 3.25 3.25 12.75" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+            </header>
             <div class="me-tabs" role="tablist" aria-label="My Symbion">
               <button type="button" class="me-tab on" data-me-tab="memory" role="tab" aria-selected="true">Memory</button>
               <button type="button" class="me-tab" data-me-tab="training" role="tab" aria-selected="false" hidden>Training</button>
@@ -15466,6 +16309,36 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
       <aside class="panel" id="panel" hidden aria-label="Details"></aside>
     </div>
 
+  <div class="mail-browser" id="mailBrowser" hidden>
+    <div class="mail-browser-win" role="dialog" aria-modal="true" aria-labelledby="mailBrowserTitle">
+      <div class="mail-browser-chrome">
+        <button type="button" class="mail-browser-back" data-mail-browser="back" aria-label="Back" hidden><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8 10 12.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="mail-browser-url" id="mailBrowserUrl">mail.symbion.test/signin</div>
+        <button type="button" class="mail-browser-x" data-mail-browser="close" aria-label="Close"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.25 3.25 12.75 12.75M12.75 3.25 3.25 12.75" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+      </div>
+      <div class="mail-browser-page" data-mail-page="signin">
+        <h2 id="mailBrowserTitle">Sign in</h2>
+        <p>Enter the mailbox Citta should read. The password stays with your mail provider.</p>
+        <label>Email<input id="mailBrowserEmail" type="email" autocomplete="username" placeholder="name@school.edu"></label>
+        <button type="button" class="mail-browser-go" data-mail-browser="continue" disabled>Continue</button>
+      </div>
+      <div class="mail-browser-page" data-mail-page="grant" hidden>
+        <h2>Authorize</h2>
+        <p id="mailBrowserWho"></p>
+        <ul>
+          <li>See messages that need a reply</li>
+          <li>Start a draft in the composer</li>
+        </ul>
+        <p>Symbion cannot send or delete mail.</p>
+        <button type="button" class="mail-browser-go" data-mail-browser="grant">Authorize</button>
+      </div>
+      <div class="mail-browser-page" data-mail-page="wait" hidden>
+        <h2>Not connected</h2>
+        <p id="mailBrowserWait"></p>
+        <button type="button" class="mail-browser-go" data-mail-browser="close">Close</button>
+      </div>
+    </div>
+  </div>
   <div class="modal" id="modal" hidden>
     <form class="sheet" id="sheet">
       <div class="sheet-head">
@@ -15542,7 +16415,7 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
       <aside class="citta-panel" id="cittaPanel" aria-label="Citta panel" hidden>
         <div class="citta-resize" role="separator" aria-orientation="vertical" aria-label="Resize Citta" aria-valuemin="280" aria-valuemax="640" aria-valuenow="320" tabindex="0"></div>
         <div class="ph">
-          <span class="citta-id" id="cittaPanelId"><span class="citta-av citta-portrait" id="cittaPanelAv" aria-hidden="true"><img src="assets/citta-avatar.png?v=2" width="28" height="28" alt=""></span><b id="cittaPanelName">Citta</b></span>
+          <span class="citta-id" id="cittaPanelId" role="button" tabindex="0" aria-haspopup="menu" aria-expanded="false" aria-label="Switch who you’re working with"><span class="citta-av citta-portrait" id="cittaPanelAv" aria-hidden="true"><img src="assets/citta-avatar.png?v=2" width="28" height="28" alt=""></span><b id="cittaPanelName">Citta</b><svg class="citta-id-chev" viewBox="146 293 732 414" aria-hidden="true"><path fill="currentColor" d="M877.4656 317.201067a34.133333 34.133333 0 0 1 0 48.264533l-341.333333 341.333333a34.133333 34.133333 0 0 1-48.264534 0l-341.333333-341.333333a34.133333 34.133333 0 0 1 48.264533-48.264533L512 634.402133l317.201067-317.201066a34.133333 34.133333 0 0 1 48.264533 0z"/></svg></span>
           <button type="button" class="sw-sm" id="cittaPanelSwitch" aria-label="Switch who you’re working with"><svg class="switch-ico" width="12" height="12" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M96 416h832c0.32 0 0.576-0.192 0.896-0.192a30.656 30.656 0 0 0 30.976-30.976c-0.064-0.256 0.128-0.512 0.128-0.832a31.424 31.424 0 0 0-14.912-26.368l-188.48-188.48a30.72 30.72 0 1 0-43.456 43.456L852.544 352H96a32 32 0 0 0 0 64z m832 192H96c-0.32 0-0.576 0.192-0.896 0.192a30.528 30.528 0 0 0-30.976 30.976c0.064 0.256-0.128 0.512-0.128 0.832 0 11.264 6.144 20.672 14.912 26.368l188.48 188.48a30.72 30.72 0 1 0 43.456-43.456L171.456 672H928a32 32 0 0 0 0-64z" fill="currentColor"/></svg></button>
           <span class="task-pill">3 tasks</span>
           <span class="sp"></span>
@@ -15730,6 +16603,9 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
   const AIS = {
     citta:  { name: 'Citta', initials: '★', twin: false, prefix: '★',
               placeholder: 'What do you want to work on?' },
+    luo:    { name: '骆王宇', initials: '骆', twin: true, prefix: '骆',
+              photo: 'assets/luo-wangyu.png',
+              placeholder: 'Ask 骆王宇' },
     roland: { name: 'Prof. Roland’s twin', initials: 'GR', twin: true, prefix: 'GR',
               photo: 'https://mio.neoschool.com/neo-bic/69987e1e-a67b-45df-9b29-fce5bb26d287.jpg',
               illustration: 'assets/gunther-roland-illustrated.jpg',
@@ -15810,7 +16686,10 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     const av = $('cittaPanelAv');
     const name = $('cittaPanelName');
     const panel = $('cittaPanel');
-    if (name) name.textContent = ai.name;
+    const switchName = document.documentElement.dataset.theme === 'blue' && document.documentElement.dataset.palette !== 'green'
+      ? ai.name.replace(/['’]s twin$/, '')
+      : ai.name;
+    if (name) name.textContent = switchName;
     if (panel) {
       panel.classList.toggle('is-twin', !isCitta);
       panel.setAttribute('aria-label', `${ai.name} panel`);
@@ -15829,10 +16708,21 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
   const SPARK_SOLID = '<svg width="12" height="12" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg"><path d="M538.112 38.4c-15.36-44.544-39.936-44.544-55.296 0l-84.992 250.88c-14.848 44.544-64 93.184-108.032 108.544L40.448 482.816c-44.544 15.36-44.544 39.936 0 55.296l247.808 86.016c44.544 15.36 93.184 64.512 108.544 108.544l86.528 251.392c15.36 44.544 39.936 44.544 55.296 0l84.48-249.856c14.848-44.544 63.488-93.184 108.032-108.544l252.928-86.528c44.544-15.36 44.544-39.936 0-54.784l-248.832-83.968c-44.544-14.848-93.184-63.488-108.544-108.032-1.536-0.512-88.576-253.952-88.576-253.952z" fill="currentColor"/></svg>';
   const SPARK_HOLLOW = '<svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg"><path d="M510.464 950.784c-14.336 0-40.96-6.656-55.808-50.688l-69.12-200.192c-8.704-25.088-39.424-55.808-64.512-64.512l-197.12-68.608c-44.032-15.36-50.688-41.984-50.688-56.32 0-14.336 6.656-40.96 50.688-55.808L322.56 387.072c25.6-8.704 55.808-38.912 64.512-64l67.584-200.192c14.848-44.032 41.472-50.688 55.808-50.688 14.336 0 40.96 6.656 55.808 50.688l69.632 201.728c8.704 25.088 39.424 55.296 64 64l198.656 67.072c44.032 14.848 50.688 41.472 51.2 55.808 0 14.336-6.656 40.96-50.688 55.808l-201.728 69.12c-25.088 8.704-55.296 38.912-64 64l-67.072 199.168c-14.848 44.544-41.472 51.2-55.808 51.2zM181.76 510.976l163.328 56.832c46.08 15.872 92.672 62.976 108.544 109.056l56.832 164.864 55.296-164.352c15.36-46.08 62.464-93.184 108.544-109.056l166.4-56.832-163.328-55.296c-46.08-15.872-93.184-62.464-109.056-108.544l-57.344-166.912-56.32 165.376c-15.872 46.08-62.464 93.184-108.544 108.544l-164.352 56.32z" fill="currentColor"/></svg>';
 
+  function syncComposerEdgeFade(el) {
+    const overflow = el.scrollHeight - el.clientHeight > 2;
+    el.classList.toggle('is-fade-top', overflow && el.scrollTop > 2);
+    el.classList.toggle('is-fade-bottom', overflow && el.scrollHeight - el.scrollTop - el.clientHeight > 2);
+  }
   function resizeTextarea(el) {
     if (!el) return;
+    const maxRaw = getComputedStyle(el).maxHeight;
+    const cap = maxRaw.endsWith('px') ? parseFloat(maxRaw) : 0;
+    const stick = cap && el.scrollHeight - el.scrollTop - el.clientHeight < 8;
     el.style.height = 'auto';
-    el.style.height = `${el.scrollHeight}px`;
+    const full = el.scrollHeight;
+    el.style.height = `${cap && full > cap ? cap : full}px`;
+    if (stick) el.scrollTop = el.scrollHeight;
+    if (cap) syncComposerEdgeFade(el);
   }
   let composerPlaceholderText = 'What do you want to work on?';
   function setComposerPlaceholder(text) {
@@ -18885,9 +19775,58 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     track.addEventListener('animationend', finish, { once: true });
     window.setTimeout(finish, 480);
   }
+  function buildStaticTools(tools) {
+    const wrap = document.createElement('div');
+    wrap.className = 'tool-calls';
+    const list = tools || [];
+    list.forEach((item, index) => {
+      const lines = item.lines && item.lines.length ? item.lines : [''];
+      const row = document.createElement('div');
+      row.className = 'tool-call';
+      const ink = document.createElement('span');
+      ink.className = 'ink';
+      ink.innerHTML = (item.svg || '') + '<span class="lbl"><b></b><span class="detail"><span class="detail-view"><span class="detail-line"></span></span></span></span>';
+      ink.querySelector('.lbl b').textContent = item.verb || '';
+      ink.querySelector('.detail-line').textContent = lines[0];
+      const svg = ink.querySelector('svg');
+      if (svg) svg.setAttribute('aria-hidden', 'true');
+      const glint = ink.cloneNode(true);
+      glint.className = 'glint';
+      glint.setAttribute('aria-hidden', 'true');
+      row.append(ink, glint);
+      wrap.appendChild(row);
+      if (lines.length < 2) return;
+      let step = 0;
+      let iv = 0;
+      const tick = () => {
+        if (!row.isConnected) {
+          if (iv) window.clearInterval(iv);
+          return;
+        }
+        step = (step + 1) % lines.length;
+        swapToolDetail(row, lines[step]);
+      };
+      window.setTimeout(() => {
+        if (!row.isConnected) return;
+        tick();
+        iv = window.setInterval(tick, TOOL_DETAIL_HOLD);
+      }, TOOL_DETAIL_HOLD + index * Math.round(TOOL_DETAIL_HOLD / list.length));
+    });
+    return wrap;
+  }
   function buildToolCalls() {
     const wrap = document.createElement('div');
     wrap.className = 'tool-calls';
+    const timers = [];
+    const intervals = [];
+    let stopped = false;
+    wrap._stopTools = () => {
+      stopped = true;
+      timers.forEach((id) => window.clearTimeout(id));
+      intervals.forEach((id) => window.clearInterval(id));
+      timers.length = 0;
+      intervals.length = 0;
+    };
     TOOL_CALLS.forEach((item, index) => {
       const row = document.createElement('div');
       row.className = 'tool-call';
@@ -18904,15 +19843,22 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
       row.append(ink, glint);
       wrap.appendChild(row);
       let step = 0;
+      let iv = 0;
       const tick = () => {
-        if (!row.isConnected) return;
+        if (stopped || !row.isConnected) {
+          if (iv) window.clearInterval(iv);
+          return;
+        }
         step = (step + 1) % item.lines.length;
         swapToolDetail(row, item.lines[step]);
       };
-      window.setTimeout(() => {
+      const tid = window.setTimeout(() => {
+        if (stopped || !row.isConnected) return;
         tick();
-        window.setInterval(tick, TOOL_DETAIL_HOLD);
+        iv = window.setInterval(tick, TOOL_DETAIL_HOLD);
+        intervals.push(iv);
       }, TOOL_DETAIL_HOLD + index * Math.round(TOOL_DETAIL_HOLD / TOOL_CALLS.length));
+      timers.push(tid);
     });
     return wrap;
   }
@@ -19015,22 +19961,32 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     let ended = false;
     let last = 0;
     let index = 0;
+    let wordLen = 0;
+    const isCjk = (c) => /[\u3000-\u9fff\uf900-\ufaff\uff00-\uffef]/.test(c);
     const append = (piece) => {
       piece.forEach((ch) => {
         const el = document.createElement('span');
-        el.className = 'ch';
+        const isSpace = ch === ' ' || ch === '\n' || ch === '\t';
+        el.className = isSpace ? 'ch is-sp' : 'ch';
         el.textContent = ch;
         letters.push({ ch, el, i: letters.length });
-        if (ch === ' ' || ch === '\n') {
+        if (isSpace || isCjk(ch)) {
           wordEl = null;
+          wordLen = 0;
           vis.appendChild(el);
-        } else if (!wordEl) {
-          wordEl = document.createElement('span');
-          wordEl.className = 'w';
-          vis.appendChild(wordEl);
-          wordEl.appendChild(el);
         } else {
+          if (!wordEl || wordLen >= 16) {
+            wordEl = document.createElement('span');
+            wordEl.className = 'w';
+            vis.appendChild(wordEl);
+            wordLen = 0;
+          }
           wordEl.appendChild(el);
+          wordLen += 1;
+          if (ch === '/' || ch === '-' || ch === '_' || ch === '?' || ch === '&' || ch === '=') {
+            wordEl = null;
+            wordLen = 0;
+          }
         }
       });
     };
@@ -19065,8 +20021,13 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
         const h = 198 + reach * t;
         const C = 0.15 + 0.07 * (1 - t);
         const L = 0.62 + 0.06 * (1 - t);
+        const blueEdge = document.documentElement.dataset.theme === 'blue' && document.documentElement.dataset.palette !== 'green';
+        const edgeColor = blueEdge
+          ? '#528ba3'
+          : 'oklch(' + L.toFixed(3) + ' ' + C.toFixed(3) + ' ' + h.toFixed(1) + ')';
+        const edgeMix = blueEdge ? mix * 0.85 : mix;
         letter.el.style.opacity = opacity.toFixed(3);
-        letter.el.style.color = 'color-mix(in oklch, oklch(' + L.toFixed(3) + ' ' + C.toFixed(3) + ' ' + h.toFixed(1) + ') ' + (mix * 100).toFixed(1) + '%, ' + ink + ')';
+        letter.el.style.color = 'color-mix(in srgb, ' + edgeColor + ' ' + (edgeMix * 100).toFixed(1) + '%, ' + ink + ')';
       });
     };
     const frame = (now) => {
@@ -19111,7 +20072,47 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     raf = requestAnimationFrame(frame);
   }
 
-  function sendFromCittaPanel(flashTarget) {
+  const aiThreads = { citta: [], luo: [], roland: [] };
+  function aiTime() {
+    return new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+  }
+  function postAiThread(ai) {
+    const embed = document.querySelector('#teamHost > .slack-embed');
+    if (!embed || !embed.contentWindow || !aiThreads[ai]) return;
+    embed.contentWindow.postMessage({ type: 'symbion-ai-thread', ai, messages: aiThreads[ai] }, window.location.origin);
+  }
+  function paintAiThread(ai) {
+    const root = document.documentElement;
+    if (root.dataset.theme !== 'blue' || root.dataset.palette === 'green') return;
+    const scroll = document.querySelector('.citta-panel .citta-scroll');
+    const rows = aiThreads[ai];
+    if (!scroll || !rows) return;
+    scroll.querySelectorAll('.user-bubble, .asst-card, .citta-file.is-in').forEach((node) => node.remove());
+    rows.forEach((m) => {
+      if (m.who === 'lulu') {
+        const user = document.createElement('div');
+        user.className = 'user-bubble';
+        user.textContent = m.text;
+        scroll.appendChild(user);
+      } else {
+        const asst = document.createElement('div');
+        asst.className = 'asst-card';
+        if (m.tools && m.tools.length) {
+          asst.classList.add('is-tools', 'is-tools-done');
+          asst.appendChild(buildStaticTools(m.tools));
+          const body = document.createElement('div');
+          body.className = 'tool-reply';
+          body.textContent = m.text || '';
+          asst.appendChild(body);
+        } else asst.textContent = m.text;
+        scroll.appendChild(asst);
+      }
+    });
+    syncCittaHello();
+    scroll.scrollTop = scroll.scrollHeight;
+  }
+  function sendFromCittaPanel(flashTarget, opts) {
+    opts = opts || {};
     const input = $('cittaInput');
     const scroll = document.querySelector('.citta-panel .citta-scroll');
     let text = (input?.value || '').trim();
@@ -19121,7 +20122,7 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     } else if (text && cittaAttach.length) {
       text = `${text} [attached: ${cittaAttach.map((a) => a.name).join(', ')}]`;
     }
-    setCittaExpanded(true);
+    if (opts.expand !== false) setCittaExpanded(true);
     flashEl(flashTarget || document.querySelector('.citta-panel .send'));
     if (!text || !scroll) {
       showToastMsg(text ? 'Sent to Citta (prototype)' : 'Type a message or attach a file first');
@@ -19143,8 +20144,22 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     syncCittaSendReady();
 
     const reply = cittaReplyFor(text);
-    if (reply.reminder) addReminderFromCitta(reply.reminder);
+    const aiKey = current;
     const blue = document.documentElement.dataset.theme === 'blue';
+    if (aiThreads[aiKey]) {
+      aiThreads[aiKey].push({ who: 'lulu', text, time: aiTime() });
+      if (blue) {
+        aiThreads[aiKey].push({
+          who: aiKey,
+          text: '',
+          time: aiTime(),
+          pending: true,
+          tools: TOOL_CALLS.map((item) => ({ verb: item.verb, lines: item.lines.slice(), svg: item.svg }))
+        });
+      }
+      postAiThread(aiKey);
+    }
+    if (reply.reminder) addReminderFromCitta(reply.reminder);
     const asst = document.createElement('div');
     asst.className = 'asst-card';
     const fillReply = () => {
@@ -19190,6 +20205,14 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     }
     setTimeout(() => {
       fillReply();
+      if (aiThreads[aiKey]) {
+        const row = aiThreads[aiKey][aiThreads[aiKey].length - 1];
+        if (row && row.who === aiKey && row.pending) {
+          row.text = reply.html;
+          row.pending = false;
+        } else aiThreads[aiKey].push({ who: aiKey, text: reply.html, time: aiTime() });
+        postAiThread(aiKey);
+      }
       if (!blue) scroll.appendChild(asst);
       scroll.scrollTop = scroll.scrollHeight;
       syncCittaScrollFade();
@@ -19207,11 +20230,12 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
 
     scroll.scrollTop = scroll.scrollHeight;
     syncCittaScrollFade();
-    if (!reply.reminder) showToastMsg('Sent to Citta');
+    if (opts.toast !== false && !reply.reminder) showToastMsg('Sent to Citta');
   }
 
   function setAI(key, { announce = true } = {}) {
-    if (key !== current) previous = current;
+    const changed = key !== current;
+    if (changed) previous = current;
     current = key;
     const ai = AIS[key];
     const isCitta = key === 'citta';
@@ -19220,7 +20244,15 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     setPickerAvatar(isCitta, ai);
     setCittaPanelIdentity(isCitta, ai);
     setDockAvatar(ai);
-    $('pickerName').textContent = ai.name;
+    const switchName = document.documentElement.dataset.theme === 'blue' && document.documentElement.dataset.palette !== 'green'
+      ? ai.name.replace(/['’]s twin$/, '')
+      : ai.name;
+    $('pickerName').textContent = switchName;
+    const addedAvatars = [...menu.querySelectorAll('.item[data-ai]')].filter((item) => {
+      const id = item.dataset.ai;
+      return id !== 'citta' && id !== 'lr' && getComputedStyle(item).display !== 'none';
+    }).length;
+    menu.classList.toggle('can-add-avatar', isCitta && addedAvatars < 2);
     $('pickerBadge').hidden = !ai.twin;
     $('whenCitta').style.display = isCitta ? 'contents' : 'none';
     $('whenTwin').style.display = isCitta ? 'none' : 'contents';
@@ -19248,6 +20280,7 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     // No black “Now working with …” toast when switching twins — picker state is enough.
     clearTimeout(toastTimer);
     toast.classList.remove('show');
+    if (changed && aiThreads[key]) paintAiThread(key);
   }
 
   function pageGutterPx() {
@@ -19383,6 +20416,8 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     picker.setAttribute('aria-expanded', String(open && !fromPanel && !fromDock));
     const panelSw = $('cittaPanelSwitch');
     if (panelSw) panelSw.setAttribute('aria-expanded', String(open && fromPanel));
+    const panelId = $('cittaPanelId');
+    if (panelId) panelId.setAttribute('aria-expanded', String(open && fromPanel));
     const dockSw = $('dockSwitch');
     if (dockSw) dockSw.setAttribute('aria-expanded', String(open && fromDock));
     if (!open && newTipSeen) frame.classList.remove('post-tip-on', 'dim-handoff');
@@ -21392,7 +22427,8 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
       const browseMenu = e.target.closest('.menu .browse');
       if (browseMenu) {
         setMenu(false);
-        showToastMsg('Browse digital twins');
+        const blue = document.documentElement.dataset.theme === 'blue' && document.documentElement.dataset.palette !== 'green';
+        showToastMsg(blue ? 'Adding an avatar waits for the account service.' : 'Browse digital twins');
         return;
       }
     });
@@ -21409,9 +22445,116 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
       const btn = wrap.querySelector('button');
       if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
       if (!open) return;
-      const list = wrap.querySelector('.osbar-bell-list');
-      const src = document.querySelector('#tail-home .activity');
-      if (list && src) list.innerHTML = src.innerHTML;
+      paintOsbarBell();
+    }
+    let osbarBellTab = 'all';
+    let osbarBellFrom = '';
+    function readBellSeen() {
+      try {
+        const raw = JSON.parse(localStorage.getItem('symbion-bell-read') || '[]');
+        return Array.isArray(raw) ? raw : [];
+      } catch (err) {
+        return [];
+      }
+    }
+    function markBellSeen(keys) {
+      const seen = readBellSeen();
+      keys.forEach((key) => { if (!seen.includes(key)) seen.push(key); });
+      localStorage.setItem('symbion-bell-read', JSON.stringify(seen));
+    }
+    function paintOsbarBell() {
+      const wrap = document.getElementById('osbarBell');
+      const list = wrap?.querySelector('.osbar-bell-list');
+      if (!list) return;
+      const seen = readBellSeen();
+      const items = [...document.querySelectorAll('#tail-home .activity .act-item')].map((item) => {
+        const title = item.querySelector('.t')?.textContent?.trim() || '';
+        return { item, title, unread: !seen.includes(title) };
+      });
+      const unread = items.filter((row) => row.unread).length;
+      const tabCount = (tab, n) => {
+        const badge = wrap.querySelector('[data-bell-tab="' + tab + '"] span');
+        if (!badge) return;
+        badge.textContent = String(n);
+        badge.hidden = !n;
+      };
+      tabCount('all', items.length);
+      tabCount('unread', unread);
+      const tabs = wrap.querySelector('.osbar-bell-tabs');
+      const prevTab = osbarBellFrom && tabs ? tabs.querySelector('[data-bell-tab="' + osbarBellFrom + '"]') : null;
+      wrap.querySelectorAll('[data-bell-tab]').forEach((tab) => {
+        tab.setAttribute('aria-selected', tab.dataset.bellTab === osbarBellTab ? 'true' : 'false');
+      });
+      if (typeof gPlaceSlidingSeg === 'function') gPlaceSlidingSeg(tabs, prevTab);
+      osbarBellFrom = '';
+      const mark = wrap.querySelector('[data-bell-mark]');
+      if (mark) mark.disabled = !unread;
+      list.replaceChildren();
+      const shown = osbarBellTab === 'unread' ? items.filter((row) => row.unread) : items;
+      if (!shown.length) {
+        const empty = document.createElement('p');
+        empty.className = 'osbar-bell-empty';
+        empty.textContent = osbarBellTab === 'unread' ? 'You’re all caught up.' : 'No notifications yet.';
+        list.append(empty);
+      }
+      shown.forEach(({ item, title, unread: isUnread }) => {
+        const row = document.createElement('div');
+        row.className = 'osbar-bell-row' + (isUnread ? ' is-unread' : '');
+        row.dataset.bellKey = title;
+        const av = item.querySelector('.aav')?.cloneNode(true) || document.createElement('span');
+        av.className = 'aav';
+        const copy = document.createElement('div');
+        copy.className = 'osbar-bell-copy';
+        const t = document.createElement('b');
+        t.textContent = title;
+        const meta = document.createElement('small');
+        meta.textContent = item.querySelector('small')?.textContent?.trim() || '';
+        copy.append(t, meta);
+        if (item.querySelector('.act-link')) {
+          row.setAttribute('role', 'button');
+          row.tabIndex = 0;
+          row.classList.add('is-link');
+        }
+        const dot = document.createElement('span');
+        dot.className = 'osbar-bell-dot';
+        dot.setAttribute('aria-hidden', 'true');
+        row.append(av, copy, dot);
+        list.append(row);
+      });
+      list.scrollTop = 0;
+      requestAnimationFrame(() => list.classList.toggle('is-more', list.scrollHeight - list.clientHeight > 2));
+      if (!list.dataset.bound) {
+        list.dataset.bound = '1';
+        list.addEventListener('scroll', () => {
+          list.classList.toggle('is-more', list.scrollHeight - list.scrollTop - list.clientHeight > 2);
+        }, { passive: true });
+        wrap.querySelector('.osbar-bell-menu')?.addEventListener('click', (e) => {
+          const tab = e.target.closest('[data-bell-tab]');
+          if (tab) {
+            if (tab.dataset.bellTab !== osbarBellTab) osbarBellFrom = osbarBellTab;
+            osbarBellTab = tab.dataset.bellTab;
+            paintOsbarBell();
+            return;
+          }
+          if (e.target.closest('[data-bell-mark]')) {
+            markBellSeen([...document.querySelectorAll('#tail-home .activity .act-item .t')].map((t) => t.textContent.trim()));
+            paintOsbarBell();
+            return;
+          }
+          const row = e.target.closest('.osbar-bell-row');
+          if (!row) return;
+          markBellSeen([row.dataset.bellKey]);
+          const source = [...document.querySelectorAll('#tail-home .activity .act-item')].find((item) => item.querySelector('.t')?.textContent?.trim() === row.dataset.bellKey);
+          toggleOsbarBell(false);
+          source?.querySelector('.act-link')?.click();
+        });
+        list.addEventListener('keydown', (e) => {
+          if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.osbar-bell-row.is-link')) {
+            e.preventDefault();
+            e.target.click();
+          }
+        });
+      }
     }
     document.addEventListener('click', (e) => {
       const wrap = document.getElementById('osbarBell');
@@ -21421,6 +22564,7 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
 
     frame.querySelectorAll('.osbar button[data-osbar], #osbarBell button').forEach((el) => {
       el.addEventListener('click', () => {
+        if (el.closest('.osbar-bell-menu') && el.dataset.osbar !== 'bell-close') return;
         if (document.documentElement.dataset.theme === 'blue' && el.dataset.osbar === 'bell-close') {
           toggleOsbarBell(false);
           return;
@@ -21721,15 +22865,26 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     });
 
 
-    $('cittaPanelSwitch')?.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const btn = e.currentTarget;
+    const togglePanelSwitcher = (anchor) => {
       if (menu.classList.contains('open') && menu.classList.contains('in-panel')) {
         setMenu(false);
         syncPresenter(current === 'citta' ? 'citta' : 'twin');
         return;
       }
-      openCittaSwitcher({ anchor: btn });
+      openCittaSwitcher({ anchor });
+    };
+    $('cittaPanelSwitch')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      togglePanelSwitcher(e.currentTarget);
+    });
+    $('cittaPanelId')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      togglePanelSwitcher(e.currentTarget);
+    });
+    $('cittaPanelId')?.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      e.preventDefault();
+      e.currentTarget.click();
     });
     const cittaHoverName = $('cittaPanelName');
     const cittaHoverAv = $('cittaPanelAv');
@@ -24859,7 +26014,27 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     if (window.renderTeamWorkspace) window.renderTeamWorkspace(true);
     syncHash();
     fit();
-    if (freeChats) placeChatsWindow();
+    if (freeChats) {
+      const host = document.getElementById('teamHost');
+      if (host) {
+        host.style.left = '';
+        host.style.top = '';
+        host.style.right = '';
+        host.style.bottom = '';
+        host.style.width = '';
+        host.style.height = '';
+        host.style.transform = '';
+      }
+      const embed = host?.querySelector(':scope > .slack-embed');
+      const markDock = () => {
+        try { embed?.contentDocument?.documentElement?.setAttribute('data-dock', '1'); } catch (err) {}
+      };
+      markDock();
+      if (embed && !embed.dataset.dockListen) {
+        embed.dataset.dockListen = '1';
+        embed.addEventListener('load', markDock);
+      }
+    }
   }
   window.openTeam = openTeam;
   window.leaveTeamPage = function () {
@@ -24908,19 +26083,12 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     const main = chatsMain();
     if (!host || !main) return;
     if (!chatsGeom) {
-      const scale = main.getBoundingClientRect().width / main.clientWidth || 1;
-      const mainBox = main.getBoundingClientRect();
-      const card = document.querySelector('.composer');
-      const greet = document.querySelector('.greeting') || card;
-      const tail = document.querySelector('#tail-home') || card;
-      const left = card ? (card.getBoundingClientRect().left - mainBox.left) / scale : 56;
-      const top = greet ? (greet.getBoundingClientRect().top - mainBox.top) / scale : 24;
-      const bottom = tail ? (mainBox.bottom - tail.getBoundingClientRect().bottom) / scale : top;
+      const gutter = pageGutterPx();
       chatsGeom = {
-        l: Math.round(left),
-        t: Math.round(top),
-        w: Math.max(440, Math.round(main.clientWidth * 0.5 - left)),
-        h: Math.max(360, Math.round(main.clientHeight - top - bottom))
+        l: gutter,
+        t: 24,
+        w: Math.max(440, Math.round(main.clientWidth * 0.5 - gutter)),
+        h: Math.max(360, Math.round(main.clientHeight - 48))
       };
     }
     host.style.left = chatsGeom.l + 'px';
@@ -24989,7 +26157,27 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
       if (teamOpen) setScreen('home');
       return;
     }
+    if (event.data.type === 'symbion-open-cosmo') {
+      openDir('cosmo');
+      return;
+    }
+    if (event.data.type === 'symbion-ai-sync') {
+      Object.keys(aiThreads).forEach(postAiThread);
+      return;
+    }
+    if (event.data.type === 'symbion-ai-send') {
+      const ai = event.data.ai;
+      const text = String(event.data.text || '').trim();
+      if (!aiThreads[ai] || !text) return;
+      if (current !== ai) setAI(ai, { announce: false });
+      const input = $('cittaInput');
+      if (input) input.value = text;
+      sendFromCittaPanel(null, { expand: false, toast: false });
+      return;
+    }
     if (!host || !teamOpen) return;
+    const splitChats = document.documentElement.dataset.theme === 'blue' && document.documentElement.dataset.palette !== 'green' && document.documentElement.dataset.home !== 'v2';
+    if (splitChats && (event.data.type === 'symbion-chats-drag' || event.data.type === 'symbion-chats-move' || event.data.type === 'symbion-chats-up')) return;
     if (event.data.type === 'symbion-chats-drag') {
       chatsDrag = { x: event.data.x, y: event.data.y, l: host.offsetLeft, t: host.offsetTop };
       return;
@@ -25010,7 +26198,7 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     const root = document.documentElement;
     if (root.dataset.theme !== 'blue' || root.dataset.palette === 'green') return;
     const v2 = root.dataset.home === 'v2';
-    if (!v2 && !teamOpen) return;
+    if (!v2) return;
     const path = e.composedPath();
     if (path.some((node) => node.id === 'teamHost' || node.id === 'cittaPanel')) return;
     if (teamOpen) setScreen('home');
@@ -27613,6 +28801,7 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
       else if (act === 'logout' || act === 'confirm-signout') showToastMsg('Sign out waits for the account service.');
       else if (act === 'signout-all') showToastMsg('Sign out everywhere waits for the account service.');
       else if (act === 'connect') showToastMsg('Google Workspace isn’t connected yet.');
+      else if (act === 'connect-mail') openMailBrowser();
       else if (act === 'refresh-connectors') showToastMsg('No connectors yet.');
       else if (act === 'save-runtime') {
         const saved = document.getElementById('setRuntimeSaved');
@@ -27669,6 +28858,70 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
       const note = document.getElementById('setHireCourse');
       if (note) note.textContent = event.target.value ? `Hire into ${event.target.value}.` : 'No course selected.';
     });
+  }
+  function openMailBrowser() {
+    const root = document.getElementById('mailBrowser');
+    if (!root) return;
+    if (root.parentElement !== document.body) document.body.appendChild(root);
+    const input = document.getElementById('mailBrowserEmail');
+    const back = root.querySelector('[data-mail-browser="back"]');
+    const url = document.getElementById('mailBrowserUrl');
+    const show = (page) => {
+      root.querySelectorAll('[data-mail-page]').forEach((el) => { el.hidden = el.dataset.mailPage !== page; });
+      if (back) back.hidden = page === 'signin';
+      if (url) url.textContent = page === 'grant' ? 'mail.symbion.test/authorize' : page === 'wait' ? 'mail.symbion.test/connect' : 'mail.symbion.test/signin';
+    };
+    if (!root.dataset.bound) {
+      root.dataset.bound = '1';
+      root.addEventListener('click', (event) => {
+        if (event.target === root || event.target.closest('[data-mail-browser="close"]')) {
+          root.hidden = true;
+          return;
+        }
+        if (event.target.closest('[data-mail-browser="back"]')) { show('signin'); input?.focus(); return; }
+        if (event.target.closest('[data-mail-browser="continue"]')) {
+          const email = (input?.value || '').trim();
+          const who = document.getElementById('mailBrowserWho');
+          if (who) who.textContent = `Allow Symbion to read ${email}.`;
+          show('grant');
+          return;
+        }
+        if (event.target.closest('[data-mail-browser="grant"]')) {
+          const email = (input?.value || '').trim();
+          const wait = document.getElementById('mailBrowserWait');
+          if (wait) wait.textContent = `${email} is not connected. Mail setup waits for the mail service.`;
+          show('wait');
+          showToastMsg('Mail setup waits for a connected mailbox.');
+        }
+      });
+      input?.addEventListener('input', () => {
+        const go = root.querySelector('[data-mail-browser="continue"]');
+        if (go) go.disabled = !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.value.trim());
+      });
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && !root.hidden) root.hidden = true;
+      });
+    }
+    if (input) input.value = '';
+    const go = root.querySelector('[data-mail-browser="continue"]');
+    if (go) go.disabled = true;
+    show('signin');
+    root.hidden = false;
+    input?.focus();
+  }
+  function showSettingsApp(app) {
+    openSettings('apps');
+    const host = document.getElementById('setHost');
+    if (!host || !app) return;
+    const tab = host.querySelector(`button[data-app="${app}"]`);
+    if (!tab || tab.disabled) return;
+    host.querySelectorAll('button[data-app]').forEach((btn) => {
+      btn.setAttribute('aria-pressed', String(btn === tab));
+    });
+    host.querySelectorAll('[data-app-panel]').forEach((panel) => {
+      panel.hidden = panel.dataset.appPanel !== app;
+    });
+    host.querySelector(`[data-app-panel="${app}"] [data-set-act="connect-mail"]`)?.focus();
   }
   function openSettings(section) {
     const v2 = document.documentElement.dataset.home === 'v2' && document.documentElement.dataset.palette !== 'green';
@@ -28256,6 +29509,7 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
       trainPeriod = e.target.value;
       paintTrainOverview();
     });
+    document.getElementById('symbionClose')?.addEventListener('click', () => setScreen('home'));
     document.getElementById('symbionHost')?.addEventListener('click', (e) => {
     const tab = e.target.closest('[data-me-tab]');
     if (tab) {
@@ -28947,6 +30201,7 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     resizeTextarea(composerInputEl);
     syncComposerSendReady();
   });
+  composerInputEl?.addEventListener('scroll', () => syncComposerEdgeFade(composerInputEl));
   syncComposerSendReady();
   const cittaInputEl = $('cittaInput');
   cittaInputEl?.addEventListener('input', () => {
@@ -29645,19 +30900,34 @@ let homeCanvasFrom = '';
 let homeSpanFrom = '';
 function gPlaceSlidingSeg(seg, prev) {
   if (!seg) return;
-  const on = seg.querySelector('[aria-pressed="true"]');
+  const on = seg.querySelector('[aria-pressed="true"], [aria-selected="true"]');
   if (!on) return;
   const place = (btn) => {
     seg.style.setProperty('--seg-x', btn.offsetLeft + 'px');
     seg.style.setProperty('--seg-w', btn.offsetWidth + 'px');
   };
-  const from = prev && prev !== on ? prev : on;
+  const from = prev && prev.isConnected && prev !== on ? prev : null;
   seg.classList.add('is-set');
-  place(from);
-  void seg.offsetWidth;
-  seg.classList.remove('is-set');
-  if (from !== on) place(on);
+  const width = place(from || on);
+  if (!width) {
+    const tries = Number(seg.dataset.segTries || 0);
+    if (tries < 12) {
+      seg.dataset.segTries = String(tries + 1);
+      requestAnimationFrame(() => gPlaceSlidingSeg(seg, prev));
+    }
+    return;
+  }
+  delete seg.dataset.segTries;
+  if (!from) return;
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      if (!seg.isConnected) return;
+      seg.classList.remove('is-set');
+      place(on);
+    });
+  });
 }
+window.gPlaceSlidingSeg = gPlaceSlidingSeg;
 function gPlaceCanvasSeg() {
   const seg = document.querySelector('#workspace .desk-views[aria-label="Canvas"]');
   const prev = gCanvasFrom && seg ? seg.querySelector('[data-g-canvas="' + gCanvasFrom + '"]') : null;
@@ -29989,11 +31259,238 @@ function gCanvasBody(c, canvas) {
   }).join('');
   return `<div class="desk-board"><div class="desk-week head" style="--cols:${cols}"><span>Member</span>${head}</div>${lanes}</div>`;
 }
+const HOME_WIDGET_IDS = ['kanban', 'email'];
+function homeWidgetsOn() {
+  const root = document.documentElement;
+  return root.dataset.theme === 'blue' && root.dataset.palette !== 'green' && root.dataset.home !== 'v2';
+}
+function readHomeWidgets() {
+  try {
+    const raw = JSON.parse(localStorage.getItem('symbion-home-widgets') || '[]');
+    if (!Array.isArray(raw)) return [];
+    return raw.filter((id, index) => HOME_WIDGET_IDS.includes(id) && raw.indexOf(id) === index);
+  } catch (e) {
+    return [];
+  }
+}
+function writeHomeWidgets(list) {
+  localStorage.setItem('symbion-home-widgets', JSON.stringify(list));
+}
+function updateHomeMailFade(list) {
+  list.classList.toggle('is-more', list.scrollHeight - list.scrollTop - list.clientHeight > 2);
+}
+function fillHomeMailSlots(list) {
+  list.querySelectorAll('.home-mail-slot').forEach((slot) => slot.remove());
+  const first = list.querySelector('.home-mail-row');
+  if (!first || !list.clientHeight) return;
+  const gap = parseFloat(getComputedStyle(list).rowGap) || 0;
+  const rowH = first.offsetHeight;
+  const last = list.lastElementChild;
+  const used = last.getBoundingClientRect().bottom - list.getBoundingClientRect().top + list.scrollTop + (parseFloat(getComputedStyle(list).paddingBottom) || 0);
+  const free = list.clientHeight - used;
+  const count = Math.floor((free + gap) / (rowH + gap));
+  for (let i = 0; i < count; i++) {
+    const slot = document.createElement('div');
+    slot.className = 'home-mail-slot';
+    slot.setAttribute('aria-hidden', 'true');
+    slot.style.height = rowH + 'px';
+    list.append(slot);
+  }
+}
+function homeMailConnected() {
+  return false;
+}
+function paintHomeEmail() {
+  const body = document.getElementById('homeEmailBody');
+  const count = document.getElementById('homeEmailCount');
+  if (!body) return;
+  const rows = [...document.querySelectorAll('#tail-home .two-main-l .rem')].filter((rem) => rem.querySelector('.badge.email') && !rem.classList.contains('is-done'));
+  body.replaceChildren();
+  if (!homeMailConnected()) {
+    if (count) count.hidden = true;
+    const box = document.createElement('div');
+    box.className = 'home-mail-connect';
+    const title = document.createElement('b');
+    title.textContent = 'No mailbox connected';
+    const copy = document.createElement('p');
+    copy.textContent = 'Connect a mailbox in Connected apps. Messages show up here after it’s connected.';
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.dataset.mailConnect = 'email';
+    btn.textContent = 'Connect email';
+    box.append(title, copy, btn);
+    body.append(box);
+    return;
+  }
+  if (count) {
+    count.textContent = String(rows.length);
+    count.hidden = !rows.length;
+  }
+  if (!rows.length) {
+    const empty = document.createElement('p');
+    empty.className = 'home-widget-empty';
+    empty.textContent = 'Nothing needs a reply.';
+    body.append(empty);
+  }
+  rows.forEach((rem) => {
+    const subject = rem.querySelector('.t')?.textContent?.trim() || '';
+    const badge = rem.querySelector('.badge')?.textContent?.trim() || '';
+    const meta = (rem.querySelector('.meta')?.textContent?.replace(/\s+/g, ' ').trim() || '').slice(badge.length).trim();
+    const row = document.createElement('div');
+    row.className = 'home-mail-row';
+    const top = document.createElement('span');
+    top.className = 'home-mail-top';
+    const when = document.createElement('span');
+    when.className = 'home-mail-when';
+    when.textContent = rem.querySelector('.when')?.textContent?.trim() || '';
+    const dot = document.createElement('span');
+    dot.className = 'home-mail-dot';
+    dot.setAttribute('aria-hidden', 'true');
+    top.append(when, dot);
+    const subj = document.createElement('b');
+    subj.className = 'home-mail-subj';
+    subj.textContent = subject;
+    subj.title = subject;
+    const foot = document.createElement('span');
+    foot.className = 'home-mail-meta';
+    const time = document.createElement('span');
+    time.className = 'home-mail-time';
+    time.textContent = meta;
+    const act = document.createElement('button');
+    act.type = 'button';
+    act.className = 'home-mail-act';
+    act.dataset.mailReply = subject;
+    act.textContent = 'Draft reply';
+    foot.append(time, act);
+    row.append(top, subj, foot);
+    body.append(row);
+  });
+  if (!body.dataset.fadeBound) {
+    body.dataset.fadeBound = '1';
+    body.addEventListener('scroll', () => updateHomeMailFade(body), { passive: true });
+    window.addEventListener('resize', () => {
+      fillHomeMailSlots(body);
+      updateHomeMailFade(body);
+    });
+  }
+  requestAnimationFrame(() => {
+    fillHomeMailSlots(body);
+    updateHomeMailFade(body);
+  });
+}
+function draftHomeMailReply(subject) {
+  const input = document.getElementById('composerInput');
+  if (!input) return;
+  input.value = subject;
+  input.dispatchEvent(new Event('input', { bubbles: true }));
+  input.focus();
+  input.setSelectionRange(input.value.length, input.value.length);
+  document.getElementById('composer')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+}
+function setHomeEditing(on) {
+  const dock = document.getElementById('homeDock');
+  const btn = document.getElementById('homeDockEdit');
+  if (!dock || !btn) return;
+  dock.classList.toggle('is-editing', !!on);
+  btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  const label = btn.querySelector('.home-dock-edit-label');
+  if (label) label.textContent = on ? 'Done' : 'Edit widgets';
+  btn.setAttribute('aria-label', on ? 'Done editing widgets' : 'Edit widgets');
+  const list = readHomeWidgets();
+  btn.hidden = !on && !list.length;
+  const add = document.getElementById('homeDockAdd');
+  if (add) add.hidden = list.length > 0 && !on;
+}
+function onHomeWidgetClick(event) {
+  const menu = document.getElementById('homeDockMenu');
+  const reply = event.target.closest('[data-mail-reply]');
+  if (reply) {
+    draftHomeMailReply(reply.dataset.mailReply);
+    return;
+  }
+  const connectMail = event.target.closest('[data-mail-connect]');
+  if (connectMail) {
+    openMailBrowser();
+    return;
+  }
+  const edit = event.target.closest('#homeDockEdit');
+  if (edit) {
+    if (menu) menu.hidden = true;
+    document.getElementById('homeDockAdd')?.setAttribute('aria-expanded', 'false');
+    setHomeEditing(!document.getElementById('homeDock')?.classList.contains('is-editing'));
+    return;
+  }
+  const add = event.target.closest('#homeDockAdd');
+  if (add && menu) {
+    const open = menu.hidden;
+    menu.hidden = !open;
+    add.setAttribute('aria-expanded', open ? 'true' : 'false');
+    return;
+  }
+  const pick = event.target.closest('[data-add-widget]');
+  if (pick && !pick.disabled) {
+    const list = readHomeWidgets();
+    if (!list.includes(pick.dataset.addWidget)) list.push(pick.dataset.addWidget);
+    writeHomeWidgets(list);
+    if (menu) menu.hidden = true;
+    document.getElementById('homeDockAdd')?.setAttribute('aria-expanded', 'false');
+    syncHomeWidgets();
+    return;
+  }
+  const remove = event.target.closest('[data-remove-widget]');
+  if (!remove || !document.getElementById('homeDock')?.classList.contains('is-editing')) return;
+  const next = readHomeWidgets().filter((id) => id !== remove.dataset.removeWidget);
+  writeHomeWidgets(next);
+  if (menu) menu.hidden = true;
+  syncHomeWidgets();
+}
+function syncHomeWidgets() {
+  const tail = document.getElementById('tail-home');
+  const stack = document.getElementById('homeDockStack');
+  const kanban = tail?.querySelector('.two');
+  if (!tail || !stack || !kanban) return;
+  if (!homeWidgetsOn()) {
+    tail.removeAttribute('data-widgets');
+    if (kanban.parentElement !== tail) tail.appendChild(kanban);
+    return;
+  }
+  const list = readHomeWidgets();
+  tail.dataset.widgets = list.join(' ');
+  kanban.dataset.homeWidget = 'kanban';
+  list.forEach((id) => {
+    const el = tail.querySelector('[data-home-widget="' + id + '"]');
+    if (!el) return;
+    if (el.classList.contains('home-widget')) el.hidden = false;
+    stack.appendChild(el);
+  });
+  tail.querySelectorAll('.home-widget').forEach((el) => {
+    el.hidden = !list.includes(el.dataset.homeWidget);
+  });
+  tail.querySelectorAll('[data-add-widget]').forEach((btn) => {
+    btn.disabled = list.includes(btn.dataset.addWidget);
+  });
+  const add = document.getElementById('homeDockAdd');
+  const editing = document.getElementById('homeDock')?.classList.contains('is-editing');
+  if (add) add.hidden = list.length > 0 && !editing;
+  const edit = document.getElementById('homeDockEdit');
+  if (edit) edit.hidden = !list.length && !editing;
+  paintHomeEmail();
+  if (!tail.dataset.widgetBound) {
+    tail.dataset.widgetBound = '1';
+    tail.addEventListener('click', onHomeWidgetClick);
+    document.addEventListener('click', (event) => {
+      const openMenu = document.getElementById('homeDockMenu');
+      if (!openMenu || openMenu.hidden || event.target.closest('#homeDock')) return;
+      openMenu.hidden = true;
+      document.getElementById('homeDockAdd')?.setAttribute('aria-expanded', 'false');
+    });
+  }
+}
 function paintHomeTaskBoard() {
   const slot = document.getElementById('homeTaskBoard');
   const c = chats.find((row) => row.id === 'hip');
   const titleRow = document.querySelector('#tail-home .two-title-l');
-  if (!slot || !c) return;
+  if (!slot || !c) { syncHomeWidgets(); return; }
   const root = document.documentElement;
   const homeBoard = root.dataset.theme === 'blue' && root.dataset.palette !== 'green';
   titleRow?.querySelector('.home-canvas')?.remove();
@@ -30002,6 +31499,7 @@ function paintHomeTaskBoard() {
   if (boardTitle) boardTitle.textContent = 'Reminders';
   if (!homeBoard) {
     slot.innerHTML = '';
+    syncHomeWidgets();
     return;
   }
   if (boardTitle) boardTitle.textContent = gCanvasTitle(homeCanvas);
@@ -30037,7 +31535,10 @@ function paintHomeTaskBoard() {
           </div>`;
     titleRow.insertAdjacentHTML('afterbegin', html);
     titleRow.insertAdjacentHTML('beforeend', `<button type="button" class="home-add" data-home-act="new" aria-label="Create event"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.25" fill="none" stroke="currentColor" stroke-width="1.35"/><path d="M12 8.2v7.6M8.2 12h7.6" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg></button>`);
+    const removeKanban = titleRow.querySelector('.home-widget-x');
+    if (removeKanban) titleRow.appendChild(removeKanban);
   }
+  syncHomeWidgets();
   const seg = titleRow?.querySelector('.home-canvas');
   const prev = homeCanvasFrom && seg ? seg.querySelector('[data-home-canvas="' + homeCanvasFrom + '"]') : null;
   gPlaceSlidingSeg(seg, prev);
