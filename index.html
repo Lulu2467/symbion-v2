@@ -2787,6 +2787,7 @@
     pointer-events: none;
   }
   html[data-theme="blue"] .hub:has(#screen-home.on) #tail-home .home-canvas.is-set::before { transition: none; }
+  html[data-theme="blue"] .hub:has(#screen-home.on) #tail-home .home-canvas:not(.is-ready)::before { visibility: hidden; }
   @media (prefers-reduced-motion: reduce) {
     html[data-theme="blue"] .hub:has(#screen-home.on) #tail-home .home-canvas::before,
     html[data-theme="blue"] .osbar-bell-tabs::before { transition: none; }
@@ -2808,8 +2809,14 @@
   }
   html[data-theme="blue"] .hub:has(#screen-home.on) #tail-home .home-canvas button:hover { color: #1d1d1f; }
   html[data-theme="blue"] .hub:has(#screen-home.on) #tail-home .home-canvas button[aria-pressed="true"] {
+    background: #fff;
     color: #1d1d1f;
     font-weight: 650;
+    box-shadow: 0 1px 3px rgba(20, 24, 28, .12);
+  }
+  html[data-theme="blue"] .hub:has(#screen-home.on) #tail-home .home-canvas.is-ready button[aria-pressed="true"] {
+    background: transparent;
+    box-shadow: none;
   }
   html[data-theme="blue"] .hub:has(#screen-home.on) #tail-home .home-add {
     width: 32px;
@@ -12638,6 +12645,7 @@
     pointer-events: none;
   }
   .ws-kanban .desk-views:is([aria-label="Canvas"], [aria-label="Range"]).is-set::before { transition: none; }
+  .ws-kanban .desk-views:is([aria-label="Canvas"], [aria-label="Range"]):not(.is-ready)::before { visibility: hidden; }
   .ws-kanban .desk-views:is([aria-label="Canvas"], [aria-label="Range"]) button {
     position: relative; z-index: 1; padding: 0 14px; border-radius: 999px;
     background: transparent; color: #8e8e93; font-weight: 550; box-shadow: none;
@@ -12645,7 +12653,10 @@
   }
   .ws-kanban .desk-views:is([aria-label="Canvas"], [aria-label="Range"]) button:hover { background: transparent; }
   .ws-kanban .desk-views:is([aria-label="Canvas"], [aria-label="Range"]) button[aria-pressed="true"] {
-    background: transparent; color: #1d1d1f; font-weight: 650; box-shadow: none;
+    background: #fff; color: #1d1d1f; font-weight: 650; box-shadow: 0 1px 3px rgba(20, 24, 28, .12);
+  }
+  .ws-kanban .desk-views:is([aria-label="Canvas"], [aria-label="Range"]).is-ready button[aria-pressed="true"] {
+    background: transparent; box-shadow: none;
   }
   @media (prefers-reduced-motion: reduce) {
     .ws-kanban .desk-views:is([aria-label="Canvas"], [aria-label="Range"])::before,
@@ -30903,22 +30914,39 @@ function gPlaceSlidingSeg(seg, prev) {
   const on = seg.querySelector('[aria-pressed="true"], [aria-selected="true"]');
   if (!on) return;
   const place = (btn) => {
+    const width = btn ? btn.offsetWidth : 0;
+    if (!width) return 0;
     seg.style.setProperty('--seg-x', btn.offsetLeft + 'px');
-    seg.style.setProperty('--seg-w', btn.offsetWidth + 'px');
+    seg.style.setProperty('--seg-w', width + 'px');
+    return width;
+  };
+  const watch = () => {
+    if (seg._segWatch) return;
+    const kick = () => {
+      const current = seg.querySelector('[aria-pressed="true"], [aria-selected="true"]');
+      if (!current || !current.offsetWidth) return;
+      seg.classList.add('is-set');
+      if (!place(current)) return;
+      seg.classList.add('is-ready');
+      seg._segWatch.disconnect();
+      seg._segWatch = null;
+      requestAnimationFrame(() => { if (seg.isConnected) seg.classList.remove('is-set'); });
+    };
+    seg._segWatch = new ResizeObserver(kick);
+    seg._segWatch.observe(seg);
   };
   const from = prev && prev.isConnected && prev !== on ? prev : null;
   seg.classList.add('is-set');
-  const width = place(from || on);
-  if (!width) {
-    const tries = Number(seg.dataset.segTries || 0);
-    if (tries < 12) {
-      seg.dataset.segTries = String(tries + 1);
-      requestAnimationFrame(() => gPlaceSlidingSeg(seg, prev));
-    }
+  if (!place(from || on)) {
+    seg.classList.remove('is-set', 'is-ready');
+    watch();
     return;
   }
-  delete seg.dataset.segTries;
-  if (!from) return;
+  seg.classList.add('is-ready');
+  if (!from) {
+    requestAnimationFrame(() => { if (seg.isConnected) seg.classList.remove('is-set'); });
+    return;
+  }
   requestAnimationFrame(() => {
     requestAnimationFrame(() => {
       if (!seg.isConnected) return;
