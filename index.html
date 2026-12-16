@@ -28875,7 +28875,9 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
   function openMailBrowser() {
     const root = document.getElementById('mailBrowser');
     if (!root) return;
-    if (root.parentElement !== document.body) document.body.appendChild(root);
+    // Native fullscreen only paints #fsRoot. A dialog on document.body is invisible there.
+    const host = document.getElementById('fsRoot') || document.body;
+    if (root.parentElement !== host) host.appendChild(root);
     const input = document.getElementById('mailBrowserEmail');
     const back = root.querySelector('[data-mail-browser="back"]');
     const url = document.getElementById('mailBrowserUrl');
