@@ -3389,21 +3389,33 @@
     line-height: 1.6;
   }
   html[data-theme="blue"]:not([data-palette="green"]) .mail-browser-go {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
     margin-top: auto;
-    height: 40px;
-    border: 0;
-    border-radius: 8px;
-    background: #3c7a94;
-    color: #fff;
+    height: 32px;
+    padding: 1px 16px 0;
+    border: 1px solid #c5d4de;
+    border-radius: 999px;
+    background: #fff;
+    color: #3c7a94;
     font: inherit;
-    font-size: 14px;
-    font-weight: 550;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1;
+    text-align: center;
     cursor: pointer;
   }
-  html[data-theme="blue"]:not([data-palette="green"]) .mail-browser-go:hover { background: #316479; }
+  html[data-theme="blue"]:not([data-palette="green"]) .mail-browser-go:hover:not(:disabled) {
+    background: #ebf5fa;
+    border-color: #9eb8c6;
+  }
   html[data-theme="blue"]:not([data-palette="green"]) .mail-browser-go:disabled {
-    background: #f2f3f5;
-    color: #8b919a;
+    background: #f4f7f8;
+    color: #6e7378;
+    border-color: #e3e6e8;
     cursor: default;
   }
   html[data-theme="blue"] .frame:not(.team-on) #teamHost:has(#giModal:not([hidden])) {
