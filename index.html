@@ -14492,6 +14492,50 @@ html[data-theme="blue"]:not([data-palette="green"]) .field input:focus,
 html[data-theme="blue"]:not([data-palette="green"]) .history-search:focus-within { border-color: var(--line); outline: none; box-shadow: none; }
 html[data-theme="blue"]:not([data-palette="green"]) .gi-meet-input:focus { border-color: #e6e8ec; outline: none; box-shadow: none; }
 html[data-theme="blue"]:not([data-palette="green"]) .gi-when-line input[type="date"]:focus { outline: none; }
+html[data-theme="blue"] input[type="date"]::-webkit-calendar-picker-indicator { display: none; -webkit-appearance: none; }
+html[data-theme="blue"] .date-pop {
+  position: fixed; z-index: 400; width: 276px; padding: 8px 12px 14px; box-sizing: border-box;
+  border-radius: 8px; background: #fff; box-shadow: 0 8px 24px rgba(31, 35, 41, .12);
+}
+html[data-theme="blue"] .date-pop[hidden] { display: none; }
+html[data-theme="blue"] .date-pop .cal-h { height: 40px; display: flex; align-items: center; }
+html[data-theme="blue"] .date-pop .ttl {
+  height: 28px; display: inline-flex; align-items: center; gap: 2px; padding: 0 6px; margin-left: -6px;
+  border-radius: 6px; font-size: 14px; font-weight: 500; color: #1f2329;
+}
+html[data-theme="blue"] .date-pop .ttl:hover,
+html[data-theme="blue"] .date-pop .nav:hover { background: #f2f3f5; }
+html[data-theme="blue"] .date-pop .ttl svg { width: 10px; height: 10px; color: #646a73; }
+html[data-theme="blue"] .date-pop .sp { flex: 1; }
+html[data-theme="blue"] .date-pop .nav { width: 28px; height: 28px; border-radius: 6px; display: grid; place-items: center; color: #1f2329; }
+html[data-theme="blue"] .date-pop .nav svg { width: 12px; height: 12px; }
+html[data-theme="blue"] .date-pop .cal-w,
+html[data-theme="blue"] .date-pop .cal-d { display: grid; grid-template-columns: repeat(7, 36px); }
+html[data-theme="blue"] .date-pop .cal-w span { height: 32px; display: grid; place-items: center; font-size: 12px; color: #8f959e; }
+html[data-theme="blue"] .date-pop .cal-d button {
+  position: relative; height: 36px; display: grid; place-items: center; font-size: 14px; color: #1f2329;
+}
+html[data-theme="blue"] .date-pop .cal-d button span {
+  width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%;
+}
+html[data-theme="blue"] .date-pop .cal-d button:not(:disabled):not(.sel):hover span { background: #f2f3f5; }
+html[data-theme="blue"] .date-pop .cal-d button.out { color: #c9cdd4; }
+html[data-theme="blue"] .date-pop .cal-d button:disabled { color: #aeb3bb; cursor: default; }
+html[data-theme="blue"] .date-pop .cal-d button.today:not(.sel) span { color: #3c7a94; font-weight: 500; }
+html[data-theme="blue"] .date-pop .cal-d button.sel span,
+html[data-theme="blue"] .date-pop .cal-d button.sel:hover span { background: #3c7a94; color: #fff; font-weight: 500; }
+html[data-theme="blue"] .date-pop .cal-m { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px 0 8px; }
+html[data-theme="blue"] .date-pop .cal-m button { height: 36px; border-radius: 6px; font-size: 14px; color: #1f2329; }
+html[data-theme="blue"] .date-pop .cal-m button:hover { background: #f2f3f5; }
+html[data-theme="blue"] .date-pop .cal-m button.sel,
+html[data-theme="blue"] .date-pop .cal-m button.sel:hover { background: #f2f3f5; color: #3c7a94; font-weight: 500; }
+html[data-theme="blue"] .todo-cal-title { font-weight: 500; color: #1f2329; }
+html[data-theme="blue"] .todo-cal-nav button,
+html[data-theme="blue"] #deskHost .kanban-card .todo-cal-nav button { color: #1f2329; }
+html[data-theme="blue"] .todo-cal-nav button:hover,
+html[data-theme="blue"] #deskHost .kanban-card .todo-cal-nav button:hover { background: #f2f3f5; }
+html[data-theme="blue"] .todo-cal-week span { font-size: 12px; color: #8f959e; }
+html[data-theme="blue"] .todo-cal-grid button:hover:not(:disabled):not(.is-on) { background: #f2f3f5; }
 html[data-theme="blue"]:not([data-palette="green"]) .gi-time .gi-part:focus { background: transparent; outline: none; }
 html[data-theme="blue"] #blueAuth input[aria-invalid="true"],
 html[data-theme="blue"] #blueAuth input[aria-invalid="true"]:hover,
@@ -19345,14 +19389,17 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     const selected = todoParseIso(date.value) || new Date();
     if (!todoCalMonth) todoCalMonth = new Date(selected.getFullYear(), selected.getMonth(), 1);
     const title = document.getElementById('todoCalTitle');
-    if (title) title.textContent = `${TODO_MONTHS_LONG[todoCalMonth.getMonth()]} ${todoCalMonth.getFullYear()}`;
+    if (title) title.textContent = document.documentElement.dataset.theme === 'blue'
+      ? `${todoCalMonth.getFullYear()}年${todoCalMonth.getMonth() + 1}月`
+      : `${TODO_MONTHS_LONG[todoCalMonth.getMonth()]} ${todoCalMonth.getFullYear()}`;
     if (label) {
       label.hidden = false;
       label.textContent = formatTodoWhen(date.value).split('\n')[0];
     }
     const week = document.getElementById('todoCalWeek');
     if (week && !week.childElementCount) {
-      TODO_WEEKDAYS.forEach((name) => {
+      const names = document.documentElement.dataset.theme === 'blue' ? ['日', '一', '二', '三', '四', '五', '六'] : TODO_WEEKDAYS;
+      names.forEach((name) => {
         const cell = document.createElement('span');
         cell.textContent = name;
         week.appendChild(cell);
@@ -27832,14 +27879,17 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     const selected = todoParseIso(date.value) || new Date();
     if (!kanbanCalMonth) kanbanCalMonth = new Date(selected.getFullYear(), selected.getMonth(), 1);
     const title = document.getElementById('kanbanCalTitle');
-    if (title) title.textContent = `${TODO_MONTHS_LONG[kanbanCalMonth.getMonth()]} ${kanbanCalMonth.getFullYear()}`;
+    if (title) title.textContent = document.documentElement.dataset.theme === 'blue'
+      ? `${kanbanCalMonth.getFullYear()}年${kanbanCalMonth.getMonth() + 1}月`
+      : `${TODO_MONTHS_LONG[kanbanCalMonth.getMonth()]} ${kanbanCalMonth.getFullYear()}`;
     if (label) {
       label.hidden = false;
       label.textContent = formatTodoWhen(date.value).split('\n')[0];
     }
     const week = document.getElementById('kanbanCalWeek');
     if (week && !week.childElementCount) {
-      TODO_WEEKDAYS.forEach((name) => {
+      const names = document.documentElement.dataset.theme === 'blue' ? ['日', '一', '二', '三', '四', '五', '六'] : TODO_WEEKDAYS;
+      names.forEach((name) => {
         const cell = document.createElement('span');
         cell.textContent = name;
         week.appendChild(cell);
@@ -34905,6 +34955,141 @@ document.getElementById('tail-home')?.addEventListener('click', (e) => {
   document.querySelectorAll("[data-blue-auth]").forEach((btn) => {
     btn.addEventListener("click", () => window.blueAuthOpen());
   });
+})();
+</script>
+<script>
+(() => {
+  const chevL = '<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8.6 3.2 4.8 7l3.8 3.8"/></svg>';
+  const chevR = '<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5.4 3.2 9.2 7l-3.8 3.8"/></svg>';
+  const chevD = '<svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3.8 5 6.8l3-3"/></svg>';
+  const pop = document.createElement('div');
+  pop.className = 'date-pop';
+  pop.hidden = true;
+  pop.setAttribute('role', 'dialog');
+  pop.setAttribute('aria-label', '选择日期');
+  const scaler = document.getElementById('scaler') || document.body;
+  scaler.appendChild(pop);
+  let field = null;
+  let viewY = 0;
+  let viewM = 0;
+  let monthView = false;
+  const pad = (n) => String(n).padStart(2, '0');
+  const isoOf = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  const parseIso = (value) => {
+    const m = String(value || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (!m) return null;
+    const d = new Date(+m[1], +m[2] - 1, +m[3]);
+    return d.getMonth() === +m[2] - 1 ? d : null;
+  };
+  const today = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d; };
+  const bounds = () => {
+    const min = field && parseIso(field.min);
+    const max = field && parseIso(field.max);
+    return { min, max };
+  };
+  const blocked = (d) => {
+    const { min, max } = bounds();
+    const day = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    if (min && day < new Date(min.getFullYear(), min.getMonth(), min.getDate())) return true;
+    if (max && day > new Date(max.getFullYear(), max.getMonth(), max.getDate())) return true;
+    return false;
+  };
+  function place() {
+    if (!field || pop.hidden) return;
+    const host = scaler.getBoundingClientRect();
+    const scale = host.width / (scaler.offsetWidth || host.width) || 1;
+    const box = field.getBoundingClientRect();
+    const width = 276;
+    const height = pop.offsetHeight || 320;
+    let left = (box.left - host.left) / scale;
+    let top = (box.bottom - host.top) / scale + 4;
+    const limitL = Math.max(8, (scaler.offsetWidth || 1440) - width - 8);
+    const limitT = Math.max(8, (scaler.offsetHeight || 900) - height - 8);
+    if (left > limitL) left = limitL;
+    if (left < 8) left = 8;
+    if (top > limitT) top = Math.max(8, (box.top - host.top) / scale - height - 4);
+    pop.style.left = `${left}px`;
+    pop.style.top = `${top}px`;
+  }
+  function paint() {
+    const chosen = field && parseIso(field.value);
+    const t0 = today();
+    const nav = (dir, label) => `<button type="button" class="nav" data-cal="${dir}" aria-label="${label}">${dir === 'prev' ? chevL : chevR}</button>`;
+    if (monthView) {
+      pop.innerHTML = `<div class="cal-h"><button type="button" class="ttl" data-cal="days">${viewY}年${chevD}</button><span class="sp"></span>${nav('prev', '上一年')}${nav('next', '下一年')}</div>
+        <div class="cal-m">${Array.from({ length: 12 }, (_, i) => `<button type="button" data-month="${i}" class="${chosen && viewY === chosen.getFullYear() && i === chosen.getMonth() ? 'sel' : ''}">${i + 1}月</button>`).join('')}</div>`;
+      return;
+    }
+    const first = new Date(viewY, viewM, 1);
+    const start = new Date(first);
+    start.setDate(1 - first.getDay());
+    const days = Array.from({ length: 42 }, (_, i) => { const d = new Date(start); d.setDate(start.getDate() + i); return d; }).map((d) => {
+      const out = d.getMonth() !== viewM;
+      const sel = chosen && isoOf(d) === isoOf(chosen);
+      const isToday = isoOf(d) === isoOf(t0);
+      const off = blocked(d);
+      const cls = [out ? 'out' : '', sel ? 'sel' : '', isToday && !sel ? 'today' : ''].filter(Boolean).join(' ');
+      return `<button type="button" class="${cls}" data-day="${isoOf(d)}" ${off ? 'disabled' : ''}><span>${d.getDate()}</span></button>`;
+    }).join('');
+    pop.innerHTML = `<div class="cal-h"><button type="button" class="ttl" data-cal="months">${viewY}年${viewM + 1}月${chevD}</button><span class="sp"></span>${nav('prev', '上个月')}${nav('next', '下个月')}</div>
+      <div class="cal-w">${'日一二三四五六'.split('').map((w) => `<span>${w}</span>`).join('')}</div><div class="cal-d">${days}</div>`;
+  }
+  function open(input) {
+    field = input;
+    const chosen = parseIso(input.value) || today();
+    viewY = chosen.getFullYear();
+    viewM = chosen.getMonth();
+    monthView = false;
+    pop.hidden = false;
+    paint();
+    place();
+  }
+  function close() { pop.hidden = true; field = null; }
+  function choose(iso) {
+    if (!field) return;
+    field.value = iso;
+    field.dispatchEvent(new Event('input', { bubbles: true }));
+    field.dispatchEvent(new Event('change', { bubbles: true }));
+    close();
+  }
+  document.addEventListener('mousedown', (e) => {
+    if (document.documentElement.dataset.theme !== 'blue') return;
+    const input = e.target.closest && e.target.closest('input[type="date"]');
+    if (input) {
+      e.preventDefault();
+      open(input);
+      return;
+    }
+    if (!pop.hidden && !pop.contains(e.target)) close();
+  }, true);
+  document.addEventListener('keydown', (e) => {
+    if (document.documentElement.dataset.theme !== 'blue') return;
+    const input = e.target.closest && e.target.closest('input[type="date"]');
+    if (input && (e.key === ' ' || e.key === 'Enter' || e.key === 'ArrowDown')) {
+      e.preventDefault();
+      open(input);
+    } else if (e.key === 'Escape' && !pop.hidden) {
+      e.preventDefault();
+      close();
+    }
+  }, true);
+  pop.addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b || !field) return;
+    if (b.dataset.cal === 'prev' || b.dataset.cal === 'next') {
+      const step = b.dataset.cal === 'next' ? 1 : -1;
+      if (monthView) viewY += step;
+      else { const d = new Date(viewY, viewM + step, 1); viewY = d.getFullYear(); viewM = d.getMonth(); }
+      paint(); place();
+      return;
+    }
+    if (b.dataset.cal === 'months') { monthView = true; paint(); place(); return; }
+    if (b.dataset.cal === 'days') { monthView = false; paint(); place(); return; }
+    if (b.dataset.month != null) { viewM = +b.dataset.month; monthView = false; paint(); place(); return; }
+    if (b.dataset.day && !b.disabled) choose(b.dataset.day);
+  });
+  window.addEventListener('resize', place);
+  document.addEventListener('scroll', place, true);
 })();
 </script>
 </body>
