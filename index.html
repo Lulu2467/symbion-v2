@@ -3087,10 +3087,12 @@
   }
   html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-widget-x svg { width: 14px; height: 14px; display: block; }
   html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-widget-x:hover { background: #f6f7f8; color: #1d1d1f; }
-  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-dock.is-editing :is(.rem-card, .home-mail-card) {
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-dock.is-editing :is(.rem-card, .home-mail-card),
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-dock.is-editing .two-title-l > :not(.home-widget-x) {
     transition: filter .16s ease, opacity .16s ease;
   }
   html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-dock.is-editing .two:has(.home-widget-x:hover) .rem-card,
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-dock.is-editing .two:has(.home-widget-x:hover) .two-title-l > :not(.home-widget-x),
   html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-dock.is-editing .home-mail:has(.home-widget-x:hover) .home-mail-card {
     filter: grayscale(1);
     opacity: .45;
