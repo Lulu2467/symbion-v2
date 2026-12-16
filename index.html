@@ -2760,56 +2760,88 @@
   }
   @property --seg-x { syntax: "<length>"; inherits: true; initial-value: 0px; }
   @property --seg-w { syntax: "<length>"; inherits: true; initial-value: 0px; }
-  html[data-theme="blue"] .hub:has(#screen-home.on) #tail-home .home-canvas {
+  html[data-theme="blue"] .hub:has(#screen-home.on) #tail-home .home-view {
     position: relative;
+    z-index: 5;
     display: flex;
-    flex-wrap: nowrap;
     align-items: center;
     height: 32px;
-    margin-left: 0;
-    padding: 3px;
-    gap: 0;
-    border-radius: 999px;
-    background: #f2f2f4;
   }
-  html[data-theme="blue"] .hub:has(#screen-home.on) #tail-home .home-canvas::before {
-    content: "";
-    position: absolute;
-    top: 3px;
-    bottom: 3px;
-    left: 0;
-    width: var(--seg-w, 0px);
-    border-radius: 999px;
-    background: #fff;
-    box-shadow: 0 1px 3px rgba(20, 24, 28, .12);
-    transform: translateX(var(--seg-x, 3px));
-    transition: --seg-x .46s cubic-bezier(.22, 1, .36, 1), --seg-w .46s cubic-bezier(.22, 1, .36, 1), transform .46s cubic-bezier(.22, 1, .36, 1), width .46s cubic-bezier(.22, 1, .36, 1);
-    pointer-events: none;
-  }
-  html[data-theme="blue"] .hub:has(#screen-home.on) #tail-home .home-canvas.is-set::before { transition: none; }
-  @media (prefers-reduced-motion: reduce) {
-    html[data-theme="blue"] .hub:has(#screen-home.on) #tail-home .home-canvas::before,
-    html[data-theme="blue"] .osbar-bell-tabs::before { transition: none; }
-  }
-  html[data-theme="blue"] .hub:has(#screen-home.on) #tail-home .home-canvas button {
-    position: relative;
-    z-index: 1;
-    height: 26px;
-    padding: 0 14px;
+  html[data-theme="blue"] .hub:has(#screen-home.on) #tail-home .home-view-name {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    height: 28px;
+    margin-left: -6px;
+    padding: 0 6px 0 6px;
     border: 0;
-    border-radius: 999px;
+    border-radius: 8px;
     background: transparent;
-    color: #8e8e93;
+    color: #1d1d1f;
     font: inherit;
     font-size: 13px;
-    font-weight: 550;
-    box-shadow: none;
+    font-weight: 650;
+    line-height: 16px;
     cursor: pointer;
   }
-  html[data-theme="blue"] .hub:has(#screen-home.on) #tail-home .home-canvas button:hover { color: #1d1d1f; }
-  html[data-theme="blue"] .hub:has(#screen-home.on) #tail-home .home-canvas button[aria-pressed="true"] {
+  html[data-theme="blue"] .hub:has(#screen-home.on) #tail-home .home-view-name:hover,
+  html[data-theme="blue"] .hub:has(#screen-home.on) #tail-home .home-view-name[aria-expanded="true"] {
+    background: #f6f7f8;
+  }
+  html[data-theme="blue"] .hub:has(#screen-home.on) #tail-home .home-view-chev {
+    width: 14px;
+    height: 14px;
+    color: #8e8e93;
+  }
+  html[data-theme="blue"] .hub:has(#screen-home.on) #tail-home .home-view-menu {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    z-index: 8;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 168px;
+    padding: 6px;
+    background: #fff;
+    border: 1px solid #e6e6e8;
+    border-radius: 12px;
+    box-shadow: 0 12px 32px rgba(20, 24, 28, .12);
+  }
+  html[data-theme="blue"] .hub:has(#screen-home.on) #tail-home .home-view-menu[hidden] { display: none; }
+  html[data-theme="blue"] .hub:has(#screen-home.on) #tail-home .home-view-menu button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    height: 32px;
+    padding: 0 10px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
     color: #1d1d1f;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+  }
+  html[data-theme="blue"] .hub:has(#screen-home.on) #tail-home .home-view-menu button:hover { background: #f6f7f8; }
+  html[data-theme="blue"] .hub:has(#screen-home.on) #tail-home .home-view-menu button.is-on {
+    color: #3c7a94;
     font-weight: 650;
+  }
+  html[data-theme="blue"] .hub:has(#screen-home.on) #tail-home .home-view-menu button.is-on::after {
+    content: "";
+    width: 5px;
+    height: 9px;
+    margin-right: 2px;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: rotate(45deg) translateY(-1px);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html[data-theme="blue"] .osbar-bell-tabs::before { transition: none; }
   }
   html[data-theme="blue"] .hub:has(#screen-home.on) #tail-home .home-add {
     width: 32px;
@@ -3080,10 +3112,12 @@
   }
   html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-widget-x svg { width: 14px; height: 14px; display: block; }
   html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-widget-x:hover { background: #f6f7f8; color: #1d1d1f; }
-  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-dock.is-editing :is(.rem-card, .home-mail-card) {
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-dock.is-editing :is(.rem-card, .home-mail-card),
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-dock.is-editing .two-title-l > :not(.home-widget-x) {
     transition: filter .16s ease, opacity .16s ease;
   }
   html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-dock.is-editing .two:has(.home-widget-x:hover) .rem-card,
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-dock.is-editing .two:has(.home-widget-x:hover) .two-title-l > :not(.home-widget-x),
   html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-dock.is-editing .home-mail:has(.home-widget-x:hover) .home-mail-card {
     filter: grayscale(1);
     opacity: .45;
@@ -3380,21 +3414,33 @@
     line-height: 1.6;
   }
   html[data-theme="blue"]:not([data-palette="green"]) .mail-browser-go {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
     margin-top: auto;
-    height: 40px;
-    border: 0;
-    border-radius: 8px;
-    background: #3c7a94;
-    color: #fff;
+    height: 32px;
+    padding: 1px 16px 0;
+    border: 1px solid #c5d4de;
+    border-radius: 999px;
+    background: #fff;
+    color: #3c7a94;
     font: inherit;
-    font-size: 14px;
-    font-weight: 550;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1;
+    text-align: center;
     cursor: pointer;
   }
-  html[data-theme="blue"]:not([data-palette="green"]) .mail-browser-go:hover { background: #316479; }
+  html[data-theme="blue"]:not([data-palette="green"]) .mail-browser-go:hover:not(:disabled) {
+    background: #ebf5fa;
+    border-color: #9eb8c6;
+  }
   html[data-theme="blue"]:not([data-palette="green"]) .mail-browser-go:disabled {
-    background: #f2f3f5;
-    color: #8b919a;
+    background: #f4f7f8;
+    color: #6e7378;
+    border-color: #e3e6e8;
     cursor: default;
   }
   html[data-theme="blue"] .frame:not(.team-on) #teamHost:has(#giModal:not([hidden])) {
@@ -12638,6 +12684,7 @@
     pointer-events: none;
   }
   .ws-kanban .desk-views:is([aria-label="Canvas"], [aria-label="Range"]).is-set::before { transition: none; }
+  .ws-kanban .desk-views:is([aria-label="Canvas"], [aria-label="Range"]):not(.is-ready)::before { visibility: hidden; }
   .ws-kanban .desk-views:is([aria-label="Canvas"], [aria-label="Range"]) button {
     position: relative; z-index: 1; padding: 0 14px; border-radius: 999px;
     background: transparent; color: #8e8e93; font-weight: 550; box-shadow: none;
@@ -12645,7 +12692,10 @@
   }
   .ws-kanban .desk-views:is([aria-label="Canvas"], [aria-label="Range"]) button:hover { background: transparent; }
   .ws-kanban .desk-views:is([aria-label="Canvas"], [aria-label="Range"]) button[aria-pressed="true"] {
-    background: transparent; color: #1d1d1f; font-weight: 650; box-shadow: none;
+    background: #fff; color: #1d1d1f; font-weight: 650; box-shadow: 0 1px 3px rgba(20, 24, 28, .12);
+  }
+  .ws-kanban .desk-views:is([aria-label="Canvas"], [aria-label="Range"]).is-ready button[aria-pressed="true"] {
+    background: transparent; box-shadow: none;
   }
   @media (prefers-reduced-motion: reduce) {
     .ws-kanban .desk-views:is([aria-label="Canvas"], [aria-label="Range"])::before,
@@ -28862,7 +28912,9 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
   function openMailBrowser() {
     const root = document.getElementById('mailBrowser');
     if (!root) return;
-    if (root.parentElement !== document.body) document.body.appendChild(root);
+    // Native fullscreen only paints #fsRoot. A dialog on document.body is invisible there.
+    const host = document.getElementById('fsRoot') || document.body;
+    if (root.parentElement !== host) host.appendChild(root);
     const input = document.getElementById('mailBrowserEmail');
     const back = root.querySelector('[data-mail-browser="back"]');
     const url = document.getElementById('mailBrowserUrl');
@@ -30903,22 +30955,39 @@ function gPlaceSlidingSeg(seg, prev) {
   const on = seg.querySelector('[aria-pressed="true"], [aria-selected="true"]');
   if (!on) return;
   const place = (btn) => {
+    const width = btn ? btn.offsetWidth : 0;
+    if (!width) return 0;
     seg.style.setProperty('--seg-x', btn.offsetLeft + 'px');
-    seg.style.setProperty('--seg-w', btn.offsetWidth + 'px');
+    seg.style.setProperty('--seg-w', width + 'px');
+    return width;
+  };
+  const watch = () => {
+    if (seg._segWatch) return;
+    const kick = () => {
+      const current = seg.querySelector('[aria-pressed="true"], [aria-selected="true"]');
+      if (!current || !current.offsetWidth) return;
+      seg.classList.add('is-set');
+      if (!place(current)) return;
+      seg.classList.add('is-ready');
+      seg._segWatch.disconnect();
+      seg._segWatch = null;
+      requestAnimationFrame(() => { if (seg.isConnected) seg.classList.remove('is-set'); });
+    };
+    seg._segWatch = new ResizeObserver(kick);
+    seg._segWatch.observe(seg);
   };
   const from = prev && prev.isConnected && prev !== on ? prev : null;
   seg.classList.add('is-set');
-  const width = place(from || on);
-  if (!width) {
-    const tries = Number(seg.dataset.segTries || 0);
-    if (tries < 12) {
-      seg.dataset.segTries = String(tries + 1);
-      requestAnimationFrame(() => gPlaceSlidingSeg(seg, prev));
-    }
+  if (!place(from || on)) {
+    seg.classList.remove('is-set', 'is-ready');
+    watch();
     return;
   }
-  delete seg.dataset.segTries;
-  if (!from) return;
+  seg.classList.add('is-ready');
+  if (!from) {
+    requestAnimationFrame(() => { if (seg.isConnected) seg.classList.remove('is-set'); });
+    return;
+  }
   requestAnimationFrame(() => {
     requestAnimationFrame(() => {
       if (!seg.isConnected) return;
@@ -31493,8 +31562,7 @@ function paintHomeTaskBoard() {
   if (!slot || !c) { syncHomeWidgets(); return; }
   const root = document.documentElement;
   const homeBoard = root.dataset.theme === 'blue' && root.dataset.palette !== 'green';
-  titleRow?.querySelector('.home-canvas')?.remove();
-  titleRow?.querySelector('.home-add')?.remove();
+  titleRow?.querySelectorAll('.home-view, .home-canvas, .home-add').forEach((el) => el.remove());
   const boardTitle = document.getElementById('homeBoardTitle');
   if (boardTitle) boardTitle.textContent = 'Reminders';
   if (!homeBoard) {
@@ -31527,11 +31595,19 @@ function paintHomeTaskBoard() {
     window.paintSymbionCalendar(slot.querySelector('.ws-home-cal .tl-body'));
   }
   if (titleRow) {
-    const html = `<div class="desk-views home-canvas" role="group" aria-label="Canvas">
-            <button type="button" data-home-canvas="board" aria-pressed="${homeCanvas === 'board'}">Kanban</button>
-            <button type="button" data-home-canvas="calendar" aria-pressed="${homeCanvas === 'calendar'}">Calendar</button>
-            <button type="button" data-home-canvas="list" aria-pressed="${homeCanvas === 'list'}">List</button>
-            <button type="button" data-home-canvas="timeline" aria-pressed="${homeCanvas === 'timeline'}">Timeline</button>
+    const viewName = gCanvasTitle(homeCanvas);
+    const viewItems = [
+      ['board', 'Kanban'],
+      ['calendar', 'Calendar'],
+      ['list', 'List'],
+      ['timeline', 'Timeline']
+    ].map(([id, name]) => {
+      const on = homeCanvas === id;
+      return `<button type="button" role="menuitemradio" data-home-canvas="${id}" aria-checked="${on}"${on ? ' class="is-on"' : ''}>${name}</button>`;
+    }).join('');
+    const html = `<div class="home-view">
+            <button type="button" class="home-view-name" aria-haspopup="menu" aria-expanded="false" aria-controls="homeViewMenu" aria-label="${viewName}, switch view"><span>${viewName}</span><svg class="home-view-chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 6.5 8 10l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <div class="home-view-menu" id="homeViewMenu" role="menu" aria-label="Board view" hidden>${viewItems}</div>
           </div>`;
     titleRow.insertAdjacentHTML('afterbegin', html);
     titleRow.insertAdjacentHTML('beforeend', `<button type="button" class="home-add" data-home-act="new" aria-label="Create event"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.25" fill="none" stroke="currentColor" stroke-width="1.35"/><path d="M12 8.2v7.6M8.2 12h7.6" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg></button>`);
@@ -31539,9 +31615,6 @@ function paintHomeTaskBoard() {
     if (removeKanban) titleRow.appendChild(removeKanban);
   }
   syncHomeWidgets();
-  const seg = titleRow?.querySelector('.home-canvas');
-  const prev = homeCanvasFrom && seg ? seg.querySelector('[data-home-canvas="' + homeCanvasFrom + '"]') : null;
-  gPlaceSlidingSeg(seg, prev);
   homeCanvasFrom = '';
   const range = slot.querySelector('.desk-views[aria-label="Range"]');
   if (range) {
@@ -34454,6 +34527,21 @@ if (homeBoard && !homeBoard.dataset.dragBound) {
     else paintHomeTaskBoard();
   });
 }
+document.addEventListener('click', (event) => {
+  if (event.target.closest('#tail-home .home-view')) return;
+  document.querySelectorAll('#tail-home .home-view-menu').forEach((menu) => {
+    menu.hidden = true;
+    menu.parentElement?.querySelector('.home-view-name')?.setAttribute('aria-expanded', 'false');
+  });
+});
+document.addEventListener('keydown', (event) => {
+  if (event.key !== 'Escape') return;
+  document.querySelectorAll('#tail-home .home-view-menu').forEach((menu) => {
+    if (menu.hidden) return;
+    menu.hidden = true;
+    menu.parentElement?.querySelector('.home-view-name')?.setAttribute('aria-expanded', 'false');
+  });
+});
 document.getElementById('tail-home')?.addEventListener('click', (e) => {
   if (e.target.closest('#homeTaskBoard')) {
     if (e.target.closest('.tk-faces-pop')) return;
@@ -34476,6 +34564,15 @@ document.getElementById('tail-home')?.addEventListener('click', (e) => {
       gShowItem(row);
       return;
     }
+  }
+  const viewName = e.target.closest('.home-view-name');
+  if (viewName) {
+    const menu = viewName.parentElement?.querySelector('.home-view-menu');
+    if (!menu) return;
+    const open = menu.hidden;
+    menu.hidden = !open;
+    viewName.setAttribute('aria-expanded', open ? 'true' : 'false');
+    return;
   }
   const canvasBtn = e.target.closest('[data-home-canvas]');
   if (canvasBtn) {
