@@ -504,7 +504,9 @@
   html[data-theme="blue"]:not([data-palette="green"]) .token-card {
     display: flex; flex-direction: column; min-width: 0; padding: 16px; border: 1px solid #e6e8ec; border-radius: 14px; background: #fff;
   }
+  html[data-theme="blue"]:not([data-palette="green"]) .token-card:has(.go) { cursor: pointer; }
   html[data-theme="blue"]:not([data-palette="green"]) .token-card.is-pick { border-color: var(--green); }
+  html[data-theme="blue"]:not([data-palette="green"]) .token-card.is-pick .go { border-color: var(--green); background: #fff; }
   html[data-theme="blue"]:not([data-palette="green"]) .token-card .flag { height: 18px; margin: 0 0 8px; color: var(--green); font-size: 12px; font-weight: 650; }
   html[data-theme="blue"]:not([data-palette="green"]) .token-card h3 { margin: 0; font-size: 15px; font-weight: 650; color: #1d1d1f; }
   html[data-theme="blue"]:not([data-palette="green"]) .token-card .price {
@@ -15088,7 +15090,7 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
                 <h3>Plus</h3>
                 <p class="price"><b data-month="¥40" data-year="¥32">¥40</b><span data-month-label="/ month" data-year-label="/ month, billed yearly">/ month</span></p>
                 <p class="blurb">For everyday work.</p>
-                <button type="button" class="go">Upgrade</button>
+                <button type="button" class="go" aria-pressed="true">Upgrade</button>
                 <ul>
                   <li>8,800 credits a month</li>
                   <li>200 extra credits each day</li>
@@ -22987,6 +22989,15 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     tokenPlan?.addEventListener('click', (e) => {
       if (e.target === tokenPlan || e.target.closest('[data-token="plan-close"]')) {
         setTokenPlan(false);
+        return;
+      }
+      const card = e.target.closest('.token-card');
+      if (card && !card.querySelector('.now')) {
+        tokenPlan.querySelectorAll('.token-card').forEach((node) => {
+          const on = node === card;
+          node.classList.toggle('is-pick', on);
+          node.querySelector('.go')?.setAttribute('aria-pressed', String(on));
+        });
         return;
       }
       const cycle = e.target.closest('[data-token-cycle]');
