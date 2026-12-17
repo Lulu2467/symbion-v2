@@ -10,7 +10,7 @@
 | **氛围参考图** | `symbion-mobile-*.jpg` | 给 Reddick 看版式与手感（AI 出图）；Me 三格在图里是 Desk / Settings / Tokens，工程稿以 `board.html` 的 Desk / Edit profile / Settings 为准。 |
 | **对照** | `style-ref-job-app-me.jpg`、`ref-symbion-home-phone.png` | 招聘 App 版式参考、线上 Phone 截屏。 |
 
-底栏：悬浮胶囊 Home · Cosmo · Chats · Me。当前项钢青 `#316479`；`board.html` 里 Cosmo 用站内 spark，其余 tab 用 iconfont 线性。
+底栏三项，英文：Home · Chats · Me。当前项钢青 `#316479`。图标是 iconfont 线性；Citta 仍用站内 spark，不进底栏。
 
 参考来源：招聘 App「我的」、Pinterest soft floating tab、小红书「底部导航」胶囊底栏。颜色仅蓝色版，不带招聘稿绿色。
 
@@ -19,13 +19,13 @@
 1. Home 顶栏：全宽 Search 还是收成图标。  
 2. Chats：列表与动态是否分子 tab。  
 3. Me 三格：固定 Desk / 设置 / 代币，还是随角色变。  
-4. 底栏文案：全英文或中英混排。
+4. 底栏已定为 Home / Chats / Me。
 
 ```
 涵盖：手机四屏的信息架构和主视觉
 改现有的：无（设计参考，不进 index.html）
-对照设计稿的只有这几处：浅钢青渐变顶、Me 三格（Desk / Edit profile / Settings）、悬浮胶囊底栏
-沿用现有系统：Home、Cosmo、Chats、Me，Good afternoon、Citta、Doc/Deck/Numbers/SymTex/Code，Inter
+对照设计稿的只有这几处：浅钢青渐变顶、Me 三格（Desk / Edit profile / Settings）、底栏 Home / Chats / Me
+沿用现有系统：Good afternoon、Citta、Doc/Deck/Numbers/SymTex/Code，Inter
 数据从系统来：Lulu、2849182439@qq.com、Heavy-ion Physics、Lecture 5、Chris Dalton、Maya Chen、Section notes、Following
 不要从稿子带入：招聘文案、绿色、假百分比
 没写的不要补
