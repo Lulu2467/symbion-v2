@@ -709,29 +709,28 @@
 
   .cmp-attach { grid-area: attach; display: none; flex-wrap: wrap; gap: 8px; padding: 2px 0 6px; }
   .cmp-attach.has-items { display: flex; }
-  .chip {
-    position: relative; display: flex; align-items: center; gap: 8px; height: 48px; max-width: 240px;
-    padding: 0 28px 0 8px; border: 1px solid var(--line); border-radius: 8px; background: #fff;
+  .att {
+    position: relative; display: flex; align-items: center; gap: 10px; height: 56px; width: 220px; max-width: 100%;
+    padding: 0 30px 0 7px; border: 1px solid var(--line); border-radius: 8px; background: #fff;
   }
-  .chip .mark {
-    width: 32px; height: 32px; flex: none; border-radius: 4px; display: grid; place-items: center;
-    background: var(--tint); color: var(--accent-2); font-size: 10px; font-weight: 600;
+  .att .mark {
+    position: relative; width: 40px; height: 40px; flex: none; overflow: hidden; border-radius: 4px;
+    display: grid; place-items: center; background: var(--tint); color: var(--accent-2);
+    font-size: 11px; font-weight: 600;
   }
-  .chip b { display: block; font-size: 13px; font-weight: 500; line-height: 18px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .chip small { display: block; font-size: 12px; line-height: 16px; color: #8f959e; }
-  .chip.thumb { width: 56px; height: 56px; padding: 0; overflow: hidden; }
-  .chip.thumb img, .chip.thumb video { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .chip.thumb .play {
+  .att .mark img, .att .mark video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .att .mark .play {
     position: absolute; inset: 0; display: grid; place-items: center; color: #fff;
-    background: rgba(0, 0, 0, .25); pointer-events: none;
+    background: rgba(0, 0, 0, .3); pointer-events: none;
   }
-  .chip .x {
+  .att .info { min-width: 0; }
+  .att b { display: block; font-size: 13px; font-weight: 500; line-height: 18px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .att small { display: block; font-size: 12px; line-height: 16px; color: #8f959e; }
+  .att .x {
     position: absolute; top: 4px; right: 4px; width: 18px; height: 18px; border-radius: 50%;
     display: grid; place-items: center; color: #646a73; background: #fff;
   }
-  .chip .x:hover { color: #1a1d21; background: #eceef0; }
-  .chip.thumb .x { background: rgba(0, 0, 0, .55); color: #fff; }
-  .chip.thumb .x:hover { background: rgba(0, 0, 0, .75); color: #fff; }
+  .att .x:hover { color: #1a1d21; background: #eceef0; }
   .cmp-rec {
     grid-area: rec; display: none; align-items: center; gap: 8px; height: 28px; margin-bottom: 6px;
     font-size: 13px; color: #1a1d21;
@@ -3557,15 +3556,17 @@ function createComposer(opts = {}) {
   function renderAttach() {
     attachBox.classList.toggle('has-items', attachments.length > 0);
     attachBox.innerHTML = attachments.map((a, i) => {
-      if (a.kind === 'image') return `<span class="chip thumb" title="${esc(a.name)}"><img src="${a.url}" alt=""><button type="button" class="x" data-rm="${i}" aria-label="移除">${ICON.xs}</button></span>`;
-      if (a.kind === 'video') return `<span class="chip thumb" title="${esc(a.name)}"><video src="${a.url}" muted preload="metadata"></video><span class="play">${ICON.play}</span><button type="button" class="x" data-rm="${i}" aria-label="移除">${ICON.xs}</button></span>`;
-      return `<span class="chip"><span class="mark">${esc(a.label)}</span><span><b>${esc(a.name)}</b><small>${esc(a.meta)}</small></span><button type="button" class="x" data-rm="${i}" aria-label="移除">${ICON.xs}</button></span>`;
+      const rm = `<button type="button" class="x" data-rm="${i}" aria-label="移除">${ICON.xs}</button>`;
+      const info = `<span class="info"><b>${esc(a.name)}</b><small>${esc(a.meta || (a.kind === 'video' ? '录屏' : '截图'))}</small></span>`;
+      if (a.kind === 'image') return `<span class="att" title="${esc(a.name)}"><span class="mark"><img src="${a.url}" alt=""></span>${info}${rm}</span>`;
+      if (a.kind === 'video') return `<span class="att" title="${esc(a.name)}"><span class="mark"><video src="${a.url}" muted preload="metadata"></video><span class="play">${ICON.play}</span></span>${info}${rm}</span>`;
+      return `<span class="att" title="${esc(a.name)}"><span class="mark">${esc(a.label)}</span>${info}${rm}</span>`;
     }).join('');
   }
   function fileEntry(f) {
-    if (/^image\//.test(f.type)) return { kind: 'image', url: URL.createObjectURL(f), name: f.name };
-    if (/^video\//.test(f.type)) return { kind: 'video', url: URL.createObjectURL(f), name: f.name };
     const ext = (f.name.split('.').pop() || 'FILE').toUpperCase().slice(0, 4);
+    const media = /^(image|video)\//.exec(f.type);
+    if (media) return { kind: media[1], url: URL.createObjectURL(f), name: f.name, meta: `${f.name.includes('.') ? ext : media[1] === 'image' ? 'Image' : 'Video'} · ${sizeLabel(f.size)}` };
     return { kind: 'file', name: f.name, label: f.name.includes('.') ? ext : 'FILE', meta: `${f.name.includes('.') ? ext : 'File'} · ${sizeLabel(f.size)}` };
   }
   function addFiles(list, asFolder) {
