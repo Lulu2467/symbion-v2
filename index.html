@@ -419,8 +419,107 @@
   html[data-theme="blue"] .osbar-folder-menu .osbar-bm { gap: 8px; padding: 8px 10px; border-radius: 8px; justify-content: flex-start; }
   html[data-theme="blue"] .osbar-folder-menu .osbar-bm:hover { background: #ececee; }
   .osbar-token { display: none; }
-  html[data-theme="blue"]:not([data-palette="green"]) .osbar-token { display: inline-flex; }
+  html[data-theme="blue"]:not([data-palette="green"]) .osbar-token { position: relative; display: inline-flex; flex: none; }
+  html[data-theme="blue"]:not([data-palette="green"]) .osbar-token > button { width: auto; gap: 4px; padding: 0 8px; }
   html[data-theme="blue"]:not([data-palette="green"]) .osbar-token .osbar-ico { width: 18px; height: 18px; }
+  html[data-theme="blue"]:not([data-palette="green"]) .osbar-token-n { color: #1d1d1f; font-size: 13px; font-weight: 600; line-height: 1; }
+  html[data-theme="blue"]:not([data-palette="green"]) .osbar-token.is-open > button { background: var(--ui-wash); color: #1f1f1f; }
+  html[data-theme="blue"]:not([data-palette="green"]) .osbar-token-menu {
+    display: none; position: absolute; top: calc(100% + 8px); right: 0; z-index: 80;
+    width: 300px; max-height: min(420px, calc(100vh - 80px)); overflow: auto;
+    padding: 14px 14px 8px; background: #fff; border: 1px solid #e6e6e8; border-radius: 16px;
+    box-shadow: 0 12px 32px rgba(20, 24, 28, .12); scrollbar-width: none;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]) .osbar-token-menu::-webkit-scrollbar { display: none; }
+  html[data-theme="blue"]:not([data-palette="green"]) .osbar-token.is-open .osbar-token-menu { display: block; }
+  html[data-theme="blue"]:not([data-palette="green"]) .osbar-token-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  html[data-theme="blue"]:not([data-palette="green"]) .osbar-token-top b { font-size: 15px; font-weight: 650; color: #1d1d1f; }
+  html[data-theme="blue"]:not([data-palette="green"]) .osbar-token-up {
+    height: 28px; padding: 0 12px; border: 0; border-radius: 999px; background: var(--green); color: #fff;
+    font: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]) .osbar-token-up:hover { background: var(--green-dark); }
+  html[data-theme="blue"]:not([data-palette="green"]) .osbar-token-up:active { background: #2a5568; }
+  html[data-theme="blue"]:not([data-palette="green"]) .osbar-token-up:focus-visible { outline: none; }
+  html[data-theme="blue"]:not([data-palette="green"]) .osbar-token-rows { list-style: none; margin: 12px 0 0; padding: 0; }
+  html[data-theme="blue"]:not([data-palette="green"]) .osbar-token-rows li {
+    display: grid; grid-template-columns: 18px minmax(0, 1fr) auto; gap: 8px; align-items: start; padding: 10px 0;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]) .osbar-token-rows li + li { border-top: 1px solid #f0f1f3; }
+  html[data-theme="blue"]:not([data-palette="green"]) .osbar-token-rows svg { width: 16px; height: 16px; margin-top: 2px; color: #656d76; }
+  html[data-theme="blue"]:not([data-palette="green"]) .osbar-token-rows b { display: block; font-size: 13px; font-weight: 600; color: #1d1d1f; }
+  html[data-theme="blue"]:not([data-palette="green"]) .osbar-token-rows small { display: block; margin-top: 2px; font-size: 12px; line-height: 16px; color: #656d76; }
+  html[data-theme="blue"]:not([data-palette="green"]) .osbar-token-rows strong { font-size: 14px; font-weight: 650; color: #1d1d1f; font-variant-numeric: tabular-nums; }
+  html[data-theme="blue"]:not([data-palette="green"]) .osbar-token-usage {
+    display: flex; align-items: center; justify-content: space-between; width: calc(100% + 28px); margin: 4px -14px 0;
+    padding: 10px 14px; border: 0; border-top: 1px solid #f0f1f3; background: transparent; color: #1d1d1f;
+    font: inherit; font-size: 13px; font-weight: 500; cursor: pointer;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]) .osbar-token-usage:hover { background: #f6f7f8; }
+  html[data-theme="blue"]:not([data-palette="green"]) .osbar-token-usage:focus-visible { outline: none; }
+  html[data-theme="blue"]:not([data-palette="green"]) .osbar-token-back {
+    display: inline-flex; align-items: center; gap: 4px; height: 28px; margin: 0 0 8px; padding: 0; border: 0;
+    background: transparent; color: #656d76; font: inherit; font-size: 13px; cursor: pointer;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]) .osbar-token-back:hover { color: #1d1d1f; }
+  html[data-theme="blue"]:not([data-palette="green"]) .osbar-token-back:focus-visible { outline: none; }
+  html[data-theme="blue"]:not([data-palette="green"]) .token-plan[hidden] { display: none !important; }
+  html[data-theme="blue"]:not([data-palette="green"]) .token-plan {
+    position: fixed; inset: 0; z-index: 200; display: flex; align-items: center; justify-content: center;
+    padding: 16px; background: rgba(20, 24, 28, .32);
+  }
+  html[data-theme="blue"]:not([data-palette="green"]) .token-plan-card {
+    display: flex; flex-direction: column; width: min(920px, calc(100vw - 32px)); max-height: calc(100vh - 32px);
+    background: #fff; border-radius: 16px; box-shadow: 0 24px 64px rgba(20, 24, 28, .28);
+  }
+  html[data-theme="blue"]:not([data-palette="green"]) .token-plan-hd {
+    display: flex; align-items: center; gap: 12px; flex: none; padding: 18px 18px 0 22px;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]) .token-plan-hd h2 { margin: 0 auto 0 0; font-size: 18px; font-weight: 650; letter-spacing: -0.02em; color: #1d1d1f; }
+  html[data-theme="blue"]:not([data-palette="green"]) .token-plan-x {
+    width: 28px; height: 28px; border: 0; border-radius: 8px; background: transparent; color: #656d76;
+    display: grid; place-items: center; cursor: pointer;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]) .token-plan-x:hover { background: #f6f7f8; color: #1d1d1f; }
+  html[data-theme="blue"]:not([data-palette="green"]) .token-plan-x:focus-visible { outline: none; }
+  html[data-theme="blue"]:not([data-palette="green"]) .token-plan-x svg { width: 14px; height: 14px; }
+  html[data-theme="blue"]:not([data-palette="green"]) .token-plan-body { flex: 1; min-height: 0; overflow: auto; padding: 16px 22px 22px; scrollbar-width: none; }
+  html[data-theme="blue"]:not([data-palette="green"]) .token-plan-body::-webkit-scrollbar { display: none; }
+  html[data-theme="blue"]:not([data-palette="green"]) .token-cycle { display: flex; justify-content: center; }
+  html[data-theme="blue"]:not([data-palette="green"]) .token-cycle-seg {
+    display: inline-flex; align-items: center; gap: 2px; padding: 3px; border-radius: 999px; background: #f2f3f5;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]) .token-cycle-seg button {
+    height: 28px; padding: 0 14px; border: 0; border-radius: 999px; background: transparent; color: #656d76;
+    font: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]) .token-cycle-seg button[aria-pressed="true"] { background: #fff; color: #1d1d1f; box-shadow: 0 1px 2px rgba(20, 24, 28, .08); }
+  html[data-theme="blue"]:not([data-palette="green"]) .token-cycle-seg button:focus-visible { outline: none; }
+  html[data-theme="blue"]:not([data-palette="green"]) .token-save { margin-left: 4px; color: var(--green); font-size: 11px; font-weight: 650; }
+  html[data-theme="blue"]:not([data-palette="green"]) .token-plan-note { margin: 12px 0 0; text-align: center; color: #656d76; font-size: 13px; }
+  html[data-theme="blue"]:not([data-palette="green"]) .token-plans { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
+  html[data-theme="blue"]:not([data-palette="green"]) .token-card {
+    display: flex; flex-direction: column; min-width: 0; padding: 16px; border: 1px solid #e6e8ec; border-radius: 14px; background: #fff;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]) .token-card.is-pick { border-color: var(--green); }
+  html[data-theme="blue"]:not([data-palette="green"]) .token-card .flag { height: 18px; margin: 0 0 8px; color: var(--green); font-size: 12px; font-weight: 650; }
+  html[data-theme="blue"]:not([data-palette="green"]) .token-card h3 { margin: 0; font-size: 15px; font-weight: 650; color: #1d1d1f; }
+  html[data-theme="blue"]:not([data-palette="green"]) .token-card .price { display: flex; align-items: baseline; gap: 2px; margin-top: 10px; color: #1d1d1f; }
+  html[data-theme="blue"]:not([data-palette="green"]) .token-card .price b { font-size: 28px; font-weight: 650; letter-spacing: -0.03em; }
+  html[data-theme="blue"]:not([data-palette="green"]) .token-card .price span { color: #656d76; font-size: 13px; }
+  html[data-theme="blue"]:not([data-palette="green"]) .token-card .blurb { margin: 8px 0 0; min-height: 36px; color: #656d76; font-size: 12px; line-height: 16px; }
+  html[data-theme="blue"]:not([data-palette="green"]) .token-card .go, html[data-theme="blue"]:not([data-palette="green"]) .token-card .now {
+    height: 32px; margin-top: 12px; border-radius: 999px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]) .token-card .go { border: 1px solid #c5d4de; background: #fff; color: var(--green); }
+  html[data-theme="blue"]:not([data-palette="green"]) .token-card .go:hover { background: #ebf5fa; border-color: #9eb8c6; }
+  html[data-theme="blue"]:not([data-palette="green"]) .token-card.is-pick .go { border: 0; background: var(--green); color: #fff; }
+  html[data-theme="blue"]:not([data-palette="green"]) .token-card.is-pick .go:hover { background: var(--green-dark); }
+  html[data-theme="blue"]:not([data-palette="green"]) .token-card .now { border: 1px solid #e3e6e8; background: #f4f7f8; color: #6e7378; cursor: default; }
+  html[data-theme="blue"]:not([data-palette="green"]) .token-card .go:focus-visible, html[data-theme="blue"]:not([data-palette="green"]) .token-card .now:focus-visible { outline: none; }
+  html[data-theme="blue"]:not([data-palette="green"]) .token-card ul { list-style: none; margin: 14px 0 0; padding: 12px 0 0; border-top: 1px solid #f0f1f3; }
+  html[data-theme="blue"]:not([data-palette="green"]) .token-card li { position: relative; margin: 0; padding: 4px 0 4px 16px; color: #1d1d1f; font-size: 12px; line-height: 16px; }
+  html[data-theme="blue"]:not([data-palette="green"]) .token-card li::before { content: ""; position: absolute; left: 0; top: 9px; width: 6px; height: 6px; border-radius: 50%; background: var(--green); }
   .osbar-bell { display: none; }
   html[data-theme="blue"] .osbar > .osbar-bell {
     display: inline-flex;
@@ -14910,7 +15009,28 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
           </div>
         </div>
         <span class="sp"></span>
-        <button type="button" class="osbar-nav-btn osbar-token" aria-label="Recharge tokens"><svg class="osbar-ico" viewBox="0 0 1024 1024" aria-hidden="true"><path fill="currentColor" d="M512 51.2c254.49472 0 460.8 206.30528 460.8 460.8S766.49472 972.8 512 972.8 51.2 766.49472 51.2 512 257.50528 51.2 512 51.2z m0 70.89152c-215.3472 0-389.90848 174.57152-389.90848 389.90848 0 215.3472 174.57152 389.90848 389.90848 389.90848 215.3472 0 389.90848-174.57152 389.90848-389.90848 0-215.3472-174.57152-389.90848-389.90848-389.90848z"/><path fill="currentColor" d="M687.45216 436.80768c41.5232 41.5232 41.5232 108.8512 0 150.38464l-100.25984 100.2496c-41.5232 41.53344-108.8512 41.53344-150.38464 0l-100.2496-100.2496c-41.53344-41.5232-41.53344-108.8512 0-150.38464l100.2496-100.2496c41.5232-41.53344 108.8512-41.53344 150.38464 0l100.2496 100.2496z m-50.13504 50.1248l-100.2496-100.2496a35.45088 35.45088 0 0 0-47.04256-2.7648l-3.09248 2.7648-100.2496 100.2496a35.45088 35.45088 0 0 0-2.7648 47.04256l2.7648 3.09248 100.2496 100.2496a35.45088 35.45088 0 0 0 47.04256 2.7648l3.09248-2.7648 100.2496-100.2496a35.45088 35.45088 0 0 0 2.7648-47.04256l-2.7648-3.09248z"/></svg></button>
+        <div class="osbar-token" id="osbarToken">
+          <button type="button" class="osbar-nav-btn" id="osbarTokenBtn" aria-label="Recharge tokens" aria-expanded="false" aria-controls="osbarTokenMenu"><svg class="osbar-ico" viewBox="0 0 1024 1024" aria-hidden="true"><path fill="currentColor" d="M512 51.2c254.49472 0 460.8 206.30528 460.8 460.8S766.49472 972.8 512 972.8 51.2 766.49472 51.2 512 257.50528 51.2 512 51.2z m0 70.89152c-215.3472 0-389.90848 174.57152-389.90848 389.90848 0 215.3472 174.57152 389.90848 389.90848 389.90848 215.3472 0 389.90848-174.57152 389.90848-389.90848 0-215.3472-174.57152-389.90848-389.90848-389.90848z"/><path fill="currentColor" d="M687.45216 436.80768c41.5232 41.5232 41.5232 108.8512 0 150.38464l-100.25984 100.2496c-41.5232 41.53344-108.8512 41.53344-150.38464 0l-100.2496-100.2496c-41.53344-41.5232-41.53344-108.8512 0-150.38464l100.2496-100.2496c41.5232-41.53344 108.8512-41.53344 150.38464 0l100.2496 100.2496z m-50.13504 50.1248l-100.2496-100.2496a35.45088 35.45088 0 0 0-47.04256-2.7648l-3.09248 2.7648-100.2496 100.2496a35.45088 35.45088 0 0 0-2.7648 47.04256l2.7648 3.09248 100.2496 100.2496a35.45088 35.45088 0 0 0 47.04256 2.7648l3.09248-2.7648 100.2496-100.2496a35.45088 35.45088 0 0 0 2.7648-47.04256l-2.7648-3.09248z"/></svg><span class="osbar-token-n">0</span></button>
+          <div class="osbar-token-menu" id="osbarTokenMenu" role="dialog" aria-label="Tokens">
+            <div data-token-view="home">
+              <div class="osbar-token-top"><b>Free</b><button type="button" class="osbar-token-up" data-token="upgrade">Upgrade</button></div>
+              <ul class="osbar-token-rows">
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg><span><b>Subscription credits</b><small>Resets at the end of the billing period</small></span><strong>0</strong></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg><span><b>Purchased credits</b><small>Valid for 1 year after purchase</small></span><strong>0</strong></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg><span><b>Daily free credits</b><small>Refreshes to 200 at 00:00</small></span><strong>0</strong></li>
+              </ul>
+              <button type="button" class="osbar-token-usage" data-token="usage">View usage <span aria-hidden="true">›</span></button>
+            </div>
+            <div data-token-view="usage" hidden>
+              <button type="button" class="osbar-token-back" data-token="back">‹ Credits</button>
+              <ul class="osbar-token-rows">
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg><span><b>Subscription credits</b><small>Resets at the end of the billing period</small></span><strong>0</strong></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg><span><b>Purchased credits</b><small>Valid for 1 year after purchase</small></span><strong>0</strong></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg><span><b>Daily free credits</b><small>Refreshes to 200 at 00:00</small></span><strong>0</strong></li>
+              </ul>
+            </div>
+          </div>
+        </div>
         <div class="osbar-bell" id="osbarBell">
           <button type="button" class="osbar-nav-btn" aria-label="Notifications" aria-expanded="false" data-osbar="bell"><svg class="osbar-ico" viewBox="70.28 66.28 881.45 881.45" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M808 712l-48-108.8V448c0-102.4-65.6-195.2-160-232-3.2-44.8-41.6-80-88-80s-83.2 35.2-88 80c-96 36.8-160 129.6-160 232v155.2l-48 108.8c-6.4 14.4-4.8 30.4 3.2 43.2 8 12.8 22.4 20.8 38.4 20.8h508.8c16 0 30.4-8 38.4-20.8s9.6-30.4 3.2-43.2z m-547.2 16l51.2-115.2V448c0-88 59.2-166.4 144-192l19.2-6.4-3.2-20.8V224c0-22.4 17.6-40 40-40s40 17.6 40 40v6.4l-3.2 20.8 19.2 6.4c84.8 25.6 144 104 144 192v164.8l51.2 115.2H260.8zM512 880c44.8 0 80-35.2 80-80H432c0 44.8 35.2 80 80 80z"/></svg></button>
           <div class="osbar-bell-menu" role="region" aria-label="Notifications"><div class="osbar-bell-hd"><b>Notifications</b><button type="button" class="osbar-bell-mark" data-bell-mark>Mark all as read</button><button type="button" class="osbar-bell-x" data-osbar="bell-close" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.25 3.25 12.75 12.75M12.75 3.25 3.25 12.75" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button></div><div class="osbar-bell-tabs" role="tablist" aria-label="Filter notifications"><button type="button" role="tab" data-bell-tab="all" aria-selected="true">All<span hidden></span></button><button type="button" role="tab" data-bell-tab="unread" aria-selected="false">Unread<span hidden></span></button></div><div class="osbar-bell-list"></div></div>
@@ -14928,6 +15048,76 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
           <button type="button" data-theme-pick="blue" aria-pressed="false">Blue</button>
         </div>
         <button type="button" class="osbar-app" aria-label="Symbion" data-osbar="symbion"><span class="av-s" aria-hidden="true">S</span><span>Symbion</span></button>
+      </div>
+      <div class="token-plan" id="tokenPlan" hidden>
+        <div class="token-plan-card" role="dialog" aria-modal="true" aria-labelledby="tokenPlanTitle">
+          <div class="token-plan-hd">
+            <h2 id="tokenPlanTitle">Upgrade your plan</h2>
+            <button type="button" class="token-plan-x" data-token="plan-close" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.25 3.25 12.75 12.75M12.75 3.25 3.25 12.75" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+          </div>
+          <div class="token-plan-body">
+            <div class="token-cycle">
+              <div class="token-cycle-seg" role="group" aria-label="Billing period">
+                <button type="button" data-token-cycle="month" aria-pressed="true">Monthly</button>
+                <button type="button" data-token-cycle="year" aria-pressed="false">Yearly <span class="token-save">Save 20%</span></button>
+              </div>
+            </div>
+            <p class="token-plan-note">Daily free credits refresh to 200.</p>
+            <div class="token-plans">
+              <article class="token-card">
+                <p class="flag"></p>
+                <h3>Free</h3>
+                <p class="price"><b data-month="¥0" data-year="¥0">¥0</b><span data-month-label="/ month" data-year-label="/ month, billed yearly">/ month</span></p>
+                <p class="blurb">A first look at the tools.</p>
+                <button type="button" class="now" disabled>Current plan</button>
+                <ul>
+                  <li>200 free credits each day</li>
+                  <li>Core tools</li>
+                  <li>One automated workflow</li>
+                </ul>
+              </article>
+              <article class="token-card is-pick">
+                <p class="flag">Recommended</p>
+                <h3>Plus</h3>
+                <p class="price"><b data-month="¥40" data-year="¥32">¥40</b><span data-month-label="/ month" data-year-label="/ month, billed yearly">/ month</span></p>
+                <p class="blurb">For everyday work.</p>
+                <button type="button" class="go">Upgrade</button>
+                <ul>
+                  <li>8,800 credits a month</li>
+                  <li>200 extra credits each day</li>
+                  <li>Buy more credits when you need them</li>
+                  <li>Everyday workflows</li>
+                </ul>
+              </article>
+              <article class="token-card">
+                <p class="flag"></p>
+                <h3>Pro</h3>
+                <p class="price"><b data-month="¥80" data-year="¥64">¥80</b><span data-month-label="/ month" data-year-label="/ month, billed yearly">/ month</span></p>
+                <p class="blurb">For longer tasks.</p>
+                <button type="button" class="go">Upgrade</button>
+                <ul>
+                  <li>17,600 credits a month</li>
+                  <li>200 extra credits each day</li>
+                  <li>Buy more credits when you need them</li>
+                  <li>Longer task flows</li>
+                </ul>
+              </article>
+              <article class="token-card">
+                <p class="flag"></p>
+                <h3>Ultra</h3>
+                <p class="price"><b data-month="¥200" data-year="¥160">¥200</b><span data-month-label="/ month" data-year-label="/ month, billed yearly">/ month</span></p>
+                <p class="blurb">For work that stays running.</p>
+                <button type="button" class="go">Upgrade</button>
+                <ul>
+                  <li>44,000 credits a month</li>
+                  <li>200 extra credits each day</li>
+                  <li>Buy more credits when you need them</li>
+                  <li>Always-on jobs</li>
+                </ul>
+              </article>
+            </div>
+          </div>
+        </div>
       </div>
 
       <div class="body">
@@ -22621,11 +22811,22 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
       openDriveDoc(label);
     }
 
+    function closeTokenMenu() {
+      const wrap = document.getElementById('osbarToken');
+      if (!wrap) return;
+      wrap.classList.remove('is-open');
+      wrap.querySelector('button')?.setAttribute('aria-expanded', 'false');
+      const home = wrap.querySelector('[data-token-view="home"]');
+      const usage = wrap.querySelector('[data-token-view="usage"]');
+      if (home) home.hidden = false;
+      if (usage) usage.hidden = true;
+    }
     function toggleOsbarBell(force) {
       const wrap = document.getElementById('osbarBell');
       if (!wrap) return;
       const open = force == null ? !wrap.classList.contains('is-open') : force;
       wrap.classList.toggle('is-open', open);
+      if (open) closeTokenMenu();
       const btn = wrap.querySelector('button');
       if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
       if (!open) return;
@@ -22744,6 +22945,69 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
       const wrap = document.getElementById('osbarBell');
       if (!wrap || !wrap.classList.contains('is-open') || wrap.contains(e.target)) return;
       toggleOsbarBell(false);
+    });
+    const tokenWrap = document.getElementById('osbarToken');
+    const tokenPlan = document.getElementById('tokenPlan');
+    function setTokenOpen(open) {
+      if (!tokenWrap) return;
+      tokenWrap.classList.toggle('is-open', open);
+      tokenWrap.querySelector('button')?.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open) toggleOsbarBell(false);
+      else closeTokenMenu();
+    }
+    function setTokenPlan(open) {
+      if (!tokenPlan) return;
+      tokenPlan.hidden = !open;
+      if (open) setTokenOpen(false);
+    }
+    tokenWrap?.querySelector('button')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setTokenOpen(!tokenWrap.classList.contains('is-open'));
+    });
+    tokenWrap?.addEventListener('click', (e) => {
+      const act = e.target.closest('[data-token]');
+      if (!act) return;
+      if (act.dataset.token === 'usage') {
+        tokenWrap.querySelector('[data-token-view="home"]').hidden = true;
+        tokenWrap.querySelector('[data-token-view="usage"]').hidden = false;
+      }
+      if (act.dataset.token === 'back') {
+        tokenWrap.querySelector('[data-token-view="usage"]').hidden = true;
+        tokenWrap.querySelector('[data-token-view="home"]').hidden = false;
+      }
+      if (act.dataset.token === 'upgrade') setTokenPlan(true);
+    });
+    tokenPlan?.addEventListener('click', (e) => {
+      if (e.target === tokenPlan || e.target.closest('[data-token="plan-close"]')) {
+        setTokenPlan(false);
+        return;
+      }
+      const cycle = e.target.closest('[data-token-cycle]');
+      if (!cycle) return;
+      const year = cycle.dataset.tokenCycle === 'year';
+      tokenPlan.querySelectorAll('[data-token-cycle]').forEach((btn) => {
+        btn.setAttribute('aria-pressed', String(btn === cycle));
+      });
+      tokenPlan.querySelectorAll('.price b').forEach((node) => {
+        node.textContent = year ? node.dataset.year : node.dataset.month;
+      });
+      tokenPlan.querySelectorAll('.price span').forEach((node) => {
+        node.textContent = year ? node.dataset.yearLabel : node.dataset.monthLabel;
+      });
+    });
+    document.addEventListener('click', (e) => {
+      if (!tokenWrap?.classList.contains('is-open') || tokenWrap.contains(e.target)) return;
+      setTokenOpen(false);
+    });
+    document.addEventListener('scroll', (e) => {
+      if (!tokenWrap?.classList.contains('is-open')) return;
+      if (e.target && tokenWrap.contains(e.target)) return;
+      setTokenOpen(false);
+    }, true);
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      if (tokenPlan && !tokenPlan.hidden) setTokenPlan(false);
+      else setTokenOpen(false);
     });
 
     frame.querySelectorAll('.osbar button[data-osbar], #osbarBell button').forEach((el) => {
