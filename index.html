@@ -7310,6 +7310,18 @@
   html[data-theme="blue"] #deskHost .desk-board {
     scrollbar-color: rgba(0, 0, 0, .14) transparent;
   }
+  /* Scrolling stays. The bar itself stays hidden, including menus that draw their own. */
+  html[data-theme="blue"]:not([data-palette="green"]),
+  html[data-theme="blue"]:not([data-palette="green"]) * {
+    scrollbar-width: none !important;
+    scrollbar-gutter: auto !important;
+  }
+  html[data-theme="blue"]:not([data-palette="green"])::-webkit-scrollbar,
+  html[data-theme="blue"]:not([data-palette="green"]) *::-webkit-scrollbar {
+    width: 0 !important;
+    height: 0 !important;
+    display: none !important;
+  }
 
   html[data-theme="blue"] .citta-panel .citta-chatbar {
     display: flex;
