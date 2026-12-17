@@ -1,0 +1,17 @@
+---
+description: Commit and push every change in symbion-v2 right away
+alwaysApply: true
+---
+
+# 每次改动自动推到 git
+
+Reddick 要求：在这个仓库里，每做完一处改动并在浏览器里验证过，就直接提交并推送到 `origin main`，不用再问。
+
+做法：
+
+1. 先 `git fetch origin`，落后就 `git pull --ff-only`。有冲突时停下来告诉用户，不要强推。
+2. 只 `git add` 这次改过的文件。别人留下的未跟踪文件（比如 `design/`、`stream-lab.js`）不要顺手带上。
+3. 提交信息写一句英文，说清改了什么、为什么，和现有提交同一种写法，例如 `Make the settings divider a hairline with equal gaps.`
+4. `git push origin main`，然后在回复里附上提交号。
+
+不要做：`--force`、`--no-verify`、改写已推送的历史、提交密钥或本地配置。

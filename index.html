@@ -2792,21 +2792,24 @@
     width: 14px;
     height: 14px;
     color: #8e8e93;
+    transition: transform .16s cubic-bezier(.23, 1, .32, 1);
   }
+  html[data-theme="blue"] .hub:has(#screen-home.on) #tail-home .home-view-name[aria-expanded="true"] .home-view-chev { transform: rotate(180deg); }
   html[data-theme="blue"] .hub:has(#screen-home.on) #tail-home .home-view-menu {
     position: absolute;
     top: calc(100% + 4px);
-    left: 0;
+    left: -6px;
     z-index: 8;
     display: flex;
     flex-direction: column;
     gap: 2px;
-    min-width: 168px;
+    min-width: 160px;
     padding: 6px;
+    box-sizing: border-box;
     background: #fff;
     border: 1px solid #e6e6e8;
     border-radius: 12px;
-    box-shadow: 0 12px 32px rgba(20, 24, 28, .12);
+    box-shadow: 0 10px 28px rgba(20, 24, 28, .12);
   }
   html[data-theme="blue"] .hub:has(#screen-home.on) #tail-home .home-view-menu[hidden] { display: none; }
   html[data-theme="blue"] .hub:has(#screen-home.on) #tail-home .home-view-menu button {
@@ -2815,7 +2818,7 @@
     justify-content: space-between;
     gap: 16px;
     height: 32px;
-    padding: 0 10px;
+    padding: 0 8px 0 10px;
     border: 0;
     border-radius: 8px;
     background: transparent;
@@ -2823,22 +2826,25 @@
     font: inherit;
     font-size: 13px;
     font-weight: 500;
+    line-height: 16px;
     text-align: left;
     cursor: pointer;
+    transition: background-color .12s ease;
   }
-  html[data-theme="blue"] .hub:has(#screen-home.on) #tail-home .home-view-menu button:hover { background: #f6f7f8; }
-  html[data-theme="blue"] .hub:has(#screen-home.on) #tail-home .home-view-menu button.is-on {
+  html[data-theme="blue"] .hub:has(#screen-home.on) #tail-home .home-view-menu button:hover,
+  html[data-theme="blue"] .hub:has(#screen-home.on) #tail-home .home-view-menu button.is-on { background: #f6f7f8; }
+  html[data-theme="blue"] .hub:has(#screen-home.on) #tail-home .home-view-menu button:active { background: #eef0f2; }
+  html[data-theme="blue"] .hub:has(#screen-home.on) #tail-home .home-view-menu button:focus { outline: none; }
+  html[data-theme="blue"] .hub:has(#screen-home.on) #tail-home .home-view-menu button:focus-visible { background: #f6f7f8; box-shadow: inset 0 0 0 1px #c5d4de; }
+  html[data-theme="blue"] .hub:has(#screen-home.on) #tail-home .home-view-check {
+    width: 16px;
+    height: 16px;
+    flex: none;
     color: #3c7a94;
-    font-weight: 650;
   }
-  html[data-theme="blue"] .hub:has(#screen-home.on) #tail-home .home-view-menu button.is-on::after {
-    content: "";
-    width: 5px;
-    height: 9px;
-    margin-right: 2px;
-    border-right: 1.5px solid currentColor;
-    border-bottom: 1.5px solid currentColor;
-    transform: rotate(45deg) translateY(-1px);
+  @media (prefers-reduced-motion: reduce) {
+    html[data-theme="blue"] .hub:has(#screen-home.on) #tail-home .home-view-chev,
+    html[data-theme="blue"] .hub:has(#screen-home.on) #tail-home .home-view-menu button { transition: none; }
   }
   @media (prefers-reduced-motion: reduce) {
     html[data-theme="blue"] .osbar-bell-tabs::before { transition: none; }
@@ -3113,12 +3119,14 @@
   html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-widget-x svg { width: 14px; height: 14px; display: block; }
   html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-widget-x:hover { background: #f6f7f8; color: #1d1d1f; }
   html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-dock.is-editing :is(.rem-card, .home-mail-card),
-  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-dock.is-editing .two-title-l > :not(.home-widget-x) {
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-dock.is-editing .two-title-l > :not(.home-widget-x),
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-dock.is-editing .home-widget-hd > :not(.home-widget-x) {
     transition: filter .16s ease, opacity .16s ease;
   }
   html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-dock.is-editing .two:has(.home-widget-x:hover) .rem-card,
   html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-dock.is-editing .two:has(.home-widget-x:hover) .two-title-l > :not(.home-widget-x),
-  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-dock.is-editing .home-mail:has(.home-widget-x:hover) .home-mail-card {
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-dock.is-editing .home-mail:has(.home-widget-x:hover) .home-mail-card,
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-dock.is-editing .home-mail:has(.home-widget-x:hover) .home-widget-hd > :not(.home-widget-x) {
     filter: grayscale(1);
     opacity: .45;
   }
@@ -3432,10 +3440,27 @@
     line-height: 1;
     text-align: center;
     cursor: pointer;
+    transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
   }
   html[data-theme="blue"]:not([data-palette="green"]) .mail-browser-go:hover:not(:disabled) {
-    background: #ebf5fa;
-    border-color: #9eb8c6;
+    background: #f6f7f8;
+    border-color: #3c7a94;
+    color: #316479;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]) .mail-browser-go:active:not(:disabled) {
+    background: #f2f3f5;
+    border-color: #3c7a94;
+    color: #316479;
+    transform: scale(0.98);
+  }
+  html[data-theme="blue"]:not([data-palette="green"]) .mail-browser-go:focus-visible {
+    outline: none;
+    border-color: #3c7a94;
+    color: #316479;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html[data-theme="blue"]:not([data-palette="green"]) .mail-browser-go { transition: none; }
+    html[data-theme="blue"]:not([data-palette="green"]) .mail-browser-go:active:not(:disabled) { transform: none; }
   }
   html[data-theme="blue"]:not([data-palette="green"]) .mail-browser-go:disabled {
     background: #f4f7f8;
@@ -20170,13 +20195,43 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
   }
 
   const aiThreads = { citta: [], luo: [], roland: [] };
+  const aiHistory = { citta: [], luo: [], roland: [] };
   function aiTime() {
     return new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
   }
   function postAiThread(ai) {
     const embed = document.querySelector('#teamHost > .slack-embed');
     if (!embed || !embed.contentWindow || !aiThreads[ai]) return;
-    embed.contentWindow.postMessage({ type: 'symbion-ai-thread', ai, messages: aiThreads[ai] }, window.location.origin);
+    const history = aiHistory[ai].map((h) => ({ id: h.id, title: h.title, time: h.time, count: h.messages.length }));
+    embed.contentWindow.postMessage({ type: 'symbion-ai-thread', ai, messages: aiThreads[ai], history }, window.location.origin);
+  }
+  // A pending reply lands on the last row of aiThreads[ai], so the thread must not be swapped mid-reply.
+  function aiBusy(ai) {
+    return (aiThreads[ai] || []).some((m) => m.pending);
+  }
+  function aiArchive(ai) {
+    const rows = aiThreads[ai];
+    const first = rows.find((m) => m.who === 'lulu');
+    if (!first) return;
+    aiHistory[ai].unshift({ id: 'h' + Date.now().toString(36), title: first.text, time: first.time, messages: rows.slice() });
+  }
+  function aiShowRows(ai, rows) {
+    aiThreads[ai].splice(0, aiThreads[ai].length, ...rows);
+    postAiThread(ai);
+    if (current === ai) paintAiThread(ai);
+  }
+  function aiNewChat(ai) {
+    if (!aiThreads[ai] || !aiThreads[ai].length || aiBusy(ai)) return;
+    aiArchive(ai);
+    aiShowRows(ai, []);
+  }
+  function aiOpenChat(ai, id) {
+    const list = aiHistory[ai];
+    const at = list ? list.findIndex((h) => h.id === id) : -1;
+    if (at < 0 || aiBusy(ai)) return;
+    const [entry] = list.splice(at, 1);
+    aiArchive(ai);
+    aiShowRows(ai, entry.messages);
   }
   function paintAiThread(ai) {
     const root = document.documentElement;
@@ -26262,6 +26317,14 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
       Object.keys(aiThreads).forEach(postAiThread);
       return;
     }
+    if (event.data.type === 'symbion-ai-new') {
+      aiNewChat(event.data.ai);
+      return;
+    }
+    if (event.data.type === 'symbion-ai-open') {
+      aiOpenChat(event.data.ai, String(event.data.id || ''));
+      return;
+    }
     if (event.data.type === 'symbion-ai-send') {
       const ai = event.data.ai;
       const text = String(event.data.text || '').trim();
@@ -31653,7 +31716,8 @@ function paintHomeTaskBoard() {
       ['timeline', 'Timeline']
     ].map(([id, name]) => {
       const on = homeCanvas === id;
-      return `<button type="button" role="menuitemradio" data-home-canvas="${id}" aria-checked="${on}"${on ? ' class="is-on"' : ''}>${name}</button>`;
+      const check = on ? '<svg class="home-view-check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.25 6.5 11.25 12.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>' : '';
+      return `<button type="button" role="menuitemradio" data-home-canvas="${id}" aria-checked="${on}"${on ? ' class="is-on"' : ''}><span>${name}</span>${check}</button>`;
     }).join('');
     const html = `<div class="home-view">
             <button type="button" class="home-view-name" aria-haspopup="menu" aria-expanded="false" aria-controls="homeViewMenu" aria-label="${viewName}, switch view"><span>${viewName}</span><svg class="home-view-chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 6.5 8 10l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
