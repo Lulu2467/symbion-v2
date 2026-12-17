@@ -27,7 +27,7 @@ Chats 按微信：列表右上角 + 是 Add a friend；点进一条会话后底�
 对照设计稿的只有这几处：Chats 的 +、会话页、Add a friend 的两种结果、加上骆王宇之后的 Open Cosmo、他的 Cosmo 主页
 沿用现有系统：Add a friend、Search name or email 的规则、Added、按钮胶囊、Inter
 数据从系统来：Heavy-ion Physics、Chris Dalton、Lecture 5 is at 2:30 in 6-120.、骆王宇、Skincare、elena@symbion.test、Cover for the new skincare collection
-不要从稿子带入：微信绿、扫一扫、假对话、底栏上的 Cosmo
+不要从稿子带入：微信绿、扫一扫、假对话、底栏上的 Cosmo、首页的 Lecture 5 slides 卡片
 没写的不要补
 做完用真实账号看这几处
 ```
