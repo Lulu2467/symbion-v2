@@ -4987,6 +4987,20 @@
   }
   html[data-theme="blue"] #composer .composer-tool-chip,
   html[data-theme="blue"] #composer .composer-tool-chip.on { display: none; }
+  html[data-theme="blue"] #composer .ask-compose .composer-tool-chip.on[data-attach-id] { display: inline-flex; }
+  html[data-theme="blue"] #composer .ask-compose .composer-tool-chip[data-attach-id] .chip-x {
+    position: relative; width: 14px; height: 14px; color: transparent; font-size: 0;
+  }
+  html[data-theme="blue"] #composer .ask-compose .composer-tool-chip[data-attach-id] .chip-x::before,
+  html[data-theme="blue"] #composer .ask-compose .composer-tool-chip[data-attach-id] .chip-x::after {
+    content: ""; position: absolute; left: 50%; top: 50%; width: 6px; height: 1px; border-radius: 1px; background: #c5c8cd;
+  }
+  html[data-theme="blue"] #composer .ask-compose .composer-tool-chip[data-attach-id] .chip-x::before { transform: translate(-50%, -50%) rotate(45deg); }
+  html[data-theme="blue"] #composer .ask-compose .composer-tool-chip[data-attach-id] .chip-x::after { transform: translate(-50%, -50%) rotate(-45deg); }
+  html[data-theme="blue"] #composer .ask-compose .composer-tool-chip[data-attach-id] .chip-x:hover { background: transparent; }
+  html[data-theme="blue"] #composer .ask-compose .composer-tool-chip[data-attach-id] .chip-x:hover::before,
+  html[data-theme="blue"] #composer .ask-compose .composer-tool-chip[data-attach-id] .chip-x:hover::after { background: #8e949b; }
+  html[data-theme="blue"] #composer .ask-compose .composer-tool-chip[data-attach-id] .chip-x:focus { outline: none; }
   html[data-theme="blue"] :is(#tail-home,.ws-home-cal) .week-tools-close,
   html[data-theme="blue"] :is(#tail-home,.ws-home-cal) .week-tools-hd .badge { display: none; }
   html[data-theme="blue"] .tutorial-doc-citta,
