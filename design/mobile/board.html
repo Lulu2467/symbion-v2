@@ -120,9 +120,16 @@
   .time { color: #656d76; font-size: 12px; font-variant-numeric: tabular-nums; flex: none; align-self: flex-start; margin-top: 2px; }
   .head { display: flex; align-items: center; justify-content: space-between; margin: 4px 0 12px; }
   .head .page { margin: 0; }
-  .navline { display: flex; align-items: center; gap: 4px; min-height: 44px; }
-  .navline b { font-size: 17px; font-weight: 650; letter-spacing: -0.02em; min-width: 0; }
-  .navline small { display: block; margin-top: 1px; color: #656d76; font-size: 12px; font-weight: 500; }
+  .navline { display: flex; align-items: center; gap: 8px; min-height: 48px; }
+  .navline .who { min-width: 0; flex: 1; }
+  .navline .who b, .navline > b { display: block; font-size: 16px; font-weight: 650; letter-spacing: -0.02em; min-width: 0; }
+  .navline .who small, .navline small { display: block; margin-top: 1px; color: #656d76; font-size: 12px; font-weight: 500; }
+  .navline > .av, .navline > .face { width: 36px; height: 36px; border-radius: 18px; font-size: 11px; flex: none; object-fit: cover; object-position: center 18%; outline: 1px solid oklch(0 0 0 / 0.1); outline-offset: -1px; }
+  .sheet { margin-top: 16px; background: #ebf5fa; border-radius: 18px; padding: 14px 16px 12px; }
+  .sheet b { display: block; font-size: 13px; font-weight: 600; color: #316479; }
+  .sheet p { margin: 6px 0 0; font-size: 16px; line-height: 23px; }
+  .sheet time { display: block; margin-top: 8px; color: #656d76; font-size: 12px; font-variant-numeric: tabular-nums; }
+  .hit-card { margin-top: 14px; background: #fff; border-radius: 18px; padding: 2px 12px; box-shadow: 0 0 0 1px #e6e8ec; }
   .back { width: 36px; height: 36px; border: 0; background: transparent; color: #000; display: grid; place-items: center; padding: 0; flex: none; }
   .when { text-align: center; color: #656d76; font-size: 12px; margin: 6px 0 14px; }
   .msg { display: flex; gap: 8px; align-items: flex-start; }
@@ -246,9 +253,8 @@
     <section class="phone thread">
       <div class="status"><span>9:41</span><span class="status-r" aria-hidden="true"><svg class="sig" width="17" height="12" viewBox="0 0 17 12"><rect x="0" y="7" width="3" height="5" rx="0.6" fill="#000"/><rect x="4.5" y="5" width="3" height="7" rx="0.6" fill="#000"/><rect x="9" y="2.5" width="3" height="9.5" rx="0.6" fill="#000"/><rect x="13.5" y="0" width="3" height="12" rx="0.6" fill="#000"/></svg><svg class="bat" width="25" height="12" viewBox="0 0 25 12"><rect x="0.5" y="0.5" width="21" height="11" rx="2.5" fill="none" stroke="#000"/><rect x="2" y="2" width="16" height="8" rx="1.2" fill="#000"/><path d="M22.6 4h1.2a.8.8 0 0 1 .8.8v2.4a.8.8 0 0 1-.8.8h-1.2V4z" fill="#000"/></svg></span></div>
       <div class="scroll">
-        <div class="navline"><button class="back" type="button" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M15 6L9 12l6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button><b>Heavy-ion Physics</b></div>
-        <div class="when">2:30</div>
-        <div class="msg"><span class="av">CD</span><div class="bubble"><b>Chris Dalton</b><p>Lecture 5 is at 2:30 in 6-120.</p></div></div>
+        <div class="navline"><button class="back" type="button" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M15 6L9 12l6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="av">HIP</span><span class="who"><b>Heavy-ion Physics</b><small>Chris Dalton</small></span></div>
+        <div class="sheet"><b>Chris Dalton</b><p>Lecture 5 is at 2:30 in 6-120.</p><time>2:30</time></div>
       </div>
       <div class="dock"><button class="plus" type="button" aria-label="Attach"><svg viewBox="0 0 16 16" width="16" height="16" fill="none"><path d="M8 3.25v9.5M3.25 8h9.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg></button><span>Message</span><button class="send" type="button" aria-label="Send"><svg viewBox="0 0 24 24" width="16" height="16" fill="none"><path d="M12 19V5M6 11l6-6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
       <div class="indicator" aria-hidden="true"></div>
@@ -260,7 +266,7 @@
       <div class="scroll">
         <div class="navline"><button class="back" type="button" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M15 6L9 12l6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button><b>Add a friend</b></div>
         <div class="search on"><svg width="22" height="22"><use href="#i-search"/></svg>骆王宇</div>
-        <div class="hit"><img src="../../assets/luo-wangyu.png" alt=""><span class="meta"><b>骆王宇<span class="kind avatar">Avatar</span></b><small>Skincare</small></span><button class="add" type="button">Add</button></div>
+        <div class="hit-card"><div class="hit"><img src="../../assets/luo-wangyu.png" alt=""><span class="meta"><b>骆王宇<span class="kind avatar">Avatar</span></b><small>Skincare</small></span><button class="add" type="button">Add</button></div></div>
       </div>
       <div class="indicator" aria-hidden="true"></div>
     </section>
@@ -271,7 +277,7 @@
       <div class="scroll">
         <div class="navline"><button class="back" type="button" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M15 6L9 12l6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button><b>Add a friend</b></div>
         <div class="search on"><svg width="22" height="22"><use href="#i-search"/></svg>elena@symbion.test</div>
-        <div class="hit"><span class="av">EV</span><span class="meta"><b>Elena Voss<span class="kind person">Person</span></b><small>elena@symbion.test</small></span><button class="add" type="button">Add</button></div>
+        <div class="hit-card"><div class="hit"><span class="av">EV</span><span class="meta"><b>Elena Voss<span class="kind person">Person</span></b><small>elena@symbion.test</small></span><button class="add" type="button">Add</button></div></div>
       </div>
       <div class="indicator" aria-hidden="true"></div>
     </section>
@@ -280,14 +286,8 @@
     <section class="phone added">
       <div class="status"><span>9:41</span><span class="status-r" aria-hidden="true"><svg class="sig" width="17" height="12" viewBox="0 0 17 12"><rect x="0" y="7" width="3" height="5" rx="0.6" fill="#000"/><rect x="4.5" y="5" width="3" height="7" rx="0.6" fill="#000"/><rect x="9" y="2.5" width="3" height="9.5" rx="0.6" fill="#000"/><rect x="13.5" y="0" width="3" height="12" rx="0.6" fill="#000"/></svg><svg class="bat" width="25" height="12" viewBox="0 0 25 12"><rect x="0.5" y="0.5" width="21" height="11" rx="2.5" fill="none" stroke="#000"/><rect x="2" y="2" width="16" height="8" rx="1.2" fill="#000"/><path d="M22.6 4h1.2a.8.8 0 0 1 .8.8v2.4a.8.8 0 0 1-.8.8h-1.2V4z" fill="#000"/></svg></span></div>
       <div class="scroll">
-        <div class="navline"><button class="back" type="button" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M15 6L9 12l6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span><b>骆王宇</b><small>Avatar</small></span></div>
-        <div class="sys">Added</div>
-        <div class="entry">
-          <img src="../../assets/luo-wangyu.png" alt="">
-          <b>骆王宇</b>
-          <small>Skincare creator</small>
-          <button class="add" type="button">Open Cosmo</button>
-        </div>
+        <div class="navline"><button class="back" type="button" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M15 6L9 12l6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button><img class="face" src="../../assets/luo-wangyu.png" alt=""><span class="who"><b>骆王宇</b><small>Avatar · Skincare</small></span><button class="add" type="button">Open Cosmo</button></div>
+        <div class="sheet"><b>Added</b><p>Skincare creator</p></div>
       </div>
       <div class="dock"><button class="plus" type="button" aria-label="Attach"><svg viewBox="0 0 16 16" width="16" height="16" fill="none"><path d="M8 3.25v9.5M3.25 8h9.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg></button><span>Message</span><button class="send" type="button" aria-label="Send"><svg viewBox="0 0 24 24" width="16" height="16" fill="none"><path d="M12 19V5M6 11l6-6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
       <div class="indicator" aria-hidden="true"></div>
@@ -297,7 +297,7 @@
     <section class="phone cosmo">
       <div class="status"><span>9:41</span><span class="status-r" aria-hidden="true"><svg class="sig" width="17" height="12" viewBox="0 0 17 12"><rect x="0" y="7" width="3" height="5" rx="0.6" fill="#000"/><rect x="4.5" y="5" width="3" height="7" rx="0.6" fill="#000"/><rect x="9" y="2.5" width="3" height="9.5" rx="0.6" fill="#000"/><rect x="13.5" y="0" width="3" height="12" rx="0.6" fill="#000"/></svg><svg class="bat" width="25" height="12" viewBox="0 0 25 12"><rect x="0.5" y="0.5" width="21" height="11" rx="2.5" fill="none" stroke="#000"/><rect x="2" y="2" width="16" height="8" rx="1.2" fill="#000"/><path d="M22.6 4h1.2a.8.8 0 0 1 .8.8v2.4a.8.8 0 0 1-.8.8h-1.2V4z" fill="#000"/></svg></span></div>
       <div class="scroll">
-        <div class="navline"><button class="back" type="button" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M15 6L9 12l6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button><b>Cosmo</b></div>
+        <div class="navline"><button class="back" type="button" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M15 6L9 12l6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button><img class="face" src="../../assets/luo-wangyu.png" alt=""><span class="who"><b>骆王宇</b><small>Cosmo</small></span></div>
         <div class="cosmo-hero">
           <img src="../../assets/luo-wangyu.png" alt="">
           <h1>骆王宇</h1>

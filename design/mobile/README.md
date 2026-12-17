@@ -12,7 +12,7 @@
 
 底栏三项：Home · Chats · Me。没有 Cosmo 这一项。当前项是一块滑动的玻璃，图标填实，字色钢青 `#316479`。未选项是细线图标。Citta 仍在首页输入框里。
 
-Chats 按微信：列表右上角 + 是 Add a friend；点进一条会话后底栏收起，只留返回、气泡和底部输入。加好友搜名字出 Avatar（骆王宇 · Skincare），搜邮箱出真人（Elena Voss · elena@symbion.test）。加上 Avatar 之后，会话里的 Open Cosmo 进入他的 Cosmo 主页。真人没有这条入口。
+Chats 按微信：列表右上角 + 是 Add a friend；点进一条会话后底栏收起。二级页顶栏和一级页用同一套：返回、圆头像、名字，主操作是右侧胶囊。会话内容是一块浅钢青卡片，不用另一套气泡。加好友搜名字出 Avatar（骆王宇 · Skincare），搜邮箱出真人（Elena Voss · elena@symbion.test）。加上 Avatar 之后，顶栏的 Open Cosmo 进入他的 Cosmo 主页。真人没有这条入口。
 
 ## 已定 / 未定
 
