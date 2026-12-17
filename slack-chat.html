@@ -707,30 +707,33 @@
   .cmp-also input:focus-visible { outline: none; box-shadow: none; }
   .cmp-also span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-  .cmp-attach { grid-area: attach; display: none; flex-wrap: wrap; gap: 8px; padding: 2px 0 6px; }
+  .cmp-attach { grid-area: attach; display: none; flex-wrap: wrap; gap: 6px; padding: 2px 0 6px; }
   .cmp-attach.has-items { display: flex; }
   .att {
-    position: relative; display: flex; align-items: center; gap: 10px; height: 56px; width: 220px; max-width: 100%;
-    padding: 0 30px 0 7px; border: 1px solid var(--line); border-radius: 8px; background: #fff;
+    display: inline-flex; align-items: center; gap: 6px; height: 28px; max-width: 220px;
+    padding: 3px 4px 3px 3px; border: 1px solid var(--line); border-radius: 8px; background: #fff;
   }
   .att .mark {
-    position: relative; width: 40px; height: 40px; flex: none; overflow: hidden; border-radius: 4px;
+    position: relative; width: 20px; height: 20px; flex: none; overflow: hidden; border-radius: 5px;
     display: grid; place-items: center; background: var(--tint); color: var(--accent-2);
-    font-size: 11px; font-weight: 600;
+    font-size: 8px; font-weight: 700;
   }
   .att .mark img, .att .mark video { width: 100%; height: 100%; object-fit: cover; display: block; }
   .att .mark .play {
     position: absolute; inset: 0; display: grid; place-items: center; color: #fff;
     background: rgba(0, 0, 0, .3); pointer-events: none;
   }
-  .att .info { min-width: 0; }
-  .att b { display: block; font-size: 13px; font-weight: 500; line-height: 18px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .att small { display: block; font-size: 12px; line-height: 16px; color: #8f959e; }
+  .att .mark .play svg { width: 10px; height: 10px; }
+  .att .info { min-width: 0; display: flex; align-items: center; }
+  .att b { display: block; max-width: 148px; font-size: 12px; font-weight: 600; line-height: 1.25; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .att small { display: none; }
   .att .x {
-    position: absolute; top: 4px; right: 4px; width: 18px; height: 18px; border-radius: 50%;
-    display: grid; place-items: center; color: #646a73; background: #fff;
+    width: 16px; height: 16px; flex: none; border-radius: 4px;
+    display: grid; place-items: center; color: #8b919a; background: transparent;
   }
-  .att .x:hover { color: #1a1d21; background: #eceef0; }
+  .att .x:hover { color: #1a1d21; background: #f2f3f5; }
+  .att .x:focus { outline: none; }
+  .att .x svg { width: 12px; height: 12px; display: block; }
   .cmp-rec {
     grid-area: rec; display: none; align-items: center; gap: 8px; height: 28px; margin-bottom: 6px;
     font-size: 13px; color: #1a1d21;
