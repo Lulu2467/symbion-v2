@@ -1204,9 +1204,22 @@
   }
   .about-row input:focus, .about-row textarea:focus { outline: none; border-color: var(--line-2); }
   .member-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px 16px 4px; }
-  .member-tools .chips { width: 100%; align-items: center; }
+  .member-tools .chips {
+    width: 100%; align-items: stretch; gap: 4px; height: 38px;
+    margin: 8px -16px 0; padding: 0 12px; border-bottom: 1px solid var(--line);
+  }
+  .member-tools .chips button[data-who] {
+    height: 100%; padding: 0 8px; border: 0; border-bottom: 2px solid transparent; border-radius: 0;
+    background: transparent; font-size: 13px; font-weight: 700; color: var(--ink-2);
+  }
+  .member-tools .chips button[data-who]:hover { background: transparent; color: var(--ink); }
+  .member-tools .chips button[data-who].on,
+  .member-tools .chips button[data-who].on:hover {
+    background: transparent; border-color: transparent; border-bottom-color: var(--accent); color: var(--ink);
+  }
+  .member-tools .chips button[data-who]:focus { outline: none; }
   .member-tools .add-person {
-    margin-left: auto; width: 32px; height: 32px; padding: 0; border-radius: 8px;
+    align-self: center; margin-left: auto; width: 32px; height: 32px; padding: 0; border-radius: 8px;
     border: 1px solid var(--line); background: #fff; color: #1a1d21;
     display: inline-flex; align-items: center; justify-content: center;
   }
