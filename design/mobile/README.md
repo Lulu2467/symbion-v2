@@ -6,11 +6,10 @@
 
 | 类型 | 文件 | 用途 |
 | --- | --- | --- |
-| **可改 HTML** | `board.html` + `home.png` … `me.png` | 工程对照：390×844，iconfont 线性图标，文案与线上一致。浏览器打开 `board.html`，或 `?s=home` / `chats` / `cosmo` / `me` 单屏。 |
-| **氛围参考图** | `symbion-mobile-*.jpg` | 给 Reddick 看版式与手感（AI 出图）；Me 三格在图里是 Desk / Settings / Tokens，工程稿以 `board.html` 的 Desk / Edit profile / Settings 为准。 |
+| **可改 HTML** | `board.html` + `home.png`、`chats.png`、`me.png` | 工程对照：390×844。打开 `board.html`，或 `?s=home` / `chats` / `me`。 |
 | **对照** | `style-ref-job-app-me.jpg`、`ref-symbion-home-phone.png` | 招聘 App 版式参考、线上 Phone 截屏。 |
 
-底栏三项，英文：Home · Chats · Me。当前项钢青 `#316479`。图标是 iconfont 线性；Citta 仍用站内 spark，不进底栏。
+底栏三项，英文：Home · Chats · Me。没有 Cosmo。当前项钢青 `#316479`。Citta 仍在首页输入框里，不进底栏。
 
 参考来源：招聘 App「我的」、Pinterest soft floating tab、小红书「底部导航」胶囊底栏。颜色仅蓝色版，不带招聘稿绿色。
 
@@ -22,11 +21,11 @@
 4. 底栏已定为 Home / Chats / Me。
 
 ```
-涵盖：手机四屏的信息架构和主视觉
+涵盖：手机三屏的信息架构和主视觉
 改现有的：无（设计参考，不进 index.html）
 对照设计稿的只有这几处：浅钢青渐变顶、Me 三格（Desk / Edit profile / Settings）、底栏 Home / Chats / Me
 沿用现有系统：Good afternoon、Citta、Doc/Deck/Numbers/SymTex/Code，Inter
-数据从系统来：Lulu、2849182439@qq.com、Heavy-ion Physics、Lecture 5、Chris Dalton、Maya Chen、Section notes、Following
+数据从系统来：Lulu、2849182439@qq.com、Heavy-ion Physics、Lecture 5、Chris Dalton、Maya Chen
 不要从稿子带入：招聘文案、绿色、假百分比
 没写的不要补
 ```

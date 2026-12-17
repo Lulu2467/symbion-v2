@@ -30,7 +30,6 @@
   body[data-shot] .cap, body[data-shot] .phone { display: none; }
   body[data-shot="home"] .phone.home,
   body[data-shot="chats"] .phone.chats,
-  body[data-shot="cosmo"] .phone.cosmo,
   body[data-shot="me"] .phone.me {
     display: block;
     position: fixed;
@@ -92,9 +91,6 @@
   .row small { display: block; margin-top: 2px; color: #656d76; font-size: 13px; line-height: 18px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .meta { min-width: 0; flex: 1; }
   .time { color: #656d76; font-size: 12px; font-variant-numeric: tabular-nums; flex: none; align-self: flex-start; margin-top: 2px; }
-  .cosmo-card { background: #fff; border-radius: 18px; padding: 14px; margin-top: 10px; box-shadow: 0 0 0 1px #e6e8ec; display: flex; gap: 12px; align-items: center; }
-  .cosmo-card b { display: block; font-size: 16px; letter-spacing: -0.02em; }
-  .cosmo-card small { display: block; margin-top: 2px; color: #656d76; font-size: 13px; }
   .kicker { margin: 22px 0 0; font-size: 12px; font-weight: 600; letter-spacing: .06em; color: #656d76; }
   .me-hero { display: flex; flex-direction: column; align-items: center; padding-top: 36px; }
   .me-av { width: 88px; height: 88px; border-radius: 44px; background: #fff; color: #316479; display: grid; place-items: center; font-size: 28px; font-weight: 650; letter-spacing: -0.03em; box-shadow: 0 10px 28px rgba(60,122,148,.18); }
@@ -162,28 +158,6 @@
       <nav class="tabbar" aria-label="Primary">
         <button class="tab" type="button"><svg width="22" height="22"><use href="#i-home"/></svg><span>Home</span></button>
         <button class="tab on" type="button"><svg width="22" height="22"><use href="#i-chat"/></svg><span>Chats</span></button>
-        <button class="tab" type="button"><svg width="22" height="22"><use href="#i-me"/></svg><span>Me</span></button>
-      </nav>
-      <div class="indicator" aria-hidden="true"></div>
-    </section>
-  </div>
-  <div class="col"><p class="cap">Cosmo</p>
-    <section class="phone cosmo">
-      <div class="status"><span>9:41</span><span class="status-r" aria-hidden="true"><svg class="sig" width="17" height="12" viewBox="0 0 17 12"><rect x="0" y="7" width="3" height="5" rx="0.6" fill="#000"/><rect x="4.5" y="5" width="3" height="7" rx="0.6" fill="#000"/><rect x="9" y="2.5" width="3" height="9.5" rx="0.6" fill="#000"/><rect x="13.5" y="0" width="3" height="12" rx="0.6" fill="#000"/></svg><svg class="bat" width="25" height="12" viewBox="0 0 25 12"><rect x="0.5" y="0.5" width="21" height="11" rx="2.5" fill="none" stroke="#000"/><rect x="2" y="2" width="16" height="8" rx="1.2" fill="#000"/><path d="M22.6 4h1.2a.8.8 0 0 1 .8.8v2.4a.8.8 0 0 1-.8.8h-1.2V4z" fill="#000"/></svg></span></div>
-      <div class="scroll">
-        <h1 class="page">Cosmo</h1>
-        <div class="cosmo-card"><span class="av">LU</span><span><b>Lulu</b><small>Personal Cosmo · Owner</small></span></div>
-        <div class="cosmo-card"><span class="av">SN</span><span><b>Section notes</b><small>Heavy-ion Physics · Admin</small></span></div>
-        <div class="kicker">FOLLOWING</div>
-        <div class="row"><span class="av">GR</span><span class="meta"><b>Prof. Gunther Roland</b><small>MIT Professor of Physics</small></span></div>
-        <div class="row"><span class="av">W</span><span class="meta"><b>Wangyu Luo</b><small>Heavy-ion Physics</small></span></div>
-        <div class="row"><span class="av">J</span><span class="meta"><b>Jiaqi Li</b><small>Heavy-ion Physics</small></span></div>
-        <div class="row"><span class="av">D</span><span class="meta"><b>Doudou</b><small>Lab 3 group</small></span></div>
-      </div>
-      
-      <nav class="tabbar" aria-label="Primary">
-        <button class="tab" type="button"><svg width="22" height="22"><use href="#i-home"/></svg><span>Home</span></button>
-        <button class="tab" type="button"><svg width="22" height="22"><use href="#i-chat"/></svg><span>Chats</span></button>
         <button class="tab" type="button"><svg width="22" height="22"><use href="#i-me"/></svg><span>Me</span></button>
       </nav>
       <div class="indicator" aria-hidden="true"></div>
