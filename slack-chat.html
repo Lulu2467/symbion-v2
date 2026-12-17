@@ -1030,10 +1030,22 @@
   .head-tools .pop-menu .mi .on { margin-left: auto; display: flex; color: #646a73; }
   .head-tools .pop-menu .rule { height: 1px; margin: 4px 8px; background: #e6e8ec; }
   .head-tools .pop-menu .mi > span:last-child { margin-left: auto; color: #8b919a; font-size: 13px; font-weight: 400; }
-  .head-tools .ai-menu { min-width: 168px; }
-  .head-tools .ai-menu .mi:active:not(:disabled) { background: #eceef1; }
-  .head-tools .ai-menu .mi:disabled, .head-tools .ai-menu .mi:disabled:hover { background: transparent; color: #b4b8be; cursor: default; }
-  .head-tools .ai-menu .mi:disabled svg { color: #c4c7cc; }
+  .ai-menu-wrap { position: relative; flex: none; display: flex; margin-left: -6px; }
+  .ai-menu-wrap .pop-menu {
+    position: absolute; top: calc(100% + 8px); left: 0; min-width: 168px;
+    padding: 4px; border: 0; border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(31, 35, 41, .12);
+  }
+  .ai-menu-wrap .pop-menu .mi {
+    height: 36px; gap: 10px; padding: 0 12px; border-radius: 6px;
+    font-size: 14px; font-weight: 400; color: #1f2329;
+  }
+  .ai-menu-wrap .pop-menu .mi svg { width: 16px; height: 16px; color: #646a73; }
+  .ai-menu-wrap .ai-menu .mi:hover { background: #f2f3f5; }
+  .ai-menu-wrap .ai-menu .mi:active:not(:disabled) { background: #eceef1; }
+  .ai-menu-wrap .ai-menu .mi:disabled, .ai-menu-wrap .ai-menu .mi:disabled:hover { background: transparent; color: #b4b8be; cursor: default; }
+  .ai-menu-wrap .ai-menu .mi:disabled svg { color: #c4c7cc; }
+  .ai-menu-wrap .ai-menu .mi:focus-visible { outline: none; background: var(--hover); }
   #aiMenuBtn[aria-expanded="true"] { background: var(--hover); color: #1f2329; }
   .head .ai-hist-back { margin: 0 2px 0 -8px; }
   .ai-hist-of { color: var(--ink-3); font-size: 13px; font-weight: 400; white-space: nowrap; }
@@ -1042,7 +1054,6 @@
   .ai-hist-row:disabled { opacity: .5; cursor: default; }
   .ai-hist-row:disabled:hover { background: transparent; }
   .ai-hist-row:focus-visible { outline: none; background: var(--hover); box-shadow: inset 0 0 0 1px #c5d4de; }
-  .head-tools .ai-menu .mi:focus-visible { outline: none; background: var(--hover); }
   .chan-find {
     position: absolute; top: calc(100% + 8px); right: 12px; z-index: 16;
     width: min(560px, calc(100% - 24px));
@@ -1770,11 +1781,11 @@ function aiBusy(c) {
 function aiMenuTools(c) {
   if (!aiOf(c) || document.documentElement.dataset.embed !== '1') return '';
   const canNew = c.messages.length > 0 && !aiBusy(c);
-  return `<button type="button" class="iconbtn" id="aiMenuBtn" aria-label="Chat menu" aria-haspopup="menu" aria-expanded="${state.aiMenu}" aria-controls="aiMenu">${linesIcon}</button>
+  return `<div class="ai-menu-wrap"><button type="button" class="iconbtn" id="aiMenuBtn" aria-label="Chat menu" aria-haspopup="menu" aria-expanded="${state.aiMenu}" aria-controls="aiMenu">${linesIcon}</button>
     <div class="pop-menu ai-menu" id="aiMenu" role="menu"${state.aiMenu ? '' : ' hidden'}>
       <button type="button" class="mi" role="menuitem" data-ai-act="new"${canNew ? '' : ' disabled'}>${newChatIcon}New chat</button>
       <button type="button" class="mi" role="menuitem" data-ai-act="history">${historyIcon}History</button>
-    </div>`;
+    </div></div>`;
 }
 function setAiMenu(open) {
   state.aiMenu = open;
@@ -2158,14 +2169,14 @@ function renderPane() {
   const p = isCh ? null : people[c.person];
   const titleInner = isCh
     ? `<span class="hash">#</span><span class="who-name">${esc(c.name)}</span>`
-    : `${face(c.person, 'md')}<span class="who-name">${esc(p.name)}</span>${p.twin ? '<span class="twin-h">Twin</span>' : ''}`;
+    : `${aiMenuTools(c)}${face(c.person, 'md')}<span class="who-name">${esc(p.name)}</span>${p.twin ? '<span class="twin-h">Twin</span>' : ''}`;
   const title = isCh
     ? `<button type="button" class="title title-btn" id="aboutBtn">${titleInner}</button>`
     : `<div class="title">${titleInner}</div>`;
   const cosmoEnter = !isCh && p.twin && document.documentElement.dataset.embed === '1'
     ? '<button type="button" id="enterCosmo" aria-label="Cosmo">Cosmo</button>'
     : '';
-  const tools = isCh ? channelTools(c) : `<span class="sp"></span><div class="head-tools">${aiMenuTools(c)}${cosmoEnter}${embedCloseBtn()}</div>`;
+  const tools = isCh ? channelTools(c) : `<span class="sp"></span><div class="head-tools">${cosmoEnter}${embedCloseBtn()}</div>`;
   const topic = isCh && c.topic ? `<div class="topic">${esc(c.topic)}</div>` : '';
   const findBar = isCh && state.chanFind ? channelFindBar() : '';
   const files = c.messages.filter((m) => m.file && !m.system);
