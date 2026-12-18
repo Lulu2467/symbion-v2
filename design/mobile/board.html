@@ -299,6 +299,7 @@
   .cosmo-card { display: flex; gap: 12px; align-items: center; background: #fff; border-radius: 18px; padding: 12px; box-shadow: 0 6px 16px rgba(0,0,0,.04), 0 1px 2px rgba(0,0,0,.03); }
   .cosmo-card[hidden] { display: none; }
   .cosmo-card img { width: 56px; height: 56px; border-radius: 16px; object-fit: cover; object-position: center 18%; flex: none; outline: 1px solid oklch(0 0 0 / 0.1); outline-offset: -1px; }
+  .cosmo-card[data-who="roland"] img, .phone.roland .face, .phone.roland .cosmo-hero img { object-position: center 30%; }
   .cosmo-card .meta { min-width: 0; flex: 1; }
   .cosmo-card b { display: flex; align-items: center; gap: 6px; min-width: 0; font-size: 16px; font-weight: 650; letter-spacing: -0.02em; }
   .cosmo-card b span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -525,7 +526,7 @@
         <label class="search"><svg width="22" height="22"><use href="#i-search"/></svg><input type="search" placeholder="Search avatars" aria-label="Search avatars" autocomplete="off"></label>
         <div class="cosmo-list">
           <article class="cosmo-card" data-who="roland" data-find="prof. roland heavy-ion physics avatar gr">
-            <img src="../../assets/gunther-roland-illustrated.jpg" alt="">
+            <img src="../../luo/assets/cosmo-roland.jpg" alt="">
             <span class="meta"><b><span>Prof. Roland</span><span class="kind avatar">Avatar</span></b><small>Heavy-ion physics. Trained on lectures 1–5.</small></span>
             <button class="add" type="button">Add</button>
           </article>
@@ -561,9 +562,9 @@
     <section class="phone roland">
       <div class="status"><span>9:41</span><span class="status-r" aria-hidden="true"><svg class="sig" width="17" height="12" viewBox="0 0 17 12"><rect x="0" y="7" width="3" height="5" rx="0.6" fill="#000"/><rect x="4.5" y="5" width="3" height="7" rx="0.6" fill="#000"/><rect x="9" y="2.5" width="3" height="9.5" rx="0.6" fill="#000"/><rect x="13.5" y="0" width="3" height="12" rx="0.6" fill="#000"/></svg><svg class="bat" width="25" height="12" viewBox="0 0 25 12"><rect x="0.5" y="0.5" width="21" height="11" rx="2.5" fill="none" stroke="#000"/><rect x="2" y="2" width="16" height="8" rx="1.2" fill="#000"/><path d="M22.6 4h1.2a.8.8 0 0 1 .8.8v2.4a.8.8 0 0 1-.8.8h-1.2V4z" fill="#000"/></svg></span></div>
       <div class="scroll">
-        <div class="navline"><button class="back" type="button" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M15 6L9 12l6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button><img class="face" src="../../assets/gunther-roland-illustrated.jpg" alt=""><span class="who"><b>Prof. Roland</b><small>Cosmo</small></span></div>
+        <div class="navline"><button class="back" type="button" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M15 6L9 12l6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button><img class="face" src="../../luo/assets/cosmo-roland.jpg" alt=""><span class="who"><b>Prof. Roland</b><small>Cosmo</small></span></div>
         <div class="cosmo-hero">
-          <img src="../../assets/gunther-roland-illustrated.jpg" alt="">
+          <img src="../../luo/assets/cosmo-roland.jpg" alt="">
           <h1>Prof. Roland</h1>
           <p>Avatar · Heavy-ion physics</p>
         </div>
