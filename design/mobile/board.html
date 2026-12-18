@@ -76,14 +76,16 @@
   .lens {
     position: absolute; z-index: 0; top: 4px; left: 4px; width: 72px; height: 48px;
     border-radius: 24px; pointer-events: none; background: #e7e7e7;
-    transition: transform 380ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    transition: transform 460ms cubic-bezier(0.22, 1, 0.36, 1);
   }
+  .tabbar.no-move .lens,
+  .tabbar.no-move .tab { transition: none; }
   .tabbar[data-i="1"] .lens { transform: translateX(80px); }
   .tabbar[data-i="2"] .lens { transform: translateX(160px); }
   .tab {
     position: relative; z-index: 1; min-width: 0; border: 0; background: transparent; color: #757575;
     display: flex; align-items: center; justify-content: center;
-    transition: transform 160ms cubic-bezier(0.2, 0, 0, 1), color 160ms cubic-bezier(0.2, 0, 0, 1);
+    transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), color 460ms cubic-bezier(0.22, 1, 0.36, 1);
   }
   .tab:active { transform: scale(0.96); }
   .tab .ico { width: 22px; height: 22px; display: grid; }
@@ -440,6 +442,7 @@ const screenOf = {
   history: "history",
 };
 const tabFor = { home: 0, chats: 1, me: 2 };
+let tabIndex = 0;
 function paintBar(bar, i) {
   bar.dataset.i = String(i);
   [...bar.querySelectorAll(".tab")].forEach((t, n) => {
@@ -448,13 +451,45 @@ function paintBar(bar, i) {
     t.setAttribute("aria-pressed", on ? "true" : "false");
   });
 }
+function lensX(bar) {
+  const transform = getComputedStyle(bar.querySelector(".lens")).transform;
+  if (!transform || transform === "none") return 0;
+  const row = transform.match(/matrix\(([^)]+)\)/);
+  return row ? parseFloat(row[1].split(",")[4]) || 0 : 0;
+}
+function slideBar(bar, to, startX) {
+  const lens = bar.querySelector(".lens");
+  const target = to * 80;
+  if (Math.abs(startX - target) < 0.5) {
+    lens.style.transform = "";
+    paintBar(bar, to);
+    return;
+  }
+  bar.classList.add("no-move");
+  paintBar(bar, to);
+  lens.style.transform = "translateX(" + startX + "px)";
+  void lens.offsetWidth;
+  requestAnimationFrame(() => {
+    bar.classList.remove("no-move");
+    lens.style.transform = "";
+  });
+}
 function show(name) {
+  const current = document.querySelector(".phone.show .tabbar");
+  const startX = current ? lensX(current) : tabIndex * 80;
   document.querySelectorAll(".phone").forEach((phone) => {
     phone.classList.toggle("show", phone.classList.contains(name));
   });
-  if (tabFor[name] !== undefined) {
-    document.querySelectorAll(".tabbar").forEach((bar) => paintBar(bar, tabFor[name]));
-  }
+  if (tabFor[name] === undefined) return;
+  const next = tabFor[name];
+  tabIndex = next;
+  document.querySelectorAll(".tabbar").forEach((bar) => {
+    if (bar.closest(".phone").classList.contains("show")) slideBar(bar, next, startX);
+    else {
+      bar.querySelector(".lens").style.transform = "";
+      paintBar(bar, next);
+    }
+  });
 }
 function fit() {
   const scale = Math.min(window.innerWidth / 390, window.innerHeight / 844);
