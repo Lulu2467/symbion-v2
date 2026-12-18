@@ -45,6 +45,21 @@
     border-radius: 0;
     box-shadow: none;
   }
+  body[data-mode="sim"] { height: 100dvh; overflow: hidden; background: #d7dbdf; }
+  body[data-mode="sim"] .board { display: block; padding: 0; height: 100dvh; overflow: hidden; }
+  body[data-mode="sim"] .cap { display: none; }
+  body[data-mode="sim"] .phone { display: none; }
+  body[data-mode="sim"] .phone.show {
+    display: block;
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%) scale(var(--fit, 1));
+  }
+  .row.go { cursor: pointer; }
+  .row.go:active { background: #f3f6f8; }
+  body[data-mode="sim"] .phone.add-avatar .search,
+  body[data-mode="sim"] .phone.add-person .search { cursor: pointer; }
   .status { height: 54px; display: flex; align-items: flex-end; justify-content: space-between; padding: 0 24px 8px; font-size: 15px; font-weight: 600; letter-spacing: -0.02em; }
   .status-r { display: flex; align-items: center; gap: 6px; }
   .scroll { height: 790px; padding: 2px 20px 118px; }
@@ -316,8 +331,37 @@
   </div>
 </div>
 <script>
-const s = new URLSearchParams(location.search).get("s");
-if (s) document.body.dataset.shot = s;
+const params = new URLSearchParams(location.search);
+const shot = params.get("s");
+const sim = !shot && !params.has("board");
+if (shot) document.body.dataset.shot = shot;
+if (sim) document.body.dataset.mode = "sim";
+
+const screenOf = {
+  home: "home",
+  chats: "chats",
+  thread: "thread",
+  "add-avatar": "add-avatar",
+  "add-person": "add-person",
+  added: "added",
+  cosmo: "cosmo",
+  me: "me",
+};
+function show(name) {
+  document.querySelectorAll(".phone").forEach((phone) => {
+    phone.classList.toggle("show", phone.classList.contains(name));
+  });
+}
+function fit() {
+  const scale = Math.min(window.innerWidth / 390, window.innerHeight / 844);
+  document.documentElement.style.setProperty("--fit", String(scale));
+}
+if (sim) {
+  fit();
+  window.addEventListener("resize", fit);
+  show("home");
+}
+
 document.querySelectorAll(".tabbar").forEach((bar) => {
   const names = ["Home", "Chats", "Me"];
   const tabs = [...bar.querySelectorAll(".tab")];
@@ -331,10 +375,36 @@ document.querySelectorAll(".tabbar").forEach((bar) => {
   };
   tabs.forEach((tab, i) => {
     tab.setAttribute("aria-label", names[i]);
-    tab.addEventListener("click", () => paint(i));
+    tab.addEventListener("click", () => {
+      paint(i);
+      if (sim) show(names[i].toLowerCase());
+    });
   });
   paint(Math.max(0, tabs.findIndex((t) => t.classList.contains("on"))));
 });
+
+if (sim) {
+  const backTo = {
+    thread: "chats",
+    "add-avatar": "chats",
+    "add-person": "chats",
+    added: "add-avatar",
+    cosmo: "added",
+  };
+  document.querySelectorAll(".phone").forEach((phone) => {
+    const id = Object.keys(screenOf).find((name) => phone.classList.contains(name));
+    const back = phone.querySelector(".back");
+    if (back && backTo[id]) back.addEventListener("click", () => show(backTo[id]));
+  });
+  const hip = document.querySelector(".phone.chats .row");
+  hip.classList.add("go");
+  hip.addEventListener("click", () => show("thread"));
+  document.querySelector(".phone.chats .icon-btn").addEventListener("click", () => show("add-avatar"));
+  document.querySelector(".phone.add-avatar .add").addEventListener("click", () => show("added"));
+  document.querySelector(".phone.added .add").addEventListener("click", () => show("cosmo"));
+  document.querySelector(".phone.add-avatar .search").addEventListener("click", () => show("add-person"));
+  document.querySelector(".phone.add-person .search").addEventListener("click", () => show("add-avatar"));
+}
 </script>
 </body>
 </html>
