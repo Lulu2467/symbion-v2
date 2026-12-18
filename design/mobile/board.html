@@ -98,7 +98,6 @@
   }
   @media (prefers-reduced-transparency: reduce) {
     .tabbar, .menu-btn, .bell-btn, .model-pill, .phone.home .composer { background: #fff; backdrop-filter: none; -webkit-backdrop-filter: none; }
-    .phone.home .chip, .phone.home .composer.has-tool { background: #f5f5f5; backdrop-filter: none; -webkit-backdrop-filter: none; }
   }
   .indicator { position: absolute; left: 50%; bottom: 8px; width: 134px; height: 5px; margin-left: -67px; border-radius: 100px; background: #000; }
   .toprow { display: flex; gap: 8px; align-items: center; }
@@ -124,31 +123,13 @@
   .plus svg, .send svg { width: 16px; height: 16px; }
   .citta { height: 32px; padding: 0 12px; border: 0; border-radius: 16px; background: #ebf5fa; color: #316479; font: inherit; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; }
   .citta svg { width: 14px; height: 14px; }
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
-  .chip { height: 34px; padding: 0 12px; border-radius: 17px; background: #fff; box-shadow: 0 0 0 1px #e6e8ec; font-size: 13px; font-weight: 500; display: inline-flex; align-items: center; }
   .phone.home .scroll { height: 766px; display: flex; flex-direction: column; padding: 2px 20px 0; }
   .phone.home .stage { flex: 1; display: flex; flex-direction: column; justify-content: center; min-height: 0; padding-bottom: 72px; }
   .phone.home .greet { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0 18px 28px; }
   .phone.home .hello { margin: 0; }
   .phone.home .greet p { margin: 8px 0 0; color: #656d76; font-size: 16px; line-height: 24px; }
-  .phone.home .ask { position: relative; z-index: 2; }
-  .phone.home .chips { flex-wrap: nowrap; margin: 0 0 10px; overflow-x: auto; scrollbar-width: none; -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 44px), transparent 100%); mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 44px), transparent 100%); }
-  .phone.home .ask::after { content: ""; position: absolute; z-index: 3; top: 0; right: 0; width: 48px; height: 36px; pointer-events: none; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); -webkit-mask-image: linear-gradient(to right, transparent, #000); mask-image: linear-gradient(to right, transparent, #000); }
-  .phone.home .ask:has(.has-tool)::after { display: none; }
-  .phone.home .chips::-webkit-scrollbar { display: none; }
-  .phone.home .ask:has(.has-tool) .chips { display: none; }
-  .phone.home .chip { flex: none; height: 36px; border-radius: 999px; border: 0; background: #f4f4f4; color: #5f6670; padding: 0 14px; gap: 6px; font: inherit; font-size: 14px; font-weight: 500; box-shadow: none; cursor: pointer; }
-  .phone.home .chip svg { width: 16px; height: 16px; color: #8b919a; flex: none; }
-  .phone.home .chip:active { transform: scale(0.96); }
   .phone.home .composer { display: flex; align-items: center; min-height: 52px; margin: 0; padding: 8px; border-radius: 28px; background: rgba(255,255,255,.85); backdrop-filter: blur(3px) saturate(1.5); -webkit-backdrop-filter: blur(3px) saturate(1.5); box-shadow: 0 16.5px 36px rgba(0,0,0,.08), 0 26.4px 55.9px rgba(0,0,0,.08); }
   .phone.home .composer-main { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; }
-  .phone.home .toolhead { display: none; align-items: center; gap: 8px; min-height: 32px; padding: 0 4px; }
-  .phone.home .toolmark { width: 18px; height: 18px; display: grid; color: #5f6670; flex: none; }
-  .phone.home .toolmark svg { width: 18px; height: 18px; }
-  .phone.home .toolhead b { font-size: 15px; font-weight: 600; }
-  .phone.home .tool-x { margin-left: auto; width: 32px; height: 32px; border: 0; background: transparent; color: #8b919a; display: grid; place-items: center; padding: 0; }
-  .phone.home .tool-x svg { width: 16px; height: 16px; }
-  .phone.home .tool-x:active { transform: scale(0.96); }
   .phone.home .ask-ph { flex: 1; min-width: 0; color: #656d76; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .phone.home .composer.is-voice .ask-ph { text-align: center; color: #1a1d21; font-weight: 560; }
   .phone.home .voice { width: 32px; height: 32px; border: 0; border-radius: 16px; background: #f3f4f6; color: #1a1d21; display: grid; place-items: center; padding: 0; flex: none; }
@@ -157,17 +138,6 @@
   .phone.home .composer.is-voice .voice .mic { display: none; }
   .phone.home .composer.is-voice .voice .keys { display: block; }
   .phone.home .voice:active { transform: scale(0.96); }
-  .phone.home .composer.has-tool { display: grid; grid-template-columns: 36px 1fr 36px; grid-template-areas: "head head head" "ph ph ph" "plus . voice"; align-items: center; border-radius: 28px; padding: 14px 12px 12px; background: rgba(255,255,255,.85); box-shadow: 0 16.5px 36px rgba(0,0,0,.08), 0 26.4px 55.9px rgba(0,0,0,.08); }
-  .phone.home .composer.has-tool .composer-main { display: contents; }
-  .phone.home .composer.has-tool .toolhead { display: flex; grid-area: head; gap: 6px; min-height: 28px; padding: 0 4px; }
-  .phone.home .composer.has-tool .toolmark,
-  .phone.home .composer.has-tool .toolmark svg { width: 16px; height: 16px; color: #6a6a6a; }
-  .phone.home .composer.has-tool .toolhead b { font-size: 16px; font-weight: 400; color: #2c2c2c; }
-  .phone.home .composer.has-tool .tool-x { width: 28px; height: 28px; color: #6a6a6a; }
-  .phone.home .composer.has-tool .ask-ph { grid-area: ph; padding: 16px 4px 20px; color: #8d8d8d; font-size: 16px; font-weight: 400; white-space: normal; }
-  .phone.home .composer.has-tool.is-voice .ask-ph { text-align: center; color: #1a1d21; font-weight: 560; }
-  .phone.home .composer.has-tool .plus { grid-area: plus; width: 36px; height: 36px; border-radius: 18px; background: #fff; color: #1a1a1a; }
-  .phone.home .composer.has-tool .voice { grid-area: voice; justify-self: end; width: 36px; height: 36px; border-radius: 18px; background: #fff; color: #1a1a1a; }
   .phone.home .home-bar { display: flex; align-items: center; gap: 8px; }
   .menu-btn, .bell-btn, .model-pill {
     height: 40px; border: 0; border-radius: 20px; background: rgba(255,255,255,.6);
@@ -294,19 +264,7 @@
           <p>What do you want to work on?</p>
         </div>
       <div class="ask">
-        <div class="chips">
-          <button class="chip" type="button" data-tool="Doc"><svg viewBox="0 0 1024 1024" aria-hidden="true"><path d="M210.377143 1024h391.314286c83.401143 0 122.898286-42.313143 122.898285-126.537143v-74.550857h78.592c83.017143 0 124.525714-42.313143 124.525715-126.537143V359.058286c0-49.554286-9.691429-81.005714-39.899429-112.018286L684.288 39.899429C655.286857 10.477714 621.824 0 578.706286 0h-164.827429c-83.017143 0-124.928 42.313143-124.928 126.537143v74.550857h-78.573714c-83.017143 0-124.928 42.313143-124.928 126.537143V897.462857c0 84.626286 41.910857 126.537143 124.928 126.537143z m514.212571-451.346286c0-51.584-6.034286-74.148571-38.272-107.209143L464.256 239.378286c-30.628571-31.451429-56.009143-38.290286-101.540571-38.290286h-8.868572V127.341714c0-39.497143 21.76-62.464 63.268572-62.464h170.057142v210.761143c0 46.354286 22.966857 68.918857 68.918858 68.918857h206.738285v350.994286c0 39.899429-21.376 62.482286-63.268571 62.482286h-74.971429z m-58.825143-286.537143c-14.518857 0-20.150857-6.034286-20.150857-20.132571V77.769143l204.708572 208.347428zM213.577143 959.122286c-41.508571 0-63.268571-22.564571-63.268572-62.866286V328.411429c0-39.497143 21.76-62.445714 63.670858-62.445715h139.849142v233.728c0 50.779429 25.782857 75.757714 75.757715 75.757715h230.107428v320.786285c0 40.301714-21.76 62.866286-63.670857 62.866286z m223.670857-444.507429c-16.128 0-22.564571-6.436571-22.564571-22.162286V278.491429l232.521142 236.141714z" fill="currentColor"/></svg>Doc</button>
-          <button class="chip" type="button" data-tool="Deck"><svg viewBox="0 0 1066 1024" aria-hidden="true"><path d="M853.333333 128H256a128 128 0 0 0-128 128v341.333333a128 128 0 0 0 128 128h256v85.333334H341.333333a42.666667 42.666667 0 0 0 0 85.333333h426.666667a42.666667 42.666667 0 1 0 0-85.333333h-170.666667v-85.333334h256a128 128 0 0 0 128-128V256a128 128 0 0 0-128-128z m42.666667 469.333333a42.666667 42.666667 0 0 1-42.666667 42.666667H256a42.666667 42.666667 0 0 1-42.666667-42.666667V256a42.666667 42.666667 0 0 1 42.666667-42.666667h597.333333a42.666667 42.666667 0 0 1 42.666667 42.666667v341.333333z" fill="currentColor"/></svg>Deck</button>
-          <button class="chip" type="button" data-tool="Numbers"><svg viewBox="0 0 1024 1024" aria-hidden="true"><path d="M960 591.424V368.96c0-0.288 0.16-0.512 0.16-0.768S960 367.68 960 367.424V192a32 32 0 0 0-32-32H96a32 32 0 0 0-32 32v175.424c0 0.288-0.16 0.512-0.16 0.768s0.16 0.48 0.16 0.768v222.464c0 0.288-0.16 0.512-0.16 0.768s0.16 0.48 0.16 0.768V864a32 32 0 0 0 32 32h832a32 32 0 0 0 32-32v-271.04c0-0.288 0.16-0.512 0.16-0.768S960 591.68 960 591.424z m-560-31.232v-160H608v160h-208z m208 64V832h-208v-207.808H608z m-480-224h208v160H128v-160z m544 0h224v160h-224v-160zM896 224v112.192H128V224h768zM128 624.192h208V832H128v-207.808zM672 832v-207.808h224V832h-224z" fill="currentColor"/></svg>Numbers</button>
-          <button class="chip" type="button" data-tool="SymTex"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3h12v1H6zm-1 1h14v1H5zM6 5h2v1H6zm11 0h2v1h-2zM6 6h2v1H6zm11 0h2v1h-2zM7 7h2v1H7zm10 0h2v1h-2zM8 8h2v1H8zm1 1h2v1H9zm0 1h2v1H9zm1 1h2v1h-2zm0 1h2v1h-2zM9 13h2v1H9zm0 1h2v1H9zM8 15h2v1H8zm-1 1h2v1H7zm10 0h1v1h-1zM6 17h2v1H6zm11 0h2v1h-2zM6 18h2v1H6zm11 0h2v1h-2zM5 19h14v1H5zm1 1h12v1H6z"/></svg>SymTex</button>
-          <button class="chip" type="button" data-tool="Code"><svg viewBox="0 0 1024 1024" aria-hidden="true"><path d="M240.496 272c-13.504 0-25.664 5.632-34.384 14.608l-0.048-0.048L16.848 475.76A47.664 47.664 0 0 0 0 512c0 13.504 5.616 25.664 14.592 34.368l-0.032 0.064 192 192 0.048-0.064A47.68 47.68 0 0 0 240 752a48 48 0 0 0 48-48c0-12.992-5.216-24.752-13.616-33.392l0.048-0.048-158.304-158.32 157.808-157.808-0.048-0.048A47.808 47.808 0 0 0 288.496 320a48 48 0 0 0-48-48z m784 240c0-14.56-6.608-27.44-16.848-36.24L818.432 286.56l-0.032 0.048A47.872 47.872 0 0 0 784 272a48 48 0 0 0-48 48c0 13.504 5.632 25.664 14.608 34.384l-0.048 0.048 157.808 157.808-158.32 158.32 0.048 0.048A47.808 47.808 0 0 0 736.48 704a48 48 0 0 0 48 48c12.992 0 24.752-5.216 33.408-13.632l0.048 0.064 192-192-0.048-0.064A47.68 47.68 0 0 0 1024.496 512zM640 128c-20.8 0-38.496 13.232-45.168 31.712L339.2 830.784a48 48 0 0 0 89.968 33.504L684.8 193.216A48 48 0 0 0 640 128z" fill="currentColor"/></svg>Code</button>
-        </div>
         <div class="composer">
-          <div class="toolhead">
-            <span class="toolmark" aria-hidden="true"></span>
-            <b></b>
-            <button class="tool-x" type="button" aria-label="Close"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4 4 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
-          </div>
           <div class="composer-main">
           <button class="plus" type="button" aria-label="Attach"><svg viewBox="0 0 16 16" fill="none"><path d="M8 3.25v9.5M3.25 8h9.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg></button>
           <span class="ask-ph">Ask Citta</span>
@@ -519,7 +477,7 @@ document.querySelectorAll(".tabbar").forEach((bar) => {
   });
 });
 
-if (sim || params.get("tool")) {
+if (sim) {
   const backTo = {
     thread: "chats",
     "add-avatar": "chats",
@@ -545,39 +503,16 @@ if (sim || params.get("tool")) {
   const greet = home.querySelector(".greet p");
   const ask = home.querySelector(".composer");
   const placeholder = home.querySelector(".ask-ph");
-  const toolName = home.querySelector(".toolhead b");
-  const toolMark = home.querySelector(".toolmark");
-  const toolChips = [...home.querySelectorAll(".chip")];
-  const toolLines = {
-    Doc: "What do you want to write?",
-    Deck: "What do you want to present?",
-    Numbers: "What do you want to calculate?",
-    SymTex: "What do you want to typeset?",
-    Code: "What do you want to build?",
-  };
   const modelName = () => home.dataset.model || "Citta";
   const askLine = () => modelName() === "Citta" ? "What do you want to work on?" : "Ask " + modelName();
   const writePlaceholder = () => {
-    if (ask.classList.contains("is-voice")) placeholder.textContent = "Hold to talk";
-    else if (ask.classList.contains("has-tool")) placeholder.textContent = toolLines[toolName.textContent];
-    else placeholder.textContent = "Ask " + modelName();
+    placeholder.textContent = ask.classList.contains("is-voice") ? "Hold to talk" : "Ask " + modelName();
   };
-  const clearTool = () => {
-    ask.classList.remove("has-tool");
+  const resetChat = () => {
     home.querySelectorAll(".hist").forEach((item) => item.classList.remove("on"));
     greet.textContent = askLine();
     writePlaceholder();
   };
-  toolChips.forEach((chip) => {
-    chip.addEventListener("click", () => {
-      const name = chip.dataset.tool;
-      toolName.textContent = name;
-      toolMark.replaceChildren(chip.querySelector("svg").cloneNode(true));
-      ask.classList.add("has-tool");
-      greet.textContent = toolLines[name];
-      writePlaceholder();
-    });
-  });
   const voice = home.querySelector(".voice");
   voice.addEventListener("click", () => {
     const on = !ask.classList.contains("is-voice");
@@ -586,8 +521,6 @@ if (sim || params.get("tool")) {
     voice.setAttribute("aria-label", on ? "Keyboard" : "Voice");
     writePlaceholder();
   });
-  home.querySelector(".tool-x").addEventListener("click", clearTool);
-  if (params.get("tool")) home.querySelector('.chip[data-tool="' + params.get("tool") + '"]')?.click();
   const page = document.querySelector(".phone.history");
   const models = page.querySelector(".models");
   const badge = page.querySelector(".model-badge");
@@ -604,7 +537,7 @@ if (sim || params.get("tool")) {
     badge.setAttribute("aria-expanded", models.hidden ? "false" : "true");
   });
   page.querySelector(".new-chat").addEventListener("click", () => {
-    clearTool();
+    resetChat();
     show("home");
   });
   page.querySelectorAll(".models button").forEach((btn) => {
@@ -614,10 +547,8 @@ if (sim || params.get("tool")) {
       pillName.textContent = name;
       badge.textContent = name;
       page.querySelectorAll(".models button").forEach((item) => item.classList.toggle("on", item === btn));
-      if (!ask.classList.contains("has-tool")) {
-        greet.textContent = askLine();
-        writePlaceholder();
-      }
+      greet.textContent = askLine();
+      writePlaceholder();
       models.hidden = true;
       badge.setAttribute("aria-expanded", "false");
     });
