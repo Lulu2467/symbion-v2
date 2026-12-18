@@ -10,6 +10,8 @@
 | `home.png` `chats.png` `thread.png` `add-avatar.png` `add-person.png` `added.png` `luo-cosmo.png` `me.png` | 各屏截图。 |
 | `style-ref-job-app-me.jpg` `ref-symbion-home-phone.png` | 招聘 App 版式、线上 Phone 截屏。只作对照。 |
 
+用户流程画布：https://lulu2467.github.io/symbion-v2/design/mobile/journey/ 。源文件在私有仓库 symbion-mobile-journey，这一页是公开的，方便手机打开。
+
 在手机上打开 `design/mobile/board.html` 是一部可点的模拟器，画面按屏幕缩放到一屏里。底栏切 Home / Chats / Me。Chats 里点 Heavy-ion Physics 进会话，点 + 加好友，Add 之后可以 Open Cosmo。搜名字和搜邮箱这两屏可以互相点搜索条切换。要看这一排全部稿子，地址加上 `?board`。截图仍用 `?s=`。
 
 底栏三项：Home · Chats · Me，只显示图标。没有 Cosmo 这一项。底栏是居中的短白胶囊，不铺满屏幕。当前项是一块几乎贴满栏高的浅灰胶囊，图标填成黑色，点选时这块胶囊滑过去。房子填黑之后，内部那条横线是白色。没选中的是灰色线稿。Home 是房子，Chats 是气泡，Me 是圆头带肩的人。Citta 仍在首页输入框里。
