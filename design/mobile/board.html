@@ -162,7 +162,8 @@
   .phone.home .desk-mail .txt small { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; text-overflow: unset; }
   .phone.schedule { background: #f3f4f6; }
   .phone.schedule .scroll, .phone.mail .scroll { height: 790px; padding: 2px 16px 32px; }
-  .sched-head { display: flex; align-items: center; gap: 2px; min-height: 44px; }
+  .sched-head { position: relative; display: flex; align-items: center; justify-content: center; min-height: 44px; }
+  .sched-head .back { position: absolute; left: -8px; }
   .sched-date { margin: 0; color: #3c7a94; font-size: 26px; line-height: 32px; font-weight: 650; letter-spacing: -0.03em; }
   .sched-week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); margin-top: 12px; }
   .sched-week button { border: 0; background: transparent; color: #8b919a; font: inherit; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 0 0 8px; min-width: 0; }
@@ -264,14 +265,17 @@
   .head { display: flex; align-items: center; justify-content: space-between; margin: 4px 0 12px; }
   .head .page { margin: 0; }
   .navline { display: flex; align-items: center; gap: 8px; min-height: 48px; }
+  .navline:has(> b) { position: relative; justify-content: center; }
+  .navline:has(> b) > .back { position: absolute; left: -8px; }
+  .navline:has(> b) > b { width: 100%; text-align: center; pointer-events: none; }
   .navline .who { min-width: 0; flex: 1; }
   .navline .who b, .navline > b { display: block; font-size: 16px; font-weight: 650; letter-spacing: -0.02em; min-width: 0; }
   .navline .who small, .navline small { display: block; margin-top: 1px; color: #656d76; font-size: 12px; font-weight: 500; }
   .navline > .av, .navline > .face { width: 36px; height: 36px; border-radius: 18px; font-size: 11px; flex: none; object-fit: cover; object-position: center 18%; outline: 1px solid oklch(0 0 0 / 0.1); outline-offset: -1px; }
-  .sheet { margin-top: 16px; background: #f4f5f6; border-radius: 18px; padding: 14px 16px 12px; }
-  .sheet b { display: block; font-size: 13px; font-weight: 600; color: #1a1d21; }
-  .sheet p { margin: 6px 0 0; font-size: 16px; line-height: 23px; }
-  .sheet time { display: block; margin-top: 8px; color: #656d76; font-size: 12px; font-variant-numeric: tabular-nums; }
+  .sheet { margin-top: 16px; background: #fff; border-radius: 18px; padding: 16px; box-shadow: 0 6px 16px rgba(0,0,0,.04), 0 1px 2px rgba(0,0,0,.03); }
+  .sheet b { display: block; font-size: 13px; line-height: 18px; font-weight: 600; color: #656d76; }
+  .sheet p { margin: 6px 0 0; font-size: 16px; line-height: 23px; font-weight: 500; letter-spacing: -0.02em; }
+  .sheet time { display: block; margin-top: 12px; color: #8b919a; font-size: 12px; font-variant-numeric: tabular-nums; }
   .hit-card { margin-top: 14px; background: #fff; border-radius: 18px; padding: 2px 12px; box-shadow: 0 0 0 1px #e6e8ec; }
   .back { width: 44px; height: 44px; margin-left: -8px; border: 0; background: transparent; color: #000; display: grid; place-items: center; padding: 0; flex: none; }
   .dock {
