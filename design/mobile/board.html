@@ -35,6 +35,7 @@
   body[data-shot="add-person"] .phone.add-person,
   body[data-shot="added"] .phone.added,
   body[data-shot="cosmo"] .phone.cosmo,
+  body[data-shot="history"] .phone.history,
   body[data-shot="me"] .phone.me {
     display: block;
     position: fixed;
@@ -91,7 +92,7 @@
   .tab.on .ico svg path.lines { fill: none; stroke: #e7e7e7; stroke-width: 2; }
   .tab.on .ico svg path.slot { fill: none; stroke: #fff; stroke-width: 1.75; }
   @media (prefers-reduced-motion: reduce) {
-    .lens, .tab, .tab .ico svg, .phone.home .scrim, .phone.home .drawer { transition: none; }
+    .lens, .tab, .tab .ico svg { transition: none; }
   }
   .indicator { position: absolute; left: 50%; bottom: 8px; width: 134px; height: 5px; margin-left: -67px; border-radius: 100px; background: #000; }
   .toprow { display: flex; gap: 8px; align-items: center; }
@@ -150,20 +151,9 @@
   .menu-btn:active, .model-pill:active, .new-chat:active { transform: scale(0.96); }
   .model-pill { display: inline-flex; align-items: center; max-width: 168px; padding: 0 14px; font-size: 15px; font-weight: 600; }
   .model-pill b, .models button span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: inherit; pointer-events: none; }
-  .phone.home .scrim {
-    position: absolute; inset: 0; z-index: 3; background: rgba(24,36,48,.28);
-    opacity: 0; pointer-events: none; transition: opacity 200ms cubic-bezier(0.2, 0, 0, 1);
-  }
-  .phone.home.menu-open .scrim { opacity: 1; pointer-events: auto; }
-  .phone.home .drawer {
-    position: absolute; z-index: 3; top: 54px; left: 0; bottom: 90px; width: 300px;
-    display: flex; flex-direction: column; padding: 16px 14px 12px;
-    background: #fff; border-radius: 0 22px 22px 0;
-    box-shadow: 0 18px 50px rgba(24,36,48,.16);
-    transform: translateX(-100%); pointer-events: none;
-    transition: transform 280ms cubic-bezier(0.2, 0.8, 0.2, 1);
-  }
-  .phone.home.menu-open .drawer { transform: none; pointer-events: auto; }
+  .phone.history { background: #fff; }
+  .phone.history .scroll { height: 790px; padding: 2px 16px 24px; }
+  .phone.history .navline { gap: 10px; }
   .drawer-me { display: flex; align-items: center; gap: 10px; }
   .drawer-me .who { min-width: 0; flex: 1; }
   .drawer-me .who b { display: block; font-size: 16px; font-weight: 650; letter-spacing: -0.02em; }
@@ -186,7 +176,7 @@
   .hist { width: 100%; }
   .models button.on, .hist.on { background: #ebf5fa; color: #316479; }
   .models button:active, .hist:active { background: #f3f6f8; }
-  .drawer .k { margin: 18px 8px 4px; color: #656d76; font-size: 13px; font-weight: 600; }
+  .phone.history .k { margin: 18px 8px 4px; color: #656d76; font-size: 13px; font-weight: 600; }
   .hist-list { min-height: 0; overflow: auto; }
   h1.page { margin: 8px 0 6px; font-size: 28px; line-height: 34px; font-weight: 650; letter-spacing: -0.03em; }
   .row { display: flex; gap: 12px; align-items: center; padding: 13px 0; border-bottom: 1px solid #e6e8ec; }
@@ -287,11 +277,24 @@
           <button class="citta" type="button"><svg width="22" height="22"><use href="#i-spark"/></svg>Citta</button>
         </div>
       </div>
-      <div class="scrim"></div>
-      <aside class="drawer" aria-label="Chats">
-        <div class="drawer-me">
+      
+      <nav class="tabbar" data-i="0" aria-label="Primary">
+        <span class="lens" aria-hidden="true"></span>
+        <button class="tab on" type="button"><span class="ico"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.9896V14.5C3 17.7998 3 19.4497 4.02513 20.4749C5.05025 21.5 6.70017 21.5 10 21.5H14C17.2998 21.5 18.9497 21.5 19.9749 20.4749C21 19.4497 21 17.7998 21 14.5V11.9896C21 10.3083 21 9.46773 20.6441 8.74005C20.2882 8.01237 19.6247 7.49628 18.2976 6.46411L16.2976 4.90855C14.2331 3.30285 13.2009 2.5 12 2.5C10.7991 2.5 9.76689 3.30285 7.70242 4.90855L5.70241 6.46411C4.37533 7.49628 3.71179 8.01237 3.3559 8.74005C3 9.46773 3 10.3083 3 11.9896Z"/><path class="slot" d="M16 17H8"/></svg></span></button>
+        <button class="tab" type="button"><span class="ico"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21.9598 12.9919C21.6856 17.2342 18.3536 20.6134 14.1706 20.8915C13.4574 20.9389 12.7285 21.001 12 21.001C10.4054 21.001 8.95127 20.8637 7.44544 20.2902C7.44544 20.2902 5.56108 21.7589 3.69962 21.4587C3.31009 21.3959 3.11532 21.3644 3.00091 21.1343C2.8865 20.9042 3.00788 20.6756 3.25063 20.2185C3.65964 19.4483 3.92248 18.6737 3.80076 17.8306C3.73703 17.3892 3.50433 16.9974 3.27644 16.6136L3.26529 16.5948C2.62637 15.5188 2.12462 14.2975 2.04024 12.9919C1.98659 12.1617 1.98659 11.3019 2.04024 10.4717C2.31441 6.22935 5.64639 2.85011 9.8294 2.57205C11.2536 2.47738 12.7435 2.47719 14.1706 2.57205C18.3536 2.85011 21.6856 6.22935 21.9598 10.4717C22.0134 11.3019 22.0134 12.1617 21.9598 12.9919Z"/><path class="lines" d="M8.75 14.501H15.25M8.75 9.50098H12.25"/></svg></span></button>
+        <button class="tab" type="button"><span class="ico"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="4"/><path d="M12 14C7 14 4 16.5 4 19C4 20.1046 4.89543 21 6 21H18C19.1046 21 20 20.1046 20 19C20 16.5 17 14 12 14Z"/></svg></span></button>
+      </nav>
+      <div class="indicator" aria-hidden="true"></div>
+    </section>
+  </div>
+  <div class="col"><p class="cap">History</p>
+    <section class="phone history">
+      <div class="status"><span>9:41</span><span class="status-r" aria-hidden="true"><svg class="sig" width="17" height="12" viewBox="0 0 17 12"><rect x="0" y="7" width="3" height="5" rx="0.6" fill="#000"/><rect x="4.5" y="5" width="3" height="7" rx="0.6" fill="#000"/><rect x="9" y="2.5" width="3" height="9.5" rx="0.6" fill="#000"/><rect x="13.5" y="0" width="3" height="12" rx="0.6" fill="#000"/></svg><svg class="bat" width="25" height="12" viewBox="0 0 25 12"><rect x="0.5" y="0.5" width="21" height="11" rx="2.5" fill="none" stroke="#000"/><rect x="2" y="2" width="16" height="8" rx="1.2" fill="#000"/><path d="M22.6 4h1.2a.8.8 0 0 1 .8.8v2.4a.8.8 0 0 1-.8.8h-1.2V4z" fill="#000"/></svg></span></div>
+      <div class="scroll">
+        <div class="navline">
+          <button class="back" type="button" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M15 6L9 12l6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
           <div class="drawer-av">LU</div>
-          <div class="who"><b>Lulu</b><button class="model-badge" type="button" aria-expanded="false">Citta</button></div>
+          <span class="who"><b>Lulu</b><button class="model-badge" type="button" aria-expanded="false">Citta</button></span>
           <button class="new-chat" type="button" aria-label="New chat"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3.25v9.5M3.25 8h9.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg></button>
         </div>
         <div class="models" hidden>
@@ -308,14 +311,7 @@
           <button class="hist" type="button">Lecture 5 notes</button>
           <button class="hist" type="button">Reading report — QGP</button>
         </div>
-      </aside>
-      
-      <nav class="tabbar" data-i="0" aria-label="Primary">
-        <span class="lens" aria-hidden="true"></span>
-        <button class="tab on" type="button"><span class="ico"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.9896V14.5C3 17.7998 3 19.4497 4.02513 20.4749C5.05025 21.5 6.70017 21.5 10 21.5H14C17.2998 21.5 18.9497 21.5 19.9749 20.4749C21 19.4497 21 17.7998 21 14.5V11.9896C21 10.3083 21 9.46773 20.6441 8.74005C20.2882 8.01237 19.6247 7.49628 18.2976 6.46411L16.2976 4.90855C14.2331 3.30285 13.2009 2.5 12 2.5C10.7991 2.5 9.76689 3.30285 7.70242 4.90855L5.70241 6.46411C4.37533 7.49628 3.71179 8.01237 3.3559 8.74005C3 9.46773 3 10.3083 3 11.9896Z"/><path class="slot" d="M16 17H8"/></svg></span></button>
-        <button class="tab" type="button"><span class="ico"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21.9598 12.9919C21.6856 17.2342 18.3536 20.6134 14.1706 20.8915C13.4574 20.9389 12.7285 21.001 12 21.001C10.4054 21.001 8.95127 20.8637 7.44544 20.2902C7.44544 20.2902 5.56108 21.7589 3.69962 21.4587C3.31009 21.3959 3.11532 21.3644 3.00091 21.1343C2.8865 20.9042 3.00788 20.6756 3.25063 20.2185C3.65964 19.4483 3.92248 18.6737 3.80076 17.8306C3.73703 17.3892 3.50433 16.9974 3.27644 16.6136L3.26529 16.5948C2.62637 15.5188 2.12462 14.2975 2.04024 12.9919C1.98659 12.1617 1.98659 11.3019 2.04024 10.4717C2.31441 6.22935 5.64639 2.85011 9.8294 2.57205C11.2536 2.47738 12.7435 2.47719 14.1706 2.57205C18.3536 2.85011 21.6856 6.22935 21.9598 10.4717C22.0134 11.3019 22.0134 12.1617 21.9598 12.9919Z"/><path class="lines" d="M8.75 14.501H15.25M8.75 9.50098H12.25"/></svg></span></button>
-        <button class="tab" type="button"><span class="ico"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="4"/><path d="M12 14C7 14 4 16.5 4 19C4 20.1046 4.89543 21 6 21H18C19.1046 21 20 20.1046 20 19C20 16.5 17 14 12 14Z"/></svg></span></button>
-      </nav>
+      </div>
       <div class="indicator" aria-hidden="true"></div>
     </section>
   </div>
@@ -446,6 +442,7 @@ const screenOf = {
   added: "added",
   cosmo: "cosmo",
   me: "me",
+  history: "history",
 };
 const tabFor = { home: 0, chats: 1, me: 2 };
 function paintBar(bar, i) {
@@ -457,7 +454,6 @@ function paintBar(bar, i) {
   });
 }
 function show(name) {
-  document.querySelector(".phone.home")?.classList.remove("menu-open");
   document.querySelectorAll(".phone").forEach((phone) => {
     phone.classList.toggle("show", phone.classList.contains(name));
   });
@@ -493,6 +489,7 @@ if (sim) {
     "add-person": "chats",
     added: "add-avatar",
     cosmo: "added",
+    history: "home",
   };
   document.querySelectorAll(".phone").forEach((phone) => {
     const id = Object.keys(screenOf).find((name) => phone.classList.contains(name));
@@ -542,38 +539,32 @@ if (sim) {
     });
   });
   picked.addEventListener("click", clearTool);
-  const menuBtn = home.querySelector(".menu-btn");
-  const models = home.querySelector(".models");
-  const badge = home.querySelector(".model-badge");
+  const page = document.querySelector(".phone.history");
+  const models = page.querySelector(".models");
+  const badge = page.querySelector(".model-badge");
   const pillName = home.querySelector(".model-pill b");
-  const openMenu = (showModels) => {
-    home.classList.add("menu-open");
-    menuBtn.setAttribute("aria-expanded", "true");
+  const openHistory = (showModels) => {
     models.hidden = !showModels;
     badge.setAttribute("aria-expanded", showModels ? "true" : "false");
+    show("history");
   };
-  const closeMenu = () => {
-    home.classList.remove("menu-open");
-    menuBtn.setAttribute("aria-expanded", "false");
-  };
-  menuBtn.addEventListener("click", () => openMenu(false));
-  home.querySelector(".model-pill").addEventListener("click", () => openMenu(true));
-  home.querySelector(".scrim").addEventListener("click", closeMenu);
+  home.querySelector(".menu-btn").addEventListener("click", () => openHistory(false));
+  home.querySelector(".model-pill").addEventListener("click", () => openHistory(true));
   badge.addEventListener("click", () => {
     models.hidden = !models.hidden;
     badge.setAttribute("aria-expanded", models.hidden ? "false" : "true");
   });
-  home.querySelector(".new-chat").addEventListener("click", () => {
+  page.querySelector(".new-chat").addEventListener("click", () => {
     clearTool();
-    closeMenu();
+    show("home");
   });
-  home.querySelectorAll(".models button").forEach((btn) => {
+  page.querySelectorAll(".models button").forEach((btn) => {
     btn.addEventListener("click", () => {
       const name = btn.dataset.model;
       home.dataset.model = name;
       pillName.textContent = name;
       badge.textContent = name;
-      home.querySelectorAll(".models button").forEach((item) => item.classList.toggle("on", item === btn));
+      page.querySelectorAll(".models button").forEach((item) => item.classList.toggle("on", item === btn));
       if (!ask.classList.contains("has-tool")) {
         greet.textContent = askLine();
         placeholder.textContent = "Ask " + name;
@@ -582,11 +573,11 @@ if (sim) {
       badge.setAttribute("aria-expanded", "false");
     });
   });
-  home.querySelectorAll(".hist").forEach((btn) => {
+  page.querySelectorAll(".hist").forEach((btn) => {
     btn.addEventListener("click", () => {
-      home.querySelectorAll(".hist").forEach((item) => item.classList.toggle("on", item === btn));
+      page.querySelectorAll(".hist").forEach((item) => item.classList.toggle("on", item === btn));
       greet.textContent = btn.textContent;
-      closeMenu();
+      show("home");
     });
   });
 }
