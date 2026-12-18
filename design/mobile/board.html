@@ -134,14 +134,21 @@
   .phone.home .chip:active { transform: scale(0.96); }
   .phone.home .composer { display: flex; align-items: center; gap: 8px; min-height: 52px; margin: 0; padding: 8px; border-radius: 26px; box-shadow: 0 1px 2px rgba(0,0,0,.05), 0 8px 22px rgba(0,0,0,.08); }
   .phone.home .ask-ph { flex: 1; min-width: 0; color: #656d76; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .phone.home .composer.is-voice .ask-ph { text-align: center; color: #1a1d21; font-weight: 560; }
+  .phone.home .voice { width: 36px; height: 36px; border: 0; border-radius: 18px; background: transparent; color: #1a1d21; display: grid; place-items: center; padding: 0; flex: none; }
+  .phone.home .voice svg { width: 22px; height: 22px; grid-area: 1 / 1; }
+  .phone.home .voice .keys { display: none; }
+  .phone.home .composer.is-voice .voice .mic { display: none; }
+  .phone.home .composer.is-voice .voice .keys { display: block; }
+  .phone.home .voice:active { transform: scale(0.96); }
   .phone.home .picked { display: inline-flex; align-items: center; gap: 4px; height: 32px; padding: 0 4px 0 10px; border: 0; border-radius: 10px; background: #f3f4f6; color: #1a1d21; font: inherit; font-size: 13px; font-weight: 600; }
   .phone.home .picked[hidden] { display: none; }
   .phone.home .clear { width: 22px; height: 22px; border: 0; border-radius: 11px; background: transparent; color: #656d76; font: inherit; font-size: 16px; line-height: 1; }
-  .phone.home .composer.has-tool { display: grid; grid-template-columns: 32px 1fr auto; grid-template-areas: "picked picked picked" "ph ph ph" "plus . citta"; align-items: center; border-radius: 22px; padding: 12px 8px 8px 12px; }
+  .phone.home .composer.has-tool { display: grid; grid-template-columns: 32px 1fr auto; grid-template-areas: "picked picked picked" "ph ph ph" "plus . voice"; align-items: center; border-radius: 22px; padding: 12px 8px 8px 12px; }
   .phone.home .composer.has-tool .picked { grid-area: picked; justify-self: start; }
   .phone.home .composer.has-tool .ask-ph { grid-area: ph; padding: 6px 2px 10px; }
   .phone.home .composer.has-tool .plus { grid-area: plus; }
-  .phone.home .composer.has-tool .citta { grid-area: citta; }
+  .phone.home .composer.has-tool .voice { grid-area: voice; }
   .phone.home .home-bar { display: flex; align-items: center; gap: 8px; }
   .menu-btn, .bell-btn, .model-pill {
     height: 40px; border: 0; border-radius: 20px; background: rgba(255,255,255,.9);
@@ -277,7 +284,7 @@
           <button class="plus" type="button" aria-label="Attach"><svg viewBox="0 0 16 16" fill="none"><path d="M8 3.25v9.5M3.25 8h9.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg></button>
           <button class="picked" type="button" hidden><b>Doc</b><span class="clear" aria-hidden="true">×</span></button>
           <span class="ask-ph">Ask Citta</span>
-          <button class="citta" type="button"><svg width="22" height="22"><use href="#i-spark"/></svg>Citta</button>
+          <button class="voice" type="button" aria-label="Voice" aria-pressed="false"><svg class="mic" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="9" y="3" width="6" height="10" rx="3" stroke="currentColor" stroke-width="1.75"/><path d="M6.5 11a5.5 5.5 0 0 0 11 0M12 16.5V20" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg><svg class="keys" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3" stroke="currentColor" stroke-width="1.75"/><circle cx="7" cy="9.5" r="1" fill="currentColor"/><circle cx="12" cy="9.5" r="1" fill="currentColor"/><circle cx="17" cy="9.5" r="1" fill="currentColor"/><circle cx="7" cy="14" r="1" fill="currentColor"/><circle cx="12" cy="14" r="1" fill="currentColor"/><circle cx="17" cy="14" r="1" fill="currentColor"/></svg></button>
         </div>
       </div>
         </div>
@@ -523,13 +530,18 @@ if (sim) {
   };
   const modelName = () => home.dataset.model || "Citta";
   const askLine = () => modelName() === "Citta" ? "What do you want to work on?" : "Ask " + modelName();
+  const writePlaceholder = () => {
+    if (ask.classList.contains("is-voice")) placeholder.textContent = "Hold to talk";
+    else if (ask.classList.contains("has-tool")) placeholder.textContent = toolLines[picked.querySelector("b").textContent];
+    else placeholder.textContent = "Ask " + modelName();
+  };
   const clearTool = () => {
     ask.classList.remove("has-tool");
     picked.hidden = true;
     toolChips.forEach((chip) => { chip.hidden = false; });
     home.querySelectorAll(".hist").forEach((item) => item.classList.remove("on"));
     greet.textContent = askLine();
-    placeholder.textContent = "Ask " + modelName();
+    writePlaceholder();
   };
   toolChips.forEach((chip) => {
     chip.addEventListener("click", () => {
@@ -539,8 +551,16 @@ if (sim) {
       picked.hidden = false;
       ask.classList.add("has-tool");
       greet.textContent = toolLines[name];
-      placeholder.textContent = toolLines[name];
+      writePlaceholder();
     });
+  });
+  const voice = home.querySelector(".voice");
+  voice.addEventListener("click", () => {
+    const on = !ask.classList.contains("is-voice");
+    ask.classList.toggle("is-voice", on);
+    voice.setAttribute("aria-pressed", on ? "true" : "false");
+    voice.setAttribute("aria-label", on ? "Keyboard" : "Voice");
+    writePlaceholder();
   });
   picked.addEventListener("click", clearTool);
   const page = document.querySelector(".phone.history");
@@ -571,7 +591,7 @@ if (sim) {
       page.querySelectorAll(".models button").forEach((item) => item.classList.toggle("on", item === btn));
       if (!ask.classList.contains("has-tool")) {
         greet.textContent = askLine();
-        placeholder.textContent = "Ask " + name;
+        writePlaceholder();
       }
       models.hidden = true;
       badge.setAttribute("aria-expanded", "false");
