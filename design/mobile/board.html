@@ -119,6 +119,26 @@
   .citta svg { width: 14px; height: 14px; }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
   .chip { height: 34px; padding: 0 12px; border-radius: 17px; background: #fff; box-shadow: 0 0 0 1px #e6e8ec; font-size: 13px; font-weight: 500; display: inline-flex; align-items: center; }
+  .phone.home .scroll { height: 766px; display: flex; flex-direction: column; padding: 2px 20px 0; }
+  .phone.home .greet { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 18px 168px; }
+  .phone.home .hello { margin: 0; }
+  .phone.home .greet p { margin: 8px 0 0; color: #656d76; font-size: 16px; line-height: 24px; }
+  .phone.home .ask { position: absolute; left: 16px; right: 16px; bottom: 90px; z-index: 2; }
+  .phone.home .chips { flex-wrap: nowrap; margin: 0 0 10px; overflow-x: auto; scrollbar-width: none; }
+  .phone.home .chips::-webkit-scrollbar { display: none; }
+  .phone.home .chip { flex: none; gap: 6px; border: 0; color: #3a3f45; font: inherit; font-size: 13px; font-weight: 500; cursor: pointer; }
+  .phone.home .chip svg { width: 16px; height: 16px; color: #5c6570; }
+  .phone.home .chip:active { transform: scale(0.96); }
+  .phone.home .composer { display: flex; align-items: center; gap: 8px; min-height: 52px; margin: 0; padding: 8px; border-radius: 26px; }
+  .phone.home .ask-ph { flex: 1; min-width: 0; color: #656d76; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .phone.home .picked { display: inline-flex; align-items: center; gap: 4px; height: 32px; padding: 0 4px 0 10px; border: 0; border-radius: 10px; background: #f3f4f6; color: #1a1d21; font: inherit; font-size: 13px; font-weight: 600; }
+  .phone.home .picked[hidden] { display: none; }
+  .phone.home .clear { width: 22px; height: 22px; border: 0; border-radius: 11px; background: transparent; color: #656d76; font: inherit; font-size: 16px; line-height: 1; }
+  .phone.home .composer.has-tool { display: grid; grid-template-columns: 32px 1fr auto; grid-template-areas: "picked picked picked" "ph ph ph" "plus . citta"; align-items: center; border-radius: 22px; padding: 12px 8px 8px 12px; }
+  .phone.home .composer.has-tool .picked { grid-area: picked; justify-self: start; }
+  .phone.home .composer.has-tool .ask-ph { grid-area: ph; padding: 6px 2px 10px; }
+  .phone.home .composer.has-tool .plus { grid-area: plus; }
+  .phone.home .composer.has-tool .citta { grid-area: citta; }
   h1.page { margin: 8px 0 6px; font-size: 28px; line-height: 34px; font-weight: 650; letter-spacing: -0.03em; }
   .row { display: flex; gap: 12px; align-items: center; padding: 13px 0; border-bottom: 1px solid #e6e8ec; }
   .av { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; font-size: 13px; font-weight: 650; flex: none; background: #ebf5fa; color: #316479; }
@@ -198,15 +218,24 @@
           <div class="search"><svg width="22" height="22"><use href="#i-search"/></svg>Search files, Cosmos, people</div>
           <button class="icon-btn" type="button" aria-label="Notifications"><svg width="22" height="22"><use href="#i-bell"/></svg></button>
         </div>
-        <h2 class="hello">Good afternoon, Lulu</h2>
-        <div class="chips"><span class="chip">Doc</span><span class="chip">Deck</span><span class="chip">Numbers</span><span class="chip">SymTex</span><span class="chip">Code</span></div>
-        <div class="composer">
+        <div class="greet">
+          <h2 class="hello">Good afternoon, Lulu</h2>
           <p>What do you want to work on?</p>
-          <div class="composer-bar">
-            <button class="plus" type="button" aria-label="Attach"><svg viewBox="0 0 16 16" fill="none"><path d="M8 3.25v9.5M3.25 8h9.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg></button>
-            <button class="citta" type="button"><svg width="22" height="22"><use href="#i-spark"/></svg>Citta</button>
-            <button class="send" type="button" aria-label="Send"><svg viewBox="0 0 24 24" fill="none"><path d="M12 19V5M6 11l6-6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-          </div>
+        </div>
+      </div>
+      <div class="ask">
+        <div class="chips">
+          <button class="chip" type="button" data-tool="Doc"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 2.5h5L12 5v8.5H4.5v-11z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M9.5 2.5V5H12" stroke="currentColor" stroke-width="1.4"/></svg>Doc</button>
+          <button class="chip" type="button" data-tool="Deck"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="2.5" y="3.5" width="11" height="9" rx="1.5" stroke="currentColor" stroke-width="1.4"/><path d="M6 13.5h4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>Deck</button>
+          <button class="chip" type="button" data-tool="Numbers"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="2.5" y="2.5" width="11" height="11" rx="1.5" stroke="currentColor" stroke-width="1.4"/><path d="M2.5 6.5h11M2.5 10h11M6.5 2.5v11" stroke="currentColor" stroke-width="1.4"/></svg>Numbers</button>
+          <button class="chip" type="button" data-tool="SymTex"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 3.5h8M6.5 3.5L5 12.5M9.5 3.5L8 12.5M4 12.5h8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>SymTex</button>
+          <button class="chip" type="button" data-tool="Code"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 4.5L2.5 8 6 11.5M10 4.5L13.5 8 10 11.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Code</button>
+        </div>
+        <div class="composer">
+          <button class="plus" type="button" aria-label="Attach"><svg viewBox="0 0 16 16" fill="none"><path d="M8 3.25v9.5M3.25 8h9.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg></button>
+          <button class="picked" type="button" hidden><b>Doc</b><span class="clear" aria-hidden="true">×</span></button>
+          <span class="ask-ph">Ask Citta</span>
+          <button class="citta" type="button"><svg width="22" height="22"><use href="#i-spark"/></svg>Citta</button>
         </div>
       </div>
       
@@ -404,6 +433,38 @@ if (sim) {
   document.querySelector(".phone.added .add").addEventListener("click", () => show("cosmo"));
   document.querySelector(".phone.add-avatar .search").addEventListener("click", () => show("add-person"));
   document.querySelector(".phone.add-person .search").addEventListener("click", () => show("add-avatar"));
+  const home = document.querySelector(".phone.home");
+  const greet = home.querySelector(".greet p");
+  const ask = home.querySelector(".composer");
+  const picked = home.querySelector(".picked");
+  const placeholder = home.querySelector(".ask-ph");
+  const toolChips = [...home.querySelectorAll(".chip")];
+  const toolLines = {
+    Doc: "What do you want to write?",
+    Deck: "What do you want to present?",
+    Numbers: "What do you want to calculate?",
+    SymTex: "What do you want to typeset?",
+    Code: "What do you want to build?",
+  };
+  const clearTool = () => {
+    ask.classList.remove("has-tool");
+    picked.hidden = true;
+    toolChips.forEach((chip) => { chip.hidden = false; });
+    greet.textContent = "What do you want to work on?";
+    placeholder.textContent = "Ask Citta";
+  };
+  toolChips.forEach((chip) => {
+    chip.addEventListener("click", () => {
+      const name = chip.dataset.tool;
+      toolChips.forEach((item) => { item.hidden = item === chip; });
+      picked.querySelector("b").textContent = name;
+      picked.hidden = false;
+      ask.classList.add("has-tool");
+      greet.textContent = toolLines[name];
+      placeholder.textContent = toolLines[name];
+    });
+  });
+  picked.addEventListener("click", clearTool);
 }
 </script>
 </body>
