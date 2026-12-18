@@ -132,7 +132,9 @@
   .phone.home .hello { margin: 0; }
   .phone.home .greet p { margin: 8px 0 0; color: #656d76; font-size: 16px; line-height: 24px; }
   .phone.home .ask { position: relative; z-index: 2; }
-  .phone.home .chips, .phone.home .picks { flex-wrap: nowrap; margin: 0 0 10px; overflow-x: auto; scrollbar-width: none; }
+  .phone.home .chips, .phone.home .picks { flex-wrap: nowrap; margin: 0 0 10px; overflow-x: auto; scrollbar-width: none; -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 44px), transparent 100%); mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 44px), transparent 100%); }
+  .phone.home .ask::after { content: ""; position: absolute; z-index: 3; top: 0; right: 0; width: 48px; height: 36px; pointer-events: none; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); -webkit-mask-image: linear-gradient(to right, transparent, #000); mask-image: linear-gradient(to right, transparent, #000); }
+  .phone.home .ask:has(.has-tool)::after { height: 116px; }
   .phone.home .chips::-webkit-scrollbar, .phone.home .picks::-webkit-scrollbar { display: none; }
   .phone.home .picks { display: none; gap: 10px; }
   .phone.home .ask:has(.has-tool) .chips { display: none; }
