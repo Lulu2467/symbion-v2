@@ -528,12 +528,12 @@
         <div class="navline"><button class="back" type="button" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M15 6L9 12l6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button><b>Cosmo</b></div>
         <label class="search"><svg width="22" height="22"><use href="#i-search"/></svg><input type="search" placeholder="Search avatars" aria-label="Search avatars" autocomplete="off"></label>
         <div class="cosmo-list">
-          <article class="cosmo-card" data-who="roland" data-find="prof. roland heavy-ion physics avatar gr">
+          <article class="cosmo-card" data-who="roland" data-find="prof. roland heavy-ion physics avatar gr" hidden>
             <img src="../../luo/assets/cosmo-roland.jpg" alt="">
             <span class="meta"><b><span>Prof. Roland</span><span class="kind avatar">Avatar</span></b><small>Heavy-ion physics. Trained on lectures 1–5.</small></span>
             <button class="add" type="button">Add</button>
           </article>
-          <article class="cosmo-card" data-who="luo" data-find="骆王宇 luo wangyu skincare avatar">
+          <article class="cosmo-card" data-who="luo" data-find="骆王宇 luo wangyu skincare avatar" hidden>
             <img src="../../assets/luo-wangyu.png" alt="">
             <span class="meta"><b><span>骆王宇</span><span class="kind avatar">Avatar</span></b><small>Skincare creator. Cover for the new skincare collection.</small></span>
             <button class="add" type="button">Add</button>
@@ -823,12 +823,12 @@ if (sim) {
     cosmoHome.querySelector(".search").classList.toggle("on", q.length > 0);
     let shown = 0;
     cosmoHome.querySelectorAll(".cosmo-card").forEach((card) => {
-      const hit = !q || card.dataset.find.toLowerCase().includes(q);
+      const hit = q.length > 0 && card.dataset.find.toLowerCase().includes(q);
       card.hidden = !hit;
       if (hit) shown += 1;
     });
-    cosmoMiss.hidden = shown > 0;
-    cosmoMiss.textContent = shown ? "" : "No avatars match “" + cosmoQuery.value.trim() + "”.";
+    cosmoMiss.hidden = !q || shown > 0;
+    cosmoMiss.textContent = q && !shown ? "No avatars match “" + cosmoQuery.value.trim() + "”." : "";
   };
   cosmoQuery.addEventListener("input", filterCosmo);
   cosmoHome.querySelectorAll(".cosmo-card .add").forEach((btn) => {
