@@ -36,6 +36,8 @@
   body[data-shot="added"] .phone.added,
   body[data-shot="cosmo"] .phone.cosmo,
   body[data-shot="history"] .phone.history,
+  body[data-shot="schedule"] .phone.schedule,
+  body[data-shot="mail"] .phone.mail,
   body[data-shot="me"] .phone.me {
     display: block;
     position: fixed;
@@ -132,15 +134,66 @@
   .phone.home .greet p { margin: 0; color: #1a1d21; font-size: 17px; line-height: 24px; font-weight: 560; }
   .phone.home .home-block { margin-top: 26px; }
   .phone.home .home-block h3 { margin: 0 2px 10px; font-size: 16px; font-weight: 650; letter-spacing: -0.02em; }
-  .phone.home .desk-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; grid-template-rows: 1fr 1fr; gap: 10px; }
-  .phone.home .agenda { grid-row: 1 / span 2; position: relative; margin: 0; padding: 12px; list-style: none; background: #f4f5f6; border-radius: 18px; display: flex; flex-direction: column; justify-content: center; gap: 12px; }
+  .phone.home .desk-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); grid-template-rows: 1fr 1fr; gap: 10px; }
+  .phone.home .agenda { grid-row: 1 / span 2; position: relative; margin: 0; width: 100%; padding: 12px; border: 0; background: #f4f5f6; border-radius: 18px; display: flex; flex-direction: column; justify-content: center; gap: 12px; color: inherit; font: inherit; text-align: left; cursor: pointer; }
   .phone.home .agenda::before { content: ""; position: absolute; left: 18px; top: 28px; bottom: 28px; width: 1px; background: #e1e3e6; }
-  .phone.home .agenda li { position: relative; display: grid; grid-template-columns: 14px 1fr; gap: 8px; align-items: center; }
-  .phone.home .agenda i { width: 8px; height: 8px; margin: 0 3px; border-radius: 50%; background: #c5c8cc; }
-  .phone.home .agenda span { min-width: 0; }
-  .phone.home .agenda small { display: block; color: #8b919a; font-size: 11px; line-height: 14px; font-variant-numeric: tabular-nums; }
-  .phone.home .agenda b { display: block; margin-top: 1px; font-size: 13px; line-height: 18px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .phone.home .desk-blank { border-radius: 16px; background: #f4f5f6; min-height: 52px; }
+  .phone.home .ag { position: relative; display: grid; grid-template-columns: 14px 1fr; gap: 8px; align-items: center; min-width: 0; }
+  .phone.home .ag i { width: 8px; height: 8px; margin: 0 3px; border-radius: 50%; background: #c5c8cc; }
+  .phone.home .ag > span { min-width: 0; }
+  .phone.home .ag small { display: block; color: #8b919a; font-size: 11px; line-height: 14px; font-variant-numeric: tabular-nums; }
+  .phone.home .ag b { display: block; margin-top: 1px; font-size: 13px; line-height: 18px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .phone.home .ag.is-done b { color: #8b919a; font-weight: 500; }
+  .phone.home .ag.is-done i { background: #3c7a94; }
+  .phone.home .desk-mini { display: flex; align-items: center; gap: 8px; width: 100%; min-width: 0; padding: 10px 12px; border: 0; border-radius: 16px; background: #fff; color: inherit; font: inherit; text-align: left; cursor: pointer; box-shadow: 0 6px 16px rgba(0,0,0,.04), 0 1px 2px rgba(0,0,0,.03); }
+  .phone.home .desk-mini:active, .phone.home .agenda:active { transform: scale(0.98); }
+  .phone.home .desk-mini img, .phone.home .desk-mini .av { width: 32px; height: 32px; border-radius: 16px; object-fit: cover; object-position: center 18%; flex: none; }
+  .phone.home .desk-mini .av { display: grid; place-items: center; background: #ebf5fa; color: #3c7a94; font-size: 12px; font-weight: 650; }
+  .phone.home .desk-mini .txt { min-width: 0; flex: 1; }
+  .phone.home .desk-mini b, .phone.home .desk-mini small { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .phone.home .desk-mini b { font-size: 13px; line-height: 16px; font-weight: 650; }
+  .phone.home .desk-mini small { margin-top: 2px; color: #656d76; font-size: 11px; line-height: 14px; }
+  .phone.schedule { background: #f3f4f6; }
+  .phone.schedule .scroll, .phone.mail .scroll { height: 790px; padding: 2px 16px 32px; }
+  .sched-head { display: flex; align-items: center; gap: 2px; min-height: 44px; }
+  .sched-date { margin: 0; color: #3c7a94; font-size: 26px; line-height: 32px; font-weight: 650; letter-spacing: -0.03em; }
+  .sched-week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); margin-top: 12px; }
+  .sched-week button { border: 0; background: transparent; color: #8b919a; font: inherit; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 0 0 8px; min-width: 0; }
+  .sched-week .wd { font-size: 11px; line-height: 14px; font-weight: 500; }
+  .sched-week .dn { width: 32px; height: 32px; border-radius: 16px; display: grid; place-items: center; color: #1a1d21; font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .sched-week button.on .wd { color: #3c7a94; }
+  .sched-week button.on .dn { background: #3c7a94; color: #fff; }
+  .sched-week button.is-today:not(.on) .dn { color: #3c7a94; }
+  .sched-week i { width: 4px; height: 4px; border-radius: 2px; background: #c5c8cc; }
+  .sched-week button.on i { background: #3c7a94; }
+  .sched-sheet { margin-top: 8px; background: #fff; border-radius: 22px; padding: 18px 14px 14px; box-shadow: 0 8px 24px rgba(0,0,0,.04); }
+  .sched-body { position: relative; }
+  .sched-body::before { content: ""; position: absolute; left: 69px; top: 22px; bottom: 22px; border-left: 1px dashed #e1e3e6; }
+  .sched-now, .sched-item { position: relative; display: grid; grid-template-columns: 44px 36px 1fr 28px; gap: 8px; align-items: center; }
+  .sched-now { align-items: start; }
+  .sched-now > span, .sched-item .hm { color: #8b919a; font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .sched-now > span { color: #3c7a94; padding-top: 6px; }
+  .sched-now i, .sched-item .bubble { width: 36px; height: 36px; border-radius: 18px; display: grid; place-items: center; justify-self: center; background: #fff; }
+  .sched-now i { width: 10px; height: 10px; margin-top: 8px; border-radius: 5px; background: #3c7a94; box-shadow: 0 0 0 4px #ebf5fa; }
+  .sched-now p { grid-column: 3 / span 2; margin: 4px 0 18px; color: #656d76; font-size: 13px; line-height: 18px; }
+  .sched-item { margin-top: 8px; }
+  .sched-item .bubble { background: #ebf5fa; color: #3c7a94; }
+  .sched-item .bubble svg { width: 18px; height: 18px; }
+  .sched-item .copy { min-width: 0; }
+  .sched-item b, .sched-item small { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sched-item b { font-size: 15px; line-height: 20px; font-weight: 650; }
+  .sched-item small { margin-top: 2px; color: #656d76; font-size: 12px; line-height: 16px; }
+  .sched-item .check { width: 22px; height: 22px; border-radius: 11px; border: 1.5px solid #c5d4de; background: #fff; padding: 0; justify-self: end; }
+  .sched-item .check[aria-pressed="true"] { background: #3c7a94; border-color: #3c7a94; box-shadow: inset 0 0 0 2px #fff; }
+  .sched-item.is-done b { color: #8b919a; font-weight: 500; }
+  .sched-item.is-done .bubble { background: #f3f4f6; color: #8b919a; }
+  .sched-empty { margin: 8px 0 12px; color: #8b919a; font-size: 14px; }
+  .sched-form { display: flex; gap: 8px; margin-top: 14px; }
+  .sched-form[hidden] { display: none; }
+  .sched-form input { flex: 1; min-width: 0; height: 36px; border: 0; border-radius: 18px; background: #f3f4f6; padding: 0 14px; font: inherit; font-size: 14px; color: #1a1d21; }
+  .sched-form button, .sched-add { height: 36px; border: 0; border-radius: 18px; background: #ebf5fa; color: #3c7a94; font: inherit; font-size: 14px; font-weight: 600; }
+  .sched-add { margin-top: 16px; padding: 0 14px; }
+  .sched-form button { padding: 0 14px; }
+  .sched-add:active, .sched-item .check:active, .sched-week button:active { transform: scale(0.96); }
   .phone.home .rec-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .phone.home .rec-card { min-height: 176px; border-radius: 18px; background: #f4f5f6; }
   .phone.home .composer { display: flex; align-items: center; min-height: 52px; margin: 0; padding: 8px; border-radius: 28px; background: rgba(255,255,255,.85); backdrop-filter: blur(3px) saturate(1.5); -webkit-backdrop-filter: blur(3px) saturate(1.5); box-shadow: 0 6px 16px rgba(0,0,0,.04), 0 1px 2px rgba(0,0,0,.03); }
@@ -287,13 +340,19 @@
       <section class="home-block">
         <h3>desk</h3>
         <div class="desk-grid">
-          <ol class="agenda">
-            <li><i aria-hidden="true"></i><span><small>2:30</small><b>Lecture 5</b></span></li>
-            <li><i aria-hidden="true"></i><span><small>Today</small><b>Reply to Prof. Roland</b></span></li>
-            <li><i aria-hidden="true"></i><span><small>Tomorrow</small><b>Reading report</b></span></li>
-          </ol>
-          <div class="desk-blank" aria-hidden="true"></div>
-          <div class="desk-blank" aria-hidden="true"></div>
+          <button class="agenda" type="button" aria-label="Schedule">
+            <span class="ag" data-id="lec5"><i aria-hidden="true"></i><span><small>2:30</small><b>Lecture 5</b></span></span>
+            <span class="ag" data-id="lab3"><i aria-hidden="true"></i><span><small>Fri</small><b>Lab 3 analysis</b></span></span>
+            <span class="ag" data-id="read"><i aria-hidden="true"></i><span><small>Tomorrow</small><b>Reading report</b></span></span>
+          </button>
+          <button class="desk-mini" type="button" data-desk="cosmo" aria-label="骆王宇 Cosmo">
+            <img src="../../assets/luo-wangyu.png" alt="">
+            <span class="txt"><b>骆王宇</b><small>Skincare</small></span>
+          </button>
+          <button class="desk-mini" type="button" data-desk="mail" aria-label="Email from Prof. Roland">
+            <span class="av" aria-hidden="true">GR</span>
+            <span class="txt"><b>Prof. Roland</b><small>Lab report · 9:12</small></span>
+          </button>
         </div>
       </section>
       <section class="home-block">
@@ -308,6 +367,41 @@
         <button class="tab" type="button"><span class="ico"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21.9598 12.9919C21.6856 17.2342 18.3536 20.6134 14.1706 20.8915C13.4574 20.9389 12.7285 21.001 12 21.001C10.4054 21.001 8.95127 20.8637 7.44544 20.2902C7.44544 20.2902 5.56108 21.7589 3.69962 21.4587C3.31009 21.3959 3.11532 21.3644 3.00091 21.1343C2.8865 20.9042 3.00788 20.6756 3.25063 20.2185C3.65964 19.4483 3.92248 18.6737 3.80076 17.8306C3.73703 17.3892 3.50433 16.9974 3.27644 16.6136L3.26529 16.5948C2.62637 15.5188 2.12462 14.2975 2.04024 12.9919C1.98659 12.1617 1.98659 11.3019 2.04024 10.4717C2.31441 6.22935 5.64639 2.85011 9.8294 2.57205C11.2536 2.47738 12.7435 2.47719 14.1706 2.57205C18.3536 2.85011 21.6856 6.22935 21.9598 10.4717C22.0134 11.3019 22.0134 12.1617 21.9598 12.9919Z"/><path class="lines" d="M8.75 14.501H15.25M8.75 9.50098H12.25"/></svg></span></button>
         <button class="tab" type="button"><span class="ico"><svg class="person" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="4"/><path d="M12 14C7 14 4 16.5 4 19C4 20.1046 4.89543 21 6 21H18C19.1046 21 20 20.1046 20 19C20 16.5 17 14 12 14Z"/></svg></span></button>
       </nav>
+      <div class="indicator" aria-hidden="true"></div>
+    </section>
+  </div>
+  <div class="col"><p class="cap">Schedule</p>
+    <section class="phone schedule">
+      <div class="status"><span>9:41</span><span class="status-r" aria-hidden="true"><svg class="sig" width="17" height="12" viewBox="0 0 17 12"><rect x="0" y="7" width="3" height="5" rx="0.6" fill="#000"/><rect x="4.5" y="5" width="3" height="7" rx="0.6" fill="#000"/><rect x="9" y="2.5" width="3" height="9.5" rx="0.6" fill="#000"/><rect x="13.5" y="0" width="3" height="12" rx="0.6" fill="#000"/></svg><svg class="bat" width="25" height="12" viewBox="0 0 25 12"><rect x="0.5" y="0.5" width="21" height="11" rx="2.5" fill="none" stroke="#000"/><rect x="2" y="2" width="16" height="8" rx="1.2" fill="#000"/><path d="M22.6 4h1.2a.8.8 0 0 1 .8.8v2.4a.8.8 0 0 1-.8.8h-1.2V4z" fill="#000"/></svg></span></div>
+      <div class="scroll">
+        <div class="sched-head">
+          <button class="back" type="button" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M15 6L9 12l6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <h1 class="sched-date">December 18, 2026</h1>
+        </div>
+        <div class="sched-week" role="tablist" aria-label="This week"></div>
+        <div class="sched-sheet">
+          <div class="sched-body"></div>
+          <form class="sched-form" hidden>
+            <input type="text" name="title" placeholder="Task" aria-label="Task" maxlength="80">
+            <button type="submit">Add</button>
+          </form>
+          <button class="sched-add" type="button">Add task</button>
+        </div>
+      </div>
+      <div class="indicator" aria-hidden="true"></div>
+    </section>
+  </div>
+  <div class="col"><p class="cap">Email</p>
+    <section class="phone mail">
+      <div class="status"><span>9:41</span><span class="status-r" aria-hidden="true"><svg class="sig" width="17" height="12" viewBox="0 0 17 12"><rect x="0" y="7" width="3" height="5" rx="0.6" fill="#000"/><rect x="4.5" y="5" width="3" height="7" rx="0.6" fill="#000"/><rect x="9" y="2.5" width="3" height="9.5" rx="0.6" fill="#000"/><rect x="13.5" y="0" width="3" height="12" rx="0.6" fill="#000"/></svg><svg class="bat" width="25" height="12" viewBox="0 0 25 12"><rect x="0.5" y="0.5" width="21" height="11" rx="2.5" fill="none" stroke="#000"/><rect x="2" y="2" width="16" height="8" rx="1.2" fill="#000"/><path d="M22.6 4h1.2a.8.8 0 0 1 .8.8v2.4a.8.8 0 0 1-.8.8h-1.2V4z" fill="#000"/></svg></span></div>
+      <div class="scroll">
+        <div class="navline">
+          <button class="back" type="button" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M15 6L9 12l6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <span class="av">GR</span>
+          <span class="who"><b>Prof. Roland</b><small>Received 9:12</small></span>
+        </div>
+        <div class="sheet"><b>Lab report</b><p>Reply to Prof. Roland about the lab report.</p><time>9:12</time></div>
+      </div>
       <div class="indicator" aria-hidden="true"></div>
     </section>
   </div>
@@ -467,6 +561,8 @@ const screenOf = {
   cosmo: "cosmo",
   me: "me",
   history: "history",
+  schedule: "schedule",
+  mail: "mail",
 };
 const tabFor = { home: 0, chats: 1, me: 2 };
 let tabIndex = 0;
@@ -522,6 +618,63 @@ function fit() {
   const scale = Math.min(window.innerWidth / 390, window.innerHeight / 844);
   document.documentElement.style.setProperty("--fit", String(scale));
 }
+const scheduleDone = new Set();
+const scheduleExtra = {};
+const schedule = {
+  selected: "18",
+  today: "18",
+  days: [
+    { id: "13", wd: "Sun", n: "13", label: "December 13, 2026", items: [] },
+    { id: "14", wd: "Mon", n: "14", label: "December 14, 2026", items: [] },
+    { id: "15", wd: "Tue", n: "15", label: "December 15, 2026", items: [{ id: "due", time: "", title: "Reading report was due", meta: "Course · Prof. Roland" }] },
+    { id: "16", wd: "Wed", n: "16", label: "December 16, 2026", items: [] },
+    { id: "17", wd: "Thu", n: "17", label: "December 17, 2026", items: [{ id: "lec8", time: "", title: "Lecture 8", meta: "Heavy-ion Physics" }] },
+    { id: "18", wd: "Fri", n: "18", label: "December 18, 2026", items: [{ id: "lec5", time: "2:30", title: "Lecture 5", meta: "Room 6-120" }, { id: "lab3", time: "", title: "Lab 3 analysis due", meta: "Yours" }] },
+    { id: "19", wd: "Sat", n: "19", label: "December 19, 2026", items: [{ id: "read", time: "", title: "Reading report", meta: "820 / 1,500 words" }] },
+  ],
+};
+function scheduleItems(day) {
+  return day.items.concat(scheduleExtra[day.id] || []);
+}
+function scheduleWait(time) {
+  const parts = time.split(":");
+  let at = Number(parts[0]) * 60 + Number(parts[1]);
+  if (at < 12 * 60) at += 12 * 60;
+  const diff = at - (9 * 60 + 41);
+  if (diff <= 0) return "";
+  const hours = Math.floor(diff / 60);
+  const mins = diff % 60;
+  const wait = hours ? (mins ? hours + "h " + mins + "m" : hours + "h") : mins + "m";
+  return "Next task starts in " + wait + ".";
+}
+function scheduleText(value) {
+  return String(value).replace(/[&<>"]/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
+}
+function paintHomeChecks() {
+  document.querySelectorAll(".phone.home .ag").forEach((row) => {
+    row.classList.toggle("is-done", scheduleDone.has(row.dataset.id));
+  });
+}
+function paintSchedule() {
+  const root = document.querySelector(".phone.schedule");
+  const day = schedule.days.find((item) => item.id === schedule.selected);
+  const items = scheduleItems(day);
+  root.querySelector(".sched-date").textContent = day.label;
+  root.querySelector(".sched-week").innerHTML = schedule.days.map((item) => {
+    const on = item.id === schedule.selected;
+    const dot = scheduleItems(item).length ? "<i></i>" : "<i style=\"visibility:hidden\"></i>";
+    return `<button type="button" data-day="${item.id}" class="${on ? "on" : ""}${item.id === schedule.today ? " is-today" : ""}" aria-pressed="${on ? "true" : "false"}"><span class="wd">${item.wd}</span><span class="dn">${item.n}</span>${dot}</button>`;
+  }).join("");
+  const clock = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="7.25" stroke="currentColor" stroke-width="1.75"/><path d="M12 8.5V12l2.5 1.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const mark = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"/></svg>';
+  const next = schedule.selected === schedule.today ? items.find((item) => item.time && !scheduleDone.has(item.id)) : null;
+  const note = next ? scheduleWait(next.time) : "";
+  const now = schedule.selected === schedule.today ? `<div class="sched-now"><span>9:41</span><i aria-hidden="true"></i><p>${note || "Nothing else timed today."}</p></div>` : "";
+  const rows = items.map((item) => `<div class="sched-item${scheduleDone.has(item.id) ? " is-done" : ""}"><span class="hm">${scheduleText(item.time)}</span><span class="bubble">${item.time ? clock : mark}</span><span class="copy"><b>${scheduleText(item.title)}</b><small>${scheduleText(item.meta)}</small></span><button class="check" type="button" data-id="${item.id}" aria-pressed="${scheduleDone.has(item.id) ? "true" : "false"}" aria-label="Mark complete: ${scheduleText(item.title)}"></button></div>`).join("");
+  root.querySelector(".sched-body").innerHTML = now + (rows || '<p class="sched-empty">Nothing scheduled.</p>');
+}
+paintSchedule();
+
 if (sim) {
   fit();
   window.addEventListener("resize", fit);
@@ -545,8 +698,9 @@ if (sim) {
     "add-avatar": "chats",
     "add-person": "chats",
     added: "add-avatar",
-    cosmo: "added",
     history: "home",
+    schedule: "home",
+    mail: "home",
   };
   document.querySelectorAll(".phone").forEach((phone) => {
     const id = Object.keys(screenOf).find((name) => phone.classList.contains(name));
@@ -558,7 +712,10 @@ if (sim) {
   hip.addEventListener("click", () => show("thread"));
   document.querySelector(".phone.chats .icon-btn").addEventListener("click", () => show("add-avatar"));
   document.querySelector(".phone.add-avatar .add").addEventListener("click", () => show("added"));
-  document.querySelector(".phone.added .add").addEventListener("click", () => show("cosmo"));
+  document.querySelector(".phone.added .add").addEventListener("click", () => {
+    document.querySelector(".phone.cosmo").dataset.back = "added";
+    show("cosmo");
+  });
   document.querySelector(".phone.add-avatar .search").addEventListener("click", () => show("add-person"));
   document.querySelector(".phone.add-person .search").addEventListener("click", () => show("add-avatar"));
   const home = document.querySelector(".phone.home");
@@ -593,6 +750,43 @@ if (sim) {
     show("history");
   };
   home.querySelector(".model-pill").addEventListener("click", () => openHistory(true));
+  home.querySelector(".agenda").addEventListener("click", () => show("schedule"));
+  home.querySelector('[data-desk="cosmo"]').addEventListener("click", () => {
+    document.querySelector(".phone.cosmo").dataset.back = "home";
+    show("cosmo");
+  });
+  home.querySelector('[data-desk="mail"]').addEventListener("click", () => show("mail"));
+  const sched = document.querySelector(".phone.schedule");
+  sched.addEventListener("click", (event) => {
+    const day = event.target.closest("[data-day]");
+    if (day) {
+      schedule.selected = day.dataset.day;
+      paintSchedule();
+      return;
+    }
+    const check = event.target.closest(".check");
+    if (!check) return;
+    if (scheduleDone.has(check.dataset.id)) scheduleDone.delete(check.dataset.id);
+    else scheduleDone.add(check.dataset.id);
+    paintSchedule();
+    paintHomeChecks();
+  });
+  sched.querySelector(".sched-add").addEventListener("click", () => {
+    const form = sched.querySelector(".sched-form");
+    form.hidden = false;
+    form.querySelector("input").focus();
+  });
+  sched.querySelector(".sched-form").addEventListener("submit", (event) => {
+    event.preventDefault();
+    const input = event.target.querySelector("input");
+    const title = input.value.trim();
+    if (!title) return;
+    const id = "add-" + Date.now();
+    (scheduleExtra[schedule.selected] || (scheduleExtra[schedule.selected] = [])).push({ id, time: "", title, meta: "Yours" });
+    input.value = "";
+    event.target.hidden = true;
+    paintSchedule();
+  });
   badge.addEventListener("click", () => {
     models.hidden = !models.hidden;
     badge.setAttribute("aria-expanded", models.hidden ? "false" : "true");
@@ -613,6 +807,10 @@ if (sim) {
       models.hidden = true;
       badge.setAttribute("aria-expanded", "false");
     });
+  });
+  document.querySelector(".phone.cosmo .back").addEventListener("click", (event) => {
+    event.stopPropagation();
+    show(document.querySelector(".phone.cosmo").dataset.back || "added");
   });
   page.querySelectorAll(".hist").forEach((btn) => {
     btn.addEventListener("click", () => {
