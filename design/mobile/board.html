@@ -153,10 +153,12 @@
   .phone.home .desk-mini:active, .phone.home .agenda:active { transform: scale(0.98); }
   .phone.home .desk-mini img, .phone.home .desk-mini .av { width: 32px; height: 32px; border-radius: 16px; object-fit: cover; object-position: center 18%; flex: none; }
   .phone.home .desk-mini .av { display: grid; place-items: center; background: #ebf5fa; color: #3c7a94; font-size: 12px; font-weight: 650; }
+  .phone.home .desk-mail .mail-mark { width: 22px; height: 22px; flex: none; color: #1a1d21; }
   .phone.home .desk-mini .txt { min-width: 0; flex: 1; }
   .phone.home .desk-mini b, .phone.home .desk-mini small { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .phone.home .desk-mini b { font-size: 13px; line-height: 16px; font-weight: 650; }
   .phone.home .desk-mini small { margin-top: 2px; color: #656d76; font-size: 11px; line-height: 14px; }
+  .phone.home .desk-mail .txt small { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; text-overflow: unset; }
   .phone.schedule { background: #f3f4f6; }
   .phone.schedule .scroll, .phone.mail .scroll { height: 790px; padding: 2px 16px 32px; }
   .sched-head { display: flex; align-items: center; gap: 2px; min-height: 44px; }
@@ -366,9 +368,9 @@
             <img src="../../assets/luo-wangyu.png" alt="">
             <span class="txt"><b>骆王宇</b><small>Skincare</small></span>
           </button>
-          <button class="desk-mini" type="button" data-desk="mail" aria-label="Email from Prof. Roland">
-            <span class="av" aria-hidden="true">GR</span>
-            <span class="txt"><b>Prof. Roland</b><small>Lab report · 9:12</small></span>
+          <button class="desk-mini desk-mail" type="button" data-desk="mail" aria-label="Lab report, received 9:12">
+            <svg class="mail-mark" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12.5023V10.0023C22 6.70244 22 5.05253 20.9749 4.0274C19.9497 3.00227 18.2998 3.00227 15 3.00227H9C5.70017 3.00227 4.05025 3.00227 3.02513 4.0274C2 5.05253 2 6.70244 2 10.0023V12.0023C2 15.3021 2 16.952 3.02513 17.9771C4.05025 19.0023 5.70017 19.0023 9 19.0023H12"/><path d="M6 7.4977L10.9923 10.7299C11.615 11.0931 12.385 11.0931 13.0077 10.7299L18 7.4977"/><path d="M19 16.1227V17.9977M19 17.9977V19.8727M19 17.9977H17.5M19 17.9977H20.5M22 17.9977L20.6987 17.5639C20.1015 17.3649 19.6328 16.8962 19.4338 16.299L19 14.9977L18.5662 16.299C18.3672 16.8962 17.8985 17.3649 17.3013 17.5639L16 17.9977L17.3013 18.4315C17.8985 18.6305 18.3672 19.0992 18.5662 19.6964L19 20.9977L19.4338 19.6964C19.6328 19.0992 20.1015 18.6305 20.6987 18.4315L22 17.9977Z"/></svg>
+            <span class="txt"><b>Lab report</b><small>Reply to Prof. Roland · 9:12</small></span>
           </button>
         </div>
       </section>
