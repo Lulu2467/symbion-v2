@@ -64,8 +64,8 @@
   .status-r { display: flex; align-items: center; gap: 6px; }
   .scroll { height: 790px; padding: 2px 20px 118px; }
   .tabbar {
-    position: absolute; left: 50%; bottom: 22px; width: 240px; height: 56px;
-    transform: translateX(-50%);
+    position: absolute; left: 0; right: 0; bottom: 22px; width: 240px; height: 56px;
+    margin: 0 auto; z-index: 4;
     display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
     background: #fff; border-radius: 28px;
     box-shadow: 0 8px 22px rgba(24,36,48,.12), 0 1px 2px rgba(24,36,48,.06);
@@ -376,10 +376,22 @@ const screenOf = {
   cosmo: "cosmo",
   me: "me",
 };
+const tabFor = { home: 0, chats: 1, me: 2 };
+function paintBar(bar, i) {
+  bar.dataset.i = String(i);
+  [...bar.querySelectorAll(".tab")].forEach((t, n) => {
+    const on = n === i;
+    t.classList.toggle("on", on);
+    t.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+}
 function show(name) {
   document.querySelectorAll(".phone").forEach((phone) => {
     phone.classList.toggle("show", phone.classList.contains(name));
   });
+  if (tabFor[name] !== undefined) {
+    document.querySelectorAll(".tabbar").forEach((bar) => paintBar(bar, tabFor[name]));
+  }
 }
 function fit() {
   const scale = Math.min(window.innerWidth / 390, window.innerHeight / 844);
@@ -393,23 +405,13 @@ if (sim) {
 
 document.querySelectorAll(".tabbar").forEach((bar) => {
   const names = ["Home", "Chats", "Me"];
-  const tabs = [...bar.querySelectorAll(".tab")];
-  const paint = (i) => {
-    bar.dataset.i = String(i);
-    tabs.forEach((t, n) => {
-      const on = n === i;
-      t.classList.toggle("on", on);
-      t.setAttribute("aria-pressed", on ? "true" : "false");
-    });
-  };
-  tabs.forEach((tab, i) => {
+  [...bar.querySelectorAll(".tab")].forEach((tab, i) => {
     tab.setAttribute("aria-label", names[i]);
     tab.addEventListener("click", () => {
-      paint(i);
       if (sim) show(names[i].toLowerCase());
+      else paintBar(bar, i);
     });
   });
-  paint(Math.max(0, tabs.findIndex((t) => t.classList.contains("on"))));
 });
 
 if (sim) {
