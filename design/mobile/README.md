@@ -14,7 +14,7 @@
 
 在手机上打开 `design/mobile/board.html` 是一部可点的模拟器，画面按屏幕缩放到一屏里。底栏切 Home / Chats / Me。Chats 里点 Heavy-ion Physics 进会话，点 + 加好友，Add 之后可以 Open Cosmo。搜名字和搜邮箱这两屏可以互相点搜索条切换。要看这一排全部稿子，地址加上 `?board`。截图仍用 `?s=`。
 
-首页问候在画面中间。Doc、Deck、Numbers、SymTex、Code 贴在输入框上沿，点一个会收进输入框，再点可以拿掉。底栏位置不动。
+首页问候在画面中间。左上是菜单和当前模型，没有搜索条。菜单里可以换模型、新开一个聊天、看历史。Doc、Deck、Numbers、SymTex、Code 贴在输入框上沿，点一个会收进输入框，再点可以拿掉。底栏位置不动。
 
 底栏三项：Home · Chats · Me，只显示图标。没有 Cosmo 这一项。底栏是居中的短白胶囊，不铺满屏幕。当前项是一块几乎贴满栏高的浅灰胶囊，图标填成黑色，点选时这块胶囊滑过去。房子填黑之后，内部那条横线是白色。没选中的是灰色线稿。Home 是房子，Chats 是气泡，Me 是圆头带肩的人。Citta 仍在首页输入框里。
 
@@ -22,7 +22,7 @@ Chats 按微信：列表右上角 + 是 Add a friend；点进一条会话后底�
 
 ## 已定 / 未定
 
-1. Home 顶栏：全宽 Search 还是收成图标。未定。
+1. Home 顶栏：去掉搜索。左边是菜单和当前模型。已定。
 2. Chats：微信式列表，点进会话。已定。
 3. Me 三格：固定 Desk / Edit profile / Settings，还是随角色变。未定。
 4. 底栏：Home / Chats / Me。已定。
