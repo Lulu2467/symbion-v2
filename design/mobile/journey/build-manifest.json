@@ -1,6 +1,6 @@
 {
   "journey": "symbion-mobile-chats",
-  "inputSHA256": "c5e1b1d151f748c392fd4631b560897ce67fd324e9729c13a3f3eeb687f5cb46",
+  "inputSHA256": "65603b19c608a60e8bf2c084b3bfc2cc974a32b331d9c551456ca86501d98724",
   "frameworkSHA256": {
     "build.py": "f00e1efc73a763d3d688fdd3df564af15a154bbcf99d8f5e177111b0372fc9a8",
     "journey.js": "3f1df34d1d890e7463d408af9001cd6f48bd7549be872f24638a5d53e85a29b8",
