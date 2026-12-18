@@ -34,7 +34,9 @@
   body[data-shot="add-avatar"] .phone.add-avatar,
   body[data-shot="add-person"] .phone.add-person,
   body[data-shot="added"] .phone.added,
+  body[data-shot="cosmo-home"] .phone.cosmo-home,
   body[data-shot="cosmo"] .phone.cosmo,
+  body[data-shot="roland"] .phone.roland,
   body[data-shot="history"] .phone.history,
   body[data-shot="schedule"] .phone.schedule,
   body[data-shot="mail"] .phone.mail,
@@ -113,6 +115,9 @@
   }
   .toprow .search { width: auto; flex: 1; }
   .search.on { color: #000; }
+  .search input { flex: 1; min-width: 0; height: 100%; border: 0; background: transparent; color: #1a1d21; font: inherit; font-size: 14px; padding: 0; }
+  .search input::placeholder { color: #656d76; }
+  .search input:focus { outline: none; }
   .search svg, .icon-btn svg { width: 18px; height: 18px; }
   .icon-btn {
     width: 40px; height: 40px; border: 0; border-radius: 20px; background: rgba(255,255,255,.9);
@@ -289,6 +294,17 @@
   .cosmo-hero h1 { margin: 12px 0 0; font-size: 22px; letter-spacing: -0.03em; font-weight: 650; }
   .cosmo-hero p { margin: 4px 0 0; color: #656d76; font-size: 13px; }
   .cosmo-hero + .note { margin-top: 22px; }
+  .phone.cosmo-home .scroll { height: 790px; padding: 2px 16px 32px; }
+  .cosmo-list { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+  .cosmo-card { display: flex; gap: 12px; align-items: center; background: #fff; border-radius: 18px; padding: 12px; box-shadow: 0 6px 16px rgba(0,0,0,.04), 0 1px 2px rgba(0,0,0,.03); }
+  .cosmo-card[hidden] { display: none; }
+  .cosmo-card img { width: 56px; height: 56px; border-radius: 16px; object-fit: cover; object-position: center 18%; flex: none; outline: 1px solid oklch(0 0 0 / 0.1); outline-offset: -1px; }
+  .cosmo-card .meta { min-width: 0; flex: 1; }
+  .cosmo-card b { display: flex; align-items: center; gap: 6px; min-width: 0; font-size: 16px; font-weight: 650; letter-spacing: -0.02em; }
+  .cosmo-card b span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .cosmo-card small { display: block; margin-top: 4px; color: #656d76; font-size: 13px; line-height: 18px; }
+  .cosmo-miss { margin: 18px 4px 0; color: #656d76; font-size: 14px; }
+  .cosmo-miss[hidden] { display: none; }
   .note { margin-top: 12px; background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 16px rgba(0,0,0,.04), 0 1px 2px rgba(0,0,0,.03); }
   .note img { width: 100%; height: 156px; object-fit: cover; object-position: center 12%; display: block; }
   .note p { margin: 0; padding: 12px 14px 14px; font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: -0.02em; }
@@ -345,7 +361,7 @@
             <span class="ag" data-id="lab3"><i aria-hidden="true"></i><span><small>Fri</small><b>Lab 3 analysis</b></span></span>
             <span class="ag" data-id="read"><i aria-hidden="true"></i><span><small>Tomorrow</small><b>Reading report</b></span></span>
           </button>
-          <button class="desk-mini" type="button" data-desk="cosmo" aria-label="骆王宇 Cosmo">
+          <button class="desk-mini" type="button" data-desk="cosmo" aria-label="Cosmo">
             <img src="../../assets/luo-wangyu.png" alt="">
             <span class="txt"><b>骆王宇</b><small>Skincare</small></span>
           </button>
@@ -501,6 +517,29 @@
       <div class="indicator" aria-hidden="true"></div>
     </section>
   </div>
+  <div class="col"><p class="cap">Cosmo</p>
+    <section class="phone cosmo-home">
+      <div class="status"><span>9:41</span><span class="status-r" aria-hidden="true"><svg class="sig" width="17" height="12" viewBox="0 0 17 12"><rect x="0" y="7" width="3" height="5" rx="0.6" fill="#000"/><rect x="4.5" y="5" width="3" height="7" rx="0.6" fill="#000"/><rect x="9" y="2.5" width="3" height="9.5" rx="0.6" fill="#000"/><rect x="13.5" y="0" width="3" height="12" rx="0.6" fill="#000"/></svg><svg class="bat" width="25" height="12" viewBox="0 0 25 12"><rect x="0.5" y="0.5" width="21" height="11" rx="2.5" fill="none" stroke="#000"/><rect x="2" y="2" width="16" height="8" rx="1.2" fill="#000"/><path d="M22.6 4h1.2a.8.8 0 0 1 .8.8v2.4a.8.8 0 0 1-.8.8h-1.2V4z" fill="#000"/></svg></span></div>
+      <div class="scroll">
+        <div class="navline"><button class="back" type="button" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M15 6L9 12l6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button><b>Cosmo</b></div>
+        <label class="search"><svg width="22" height="22"><use href="#i-search"/></svg><input type="search" placeholder="Search avatars" aria-label="Search avatars" autocomplete="off"></label>
+        <div class="cosmo-list">
+          <article class="cosmo-card" data-who="roland" data-find="prof. roland heavy-ion physics avatar gr">
+            <img src="../../assets/gunther-roland-illustrated.jpg" alt="">
+            <span class="meta"><b><span>Prof. Roland</span><span class="kind avatar">Avatar</span></b><small>Heavy-ion physics. Trained on lectures 1–5.</small></span>
+            <button class="add" type="button">Add</button>
+          </article>
+          <article class="cosmo-card" data-who="luo" data-find="骆王宇 luo wangyu skincare avatar">
+            <img src="../../assets/luo-wangyu.png" alt="">
+            <span class="meta"><b><span>骆王宇</span><span class="kind avatar">Avatar</span></b><small>Skincare creator. Cover for the new skincare collection.</small></span>
+            <button class="add" type="button">Add</button>
+          </article>
+        </div>
+        <p class="cosmo-miss" hidden>No avatars match.</p>
+      </div>
+      <div class="indicator" aria-hidden="true"></div>
+    </section>
+  </div>
   <div class="col"><p class="cap">Cosmo · 骆王宇</p>
     <section class="phone cosmo">
       <div class="status"><span>9:41</span><span class="status-r" aria-hidden="true"><svg class="sig" width="17" height="12" viewBox="0 0 17 12"><rect x="0" y="7" width="3" height="5" rx="0.6" fill="#000"/><rect x="4.5" y="5" width="3" height="7" rx="0.6" fill="#000"/><rect x="9" y="2.5" width="3" height="9.5" rx="0.6" fill="#000"/><rect x="13.5" y="0" width="3" height="12" rx="0.6" fill="#000"/></svg><svg class="bat" width="25" height="12" viewBox="0 0 25 12"><rect x="0.5" y="0.5" width="21" height="11" rx="2.5" fill="none" stroke="#000"/><rect x="2" y="2" width="16" height="8" rx="1.2" fill="#000"/><path d="M22.6 4h1.2a.8.8 0 0 1 .8.8v2.4a.8.8 0 0 1-.8.8h-1.2V4z" fill="#000"/></svg></span></div>
@@ -514,6 +553,22 @@
         <div class="note"><img src="../../luo/assets/luo-hero.png" alt=""><p>Cover for the new skincare collection</p></div>
         <div class="note"><img src="../../luo/assets/luo-portrait.png" alt=""><p>Skincare starts with this close-up</p></div>
         <div class="note quote"><p>Cleanse, then essence; sunscreen right before you leave.</p></div>
+      </div>
+      <div class="indicator" aria-hidden="true"></div>
+    </section>
+  </div>
+  <div class="col"><p class="cap">Cosmo · Prof. Roland</p>
+    <section class="phone roland">
+      <div class="status"><span>9:41</span><span class="status-r" aria-hidden="true"><svg class="sig" width="17" height="12" viewBox="0 0 17 12"><rect x="0" y="7" width="3" height="5" rx="0.6" fill="#000"/><rect x="4.5" y="5" width="3" height="7" rx="0.6" fill="#000"/><rect x="9" y="2.5" width="3" height="9.5" rx="0.6" fill="#000"/><rect x="13.5" y="0" width="3" height="12" rx="0.6" fill="#000"/></svg><svg class="bat" width="25" height="12" viewBox="0 0 25 12"><rect x="0.5" y="0.5" width="21" height="11" rx="2.5" fill="none" stroke="#000"/><rect x="2" y="2" width="16" height="8" rx="1.2" fill="#000"/><path d="M22.6 4h1.2a.8.8 0 0 1 .8.8v2.4a.8.8 0 0 1-.8.8h-1.2V4z" fill="#000"/></svg></span></div>
+      <div class="scroll">
+        <div class="navline"><button class="back" type="button" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M15 6L9 12l6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button><img class="face" src="../../assets/gunther-roland-illustrated.jpg" alt=""><span class="who"><b>Prof. Roland</b><small>Cosmo</small></span></div>
+        <div class="cosmo-hero">
+          <img src="../../assets/gunther-roland-illustrated.jpg" alt="">
+          <h1>Prof. Roland</h1>
+          <p>Avatar · Heavy-ion physics</p>
+        </div>
+        <div class="note quote"><p>Trained on Heavy-ion Physics lectures 1–5.</p></div>
+        <div class="note quote"><p>Lecture 5 slides posted.</p></div>
       </div>
       <div class="indicator" aria-hidden="true"></div>
     </section>
@@ -559,6 +614,8 @@ const screenOf = {
   "add-person": "add-person",
   added: "added",
   cosmo: "cosmo",
+  "cosmo-home": "cosmo-home",
+  roland: "roland",
   me: "me",
   history: "history",
   schedule: "schedule",
@@ -701,6 +758,8 @@ if (sim) {
     history: "home",
     schedule: "home",
     mail: "home",
+    "cosmo-home": "home",
+    roland: "cosmo-home",
   };
   document.querySelectorAll(".phone").forEach((phone) => {
     const id = Object.keys(screenOf).find((name) => phone.classList.contains(name));
@@ -751,9 +810,38 @@ if (sim) {
   };
   home.querySelector(".model-pill").addEventListener("click", () => openHistory(true));
   home.querySelector(".agenda").addEventListener("click", () => show("schedule"));
-  home.querySelector('[data-desk="cosmo"]').addEventListener("click", () => {
-    document.querySelector(".phone.cosmo").dataset.back = "home";
-    show("cosmo");
+  home.querySelector('[data-desk="cosmo"]').addEventListener("click", () => show("cosmo-home"));
+  const cosmoHome = document.querySelector(".phone.cosmo-home");
+  const cosmoQuery = cosmoHome.querySelector("input");
+  const cosmoMiss = cosmoHome.querySelector(".cosmo-miss");
+  const filterCosmo = () => {
+    const q = cosmoQuery.value.trim().toLowerCase();
+    cosmoHome.querySelector(".search").classList.toggle("on", q.length > 0);
+    let shown = 0;
+    cosmoHome.querySelectorAll(".cosmo-card").forEach((card) => {
+      const hit = !q || card.dataset.find.toLowerCase().includes(q);
+      card.hidden = !hit;
+      if (hit) shown += 1;
+    });
+    cosmoMiss.hidden = shown > 0;
+    cosmoMiss.textContent = shown ? "" : "No avatars match “" + cosmoQuery.value.trim() + "”.";
+  };
+  cosmoQuery.addEventListener("input", filterCosmo);
+  cosmoHome.querySelectorAll(".cosmo-card .add").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const card = btn.closest(".cosmo-card");
+      if (!card.classList.contains("is-friend")) {
+        card.classList.add("is-friend");
+        btn.textContent = "Open Cosmo";
+        return;
+      }
+      if (card.dataset.who === "luo") {
+        document.querySelector(".phone.cosmo").dataset.back = "cosmo-home";
+        show("cosmo");
+      } else {
+        show("roland");
+      }
+    });
   });
   home.querySelector('[data-desk="mail"]').addEventListener("click", () => show("mail"));
   const sched = document.querySelector(".phone.schedule");
