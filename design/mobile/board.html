@@ -92,11 +92,9 @@
   .tab .ico svg { width: 22px; height: 22px; display: block; }
   .tab.on { color: #000; }
   .tab.on .ico svg path,
-  .tab.on .ico svg circle { fill: currentColor; stroke: none; }
+  .tab.on .ico svg circle { fill: currentColor; stroke: currentColor; stroke-width: 1.5; }
   .tab.on .ico svg path.lines { fill: none; stroke: #e7e7e7; stroke-width: 2; }
   .tab.on .ico svg path.slot { fill: none; stroke: #fff; stroke-width: 1.75; }
-  .tab.on .ico svg.person circle,
-  .tab.on .ico svg.person path { stroke: currentColor; stroke-width: 1.5; }
   @media (prefers-reduced-motion: reduce) {
     .lens, .tab, .tab .ico svg { transition: none; }
   }
