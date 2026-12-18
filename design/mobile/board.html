@@ -132,21 +132,11 @@
   .phone.home .hello { margin: 0; }
   .phone.home .greet p { margin: 8px 0 0; color: #656d76; font-size: 16px; line-height: 24px; }
   .phone.home .ask { position: relative; z-index: 2; }
-  .phone.home .chips, .phone.home .picks { flex-wrap: nowrap; margin: 0 0 10px; overflow-x: auto; scrollbar-width: none; -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 44px), transparent 100%); mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 44px), transparent 100%); }
+  .phone.home .chips { flex-wrap: nowrap; margin: 0 0 10px; overflow-x: auto; scrollbar-width: none; -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 44px), transparent 100%); mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 44px), transparent 100%); }
   .phone.home .ask::after { content: ""; position: absolute; z-index: 3; top: 0; right: 0; width: 48px; height: 36px; pointer-events: none; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); -webkit-mask-image: linear-gradient(to right, transparent, #000); mask-image: linear-gradient(to right, transparent, #000); }
-  .phone.home .ask:has(.has-tool)::after { height: 116px; }
-  .phone.home .chips::-webkit-scrollbar, .phone.home .picks::-webkit-scrollbar { display: none; }
-  .phone.home .picks { display: none; gap: 10px; }
+  .phone.home .ask:has(.has-tool)::after { display: none; }
+  .phone.home .chips::-webkit-scrollbar { display: none; }
   .phone.home .ask:has(.has-tool) .chips { display: none; }
-  .phone.home .ask:has(.has-tool) .picks { display: flex; }
-  .phone.home .pick { flex: none; width: 112px; border: 0; background: transparent; padding: 0; text-align: left; color: inherit; }
-  .phone.home .pick .thumb { height: 74px; border-radius: 14px; background: #f3f4f6; display: grid; place-items: center; color: #8b919a; }
-  .phone.home .pick:nth-child(3n+2) .thumb { background: #eef3f6; }
-  .phone.home .pick:nth-child(3n) .thumb { background: #f6f4f1; }
-  .phone.home .pick .thumb svg { width: 22px; height: 22px; }
-  .phone.home .pick small { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-top: 6px; font-size: 12px; line-height: 16px; font-weight: 500; color: #656d76; }
-  .phone.home .pick.on .thumb { box-shadow: inset 0 0 0 1.5px #3c7a94; }
-  .phone.home .pick:active .thumb { transform: scale(0.96); }
   .phone.home .chip { flex: none; height: 36px; border-radius: 999px; border: 0; background: rgba(255,255,255,.55); color: #5f6670; padding: 0 14px; gap: 6px; font: inherit; font-size: 14px; font-weight: 500; box-shadow: inset 0 1px 0 rgba(255,255,255,.8), 0 1px 2px rgba(0,0,0,.03); backdrop-filter: blur(22px) saturate(1.45); -webkit-backdrop-filter: blur(22px) saturate(1.45); cursor: pointer; }
   .phone.home .chip svg { width: 16px; height: 16px; color: #8b919a; flex: none; }
   .phone.home .chip:active { transform: scale(0.96); }
@@ -160,7 +150,6 @@
   .phone.home .tool-x svg { width: 16px; height: 16px; }
   .phone.home .tool-x:active { transform: scale(0.96); }
   .phone.home .ask-ph { flex: 1; min-width: 0; color: #656d76; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .phone.home .ask-ph.is-draft { color: #1a1d21; }
   .phone.home .composer.is-voice .ask-ph { text-align: center; color: #1a1d21; font-weight: 560; }
   .phone.home .voice { width: 36px; height: 36px; border: 0; border-radius: 18px; background: transparent; color: #1a1d21; display: grid; place-items: center; padding: 0; flex: none; }
   .phone.home .voice svg { width: 22px; height: 22px; grid-area: 1 / 1; }
@@ -176,7 +165,6 @@
   .phone.home .composer.has-tool .toolhead b { font-size: 16px; font-weight: 400; color: #2c2c2c; }
   .phone.home .composer.has-tool .tool-x { width: 28px; height: 28px; color: #6a6a6a; }
   .phone.home .composer.has-tool .ask-ph { grid-area: ph; padding: 16px 4px 20px; color: #8d8d8d; font-size: 16px; font-weight: 400; white-space: normal; }
-  .phone.home .composer.has-tool .ask-ph.is-draft { color: #1a1d21; }
   .phone.home .composer.has-tool.is-voice .ask-ph { text-align: center; color: #1a1d21; font-weight: 560; }
   .phone.home .composer.has-tool .plus { grid-area: plus; width: 36px; height: 36px; border-radius: 18px; background: #fff; color: #1a1a1a; }
   .phone.home .composer.has-tool .voice { grid-area: voice; justify-self: end; color: #1a1a1a; }
@@ -313,7 +301,6 @@
           <button class="chip" type="button" data-tool="SymTex"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3h12v1H6zm-1 1h14v1H5zM6 5h2v1H6zm11 0h2v1h-2zM6 6h2v1H6zm11 0h2v1h-2zM7 7h2v1H7zm10 0h2v1h-2zM8 8h2v1H8zm1 1h2v1H9zm0 1h2v1H9zm1 1h2v1h-2zm0 1h2v1h-2zM9 13h2v1H9zm0 1h2v1H9zM8 15h2v1H8zm-1 1h2v1H7zm10 0h1v1h-1zM6 17h2v1H6zm11 0h2v1h-2zM6 18h2v1H6zm11 0h2v1h-2zM5 19h14v1H5zm1 1h12v1H6z"/></svg>SymTex</button>
           <button class="chip" type="button" data-tool="Code"><svg viewBox="0 0 1024 1024" aria-hidden="true"><path d="M240.496 272c-13.504 0-25.664 5.632-34.384 14.608l-0.048-0.048L16.848 475.76A47.664 47.664 0 0 0 0 512c0 13.504 5.616 25.664 14.592 34.368l-0.032 0.064 192 192 0.048-0.064A47.68 47.68 0 0 0 240 752a48 48 0 0 0 48-48c0-12.992-5.216-24.752-13.616-33.392l0.048-0.048-158.304-158.32 157.808-157.808-0.048-0.048A47.808 47.808 0 0 0 288.496 320a48 48 0 0 0-48-48z m784 240c0-14.56-6.608-27.44-16.848-36.24L818.432 286.56l-0.032 0.048A47.872 47.872 0 0 0 784 272a48 48 0 0 0-48 48c0 13.504 5.632 25.664 14.608 34.384l-0.048 0.048 157.808 157.808-158.32 158.32 0.048 0.048A47.808 47.808 0 0 0 736.48 704a48 48 0 0 0 48 48c12.992 0 24.752-5.216 33.408-13.632l0.048 0.064 192-192-0.048-0.064A47.68 47.68 0 0 0 1024.496 512zM640 128c-20.8 0-38.496 13.232-45.168 31.712L339.2 830.784a48 48 0 0 0 89.968 33.504L684.8 193.216A48 48 0 0 0 640 128z" fill="currentColor"/></svg>Code</button>
         </div>
-        <div class="picks"></div>
         <div class="composer">
           <div class="toolhead">
             <span class="toolmark" aria-hidden="true"></span>
@@ -560,14 +547,6 @@ if (sim || params.get("tool")) {
   const placeholder = home.querySelector(".ask-ph");
   const toolName = home.querySelector(".toolhead b");
   const toolMark = home.querySelector(".toolmark");
-  const pickRow = home.querySelector(".picks");
-  const files = {
-    Doc: ["Lecture 1 summary", "Reading report — QGP", "Lecture 5 notes"],
-    Deck: ["Lecture 4 summary", "6 study slides", "Quiz deck"],
-    Numbers: ["Lab 3", "sPHENIX sample", "Plot sheet"],
-    SymTex: ["Bjorken energy formula", "Phase diagram labels", "Energy draft"],
-    Code: ["Particle simulation", "Sample plot", "Quiz script"],
-  };
   const toolChips = [...home.querySelectorAll(".chip")];
   const toolLines = {
     Doc: "What do you want to write?",
@@ -579,36 +558,12 @@ if (sim || params.get("tool")) {
   const modelName = () => home.dataset.model || "Citta";
   const askLine = () => modelName() === "Citta" ? "What do you want to work on?" : "Ask " + modelName();
   const writePlaceholder = () => {
-    placeholder.classList.toggle("is-draft", !ask.classList.contains("is-voice") && !!placeholder.dataset.draft);
     if (ask.classList.contains("is-voice")) placeholder.textContent = "Hold to talk";
-    else if (placeholder.dataset.draft) placeholder.textContent = placeholder.dataset.draft;
     else if (ask.classList.contains("has-tool")) placeholder.textContent = toolLines[toolName.textContent];
     else placeholder.textContent = "Ask " + modelName();
   };
-  const showFiles = (name) => {
-    const icon = home.querySelector('.chip[data-tool="' + name + '"] svg');
-    pickRow.replaceChildren(...files[name].map((title) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "pick";
-      const thumb = document.createElement("span");
-      thumb.className = "thumb";
-      if (icon) thumb.appendChild(icon.cloneNode(true));
-      const label = document.createElement("small");
-      label.textContent = title;
-      btn.append(thumb, label);
-      btn.addEventListener("click", () => {
-        pickRow.querySelectorAll(".pick").forEach((item) => item.classList.toggle("on", item === btn));
-        placeholder.dataset.draft = "Continue " + title;
-        writePlaceholder();
-      });
-      return btn;
-    }));
-  };
   const clearTool = () => {
     ask.classList.remove("has-tool");
-    delete placeholder.dataset.draft;
-    pickRow.replaceChildren();
     home.querySelectorAll(".hist").forEach((item) => item.classList.remove("on"));
     greet.textContent = askLine();
     writePlaceholder();
@@ -618,8 +573,6 @@ if (sim || params.get("tool")) {
       const name = chip.dataset.tool;
       toolName.textContent = name;
       toolMark.replaceChildren(chip.querySelector("svg").cloneNode(true));
-      delete placeholder.dataset.draft;
-      showFiles(name);
       ask.classList.add("has-tool");
       greet.textContent = toolLines[name];
       writePlaceholder();
