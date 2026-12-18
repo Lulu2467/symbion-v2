@@ -10,7 +10,7 @@
 | `home.png` `chats.png` `thread.png` `add-avatar.png` `add-person.png` `added.png` `luo-cosmo.png` `me.png` | 各屏截图。 |
 | `style-ref-job-app-me.jpg` `ref-symbion-home-phone.png` | 招聘 App 版式、线上 Phone 截屏。只作对照。 |
 
-底栏三项：Home · Chats · Me，只显示图标。没有 Cosmo 这一项。底栏是居中的短白胶囊，不铺满屏幕。当前项是一块几乎贴满栏高的浅灰胶囊，图标填成黑色，点选时这块胶囊滑过去。没选中的是灰色线稿。Home 是房子，Chats 是气泡，Me 是圆头带肩的人。Citta 仍在首页输入框里。
+底栏三项：Home · Chats · Me，只显示图标。没有 Cosmo 这一项。底栏是居中的短白胶囊，不铺满屏幕。当前项是一块几乎贴满栏高的浅灰胶囊，图标填成黑色，点选时这块胶囊滑过去。房子填黑之后，内部那条横线是白色。没选中的是灰色线稿。Home 是房子，Chats 是气泡，Me 是圆头带肩的人。Citta 仍在首页输入框里。
 
 Chats 按微信：列表右上角 + 是 Add a friend；点进一条会话后底栏收起。二级页顶栏和一级页用同一套：返回、圆头像、名字，主操作是右侧胶囊。会话内容是一块浅钢青卡片，不用另一套气泡。加好友搜名字出 Avatar（骆王宇 · Skincare），搜邮箱出真人（Elena Voss · elena@symbion.test）。加上 Avatar 之后，顶栏的 Open Cosmo 进入他的 Cosmo 主页。真人没有这条入口。
 
