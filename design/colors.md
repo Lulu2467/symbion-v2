@@ -1,14 +1,13 @@
 # V2.0 蓝色颜色
 
 来源：`index.html`。
-默认：`html[data-theme="blue"]`，没有 `data-palette="green"`。
-`:root` 里的绿色值会被蓝色覆盖。蓝色里 `--green` 是钢青，不是绿。
+主题：`html[data-theme="blue"]`。
+蓝色里 `--green` 是 `#3c7a94`。
 
-## 规则
+## 用法
 
-- 颜色写下面的变量或写明的色值。
-- 大面积用白、灰。`#3c7a94` 用在名字、强调字、选中描边、可发送按钮。
-- `data-palette="green"` 是另一套，不要和蓝色混用。
+- 颜色用下面的变量或写明的色值。
+- 页面和卡片用白、灰。`#3c7a94` 用在名字、强调字、选中描边、可发送按钮。
 
 ## 文字
 
@@ -18,13 +17,13 @@
 | 次要字 | `--muted` | `#656d76` |
 | 标签、弱字 | `--label` `--faint` | `#71777d` |
 | 占位 | `--placeholder` | `#7b838d` |
-| 首页输入占位 | 无 | `#b0b4ba` |
+| 首页输入占位 | | `#b0b4ba` |
 | 强调字、问候里的名字 | `--green` `--info-em` | `#3c7a94` |
 | 强调按下 | `--green-dark` | `#316479` |
-| 顶栏、侧栏图标 | 无 | `#5f6368` |
-| 侧栏选中图标 | 无 | `#1f1f1f` |
-| 面板标题 | 无 | `#1d1d1f` |
-| 首页工具字 | 无 | `#5f6670` |
+| 顶栏、侧栏图标 | | `#5f6368` |
+| 侧栏选中图标 | | `#1f1f1f` |
+| 面板标题 | | `#1d1d1f` |
+| 首页工具字 | | `#5f6670` |
 
 ## 面
 
@@ -39,9 +38,9 @@
 | 洗底 | `--green-wash` | `#f4f8fa` |
 | 雾底 | `--green-mist` | `#f4f7f8` |
 | 选中底、顶栏按钮打开 | `--ui-wash` | `#d4e4ee` |
-| 侧栏未选中悬停 | 无 | `#e4e6ea` |
-| 中性悬停 | 无 | `#f6f7f8` |
-| 菜单悬停 | 无 | `#ececee` |
+| 侧栏悬停 | | `#e4e6ea` |
+| 中性悬停 | | `#f6f7f8` |
+| 菜单悬停 | | `#ececee` |
 
 外框 `.frame`：
 
@@ -64,7 +63,7 @@ background:
 | 浅线悬停 | `--quiet-line-hover` | `#d5d8dc` |
 | 强调线 | `--green-line` | `#c5d6e0` |
 | 胶囊描边 | `--ui-line-2` | `#c5d4de` |
-| 胶囊描边悬停 | 无 | `#9eb8c6` |
+| 胶囊描边悬停 | | `#9eb8c6` |
 
 ## 首页输入
 
@@ -76,7 +75,7 @@ background:
 0 0 0 1px rgba(20, 24, 28, 0.08);
 ```
 
-发送按钮未就绪：底 `#e6e8eb`，图标 `#6b7076`。悬停底 `#dadde1`。
+发送按钮默认：底 `#e6e8eb`，图标 `#6b7076`。悬停底 `#dadde1`。
 发送按钮就绪：底 `--green`，图标 `#ffffff`。悬停底 `--green-dark`。
 首页工具默认：底 `#ffffff`，边 `#e6e8ec`，字 `#5f6670`。
 首页工具悬停和选中：底 `--green-tint`，边 `--green`，字 `--green-dark`。
@@ -93,8 +92,6 @@ background:
 
 ## 状态和分类
 
-这些色不跟蓝色强调走。
-
 | 用途 | 底 | 字 |
 | --- | --- | --- |
 | 退出悬停 | `#fdeceb` | `#d93025` |
@@ -110,9 +107,9 @@ background:
 | Code 图标 | `--slate-tint` `#eceff1` | `--slate` `#37474f` |
 | 提醒 | `--amber-tint` `#fbf1de` | `--amber` `#9a5b07` |
 
-`--amber` `--amber-tint` `--purple` `--purple-tint` `--slate` `--slate-tint` `--blue` `#3559a8` `--blue-tint` `#e8eef9` 在蓝色主题里保持 `:root` 原值。
+`--amber` `#9a5b07`，`--amber-tint` `#fbf1de`，`--purple` `#6b3fa0`，`--purple-tint` `#f1eaf7`，`--slate` `#37474f`，`--slate-tint` `#eceff1`，`--blue` `#3559a8`，`--blue-tint` `#e8eef9`。
 
-## 蓝色专用变量
+## 蓝色变量
 
 | 变量 | 值 |
 | --- | --- |
