@@ -24,7 +24,7 @@ Chats 按微信：列表右上角 + 是 Add a friend；点进一条会话后底�
 
 1. Home 顶栏：去掉搜索和菜单。左边是当前模型，右边是通知占位。已定。
 2. Chats：微信式列表，点进会话。已定。
-3. Me 三格：固定 Desk / Edit profile / Settings，还是随角色变。未定。
+3. Me 两格：Edit profile / Settings。已定。Desk 不在 Me 页。
 4. 底栏：Home / Chats / Me。已定。
 
 ```
