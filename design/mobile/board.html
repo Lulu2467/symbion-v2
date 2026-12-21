@@ -411,32 +411,71 @@
   .phone.home .attach[hidden] { display: none; }
   .phone.home .attach-scrim {
     position: absolute; inset: 0; border: 0; padding: 0;
-    background: rgba(26, 29, 33, .28);
+    background: rgba(28, 32, 36, .42);
   }
+  .phone.home.is-picking .greet,
+  .phone.home.is-picking .people,
+  .phone.home.is-picking .tabbar,
+  .phone.home.is-picking .ask { display: none; }
   .phone.home .attach-sheet {
     position: absolute; left: 0; right: 0; bottom: 0;
-    padding: 10px 16px 28px; background: #fff;
-    border-radius: 28px 28px 0 0;
-    box-shadow: 0 -10px 28px rgba(0,0,0,.08);
+    padding: 8px 16px 32px; background: #fff;
+    border-radius: 32px 32px 0 0;
+    box-shadow: 0 -12px 32px rgba(0,0,0,.1);
   }
   .phone.home .attach-handle {
-    display: block; width: 36px; height: 4px; margin: 0 auto 16px;
-    border: 0; border-radius: 100px; padding: 0; background: #d8dce0;
+    display: block; width: 36px; height: 5px; margin: 2px auto 10px;
+    border: 0; border-radius: 100px; padding: 0; background: #d0d4d8;
   }
-  .phone.home .attach-tiles {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+  .phone.home .attach-head {
+    position: relative; display: flex; align-items: center; justify-content: space-between;
+    min-height: 44px; margin: 0 0 14px;
   }
-  .phone.home .attach-tile {
-    min-height: 88px; border: 0; border-radius: 18px; padding: 14px 10px;
-    background: #f3f4f6; color: #1a1d21; font: inherit;
-    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+  .phone.home .attach-close {
+    width: 32px; height: 32px; border: 0; border-radius: 16px; padding: 0;
+    background: #f2f3f5; color: #1a1d21; display: grid; place-items: center;
+    position: relative; justify-self: start;
   }
-  .phone.home .attach-tile svg { width: 22px; height: 22px; }
-  .phone.home .attach-tile span { font-size: 13px; line-height: 16px; font-weight: 600; }
-  .phone.home .attach-tile:active { transform: scale(0.96); }
+  .phone.home .attach-close::before { content: ""; position: absolute; inset: -6px; }
+  .phone.home .attach-close svg { width: 14px; height: 14px; }
+  .phone.home .attach-title {
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    margin: 0; max-width: calc(100% - 168px); text-align: center; color: #1a1d21;
+    font-size: 16px; line-height: 22px; font-weight: 650; letter-spacing: -0.02em;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap; pointer-events: none;
+  }
+  .phone.home .attach-all {
+    border: 0; background: transparent; padding: 10px 0 10px 8px;
+    color: #3c7a94; font: inherit; font-size: 15px; line-height: 20px; font-weight: 600;
+    white-space: nowrap; justify-self: end;
+  }
+  .phone.home .attach-row {
+    display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none;
+    padding: 0 0 2px;
+  }
+  .phone.home .attach-row::-webkit-scrollbar { display: none; }
+  .phone.home .attach-cam,
+  .phone.home .attach-thumb {
+    width: 84px; height: 84px; flex: none; border: 0; border-radius: 18px; padding: 0;
+    background: #f2f3f5; color: #1a1d21; display: grid; place-items: center;
+    overflow: hidden;
+  }
+  .phone.home .attach-cam svg { width: 26px; height: 26px; }
+  .phone.home .attach-thumb img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    outline: 1px solid oklch(0 0 0 / 0.1); outline-offset: -1px;
+  }
+  .phone.home .attach-cam:active,
+  .phone.home .attach-thumb:active,
+  .phone.home .attach-close:active,
+  .phone.home .attach-all:active { transform: scale(0.96); }
   .phone.home .attach-file { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+  .phone.home:has(.attach:not([hidden])) .indicator { z-index: 10; }
   @media (prefers-reduced-motion: reduce) {
-    .phone.home .attach-tile:active { transform: none; }
+    .phone.home .attach-cam:active,
+    .phone.home .attach-thumb:active,
+    .phone.home .attach-close:active,
+    .phone.home .attach-all:active { transform: none; }
   }
   .phone.home .voice { width: 32px; height: 32px; border: 0; border-radius: 16px; background: #f3f4f6; color: #1a1d21; display: grid; place-items: center; padding: 0; flex: none; }
   .phone.home .voice svg { width: 18px; height: 18px; grid-area: 1 / 1; }
@@ -818,16 +857,18 @@
       </nav>
       <div class="attach" hidden>
         <button class="attach-scrim" type="button" aria-label="Close"></button>
-        <div class="attach-sheet" role="dialog" aria-modal="true" aria-label="Add photo">
+        <div class="attach-sheet" role="dialog" aria-modal="true" aria-labelledby="attach-title">
           <button class="attach-handle" type="button" aria-label="Close"></button>
-          <div class="attach-tiles">
-            <button class="attach-tile" type="button" data-attach="camera">
-              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 8.5h2.2l1.2-2h8.2l1.2 2H19.5A1.5 1.5 0 0 1 21 10v8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18v-8A1.5 1.5 0 0 1 4.5 8.5z"/><circle cx="12" cy="13.5" r="3.25"/></svg>
-              <span>Take photo</span>
+          <div class="attach-head">
+            <button class="attach-close" type="button" aria-label="Close">
+              <svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 3l6 6M9 3L3 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
             </button>
-            <button class="attach-tile" type="button" data-attach="library">
-              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><circle cx="9" cy="10" r="1.4"/><path d="M3.8 16.2 8.2 12l3.1 2.6 2.4-2.2 6.5 4.3"/></svg>
-              <span>Choose photo</span>
+            <p class="attach-title" id="attach-title">Add to conversation</p>
+            <button class="attach-all" type="button" data-attach="library">All photos</button>
+          </div>
+          <div class="attach-row">
+            <button class="attach-cam" type="button" data-attach="camera" aria-label="Camera">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 8.5h2.2l1.2-2h8.2l1.2 2H19.5A1.5 1.5 0 0 1 21 10v8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18v-8A1.5 1.5 0 0 1 4.5 8.5z"/><circle cx="12" cy="13.5" r="3.25"/></svg>
             </button>
           </div>
         </div>
@@ -1177,6 +1218,7 @@ function show(name) {
   const homePhone = document.querySelector(".phone.home");
   if (homePhone) {
     homePhone.classList.remove("is-ask");
+    homePhone.classList.remove("is-picking");
     const sheet = homePhone.querySelector(".attach");
     if (sheet) sheet.hidden = true;
     const cittaSwitch = homePhone.querySelector(".citta-switch");
@@ -1371,14 +1413,42 @@ if (sim) {
   const cameraInput = home.querySelector(".attach-camera");
   const libraryInput = home.querySelector(".attach-library");
   const photoChip = home.querySelector(".ask-photo");
+  const thumbRow = attach.querySelector(".attach-row");
+  const sessionPhotos = [];
   let photoImg = null;
   let photoUrl = "";
   const closeAttach = () => {
     attach.hidden = true;
+    home.classList.remove("is-picking");
   };
   const openAttach = () => {
     closeCitta();
+    home.classList.add("is-picking");
     attach.hidden = false;
+  };
+  const renderThumbs = () => {
+    thumbRow.querySelectorAll(".attach-thumb").forEach((node) => node.remove());
+    sessionPhotos.forEach((item) => {
+      const btn = document.createElement("button");
+      btn.className = "attach-thumb";
+      btn.type = "button";
+      btn.setAttribute("aria-label", item.name || "Photo");
+      const img = document.createElement("img");
+      img.src = item.url;
+      img.alt = "";
+      btn.appendChild(img);
+      btn.addEventListener("click", () => takePhoto(item.file, false));
+      thumbRow.appendChild(btn);
+    });
+  };
+  const rememberPhoto = (file) => {
+    if (!file || !file.type.startsWith("image/")) return;
+    sessionPhotos.push({
+      file,
+      url: URL.createObjectURL(file),
+      name: file.name || "Photo",
+    });
+    renderThumbs();
   };
   const clearPhoto = () => {
     if (photoUrl) URL.revokeObjectURL(photoUrl);
@@ -1389,8 +1459,9 @@ if (sim) {
     cameraInput.value = "";
     libraryInput.value = "";
   };
-  const takePhoto = (file) => {
+  const takePhoto = (file, keepInRow) => {
     if (!file || !file.type.startsWith("image/")) return;
+    if (keepInRow !== false) rememberPhoto(file);
     if (photoUrl) URL.revokeObjectURL(photoUrl);
     photoUrl = URL.createObjectURL(file);
     if (!photoImg) {
@@ -1454,6 +1525,7 @@ if (sim) {
   });
   attach.querySelector(".attach-scrim").addEventListener("click", closeAttach);
   attach.querySelector(".attach-handle").addEventListener("click", closeAttach);
+  attach.querySelector(".attach-close").addEventListener("click", closeAttach);
   attach.querySelector('[data-attach="camera"]').addEventListener("click", () => cameraInput.click());
   attach.querySelector('[data-attach="library"]').addEventListener("click", () => libraryInput.click());
   cameraInput.addEventListener("change", () => takePhoto(cameraInput.files && cameraInput.files[0]));
