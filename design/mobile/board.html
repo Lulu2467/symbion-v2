@@ -674,6 +674,23 @@
   .dock input:focus-visible {
     outline: none; border: 0; background: transparent; box-shadow: none;
   }
+  .dock .voice {
+    width: 32px; height: 32px; border: 0; border-radius: 16px; background: #f3f4f6; color: #1a1d21;
+    display: grid; place-items: center; padding: 0; flex: none;
+  }
+  .dock .voice svg { width: 18px; height: 18px; grid-area: 1 / 1; }
+  .dock .voice .keys { display: none; width: 20px; height: 20px; }
+  .dock.is-voice .voice .mic { display: none; }
+  .dock.is-voice .voice .keys { display: block; }
+  .dock .voice:active { transform: scale(0.96); }
+  .dock .send { margin-left: 0; }
+  .dock .send[hidden] { display: none; }
+  .dock.is-voice { touch-action: none; }
+  .dock.is-voice input { text-align: center; color: #1a1d21; font-weight: 560; }
+  .dock.is-voice input::placeholder { color: #1a1d21; }
+  @media (prefers-reduced-motion: reduce) {
+    .dock .voice:active { transform: none; }
+  }
   .phone.thread .chat-bubble img {
     display: block; max-width: 180px; max-height: 180px; border-radius: 8px;
     outline: 1px solid oklch(0 0 0 / 0.1);
@@ -921,8 +938,8 @@
           <div class="composer-main">
           <button class="plus" type="button" aria-label="Attach"><svg viewBox="0 0 16 16" fill="none"><path d="M8 3.25v9.5M3.25 8h9.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg></button>
           <input class="ask-ph" type="text" placeholder="Ask Citta" aria-label="Ask Citta" autocomplete="off" enterkeyhint="send" readonly>
-          <button class="send" type="button" aria-label="Send" hidden disabled><svg viewBox="0 0 24 24" width="16" height="16" fill="none"><path d="M12 19V5M6 11l6-6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
           <button class="voice" type="button" aria-label="Voice" aria-pressed="false"><svg class="mic" viewBox="0 0 1024 1024" aria-hidden="true"><path d="M674.80640791 77.12605038A46.00840342 46.00840342 0 0 0 608.62993701 77.12605038a46.00840342 46.00840342 0 0 0 0 63.02521056 520.58823487 520.58823487 0 0 1 0 735.50420156 47.26890791 47.26890791 0 0 0 0 66.80672227 47.26890791 47.26890791 0 0 0 66.80672226 0A614.49579844 614.49579844 0 0 0 674.80640791 77.12605038z" fill="currentColor"/><path d="M467.45346641 242.88235332a47.26890791 47.26890791 0 0 0-63.02520967 0 46.63865566 46.63865566 0 0 0 0 63.02520967 299.36974747 299.36974747 0 0 1 0 422.26890732 47.26890791 47.26890791 0 0 0 0 63.02521055 46.63865566 46.63865566 0 0 0 63.02520967 0 393.90756329 393.90756329 0 0 0 0-548.31932753zM190.14254229 457.79831914a78.15126094 78.15126094 0 0 0 0 110.92436982 78.7815123 78.7815123 0 1 0 0-110.92436982z" fill="currentColor"/></svg><svg class="keys" viewBox="128 237 768 614" aria-hidden="true"><path d="M320 400m-48 0a48 48 0 1 0 96 0 48 48 0 1 0-96 0Z" fill="currentColor"/><path d="M448 448A48 48 0 1 0 400 400a48 48 0 0 0 48 48zM576 352a48 48 0 1 0 48 48 48 48 0 0 0-48-48zM704 352a48 48 0 1 0 48 48 48 48 0 0 0-48-48z" fill="currentColor"/><path d="M320 528m-48 0a48 48 0 1 0 96 0 48 48 0 1 0-96 0Z" fill="currentColor"/><path d="M448 576a48 48 0 1 0-48-48 48 48 0 0 0 48 48zM576 640H448a48 48 0 0 0 0 96h128a48 48 0 1 0 0-96zM576 480a48 48 0 1 0 48 48 48 48 0 0 0-48-48zM704 480a48 48 0 1 0 48 48 48 48 0 0 0-48-48z" fill="currentColor"/></svg></button>
+          <button class="send" type="button" aria-label="Send" hidden disabled><svg viewBox="0 0 24 24" width="16" height="16" fill="none"><path d="M12 19V5M6 11l6-6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </div>
       </div>
       </div>
@@ -1114,7 +1131,7 @@
           </div>
         </article>
       </div>
-      <div class="dock"><button class="plus" type="button" aria-label="Attach"><svg viewBox="0 0 16 16" width="16" height="16" fill="none"><path d="M8 3.25v9.5M3.25 8h9.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg></button><input type="text" placeholder="Message" aria-label="Message" autocomplete="off" enterkeyhint="send"><button class="send" type="button" aria-label="Send" disabled><svg viewBox="0 0 24 24" width="16" height="16" fill="none"><path d="M12 19V5M6 11l6-6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+      <div class="dock"><button class="plus" type="button" aria-label="Attach"><svg viewBox="0 0 16 16" width="16" height="16" fill="none"><path d="M8 3.25v9.5M3.25 8h9.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg></button><input type="text" placeholder="Message" aria-label="Message" autocomplete="off" enterkeyhint="send"><button class="voice" type="button" aria-label="Voice" aria-pressed="false"><svg class="mic" viewBox="0 0 1024 1024" aria-hidden="true"><path d="M674.80640791 77.12605038A46.00840342 46.00840342 0 0 0 608.62993701 77.12605038a46.00840342 46.00840342 0 0 0 0 63.02521056 520.58823487 520.58823487 0 0 1 0 735.50420156 47.26890791 47.26890791 0 0 0 0 66.80672227 47.26890791 47.26890791 0 0 0 66.80672226 0A614.49579844 614.49579844 0 0 0 674.80640791 77.12605038z" fill="currentColor"/><path d="M467.45346641 242.88235332a47.26890791 47.26890791 0 0 0-63.02520967 0 46.63865566 46.63865566 0 0 0 0 63.02520967 299.36974747 299.36974747 0 0 1 0 422.26890732 47.26890791 47.26890791 0 0 0 0 63.02521055 46.63865566 46.63865566 0 0 0 63.02520967 0 393.90756329 393.90756329 0 0 0 0-548.31932753zM190.14254229 457.79831914a78.15126094 78.15126094 0 0 0 0 110.92436982 78.7815123 78.7815123 0 1 0 0-110.92436982z" fill="currentColor"/></svg><svg class="keys" viewBox="128 237 768 614" aria-hidden="true"><path d="M320 400m-48 0a48 48 0 1 0 96 0 48 48 0 1 0-96 0Z" fill="currentColor"/><path d="M448 448A48 48 0 1 0 400 400a48 48 0 0 0 48 48zM576 352a48 48 0 1 0 48 48 48 48 0 0 0-48-48zM704 352a48 48 0 1 0 48 48 48 48 0 0 0-48-48z" fill="currentColor"/><path d="M320 528m-48 0a48 48 0 1 0 96 0 48 48 0 1 0-96 0Z" fill="currentColor"/><path d="M448 576a48 48 0 1 0-48-48 48 48 0 0 0 48 48zM576 640H448a48 48 0 0 0 0 96h128a48 48 0 1 0 0-96zM576 480a48 48 0 1 0 48 48 48 48 0 0 0-48-48zM704 480a48 48 0 1 0 48 48 48 48 0 0 0-48-48z" fill="currentColor"/></svg></button><button class="send" type="button" aria-label="Send" hidden disabled><svg viewBox="0 0 24 24" width="16" height="16" fill="none"><path d="M12 19V5M6 11l6-6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
       <div class="indicator" aria-hidden="true"></div>
     </section>
   </div>
@@ -1147,7 +1164,7 @@
         <div class="navline"><button class="back" type="button" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M15 6L9 12l6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button><img class="face" src="../../assets/luo-wangyu.png" alt=""><span class="who"><b>骆王宇</b><small>Avatar · Skincare</small></span><button class="add" type="button">Open Cosmo</button></div>
         <div class="sheet"><p>Added</p></div>
       </div>
-      <div class="dock"><button class="plus" type="button" aria-label="Attach"><svg viewBox="0 0 16 16" width="16" height="16" fill="none"><path d="M8 3.25v9.5M3.25 8h9.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg></button><span>Message</span><button class="send" type="button" aria-label="Send" disabled><svg viewBox="0 0 24 24" width="16" height="16" fill="none"><path d="M12 19V5M6 11l6-6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+      <div class="dock"><button class="plus" type="button" aria-label="Attach"><svg viewBox="0 0 16 16" width="16" height="16" fill="none"><path d="M8 3.25v9.5M3.25 8h9.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg></button><span>Message</span><button class="voice" type="button" aria-label="Voice" aria-pressed="false"><svg class="mic" viewBox="0 0 1024 1024" aria-hidden="true"><path d="M674.80640791 77.12605038A46.00840342 46.00840342 0 0 0 608.62993701 77.12605038a46.00840342 46.00840342 0 0 0 0 63.02521056 520.58823487 520.58823487 0 0 1 0 735.50420156 47.26890791 47.26890791 0 0 0 0 66.80672227 47.26890791 47.26890791 0 0 0 66.80672226 0A614.49579844 614.49579844 0 0 0 674.80640791 77.12605038z" fill="currentColor"/><path d="M467.45346641 242.88235332a47.26890791 47.26890791 0 0 0-63.02520967 0 46.63865566 46.63865566 0 0 0 0 63.02520967 299.36974747 299.36974747 0 0 1 0 422.26890732 47.26890791 47.26890791 0 0 0 0 63.02521055 46.63865566 46.63865566 0 0 0 63.02520967 0 393.90756329 393.90756329 0 0 0 0-548.31932753zM190.14254229 457.79831914a78.15126094 78.15126094 0 0 0 0 110.92436982 78.7815123 78.7815123 0 1 0 0-110.92436982z" fill="currentColor"/></svg><svg class="keys" viewBox="128 237 768 614" aria-hidden="true"><path d="M320 400m-48 0a48 48 0 1 0 96 0 48 48 0 1 0-96 0Z" fill="currentColor"/><path d="M448 448A48 48 0 1 0 400 400a48 48 0 0 0 48 48zM576 352a48 48 0 1 0 48 48 48 48 0 0 0-48-48zM704 352a48 48 0 1 0 48 48 48 48 0 0 0-48-48z" fill="currentColor"/><path d="M320 528m-48 0a48 48 0 1 0 96 0 48 48 0 1 0-96 0Z" fill="currentColor"/><path d="M448 576a48 48 0 1 0-48-48 48 48 0 0 0 48 48zM576 640H448a48 48 0 0 0 0 96h128a48 48 0 1 0 0-96zM576 480a48 48 0 1 0 48 48 48 48 0 0 0-48-48zM704 480a48 48 0 1 0 48 48 48 48 0 0 0-48-48z" fill="currentColor"/></svg></button></div>
       <div class="indicator" aria-hidden="true"></div>
     </section>
   </div>
@@ -1665,7 +1682,7 @@ if (sim) {
     const hasDraft = Boolean(placeholder.value.trim() || photoFile);
     sendBtn.hidden = voiceOn || !hasDraft;
     sendBtn.disabled = sendBtn.hidden;
-    home.querySelector(".voice").hidden = !voiceOn && hasDraft;
+    home.querySelector(".voice").hidden = false;
   };
   const sendAsk = () => {
     const text = placeholder.value.trim();
@@ -2005,6 +2022,7 @@ if (sim) {
   const threadDock = threadPhone.querySelector(".dock");
   const threadField = threadDock.querySelector("input");
   const threadSend = threadDock.querySelector(".send");
+  const threadVoice = threadDock.querySelector(".voice");
   const rolandHead = threadPhone.querySelector(".navline").innerHTML;
   const rolandBody = [...threadScroll.children].filter((node) => !node.classList.contains("navline")).map((node) => node.outerHTML).join("");
   const aiStepsHTML = threadPhone.querySelector(".chat-steps") ? threadPhone.querySelector(".chat-steps").outerHTML : "";
@@ -2076,8 +2094,20 @@ if (sim) {
     article.appendChild(col);
     return article;
   };
+  const paintThreadVoice = (on) => {
+    threadDock.classList.toggle("is-voice", on);
+    threadVoice.setAttribute("aria-pressed", on ? "true" : "false");
+    threadVoice.setAttribute("aria-label", on ? "Keyboard" : "Voice");
+    threadField.placeholder = on ? "Hold to talk" : "Message";
+    threadField.readOnly = on;
+    if (on) threadField.blur();
+    paintThreadSend();
+  };
   const paintThreadSend = () => {
-    threadSend.disabled = !threadField.value.trim();
+    const voiceOn = threadDock.classList.contains("is-voice");
+    const hasDraft = Boolean(threadField.value.trim());
+    threadSend.hidden = voiceOn || !hasDraft;
+    threadSend.disabled = threadSend.hidden;
   };
   const paintRolandThread = () => {
     threadPhone.dataset.back = "chats";
@@ -2091,7 +2121,7 @@ if (sim) {
       threadScroll.appendChild(aiMessage("Prof. Roland", item.text, item.file));
     });
     threadField.value = "";
-    paintThreadSend();
+    paintThreadVoice(false);
     threadScroll.scrollTop = threadScroll.scrollHeight;
   };
   const paintCittaThread = () => {
@@ -2108,7 +2138,7 @@ if (sim) {
       threadScroll.appendChild(aiMessage(model, item.text, item.file));
     });
     threadField.value = "";
-    paintThreadSend();
+    paintThreadVoice(false);
     threadScroll.scrollTop = threadScroll.scrollHeight;
   };
   const sendThread = () => {
@@ -2139,6 +2169,25 @@ if (sim) {
     sendThread();
   });
   threadSend.addEventListener("click", sendThread);
+  threadVoice.addEventListener("pointerdown", (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+  });
+  threadVoice.addEventListener("click", (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+    const on = !threadDock.classList.contains("is-voice");
+    paintThreadVoice(on);
+    if (!on) threadField.focus();
+  });
+  threadDock.addEventListener("pointerdown", (event) => {
+    if (event.target.closest(".plus") || event.target.closest(".voice") || event.target.closest(".send")) return;
+    if (threadDock.classList.contains("is-voice")) event.preventDefault();
+  });
+  threadField.addEventListener("focus", () => {
+    if (!threadDock.classList.contains("is-voice")) return;
+    threadField.blur();
+  });
   threadPhone.dataset.chat = "roland";
   threadPhone.dataset.back = "chats";
   paintAskDraft();
