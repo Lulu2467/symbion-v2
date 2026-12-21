@@ -1089,7 +1089,7 @@
         <article class="chat-msg is-mine">
           <span class="chat-face lu">LU</span>
           <div class="chat-col">
-            <div class="chat-meta"><span class="who">Lulu</span><time>5:20 PM</time></div>
+            <div class="chat-meta"><span class="who">Lulu</span></div>
             <div class="chat-bubble">但是此时</div>
           </div>
         </article>
@@ -2006,7 +2006,6 @@ if (sim) {
   const rolandBody = [...threadScroll.children].filter((node) => !node.classList.contains("navline")).map((node) => node.outerHTML).join("");
   const cittaLog = [];
   const rolandLog = [];
-  const chatClock = () => "9:41 AM";
   const escapeChat = (value) => String(value).replace(/[&<>"]/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
   const mineMessage = (text, file) => {
     const article = document.createElement("article");
@@ -2018,7 +2017,7 @@ if (sim) {
     col.className = "chat-col";
     const meta = document.createElement("div");
     meta.className = "chat-meta";
-    meta.innerHTML = '<span class="who">Lulu</span><time>' + chatClock() + "</time>";
+    meta.innerHTML = '<span class="who">Lulu</span>';
     const bubble = document.createElement("div");
     bubble.className = "chat-bubble";
     if (file) {
