@@ -841,9 +841,6 @@
           <button type="button" class="on" data-model="Citta" role="option" aria-selected="true"><span class="citta-copy"><b>Citta</b></span><svg class="citta-check" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
           <button type="button" data-model="骆王宇" role="option" aria-selected="false"><span class="citta-copy"><b>骆王宇</b><small>Skincare</small></span><svg class="citta-check" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
           <button type="button" data-model="Prof. Roland" role="option" aria-selected="false"><span class="citta-copy"><b>Prof. Roland</b><small>Heavy-ion physics</small></span><svg class="citta-check" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-          <button type="button" data-model="Prof. Pajer" role="option" aria-selected="false"><span class="citta-copy"><b>Prof. Pajer</b></span><svg class="citta-check" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-          <button type="button" data-model="Prof. Xu" role="option" aria-selected="false"><span class="citta-copy"><b>Prof. Xu</b></span><svg class="citta-check" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-          <button type="button" data-model="Lab Report Coach" role="option" aria-selected="false"><span class="citta-copy"><b>Lab Report Coach</b></span><svg class="citta-check" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
           <div class="citta-rule" role="separator"></div>
           <button class="citta-add" type="button"><span>Add avatar</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </div>
@@ -931,9 +928,6 @@
           <button type="button" class="on" data-model="Citta"><span>Citta</span></button>
           <button type="button" data-model="骆王宇"><span>骆王宇</span></button>
           <button type="button" data-model="Prof. Roland"><span>Prof. Roland</span></button>
-          <button type="button" data-model="Prof. Pajer"><span>Prof. Pajer</span></button>
-          <button type="button" data-model="Prof. Xu"><span>Prof. Xu</span></button>
-          <button type="button" data-model="Lab Report Coach"><span>Lab Report Coach</span></button>
         </div>
         <p class="k">History</p>
         <div class="hist-list">
@@ -1525,7 +1519,9 @@ if (sim) {
     cittaSwitch.hidden = false;
     cittaPill.setAttribute("aria-expanded", "true");
   };
+  const cittaNames = new Set([...cittaPanel.querySelectorAll("[data-model]")].map((item) => item.dataset.model));
   const paintCitta = (name) => {
+    if (!cittaNames.has(name)) name = "Citta";
     home.dataset.model = name;
     pillName.textContent = name;
     badge.textContent = name;
@@ -1538,6 +1534,7 @@ if (sim) {
     greet.textContent = askLine();
     writePlaceholder();
   };
+  paintCitta(home.dataset.model || pillName.textContent || "Citta");
   cittaPill.addEventListener("click", (event) => {
     event.stopPropagation();
     if (cittaSwitch.hidden) openCitta();
