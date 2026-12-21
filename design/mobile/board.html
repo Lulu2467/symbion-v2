@@ -644,16 +644,65 @@
   .phone.thread .chat-msg.is-ai .chat-bubble {
     width: 100%; padding: 10px 12px 12px; background: #f6f7f8;
   }
-  .phone.thread .chat-steps { display: flex; flex-direction: column; gap: 8px; }
-  .phone.thread .chat-step {
-    display: flex; align-items: center; gap: 8px; min-width: 0;
+  .phone.thread .chat-steps,
+  .phone.thread .ai-tools { display: flex; flex-direction: column; gap: 8px; }
+  .phone.thread .chat-step,
+  .phone.thread .ai-tools .tool-call {
+    position: relative; display: flex; align-items: center; min-width: 0;
     color: #656d76; font-size: 13px; line-height: 20px;
   }
-  .phone.thread .chat-step svg { width: 16px; height: 16px; flex: none; display: block; }
-  .phone.thread .chat-step b { font-weight: 500; flex: none; }
+  .phone.thread .chat-step svg,
+  .phone.thread .ai-tools svg { width: 16px; height: 16px; flex: none; display: block; }
+  .phone.thread .chat-step b,
+  .phone.thread .ai-tools .lbl b { font-weight: 500; flex: none; }
   .phone.thread .chat-step span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .phone.thread .chat-reply {
-    margin: 8px 0 0; color: #1d1d1f; font-size: 14px; line-height: 1.45;
+  .phone.thread .ai-tools .ink,
+  .phone.thread .ai-tools .glint { display: flex; align-items: center; gap: 8px; width: 100%; min-width: 0; color: #656d76; }
+  .phone.thread .ai-tools .lbl { display: flex; align-items: center; gap: .35em; flex: 1; min-width: 0; overflow: hidden; }
+  .phone.thread .ai-tools .detail { display: block; flex: 1; min-width: 0; height: 20px; overflow: hidden; font-weight: 400; }
+  .phone.thread .ai-tools .detail-view { display: block; height: 20px; overflow: hidden; }
+  .phone.thread .ai-tools .detail-view:has(.detail-track.is-sliding) {
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 12px, #000 calc(100% - 6px), transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0, #000 12px, #000 calc(100% - 6px), transparent 100%);
+  }
+  .phone.thread .ai-tools .detail-line {
+    display: block; height: 20px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 20px;
+  }
+  .phone.thread .ai-tools .detail-track { display: block; }
+  .phone.thread .ai-tools .detail-track.is-sliding { animation: ai-detail-up .42s cubic-bezier(.22, .8, .3, 1) forwards; }
+  .phone.thread .ai-tools .detail-track.is-sliding > .detail-line:first-child { animation: ai-detail-fade .42s linear forwards; }
+  .phone.thread .ai-tools .glint {
+    position: absolute; left: 0; top: 0; color: #fff; pointer-events: none;
+    -webkit-mask-image: linear-gradient(100deg, transparent 0%, transparent 38%, rgba(0, 0, 0, .8) 50%, transparent 62%, transparent 100%);
+    mask-image: linear-gradient(100deg, transparent 0%, transparent 38%, rgba(0, 0, 0, .8) 50%, transparent 62%, transparent 100%);
+    -webkit-mask-size: 220% 100%; mask-size: 220% 100%;
+    -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+    animation: ai-tool-sweep 5.4s linear infinite;
+  }
+  .phone.thread .ai-tools .glint .detail { visibility: hidden; }
+  .phone.thread .ai-tools svg path[stroke] { stroke: currentColor; }
+  .phone.thread .ai-tools svg path[fill="black"],
+  .phone.thread .ai-tools svg path[fill="currentColor"] { fill: currentColor; }
+  .phone.thread .chat-reply,
+  .phone.thread .ai-reply {
+    margin: 8px 0 0; color: #1d1d1f; font-size: 14px; line-height: 1.45; overflow-wrap: anywhere;
+  }
+  .phone.thread .ai-reply.is-streaming { white-space: pre-wrap; }
+  .phone.thread .ai-reply .w { white-space: nowrap; }
+  .phone.thread .ai-reply .ch { white-space: inherit; }
+  .phone.thread .ai-reply .ch.is-sp { white-space: pre-wrap; }
+  @keyframes ai-tool-sweep {
+    0% { -webkit-mask-position: 100% 0; mask-position: 100% 0; }
+    18% { -webkit-mask-position: 0% 0; mask-position: 0% 0; }
+    100% { -webkit-mask-position: 0% 0; mask-position: 0% 0; }
+  }
+  @keyframes ai-detail-up { from { transform: translateY(0); } to { transform: translateY(-20px); } }
+  @keyframes ai-detail-fade { from { opacity: 1; } to { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) {
+    .phone.thread .ai-tools .glint,
+    .phone.thread .ai-tools .detail-track,
+    .phone.thread .ai-tools .detail-track .detail-line { animation: none; }
+    .phone.thread .ai-tools .glint { visibility: hidden; }
   }
   .phone.thread .navline > .av.gr { background: #3c7a94; color: #fff; }
   .hit-card { margin-top: 14px; background: #fff; border-radius: 18px; padding: 2px 12px; box-shadow: 0 0 0 1px #e6e8ec; }
@@ -1692,7 +1741,7 @@ if (sim) {
     placeholder.value = "";
     clearPhoto();
     paintAskDraft();
-    paintCittaThread();
+    paintCittaThread(true);
     show("thread");
   };
   placeholder.addEventListener("input", paintAskDraft);
@@ -2024,11 +2073,221 @@ if (sim) {
   const threadSend = threadDock.querySelector(".send");
   const threadVoice = threadDock.querySelector(".voice");
   const rolandHead = threadPhone.querySelector(".navline").innerHTML;
-  const rolandBody = [...threadScroll.children].filter((node) => !node.classList.contains("navline")).map((node) => node.outerHTML).join("");
-  const aiStepsHTML = threadPhone.querySelector(".chat-steps") ? threadPhone.querySelector(".chat-steps").outerHTML : "";
   const aiLogs = { Citta: [], "骆王宇": [], "Prof. Roland": [] };
   const rolandLog = [];
   const escapeChat = (value) => String(value).replace(/[&<>"]/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
+  const TOOL_LINES = {
+    Searching: ["quark-gluon plasma", "lecture 5 slides", "Bjorken energy", "sPHENIX sample"],
+    Reading: ["QGP notes", "lecture 5 notes", "the reading report"],
+    Creating: ["Lecture 5 slides", "3 quiz questions", "speaker notes"],
+    Browsing: ["heavy-ion course page", "lecture 5 files", "course readings"],
+    Designing: ["lecture page 7", "the chart slide", "the title slide"],
+    Running: ["Lab 3 trend chart", "the sPHENIX plot", "sample data"],
+    Processing: ["quiz answer key", "the QGP reading", "answer keys"]
+  };
+  const AI_TOOLS = [...threadPhone.querySelectorAll(".chat-step")].map((step) => {
+    const verb = (step.querySelector("b") && step.querySelector("b").textContent) || "";
+    const svg = step.querySelector("svg") ? step.querySelector("svg").outerHTML : "";
+    return { verb, lines: (TOOL_LINES[verb] || [step.querySelector("span") ? step.querySelector("span").textContent : ""]).slice(), svg };
+  });
+  const aiToolsHTML = (m) => {
+    const rows = (m.tools || AI_TOOLS).map((item) => {
+      const svg = typeof item.svg === "string" && item.svg.trim().startsWith("<svg") ? item.svg : "";
+      const line = escapeChat((item.lines && item.lines[0]) || "");
+      const lines = escapeChat(JSON.stringify(item.lines || []));
+      return `<div class="tool-call" data-lines="${lines}"><span class="ink">${svg}<span class="lbl"><b>${escapeChat(item.verb || "")}</b><span class="detail"><span class="detail-view"><span class="detail-track"><span class="detail-line">${line}</span></span></span></span></span></span><span class="glint" aria-hidden="true">${svg}<span class="lbl"><b>${escapeChat(item.verb || "")}</b><span class="detail"></span></span></span></div>`;
+    }).join("");
+    const reply = m.text ? `<div class="ai-reply">${escapeChat(m.text)}</div>` : "";
+    return `<div class="ai-tools${m.pending ? " is-live" : " is-done"}">${rows}${reply}</div>`;
+  };
+  const startAiTools = () => {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    threadPhone.querySelectorAll(".ai-tools").forEach((card) => {
+      if (card._aiTools || reduce) return;
+      const ids = [];
+      card.querySelectorAll(".tool-call").forEach((row, index, list) => {
+        let lines = [];
+        try { lines = JSON.parse(row.dataset.lines || "[]"); } catch (e) { lines = []; }
+        if (lines.length < 2) return;
+        let step = 0;
+        const tick = () => {
+          if (!row.isConnected) return;
+          step = (step + 1) % lines.length;
+          const track = row.querySelector(".detail-track");
+          if (!track) return;
+          const next = document.createElement("span");
+          next.className = "detail-line";
+          next.textContent = lines[step];
+          track.appendChild(next);
+          track.classList.add("is-sliding");
+          window.setTimeout(() => {
+            if (!track.isConnected) return;
+            [...track.querySelectorAll(".detail-line")].slice(0, -1).forEach((node) => node.remove());
+            track.classList.remove("is-sliding");
+          }, 420);
+        };
+        ids.push(window.setTimeout(() => {
+          tick();
+          ids.push(window.setInterval(tick, 2200));
+        }, 2200 + index * Math.round(2200 / list.length)));
+      });
+      card._aiTools = () => ids.forEach((id) => { window.clearTimeout(id); window.clearInterval(id); });
+    });
+  };
+  const AI_SOFT = { edge: 18, tint: 85, speed: 110 };
+  const streamAiSoft = (host, text, onDone) => {
+    const source = String(text || "");
+    const feed = threadScroll;
+    let raf = 0;
+    let feedTimer = 0;
+    let dead = false;
+    let follow = true;
+    let sticking = false;
+    const onScroll = () => {
+      if (sticking || !feed) return;
+      follow = feed.scrollHeight - feed.scrollTop - feed.clientHeight < 48;
+    };
+    const cleanup = () => {
+      dead = true;
+      if (raf) cancelAnimationFrame(raf);
+      if (feedTimer) window.clearTimeout(feedTimer);
+      if (feed) feed.removeEventListener("scroll", onScroll);
+    };
+    const settle = () => {
+      cleanup();
+      if (!host.isConnected) return;
+      host.classList.remove("is-streaming");
+      host.removeAttribute("aria-busy");
+      host.innerHTML = escapeChat(source);
+      if (onDone) onDone();
+    };
+    if (!source || window.matchMedia("(prefers-reduced-motion: reduce)").matches) { settle(); return; }
+    const edge = AI_SOFT.edge;
+    const clearDist = 2.4 * edge;
+    const ink = getComputedStyle(host).color || "#1d1d1f";
+    const vis = document.createElement("span");
+    vis.className = "vis";
+    vis.setAttribute("aria-hidden", "true");
+    host.classList.add("is-streaming");
+    host.setAttribute("aria-busy", "true");
+    host.replaceChildren(vis);
+    if (feed) feed.addEventListener("scroll", onScroll, { passive: true });
+    const chars = Array.from(source);
+    const sizes = [3, 1, 8, 2, 1, 15, 4, 1, 9, 2, 20, 6, 1, 12];
+    const gaps = [40, 90, 30, 260, 50, 20, 380, 70, 40, 180, 30, 120];
+    const chunks = [];
+    for (let i = 0, k = 0; i < chars.length; k += 1) {
+      const n = sizes[k % sizes.length];
+      chunks.push(chars.slice(i, i + n));
+      i += n;
+    }
+    const buffer = [];
+    const letters = [];
+    let wordEl = null;
+    let wordLen = 0;
+    let rate = 0.4 * AI_SOFT.speed;
+    let credit = 0;
+    let front = 0;
+    let coast = false;
+    let ended = false;
+    let last = 0;
+    let index = 0;
+    const isCjk = (c) => /[\u3000-\u9fff\uf900-\ufaff\uff00-\uffef]/.test(c);
+    const append = (ch) => {
+      const el = document.createElement("span");
+      const isSpace = ch === " " || ch === "\n" || ch === "\t";
+      el.className = isSpace ? "ch is-sp" : "ch";
+      el.textContent = ch;
+      letters.push({ ch, el, i: letters.length });
+      if (isSpace || isCjk(ch)) {
+        wordEl = null;
+        wordLen = 0;
+        vis.appendChild(el);
+        return;
+      }
+      if (!wordEl || wordLen >= 16) {
+        wordEl = document.createElement("span");
+        wordEl.className = "w";
+        vis.appendChild(wordEl);
+        wordLen = 0;
+      }
+      wordEl.appendChild(el);
+      wordLen += 1;
+      if ("/-_?&=".includes(ch)) { wordEl = null; wordLen = 0; }
+    };
+    const push = () => {
+      if (dead) return;
+      buffer.push(...chunks[index]);
+      index += 1;
+      if (index >= chunks.length) ended = true;
+      else feedTimer = window.setTimeout(push, gaps[index % gaps.length]);
+    };
+    const paint = () => {
+      letters.forEach((letter) => {
+        if (letter.ch === " " || letter.ch === "\n") return;
+        const dist = Math.max(0, front - letter.i);
+        const opacity = Math.min(1, dist / edge);
+        const u = Math.min(1, dist / clearDist);
+        const mix = (AI_SOFT.tint / 100) * (1 - u * u) * 0.85;
+        if (opacity >= 1 && mix < 0.02) {
+          letter.el.style.opacity = "";
+          letter.el.style.color = "";
+          return;
+        }
+        letter.el.style.opacity = opacity.toFixed(3);
+        letter.el.style.color = `color-mix(in srgb, #528ba3 ${(mix * 100).toFixed(1)}%, ${ink})`;
+      });
+    };
+    const frame = (now) => {
+      if (dead || !host.isConnected) { cleanup(); return; }
+      const dt = Math.min(0.05, last ? (now - last) / 1000 : 0.016);
+      last = now;
+      const backlog = buffer.length;
+      const target = Math.max(0.4 * AI_SOFT.speed, backlog / 0.4);
+      rate += (target - rate) * Math.min(1, dt * 5);
+      const step = ended && backlog ? Math.max(rate, backlog / 0.3) : rate;
+      credit += step * dt;
+      while (buffer.length && credit >= 1) {
+        append(buffer.shift());
+        credit -= 1;
+      }
+      if (!coast) {
+        front = letters.length;
+        if (ended && !buffer.length) coast = true;
+      } else {
+        front += Math.max(rate, 0.4 * AI_SOFT.speed) * dt;
+      }
+      paint();
+      if (follow && feed && feed.scrollHeight - feed.scrollTop - feed.clientHeight > 1) {
+        sticking = true;
+        feed.scrollTop = feed.scrollHeight;
+        sticking = false;
+      }
+      if (ended && !buffer.length && front >= letters.length - 1 + clearDist) { settle(); return; }
+      raf = requestAnimationFrame(frame);
+    };
+    push();
+    raf = requestAnimationFrame(frame);
+  };
+  const playAiReply = (article, text, file) => {
+    const card = article.querySelector(".ai-tools");
+    if (!card) return;
+    window.setTimeout(() => {
+      if (!card.isConnected) return;
+      let reply = card.querySelector(".ai-reply");
+      if (!reply) {
+        reply = document.createElement("div");
+        reply.className = "ai-reply";
+        card.appendChild(reply);
+      }
+      streamAiSoft(reply, aiReplyFor(text, file));
+      card.classList.remove("is-live");
+      card.classList.add("is-done");
+    }, 1500);
+  };
+  const sampleAi = threadPhone.querySelector(".chat-msg.is-ai .chat-bubble");
+  if (sampleAi) sampleAi.innerHTML = aiToolsHTML({ pending: false, tools: AI_TOOLS, text: "Got it — working on “但是此时”. I’ll keep the file open so you can edit as I go." });
+  const rolandBody = [...threadScroll.children].filter((node) => !node.classList.contains("navline")).map((node) => node.outerHTML).join("");
   const mineMessage = (text, file) => {
     const article = document.createElement("article");
     article.className = "chat-msg is-mine";
@@ -2069,7 +2328,7 @@ if (sim) {
     const clip = raw.length > 72 ? raw.slice(0, 72) + "…" : raw;
     return "Got it — working on “" + clip + "”. I’ll keep the file open so you can edit as I go.";
   };
-  const aiMessage = (model, text, file) => {
+  const aiMessage = (model, text, file, pending) => {
     const peer = aiPeer(model);
     const article = document.createElement("article");
     article.className = "chat-msg is-ai";
@@ -2083,11 +2342,11 @@ if (sim) {
     meta.innerHTML = '<span class="who">' + escapeChat(peer.name) + "</span>" + (peer.twin ? '<span class="twin">Twin</span>' : "");
     const bubble = document.createElement("div");
     bubble.className = "chat-bubble";
-    bubble.innerHTML = aiStepsHTML;
-    const reply = document.createElement("p");
-    reply.className = "chat-reply";
-    reply.textContent = aiReplyFor(text, file);
-    bubble.appendChild(reply);
+    bubble.innerHTML = aiToolsHTML({
+      pending: Boolean(pending),
+      tools: AI_TOOLS,
+      text: pending ? "" : aiReplyFor(text, file)
+    });
     col.appendChild(meta);
     col.appendChild(bubble);
     article.appendChild(face);
@@ -2122,9 +2381,10 @@ if (sim) {
     });
     threadField.value = "";
     paintThreadVoice(false);
+    startAiTools();
     threadScroll.scrollTop = threadScroll.scrollHeight;
   };
-  const paintCittaThread = () => {
+  const paintCittaThread = (liveLast) => {
     const model = modelName();
     threadPhone.dataset.back = "home";
     threadPhone.dataset.chat = "citta";
@@ -2133,30 +2393,40 @@ if (sim) {
     threadPhone.querySelector(".back").addEventListener("click", () => show(threadPhone.dataset.back || "home"));
     [...threadScroll.children].filter((node) => !node.classList.contains("navline")).forEach((node) => node.remove());
     threadScroll.insertAdjacentHTML("beforeend", '<p class="chat-day">Today</p>');
-    (aiLogs[model] || []).forEach((item) => {
+    const rows = aiLogs[model] || [];
+    rows.forEach((item, index) => {
+      const live = Boolean(liveLast) && index === rows.length - 1;
       threadScroll.appendChild(mineMessage(item.text, item.file));
-      threadScroll.appendChild(aiMessage(model, item.text, item.file));
+      const ai = aiMessage(model, item.text, item.file, live);
+      threadScroll.appendChild(ai);
+      if (live) playAiReply(ai, item.text, item.file);
     });
     threadField.value = "";
     paintThreadVoice(false);
+    startAiTools();
     threadScroll.scrollTop = threadScroll.scrollHeight;
   };
   const sendThread = () => {
     const text = threadField.value.trim();
     if (!text) return;
     const item = { text, file: null };
+    let ai;
     if (threadPhone.dataset.chat === "citta") {
       const model = threadPhone.dataset.model || modelName();
       (aiLogs[model] || (aiLogs[model] = [])).push(item);
       threadScroll.appendChild(mineMessage(text, null));
-      threadScroll.appendChild(aiMessage(model, text, null));
+      ai = aiMessage(model, text, null, true);
+      threadScroll.appendChild(ai);
     } else {
       rolandLog.push(item);
       const preview = document.querySelector(".phone.chats .row small");
       if (preview) preview.textContent = text;
       threadScroll.appendChild(mineMessage(text, null));
-      threadScroll.appendChild(aiMessage("Prof. Roland", text, null));
+      ai = aiMessage("Prof. Roland", text, null, true);
+      threadScroll.appendChild(ai);
     }
+    startAiTools();
+    playAiReply(ai, text, null);
     threadField.value = "";
     paintThreadSend();
     threadScroll.scrollTop = threadScroll.scrollHeight;
@@ -2190,6 +2460,7 @@ if (sim) {
   });
   threadPhone.dataset.chat = "roland";
   threadPhone.dataset.back = "chats";
+  startAiTools();
   paintAskDraft();
   document.querySelector(".phone.cosmo-entry .back").addEventListener("click", () => {
     show(document.querySelector(".phone.cosmo-entry").dataset.back || "cosmo-home");
