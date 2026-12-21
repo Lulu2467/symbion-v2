@@ -14,7 +14,7 @@
 
 在手机上打开 `design/mobile/board.html` 是一部可点的模拟器，画面铺满屏幕。电脑上仍是一部带圆角的手机，缩放到一屏里。底栏切 Home / Chats / Me。Chats 里点 Heavy-ion Physics 进会话，点 + 加好友，点加号之后可以 Open Cosmo。搜名字和搜邮箱这两屏可以互相点搜索条切换。要看这一排全部稿子，地址加上 `?board`。截图仍用 `?s=`。
 
-首页从上往下排。左上是当前模型，右上是通知，没有搜索条，也没有菜单。点模型名会进入一整页，可以换模型、新开一个聊天、看历史，返回回到首页。问题在顶栏下面，输入框紧跟问题，不再居中。下面是 desk 和 Recommended。desk 左边是日程，点进去是一周的时间轴，可以换日期、勾完成、加一条待办。右上是 Cosmo，外面是白底，左边是较小的黑色线稿星球图标，右边标题 Cosmo，下面一行 Explore people，点进去是白底，没有蓝色渐变。还没加上的时候，中间是灰色星球和 Explore Cosmo。点进去顶栏返回在左，标题 Cosmo 居中，字号 17px。下面是搜索条 Search，再下面才是列表。搜索 Prof. Roland 或骆王宇才出现对应卡片，介绍只写 Heavy-ion physics 或 Skincare。加上之后卡片留在列表里，按钮变成 Open。打开骆王宇先到进入页：右上 SYMBION，中间是他的全身像，下面写 Symbion · 私屿、骆王宇，以及科学、极简、高效，底下是深蓝进入。点进入才到他原来的 Cosmo 主页。返回从进入页回到上一屏。打开 Prof. Roland 仍直接进他的私域。右下是 Email，外面是白底，左边是较小的黑色线稿信封图标，右边标题 Email，下面一行 Read and reply，点进去顶栏和 Cosmo 一样：返回在左，标题 Email 居中，字号 17px。下面是搜索条 Search mail，再下面是邮件列表。列表按收件箱排：左边圆头像，中间发件人、标题、摘要，右边时间和未读点。现在只有 Prof. Roland 的 Lab report，时间 9:12，摘要是 Reply to Prof. Roland about the lab report。点这一行才看正文：左上返回，下面是标题 Lab report，再下面是 GR 头像、Prof. Roland 和 9:12，正文是 Reply to Prof. Roland about the lab report。返回回到邮件列表。搜索会按发件人、标题和摘要过滤这一列。Recommended 仍是空卡片，点了没有去处。手机上打不开编辑器，所以没有 Doc、Deck、Numbers、SymTex、Code。输入框左右撑开。输入框右边是语音，点一下变成 Hold to talk，再点键盘回到打字。底栏位置不动。首页等页顶部有一点点很淡的蓝，很快淡成白。日程页是浅灰底，历史页是白底。底部的卡片带一点阴影。
+首页从上往下排。左上是当前模型 Citta，没有通知铃，没有搜索条，也没有菜单。点 Citta 打开切换层：Citta、骆王宇、Prof. Roland、Add avatar。问题 What do you want to work on? 在顶栏下面。问题下面是两张并排的人：Gunther Roland · Heavy-ion physics，骆王宇 · Skincare，左边是圆头像。点 Gunther Roland 直接进他的 Cosmo。点骆王宇先到进入页：右上 SYMBION，中间是他的全身像，下面写 Symbion · 私屿、骆王宇，以及科学、极简、高效，底下是深蓝进入。点进入才到他原来的 Cosmo 主页。返回从进入页回到上一屏。中间留白。Ask Citta 停在底栏上方。点输入框进入打字页，点加号出照片层，点语音进入 Hold to talk。输入框聚焦时边框、底色、阴影不变。首页不再放 desk 和 Recommended。日程页、Cosmo 搜索列表、邮件列表仍在稿里，地址分别是 `?s=schedule`、`?s=cosmo-home`、`?s=mail`。Cosmo 搜索列表仍是白底：搜索 Prof. Roland 或骆王宇才出现对应卡片，介绍只写 Heavy-ion physics 或 Skincare。加上之后卡片留在列表里，按钮变成 Open。打开 Prof. Roland 仍直接进他的私域。Email 从 Me 进入：Me 仍是 Edit profile / Settings 两格，下面多一行 Email · Read and reply。点进去顶栏返回在左，标题 Email 居中，字号 17px。下面是搜索条 Search mail，再下面是邮件列表。列表按收件箱排：左边圆头像，中间发件人、标题、摘要，右边时间和未读点。现在只有 Prof. Roland 的 Lab report，时间 9:12，摘要是 Reply to Prof. Roland about the lab report。点这一行才看正文：左上返回，下面是标题 Lab report，再下面是 GR 头像、Prof. Roland 和 9:12，正文是 Reply to Prof. Roland about the lab report。返回回到邮件列表。搜索会按发件人、标题和摘要过滤这一列。日程页仍是一周的时间轴，可以换日期、勾完成、加一条待办。手机上打不开编辑器，所以没有 Doc、Deck、Numbers、SymTex、Code。输入框左右撑开。底栏位置不动。首页等页顶部有一点点很淡的蓝，很快淡成白。日程页是浅灰底，历史页是白底。底部的卡片带一点阴影。
 
 底栏三项：Home · Chats · Me，只显示图标。没有 Cosmo 这一项。底栏是居中的短白胶囊，不铺满屏幕。当前项是一块几乎贴满栏高的浅灰胶囊，图标填成黑色，点选时这块胶囊滑过去。房子填黑之后，内部那条横线是白色。没选中的是灰色线稿。Home 是房子，Chats 是气泡，Me 是圆头带肩的人。Citta 仍在首页输入框里。
 
@@ -22,10 +22,11 @@ Chats 按微信：列表右上角 + 是 Add a friend；点进一条会话后底�
 
 ## 已定 / 未定
 
-1. Home 顶栏：去掉搜索和菜单。左边是当前模型，右边是通知占位。已定。
+1. Home 顶栏：去掉搜索和菜单。左边是当前模型 Citta，没有通知铃。已定。
 2. Chats：微信式列表，点进会话。已定。
-3. Me 两格：Edit profile / Settings。已定。Desk 不在 Me 页。
+3. Me 两格：Edit profile / Settings。已定。Desk 不在 Me 页。Email 从 Me 两格下面进入。
 4. 底栏：Home / Chats / Me。已定。
+5. Home 问题下面是 Gunther Roland 和骆王宇。Ask Citta 在底栏上方。已定。
 
 ```
 涵盖：手机 Chats 的会话、加好友、Avatar 的 Cosmo
