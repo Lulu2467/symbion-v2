@@ -2056,8 +2056,7 @@ if (sim) {
     const model = modelName();
     threadPhone.dataset.back = "home";
     threadPhone.dataset.chat = "citta";
-    const mark = escapeChat(model.slice(0, 1) || "C");
-    threadPhone.querySelector(".navline").innerHTML = '<button class="back" type="button" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M15 6L9 12l6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="av">' + mark + '</span><span class="who"><b>' + escapeChat(model) + "</b></span>";
+    threadPhone.querySelector(".navline").innerHTML = '<button class="back" type="button" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M15 6L9 12l6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="model-pill"><b>' + escapeChat(model) + "</b></span>";
     threadPhone.querySelector(".back").addEventListener("click", () => show(threadPhone.dataset.back || "home"));
     [...threadScroll.children].filter((node) => !node.classList.contains("navline")).forEach((node) => node.remove());
     threadScroll.insertAdjacentHTML("beforeend", '<p class="chat-day">Today</p>');
