@@ -1482,7 +1482,6 @@ if (sim) {
   };
   const openVoiceAsk = () => {
     closeAttach();
-    home.classList.add("is-ask");
     const on = !ask.classList.contains("is-voice");
     paintVoice(on);
     if (on) {
@@ -1490,8 +1489,13 @@ if (sim) {
       placeholder.blur();
       return;
     }
-    placeholder.readOnly = false;
-    placeholder.focus();
+    if (home.classList.contains("is-ask")) {
+      placeholder.readOnly = false;
+      placeholder.focus();
+      return;
+    }
+    placeholder.readOnly = true;
+    placeholder.blur();
   };
   const closeAsk = () => {
     if (!home.classList.contains("is-ask")) return;
