@@ -205,34 +205,42 @@
   .phone.home .desk-mini .desk-sub { display: block; min-width: 0; color: #656d76; font-size: 11px; line-height: 14px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .phone.schedule { background: #f3f4f6; }
   .phone.history { background: #fff; }
-  .phone.mail .scroll, .phone.mail-detail .scroll { height: 790px; padding: 2px 16px 32px; overflow-y: auto; scrollbar-width: none; }
+  .phone.mail { background: #fff; }
+  .phone.mail .scroll { height: 790px; padding: 2px 0 32px; overflow-y: auto; scrollbar-width: none; }
+  .phone.mail-detail .scroll { height: 790px; padding: 2px 16px 32px; overflow-y: auto; scrollbar-width: none; }
   .phone.mail .scroll::-webkit-scrollbar, .phone.mail-detail .scroll::-webkit-scrollbar { display: none; }
-  .phone.mail .mail-head { display: flex; align-items: center; gap: 2px; min-height: 48px; }
-  .phone.mail .mail-head .back { margin-left: -8px; }
-  .phone.mail .mail-head h1 { margin: 0; color: #1a1d21; font-size: 28px; line-height: 34px; font-weight: 650; letter-spacing: -0.03em; }
-  .phone.mail .search { margin-top: 8px; }
-  .phone.mail .search:focus-within { background: rgba(255,255,255,.9); box-shadow: 0 8px 18px rgba(0,0,0,.04); }
-  .phone.mail .mail-list { margin-top: 8px; }
+  .phone.mail .navline { min-height: 44px; padding: 0 16px; }
+  .phone.mail .back { width: 36px; height: 36px; margin-left: 0; border-radius: 18px; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+  .phone.mail .navline:has(> b) > .back { left: 16px; }
+  .phone.mail .navline > b { font-size: 17px; font-weight: 650; letter-spacing: -0.02em; }
+  .phone.mail .search {
+    width: auto; height: 44px; margin: 10px 16px 0; padding: 0 14px; border-radius: 22px;
+    background: #f3f4f6; box-shadow: none;
+  }
+  .phone.mail .search:focus-within { background: #f3f4f6; box-shadow: none; }
+  .phone.mail .mail-sec { margin: 14px 16px 2px; color: #656d76; font-size: 13px; line-height: 18px; font-weight: 600; }
+  .phone.mail .mail-list { margin-top: 0; }
   .phone.mail .mail-row {
     display: flex; align-items: flex-start; gap: 12px; width: 100%; min-height: 72px;
-    margin: 0; padding: 12px 0; border: 0; border-bottom: 1px solid #e6e8ec;
+    margin: 0; padding: 12px 16px; border: 0; border-bottom: 1px solid #eceef1;
     background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer;
   }
   .phone.mail .mail-row[hidden] { display: none; }
   .phone.mail .mail-row:active { background: #f4f5f6; }
-  .phone.mail .mail-row .av { width: 44px; height: 44px; border-radius: 22px; margin-top: 2px; }
+  .phone.mail .mail-row .av { width: 40px; height: 40px; border-radius: 20px; margin-top: 2px; font-size: 12px; }
   .phone.mail .mail-row .meta { min-width: 0; flex: 1; }
-  .phone.mail .mail-top { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+  .phone.mail .mail-top { display: flex; align-items: baseline; min-width: 0; }
   .phone.mail .mail-top b { min-width: 0; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #1a1d21; font-size: 15px; line-height: 20px; font-weight: 600; letter-spacing: -0.02em; }
-  .phone.mail .mail-top time { flex: none; color: #656d76; font-size: 12px; line-height: 16px; font-variant-numeric: tabular-nums; }
   .phone.mail .mail-sub, .phone.mail .mail-row small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .phone.mail .mail-sub { margin-top: 2px; color: #1a1d21; font-size: 14px; line-height: 18px; font-weight: 500; }
-  .phone.mail .mail-row small { margin-top: 2px; color: #656d76; font-size: 13px; line-height: 18px; }
+  .phone.mail .mail-sub { margin-top: 1px; color: #1a1d21; font-size: 14px; line-height: 18px; font-weight: 500; }
+  .phone.mail .mail-row small { margin-top: 1px; color: #656d76; font-size: 13px; line-height: 18px; }
   .phone.mail .mail-row.is-unread .mail-top b, .phone.mail .mail-row.is-unread .mail-sub { font-weight: 700; }
-  .phone.mail .mail-row.is-unread .mail-top time { color: #3c7a94; font-weight: 650; }
-  .phone.mail .mail-dot { width: 8px; height: 8px; margin-top: 8px; border-radius: 4px; background: #3c7a94; flex: none; }
+  .phone.mail .mail-side { display: flex; align-items: center; gap: 8px; flex: none; margin-top: 2px; }
+  .phone.mail .mail-side time { color: #656d76; font-size: 12px; line-height: 16px; font-variant-numeric: tabular-nums; }
+  .phone.mail .mail-row.is-unread .mail-side time { color: #1a1d21; font-weight: 650; }
+  .phone.mail .mail-dot { width: 8px; height: 8px; border-radius: 4px; background: #3c7a94; flex: none; }
   .phone.mail .mail-row:not(.is-unread) .mail-dot { visibility: hidden; }
-  .phone.mail .mail-miss { margin: 18px 2px 0; color: #656d76; font-size: 14px; line-height: 20px; }
+  .phone.mail .mail-miss { margin: 18px 16px 0; color: #656d76; font-size: 14px; line-height: 20px; }
   .phone.mail .mail-miss[hidden] { display: none; }
   @media (hover: hover) {
     .phone.mail .mail-row:hover { background: #f7f8f9; }
@@ -685,20 +693,24 @@
     <section class="phone mail">
       <div class="status"><span>9:41</span><span class="status-r" aria-hidden="true"><svg class="sig" width="17" height="12" viewBox="0 0 17 12"><rect x="0" y="7" width="3" height="5" rx="0.6" fill="#000"/><rect x="4.5" y="5" width="3" height="7" rx="0.6" fill="#000"/><rect x="9" y="2.5" width="3" height="9.5" rx="0.6" fill="#000"/><rect x="13.5" y="0" width="3" height="12" rx="0.6" fill="#000"/></svg><svg class="bat" width="25" height="12" viewBox="0 0 25 12"><rect x="0.5" y="0.5" width="21" height="11" rx="2.5" fill="none" stroke="#000"/><rect x="2" y="2" width="16" height="8" rx="1.2" fill="#000"/><path d="M22.6 4h1.2a.8.8 0 0 1 .8.8v2.4a.8.8 0 0 1-.8.8h-1.2V4z" fill="#000"/></svg></span></div>
       <div class="scroll">
-        <div class="mail-head">
+        <div class="navline">
           <button class="back" type="button" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M15 6L9 12l6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-          <h1>Email</h1>
+          <b>Email</b>
         </div>
         <label class="search"><svg width="22" height="22"><use href="#i-search"/></svg><input type="search" placeholder="Search mail" aria-label="Search mail" autocomplete="off"></label>
+        <p class="mail-sec">Primary</p>
         <div class="mail-list">
           <button class="mail-row is-unread" type="button" data-mail="roland" data-find="prof. roland lab report reply to prof. roland about the lab report received 9:12">
             <span class="av">GR</span>
             <span class="meta">
-              <span class="mail-top"><b>Prof. Roland</b><time>9:12</time></span>
+              <span class="mail-top"><b>Prof. Roland</b></span>
               <span class="mail-sub">Lab report</span>
               <small>Reply to Prof. Roland about the lab report.</small>
             </span>
-            <i class="mail-dot" aria-hidden="true"></i>
+            <span class="mail-side">
+              <time>9:12</time>
+              <i class="mail-dot" aria-hidden="true"></i>
+            </span>
           </button>
         </div>
         <p class="mail-miss" hidden></p>
