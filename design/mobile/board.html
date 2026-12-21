@@ -208,13 +208,17 @@
   .phone.mail, .phone.mail-detail { background: #fff; }
   .phone.mail .scroll { height: 790px; padding: 2px 0 32px; overflow-y: auto; scrollbar-width: none; }
   .phone.mail-detail .scroll { height: 790px; padding: 0 0 32px; overflow-y: auto; scrollbar-width: none; }
-  .phone.mail-detail .navline { min-height: 44px; padding: 0 8px; }
+  .phone.mail-detail .navline { min-height: 44px; padding: 0 16px; }
+  .phone.mail-detail .back {
+    width: 36px; height: 36px; margin-left: 0; border-radius: 18px;
+    background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.08);
+  }
   .phone.mail-detail .mail-subject {
-    margin: 10px 16px 0; color: #1a1d21; font-size: 22px; line-height: 28px;
-    font-weight: 700; letter-spacing: -0.03em; text-wrap: balance;
+    margin: 10px 16px 0; color: #1a1d21; font-size: 17px; line-height: 22px;
+    font-weight: 650; letter-spacing: -0.02em; text-wrap: balance;
   }
   .phone.mail-detail .mail-from {
-    display: flex; align-items: center; gap: 12px; margin: 20px 16px 0; min-height: 44px;
+    display: flex; align-items: center; gap: 12px; margin: 16px 16px 0; min-height: 44px;
   }
   .phone.mail-detail .mail-from .av {
     width: 40px; height: 40px; border-radius: 20px; font-size: 12px;
@@ -222,7 +226,7 @@
   .phone.mail-detail .mail-from .who { min-width: 0; flex: 1; }
   .phone.mail-detail .mail-from .who b {
     display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-    color: #1a1d21; font-size: 15px; line-height: 20px; font-weight: 650; letter-spacing: -0.02em;
+    color: #1a1d21; font-size: 15px; line-height: 20px; font-weight: 600; letter-spacing: -0.02em;
   }
   .phone.mail-detail .mail-from time {
     flex: none; color: #656d76; font-size: 12px; line-height: 16px; font-variant-numeric: tabular-nums;
