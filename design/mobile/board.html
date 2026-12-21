@@ -444,6 +444,40 @@
   .phone.home .composer.is-voice .voice .keys { display: block; }
   .phone.home .voice:active { transform: scale(0.96); }
   .phone.home .home-bar { display: flex; align-items: center; gap: 8px; }
+  .phone.home .citta-switch {
+    position: absolute; inset: 0; z-index: 9; pointer-events: none;
+  }
+  .phone.home .citta-switch[hidden] { display: none; }
+  .phone.home .citta-panel {
+    position: absolute; left: 16px; right: 16px; pointer-events: auto;
+    max-height: 560px; overflow: auto; overscroll-behavior: contain;
+    padding: 8px; background: #fff; border-radius: 24px;
+    box-shadow: 0 16px 40px rgba(0,0,0,.12), 0 2px 6px rgba(0,0,0,.06);
+    scrollbar-width: none;
+  }
+  .phone.home .citta-panel::-webkit-scrollbar { display: none; }
+  .phone.home .citta-panel button {
+    display: flex; align-items: center; gap: 12px; width: 100%;
+    min-height: 48px; padding: 10px 12px; border: 0; border-radius: 16px;
+    background: transparent; color: #1a1d21; font: inherit; text-align: left;
+  }
+  .phone.home .citta-panel button:active { background: #f4f5f6; }
+  .phone.home .citta-copy { min-width: 0; flex: 1; }
+  .phone.home .citta-copy b {
+    display: block; font-size: 16px; line-height: 22px; font-weight: 600;
+    letter-spacing: -0.02em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .phone.home .citta-copy small {
+    display: block; margin-top: 2px; color: #656d76; font-size: 13px; line-height: 18px; font-weight: 500;
+  }
+  .phone.home .citta-check {
+    width: 18px; height: 18px; flex: none; color: #1a1d21; opacity: 0;
+  }
+  .phone.home .citta-panel button.on .citta-check { opacity: 1; }
+  .phone.home .citta-rule { height: 1px; margin: 6px 12px; background: #e6e8ec; }
+  .phone.home .citta-add { color: #1a1d21; }
+  .phone.home .citta-add span { flex: 1; font-size: 16px; line-height: 22px; font-weight: 600; letter-spacing: -0.02em; }
+  .phone.home .citta-add svg { width: 18px; height: 18px; flex: none; color: #656d76; }
   .menu-btn, .bell-btn, .model-pill {
     height: 40px; border: 0; border-radius: 20px; background: rgba(255,255,255,.6);
     backdrop-filter: blur(12px) saturate(1.5);
@@ -733,7 +767,7 @@
       <div class="scroll">
         <div class="home-bar">
           <button class="back ask-back" type="button" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M15 6L9 12l6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-          <button class="model-pill" type="button" aria-label="Switch model"><b>Citta</b></button>
+          <button class="model-pill" type="button" aria-label="Switch Citta" aria-haspopup="dialog" aria-expanded="false" aria-controls="citta-panel"><b>Citta</b></button>
           <button class="bell-btn" type="button" aria-label="Notifications"><svg viewBox="70.28 66.28 881.45 881.45" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M808 712l-48-108.8V448c0-102.4-65.6-195.2-160-232-3.2-44.8-41.6-80-88-80s-83.2 35.2-88 80c-96 36.8-160 129.6-160 232v155.2l-48 108.8c-6.4 14.4-4.8 30.4 3.2 43.2 8 12.8 22.4 20.8 38.4 20.8h508.8c16 0 30.4-8 38.4-20.8s9.6-30.4 3.2-43.2z m-547.2 16l51.2-115.2V448c0-88 59.2-166.4 144-192l19.2-6.4-3.2-20.8V224c0-22.4 17.6-40 40-40s40 17.6 40 40v6.4l-3.2 20.8 19.2 6.4c84.8 25.6 144 104 144 192v164.8l51.2 115.2H260.8zM512 880c44.8 0 80-35.2 80-80H432c0 44.8 35.2 80 80 80z"/></svg></button>
         </div>
         <div class="stage">
@@ -801,6 +835,18 @@
         </div>
         <input class="attach-file attach-camera" type="file" accept="image/*" capture="environment" tabindex="-1">
         <input class="attach-file attach-library" type="file" accept="image/*" tabindex="-1">
+      </div>
+      <div class="citta-switch" hidden>
+        <div class="citta-panel" id="citta-panel" role="dialog" aria-label="Switch Citta">
+          <button type="button" class="on" data-model="Citta" role="option" aria-selected="true"><span class="citta-copy"><b>Citta</b></span><svg class="citta-check" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button type="button" data-model="骆王宇" role="option" aria-selected="false"><span class="citta-copy"><b>骆王宇</b><small>Skincare</small></span><svg class="citta-check" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button type="button" data-model="Prof. Roland" role="option" aria-selected="false"><span class="citta-copy"><b>Prof. Roland</b><small>Heavy-ion physics</small></span><svg class="citta-check" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button type="button" data-model="Prof. Pajer" role="option" aria-selected="false"><span class="citta-copy"><b>Prof. Pajer</b></span><svg class="citta-check" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button type="button" data-model="Prof. Xu" role="option" aria-selected="false"><span class="citta-copy"><b>Prof. Xu</b></span><svg class="citta-check" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button type="button" data-model="Lab Report Coach" role="option" aria-selected="false"><span class="citta-copy"><b>Lab Report Coach</b></span><svg class="citta-check" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="citta-rule" role="separator"></div>
+          <button class="citta-add" type="button"><span>Add avatar</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
       </div>
       <div class="indicator" aria-hidden="true"></div>
     </section>
@@ -1137,6 +1183,10 @@ function show(name) {
     homePhone.classList.remove("is-ask");
     const sheet = homePhone.querySelector(".attach");
     if (sheet) sheet.hidden = true;
+    const cittaSwitch = homePhone.querySelector(".citta-switch");
+    const cittaPill = homePhone.querySelector(".model-pill");
+    if (cittaSwitch) cittaSwitch.hidden = true;
+    if (cittaPill) cittaPill.setAttribute("aria-expanded", "false");
     const field = homePhone.querySelector(".ask-ph");
     const composer = homePhone.querySelector(".composer");
     const voiceBtn = homePhone.querySelector(".voice");
@@ -1332,6 +1382,7 @@ if (sim) {
     attach.hidden = true;
   };
   const openAttach = () => {
+    closeCitta();
     attach.hidden = false;
   };
   const clearPhoto = () => {
@@ -1421,6 +1472,10 @@ if (sim) {
       closeAttach();
       return;
     }
+    if (!cittaSwitch.hidden) {
+      closeCitta();
+      return;
+    }
     closeAsk();
   });
   const resetChat = () => {
@@ -1448,7 +1503,64 @@ if (sim) {
     show("history");
   };
   home.querySelector(".ask-back").addEventListener("click", closeAsk);
-  home.querySelector(".model-pill").addEventListener("click", () => openHistory(true));
+  const cittaPill = home.querySelector(".model-pill");
+  const cittaSwitch = home.querySelector(".citta-switch");
+  const cittaPanel = home.querySelector(".citta-panel");
+  const placeCitta = () => {
+    const phoneBox = home.getBoundingClientRect();
+    const pillBox = cittaPill.getBoundingClientRect();
+    const scale = phoneBox.width / home.offsetWidth || 1;
+    const top = (pillBox.bottom - phoneBox.top) / scale + 8;
+    const room = home.offsetHeight - top - 16;
+    cittaPanel.style.top = top + "px";
+    cittaPanel.style.maxHeight = Math.max(160, room) + "px";
+  };
+  const closeCitta = () => {
+    cittaSwitch.hidden = true;
+    cittaPill.setAttribute("aria-expanded", "false");
+  };
+  const openCitta = () => {
+    closeAttach();
+    placeCitta();
+    cittaSwitch.hidden = false;
+    cittaPill.setAttribute("aria-expanded", "true");
+  };
+  const paintCitta = (name) => {
+    home.dataset.model = name;
+    pillName.textContent = name;
+    badge.textContent = name;
+    page.querySelectorAll(".models button").forEach((item) => item.classList.toggle("on", item.dataset.model === name));
+    cittaPanel.querySelectorAll("[data-model]").forEach((item) => {
+      const on = item.dataset.model === name;
+      item.classList.toggle("on", on);
+      item.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    greet.textContent = askLine();
+    writePlaceholder();
+  };
+  cittaPill.addEventListener("click", (event) => {
+    event.stopPropagation();
+    if (cittaSwitch.hidden) openCitta();
+    else closeCitta();
+  });
+  cittaPanel.querySelectorAll("[data-model]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      paintCitta(btn.dataset.model);
+      closeCitta();
+    });
+  });
+  cittaPanel.querySelector(".citta-add").addEventListener("click", () => {
+    closeCitta();
+    show("add-avatar");
+  });
+  document.addEventListener("pointerdown", (event) => {
+    if (cittaSwitch.hidden) return;
+    if (event.target.closest(".citta-panel") || event.target.closest(".model-pill")) return;
+    closeCitta();
+  });
+  window.addEventListener("resize", () => {
+    if (!cittaSwitch.hidden) placeCitta();
+  });
   home.querySelector(".agenda").addEventListener("click", () => show("schedule"));
   home.querySelector('[data-desk="cosmo"]').addEventListener("click", () => show("cosmo-home"));
   const cosmoHome = document.querySelector(".phone.cosmo-home");
@@ -1569,13 +1681,7 @@ if (sim) {
   });
   page.querySelectorAll(".models button").forEach((btn) => {
     btn.addEventListener("click", () => {
-      const name = btn.dataset.model;
-      home.dataset.model = name;
-      pillName.textContent = name;
-      badge.textContent = name;
-      page.querySelectorAll(".models button").forEach((item) => item.classList.toggle("on", item === btn));
-      greet.textContent = askLine();
-      writePlaceholder();
+      paintCitta(btn.dataset.model);
       models.hidden = true;
       badge.setAttribute("aria-expanded", "false");
     });
