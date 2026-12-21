@@ -174,14 +174,13 @@
   .phone.home .ag b { display: block; margin-top: 0; color: #1a1d21; font-size: 13px; line-height: 16px; font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .phone.home .ag.is-done b { color: #8b919a; font-weight: 500; }
   .phone.home .ag.is-done i { color: #8b919a; }
-  .phone.home .desk-mini { display: flex; align-items: center; gap: 8px; flex: 1 1 0; width: 100%; min-width: 0; min-height: 0; padding: 10px 8px 10px 14px; border: 0; border-radius: 18px; background: #fff; color: inherit; font: inherit; text-align: left; cursor: pointer; box-shadow: 0 6px 16px rgba(0,0,0,.04), 0 1px 2px rgba(0,0,0,.03); }
+  .phone.home .desk-mini { display: flex; align-items: center; gap: 8px; flex: 1 1 0; width: 100%; min-width: 0; min-height: 0; padding: 12px 14px; border: 0; border-radius: 16px; background: #ebf5fa; color: inherit; font: inherit; text-align: left; cursor: pointer; }
   .phone.home .desk-mini:active, .phone.home .agenda:active { transform: scale(0.96); }
   .phone.home .desk-mini img, .phone.home .desk-mini .av { width: 32px; height: 32px; border-radius: 16px; object-fit: cover; object-position: center 18%; flex: none; }
   .phone.home .desk-mini .av { display: grid; place-items: center; background: #ebf5fa; color: #3c7a94; font-size: 12px; font-weight: 650; }
-  .phone.home .desk-mail .mail-mark, .phone.home .desk-cosmo .cosmo-mark { order: 2; width: 48px; height: 48px; margin-left: auto; flex: none; }
-  .phone.home .desk-mini .txt { order: 1; min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 2px; }
+  .phone.home .desk-mail .mail-mark, .phone.home .desk-cosmo .cosmo-mark { order: 2; width: 36px; height: 36px; margin-left: auto; flex: none; color: #3c7a94; }
+  .phone.home .desk-mini .txt { order: 1; min-width: 0; flex: 1; }
   .phone.home .desk-mini b { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #1a1d21; font-size: 13px; line-height: 16px; font-weight: 650; }
-  .phone.home .desk-mini .desk-sub { margin: 0; color: #656d76; font-size: 11px; line-height: 14px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .phone.schedule { background: #f3f4f6; }
   .phone.history { background: #fff; }
   .phone.mail .scroll { height: 790px; padding: 2px 16px 32px; }
@@ -438,26 +437,13 @@
             <span class="ag" data-id="read"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.2c-1.5-1.1-3.6-1.6-5.7-1.4v12.4c2.1-.2 4.2.3 5.7 1.4 1.5-1.1 3.6-1.6 5.7-1.4V4.8c-2.1-.2-4.2.3-5.7 1.4z"/></svg></i><span><small>Tomorrow</small><b>Reading report</b></span></span>
           </button>
           <div class="desk-side">
-          <button class="desk-mini desk-cosmo" type="button" data-desk="cosmo" aria-label="Cosmo, explore people and spaces">
-            <svg class="cosmo-mark" viewBox="0 0 48 48" aria-hidden="true">
-              <ellipse cx="23" cy="25.5" rx="21.5" ry="7.6" fill="none" stroke="#6aa0b4" stroke-width="2.5" transform="rotate(-26 23 25.5)"/>
-              <circle cx="22.6" cy="24.4" r="13" fill="#3c7a94"/>
-              <ellipse cx="18.2" cy="19.4" rx="4.6" ry="2.8" fill="#e7f4f8" transform="rotate(-26 18.2 19.4)"/>
-              <path d="M6.8 30.2c6.8 5.2 20.2 3.4 28.6-3.8" fill="none" stroke="#d4edf5" stroke-width="2.7" stroke-linecap="round"/>
-              <path d="M38.4 6.4 39.6 10 43.2 11.2 39.6 12.4 38.4 16 37.2 12.4 33.6 11.2 37.2 10Z" fill="#3c7a94"/>
-            </svg>
-            <span class="txt"><b>Cosmo</b><span class="desk-sub">Explore people and spaces</span></span>
+          <button class="desk-mini desk-cosmo" type="button" data-desk="cosmo" aria-label="Cosmo">
+            <svg class="cosmo-mark" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.2941 8.49964C20.7487 9.57553 21 10.7582 21 11.9996C21 16.9702 16.9706 20.9996 12 20.9996C10.7586 20.9996 9.57589 20.7483 8.5 20.2937M5.29182 17.9998C3.86662 16.4075 3 14.3048 3 11.9996C3 8.51699 4.97812 5.49635 7.8721 4"/><path d="M3.79165 15.8775C2.13121 18.56 1.52414 20.7282 2.39946 21.602C3.93971 23.1395 9.48663 20.087 14.7889 14.784C20.0911 9.48095 23.1408 3.93558 21.6005 2.39804C21.3306 2.12854 20.9375 2.00006 20.4442 2"/><path d="M14.5 2.9375V4.5M14.5 4.5V6.0625M14.5 4.5H13.25M14.5 4.5H15.75M17 4.5L15.9156 4.13852C15.4179 3.97263 15.0274 3.58211 14.8615 3.08443L14.5 2L14.1385 3.08443C13.9726 3.58211 13.5821 3.97263 13.0844 4.13852L12 4.5L13.0844 4.86148C13.5821 5.02737 13.9726 5.41789 14.1385 5.91557L14.5 7L14.8615 5.91557C15.0274 5.41789 15.4179 5.02737 15.9156 4.86148L17 4.5Z"/></svg>
+            <span class="txt"><b>Cosmo</b></span>
           </button>
-          <button class="desk-mini desk-mail" type="button" data-desk="mail" aria-label="Email, read what needs a reply">
-            <svg class="mail-mark" viewBox="0 0 48 48" aria-hidden="true">
-              <rect x="4" y="11" width="40" height="27" rx="6" fill="#b7d7e4"/>
-              <path d="M6.2 14.4 24 28.6 41.8 14.4V33.4a4 4 0 0 1-4 4H10.2a4 4 0 0 1-4-4Z" fill="#e8f5f9"/>
-              <path d="M6 14 24 28.8 42 14" fill="#f7fcfd" stroke="#3c7a94" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
-              <path d="M6.6 34.6 19.2 24.4" fill="none" stroke="#6aa0b4" stroke-width="1.6" stroke-linecap="round"/>
-              <path d="M41.4 34.6 28.8 24.4" fill="none" stroke="#6aa0b4" stroke-width="1.6" stroke-linecap="round"/>
-              <rect x="4" y="11" width="40" height="27" rx="6" fill="none" stroke="#3c7a94" stroke-width="1.8"/>
-            </svg>
-            <span class="txt"><b>Email</b><span class="desk-sub">Read what needs a reply</span></span>
+          <button class="desk-mini desk-mail" type="button" data-desk="mail" aria-label="Email">
+            <svg class="mail-mark" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12.5023V10.0023C22 6.70244 22 5.05253 20.9749 4.0274C19.9497 3.00227 18.2998 3.00227 15 3.00227H9C5.70017 3.00227 4.05025 3.00227 3.02513 4.0274C2 5.05253 2 6.70244 2 10.0023V12.0023C2 15.3021 2 16.952 3.02513 17.9771C4.05025 19.0023 5.70017 19.0023 9 19.0023H12"/><path d="M6 7.4977L10.9923 10.7299C11.615 11.0931 12.385 11.0931 13.0077 10.7299L18 7.4977"/><path d="M19 16.1227V17.9977M19 17.9977V19.8727M19 17.9977H17.5M19 17.9977H20.5M22 17.9977L20.6987 17.5639C20.1015 17.3649 19.6328 16.8962 19.4338 16.299L19 14.9977L18.5662 16.299C18.3672 16.8962 17.8985 17.3649 17.3013 17.5639L16 17.9977L17.3013 18.4315C17.8985 18.6305 18.3672 19.0992 18.5662 19.6964L19 20.9977L19.4338 19.6964C19.6328 19.0992 20.1015 18.6305 20.6987 18.4315L22 17.9977Z"/></svg>
+            <span class="txt"><b>Email</b></span>
           </button>
           </div>
         </div>
