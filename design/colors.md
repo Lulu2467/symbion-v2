@@ -1,6 +1,6 @@
 # V2.0 蓝色颜色
 
-来源：https://lulu2467.github.io/symbion-v2/ ，文件 `index.html`。
+来源：`index.html`。
 默认：`html[data-theme="blue"]`，没有 `data-palette="green"`。
 `:root` 里的绿色值会被蓝色覆盖。蓝色里 `--green` 是钢青，不是绿。
 
