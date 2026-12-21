@@ -371,6 +371,7 @@
     outline: none; border: 0; background: transparent; box-shadow: none;
   }
   .phone.home .composer.is-voice .ask-ph { text-align: center; color: #1a1d21; font-weight: 560; }
+  .phone.home .composer.is-voice .ask-ph::placeholder { color: #1a1d21; }
   .phone.home.is-ask { background: #fff; }
   .phone.home.is-ask .scroll {
     height: 790px; display: flex; flex-direction: column; padding: 2px 20px 28px;
@@ -1137,9 +1138,17 @@ function show(name) {
     const sheet = homePhone.querySelector(".attach");
     if (sheet) sheet.hidden = true;
     const field = homePhone.querySelector(".ask-ph");
+    const composer = homePhone.querySelector(".composer");
+    const voiceBtn = homePhone.querySelector(".voice");
+    if (composer) composer.classList.remove("is-voice");
+    if (voiceBtn) {
+      voiceBtn.setAttribute("aria-pressed", "false");
+      voiceBtn.setAttribute("aria-label", "Voice");
+    }
     if (field && field.tagName === "INPUT") {
       field.readOnly = true;
       field.blur();
+      field.placeholder = "Ask " + (homePhone.dataset.model || "Citta");
     }
   }
   if (tabFor[name] === undefined) return;
@@ -1304,7 +1313,14 @@ if (sim) {
   const modelName = () => home.dataset.model || "Citta";
   const askLine = () => modelName() === "Citta" ? "What do you want to work on?" : "Ask " + modelName();
   const writePlaceholder = () => {
-    placeholder.placeholder = "Ask " + modelName();
+    const voiceOn = ask.classList.contains("is-voice");
+    placeholder.placeholder = voiceOn ? "Hold to talk" : "Ask " + modelName();
+  };
+  const paintVoice = (on) => {
+    ask.classList.toggle("is-voice", on);
+    voice.setAttribute("aria-pressed", on ? "true" : "false");
+    voice.setAttribute("aria-label", on ? "Keyboard" : "Voice");
+    writePlaceholder();
   };
   const attach = home.querySelector(".attach");
   const cameraInput = home.querySelector(".attach-camera");
@@ -1343,9 +1359,21 @@ if (sim) {
   const openAsk = () => {
     closeAttach();
     home.classList.add("is-ask");
-    ask.classList.remove("is-voice");
+    paintVoice(false);
     placeholder.readOnly = false;
-    writePlaceholder();
+    placeholder.focus();
+  };
+  const openVoiceAsk = () => {
+    closeAttach();
+    home.classList.add("is-ask");
+    const on = !ask.classList.contains("is-voice");
+    paintVoice(on);
+    if (on) {
+      placeholder.readOnly = true;
+      placeholder.blur();
+      return;
+    }
+    placeholder.readOnly = false;
     placeholder.focus();
   };
   const closeAsk = () => {
@@ -1353,16 +1381,20 @@ if (sim) {
     home.classList.remove("is-ask");
     placeholder.readOnly = true;
     placeholder.blur();
-    ask.classList.remove("is-voice");
-    writePlaceholder();
+    paintVoice(false);
   };
   ask.addEventListener("pointerdown", (event) => {
     if (event.button && event.button !== 0) return;
-    if (event.target.closest(".plus")) return;
+    if (event.target.closest(".plus") || event.target.closest(".voice")) return;
+    if (ask.classList.contains("is-voice")) return;
     openAsk();
   });
   placeholder.addEventListener("focus", () => {
     if (!attach.hidden) return;
+    if (ask.classList.contains("is-voice")) {
+      placeholder.blur();
+      return;
+    }
     openAsk();
   });
   home.querySelector(".plus").addEventListener("pointerdown", (event) => {
@@ -1399,10 +1431,12 @@ if (sim) {
   const voice = home.querySelector(".voice");
   voice.addEventListener("pointerdown", (event) => {
     event.preventDefault();
+    event.stopPropagation();
   });
   voice.addEventListener("click", (event) => {
     event.preventDefault();
-    openAsk();
+    event.stopPropagation();
+    openVoiceAsk();
   });
   const page = document.querySelector(".phone.history");
   const models = page.querySelector(".models");
