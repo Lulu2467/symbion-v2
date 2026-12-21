@@ -409,6 +409,7 @@
   }
   .phone.home .composer.is-voice .ask-ph { text-align: center; color: #1a1d21; font-weight: 560; }
   .phone.home .composer.is-voice .ask-ph::placeholder { color: #1a1d21; }
+  .phone.home .composer.is-voice.is-voice-error .ask-ph::placeholder { color: #9b2c2c; }
   .phone.home.is-ask .greet,
   .phone.home.is-ask .people { display: none; }
   .phone.home .ask-photo {
@@ -737,6 +738,7 @@
   .dock.is-voice { touch-action: none; }
   .dock.is-voice input { text-align: center; color: #1a1d21; font-weight: 560; }
   .dock.is-voice input::placeholder { color: #1a1d21; }
+  .dock.is-voice.is-voice-error input::placeholder { color: #9b2c2c; }
   @media (prefers-reduced-motion: reduce) {
     .dock .voice:active { transform: none; }
   }
@@ -1583,8 +1585,10 @@ if (sim) {
   };
   const paintVoice = (on) => {
     ask.classList.toggle("is-voice", on);
+    ask.classList.remove("is-listening", "is-voice-error");
     voice.setAttribute("aria-pressed", on ? "true" : "false");
     voice.setAttribute("aria-label", on ? "Keyboard" : "Voice");
+    placeholder.removeAttribute("aria-invalid");
     writePlaceholder();
     paintAskDraft();
   };
@@ -2355,9 +2359,11 @@ if (sim) {
   };
   const paintThreadVoice = (on) => {
     threadDock.classList.toggle("is-voice", on);
+    threadDock.classList.remove("is-listening", "is-voice-error");
     threadVoice.setAttribute("aria-pressed", on ? "true" : "false");
     threadVoice.setAttribute("aria-label", on ? "Keyboard" : "Voice");
     threadField.placeholder = on ? "Hold to talk" : "Message";
+    threadField.removeAttribute("aria-invalid");
     threadField.readOnly = on;
     if (on) threadField.blur();
     paintThreadSend();
@@ -2457,6 +2463,137 @@ if (sim) {
   threadField.addEventListener("focus", () => {
     if (!threadDock.classList.contains("is-voice")) return;
     threadField.blur();
+  });
+  const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const bindHoldTalk = (root, field, voiceOn, idleText, deliver) => {
+    let rec = null;
+    let holding = false;
+    let finishing = false;
+    let spoken = "";
+    let failed = "";
+    const showFail = (message) => {
+      failed = message;
+      holding = false;
+      finishing = false;
+      rec = null;
+      root.classList.remove("is-listening");
+      root.classList.add("is-voice-error");
+      field.value = "";
+      field.placeholder = message;
+      field.setAttribute("aria-invalid", "true");
+    };
+    const clearFail = () => {
+      failed = "";
+      root.classList.remove("is-voice-error");
+      field.removeAttribute("aria-invalid");
+    };
+    const collect = (event) => {
+      let said = "";
+      for (let i = 0; i < event.results.length; i++) said += event.results[i][0].transcript;
+      spoken = said.replace(/\s+/g, " ").trim();
+    };
+    const finish = () => {
+      if (!finishing) return;
+      finishing = false;
+      root.classList.remove("is-listening");
+      const text = spoken;
+      spoken = "";
+      rec = null;
+      if (text) {
+        clearFail();
+        field.placeholder = idleText();
+        deliver(text);
+        return;
+      }
+      showFail("Couldn’t hear that. Try again.");
+    };
+    const startRec = () => {
+      rec = new SpeechRec();
+      rec.continuous = true;
+      rec.interimResults = true;
+      rec.lang = navigator.language || "en-US";
+      rec.onresult = collect;
+      rec.onerror = (event) => {
+        if (event.error === "aborted" || event.error === "no-speech") return;
+        rec = null;
+        if (event.error === "not-allowed" || event.error === "service-not-allowed") {
+          showFail("Allow the microphone");
+          return;
+        }
+        showFail("Couldn’t hear that. Try again.");
+      };
+      rec.onend = () => {
+        rec = null;
+        if (failed) return;
+        if (holding) {
+          try { startRec(); } catch (_) { showFail("Voice input isn’t available"); }
+          return;
+        }
+        finish();
+      };
+      rec.start();
+    };
+    const startHold = (event) => {
+      if (!voiceOn()) return;
+      if (event.button && event.button !== 0) return;
+      if (event.target.closest(".plus") || event.target.closest(".voice") || event.target.closest(".send")) return;
+      event.preventDefault();
+      clearFail();
+      if (!SpeechRec) {
+        showFail("Voice input isn’t available");
+        return;
+      }
+      holding = true;
+      finishing = false;
+      spoken = "";
+      root.classList.add("is-listening");
+      field.placeholder = "Listening…";
+      try { startRec(); }
+      catch (_) {
+        holding = false;
+        showFail("Voice input isn’t available");
+      }
+    };
+    const endHold = () => {
+      if (!holding) return;
+      holding = false;
+      finishing = true;
+      field.placeholder = spoken || "Recognizing…";
+      if (!rec) {
+        finish();
+        return;
+      }
+      try { rec.stop(); }
+      catch (_) { finish(); }
+    };
+    root.addEventListener("pointerdown", startHold);
+    root.addEventListener("pointerup", endHold);
+    root.addEventListener("pointercancel", endHold);
+    window.addEventListener("pointerup", endHold);
+    window.addEventListener("pointercancel", endHold);
+    const watch = new MutationObserver(() => {
+      if (voiceOn()) return;
+      holding = false;
+      finishing = false;
+      spoken = "";
+      failed = "";
+      if (root.classList.contains("is-listening") || root.classList.contains("is-voice-error")) {
+        root.classList.remove("is-listening", "is-voice-error");
+      }
+      if (rec) {
+        try { rec.abort(); } catch (_) {}
+        rec = null;
+      }
+    });
+    watch.observe(root, { attributes: true, attributeFilter: ["class"] });
+  };
+  bindHoldTalk(ask, placeholder, () => ask.classList.contains("is-voice"), () => "Hold to talk", (text) => {
+    placeholder.value = text;
+    sendAsk();
+  });
+  bindHoldTalk(threadDock, threadField, () => threadDock.classList.contains("is-voice"), () => "Hold to talk", (text) => {
+    threadField.value = text;
+    sendThread();
   });
   threadPhone.dataset.chat = "roland";
   threadPhone.dataset.back = "chats";
