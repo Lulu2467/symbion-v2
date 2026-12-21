@@ -617,6 +617,8 @@
   }
   .phone.thread .chat-face.lu { background: #ebf5fa; color: #316479; }
   .phone.thread .chat-face.gr { background: #3c7a94; color: #fff; }
+  .phone.thread .chat-face.ci { background: #ebf5fa; color: #316479; }
+  .phone.thread .chat-face.lw { background: #f3f4f6; color: #1a1d21; }
   .phone.thread .chat-col { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; }
   .phone.thread .chat-msg.is-mine .chat-face { grid-column: 2; grid-row: 1; }
   .phone.thread .chat-msg.is-mine .chat-col { grid-column: 1; grid-row: 1; align-items: flex-end; }
@@ -1668,7 +1670,8 @@ if (sim) {
   const sendAsk = () => {
     const text = placeholder.value.trim();
     if (!text && !photoFile) return;
-    cittaLog.push({ text, file: photoFile });
+    const model = modelName();
+    (aiLogs[model] || (aiLogs[model] = [])).push({ text, file: photoFile });
     placeholder.value = "";
     clearPhoto();
     paintAskDraft();
@@ -2004,7 +2007,8 @@ if (sim) {
   const threadSend = threadDock.querySelector(".send");
   const rolandHead = threadPhone.querySelector(".navline").innerHTML;
   const rolandBody = [...threadScroll.children].filter((node) => !node.classList.contains("navline")).map((node) => node.outerHTML).join("");
-  const cittaLog = [];
+  const aiStepsHTML = threadPhone.querySelector(".chat-steps") ? threadPhone.querySelector(".chat-steps").outerHTML : "";
+  const aiLogs = { Citta: [], "骆王宇": [], "Prof. Roland": [] };
   const rolandLog = [];
   const escapeChat = (value) => String(value).replace(/[&<>"]/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
   const mineMessage = (text, file) => {
@@ -2037,6 +2041,41 @@ if (sim) {
     article.appendChild(col);
     return article;
   };
+  const aiPeer = (model) => {
+    if (model === "Prof. Roland") return { name: "Prof. Roland's twin", mark: "GR", face: "gr", twin: true };
+    if (model === "骆王宇") return { name: "骆王宇", mark: "骆", face: "lw", twin: false };
+    return { name: "Citta", mark: "C", face: "ci", twin: false };
+  };
+  const aiReplyFor = (text, file) => {
+    const raw = String(text || (file && file.name) || "").trim();
+    const clip = raw.length > 72 ? raw.slice(0, 72) + "…" : raw;
+    return "Got it — working on “" + clip + "”. I’ll keep the file open so you can edit as I go.";
+  };
+  const aiMessage = (model, text, file) => {
+    const peer = aiPeer(model);
+    const article = document.createElement("article");
+    article.className = "chat-msg is-ai";
+    const face = document.createElement("span");
+    face.className = "chat-face " + peer.face;
+    face.textContent = peer.mark;
+    const col = document.createElement("div");
+    col.className = "chat-col";
+    const meta = document.createElement("div");
+    meta.className = "chat-meta";
+    meta.innerHTML = '<span class="who">' + escapeChat(peer.name) + "</span>" + (peer.twin ? '<span class="twin">Twin</span>' : "");
+    const bubble = document.createElement("div");
+    bubble.className = "chat-bubble";
+    bubble.innerHTML = aiStepsHTML;
+    const reply = document.createElement("p");
+    reply.className = "chat-reply";
+    reply.textContent = aiReplyFor(text, file);
+    bubble.appendChild(reply);
+    col.appendChild(meta);
+    col.appendChild(bubble);
+    article.appendChild(face);
+    article.appendChild(col);
+    return article;
+  };
   const paintThreadSend = () => {
     threadSend.disabled = !threadField.value.trim();
   };
@@ -2047,7 +2086,10 @@ if (sim) {
     threadPhone.querySelector(".back").addEventListener("click", () => show(threadPhone.dataset.back || "chats"));
     [...threadScroll.children].filter((node) => !node.classList.contains("navline")).forEach((node) => node.remove());
     threadScroll.insertAdjacentHTML("beforeend", rolandBody);
-    rolandLog.forEach((item) => threadScroll.appendChild(mineMessage(item.text, item.file)));
+    rolandLog.forEach((item) => {
+      threadScroll.appendChild(mineMessage(item.text, item.file));
+      threadScroll.appendChild(aiMessage("Prof. Roland", item.text, item.file));
+    });
     threadField.value = "";
     paintThreadSend();
     threadScroll.scrollTop = threadScroll.scrollHeight;
@@ -2056,11 +2098,15 @@ if (sim) {
     const model = modelName();
     threadPhone.dataset.back = "home";
     threadPhone.dataset.chat = "citta";
+    threadPhone.dataset.model = model;
     threadPhone.querySelector(".navline").innerHTML = '<button class="back" type="button" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M15 6L9 12l6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="model-pill"><b>' + escapeChat(model) + "</b></span>";
     threadPhone.querySelector(".back").addEventListener("click", () => show(threadPhone.dataset.back || "home"));
     [...threadScroll.children].filter((node) => !node.classList.contains("navline")).forEach((node) => node.remove());
     threadScroll.insertAdjacentHTML("beforeend", '<p class="chat-day">Today</p>');
-    cittaLog.forEach((item) => threadScroll.appendChild(mineMessage(item.text, item.file)));
+    (aiLogs[model] || []).forEach((item) => {
+      threadScroll.appendChild(mineMessage(item.text, item.file));
+      threadScroll.appendChild(aiMessage(model, item.text, item.file));
+    });
     threadField.value = "";
     paintThreadSend();
     threadScroll.scrollTop = threadScroll.scrollHeight;
@@ -2069,13 +2115,18 @@ if (sim) {
     const text = threadField.value.trim();
     if (!text) return;
     const item = { text, file: null };
-    if (threadPhone.dataset.chat === "citta") cittaLog.push(item);
-    else {
+    if (threadPhone.dataset.chat === "citta") {
+      const model = threadPhone.dataset.model || modelName();
+      (aiLogs[model] || (aiLogs[model] = [])).push(item);
+      threadScroll.appendChild(mineMessage(text, null));
+      threadScroll.appendChild(aiMessage(model, text, null));
+    } else {
       rolandLog.push(item);
       const preview = document.querySelector(".phone.chats .row small");
       if (preview) preview.textContent = text;
+      threadScroll.appendChild(mineMessage(text, null));
+      threadScroll.appendChild(aiMessage("Prof. Roland", text, null));
     }
-    threadScroll.appendChild(mineMessage(text, null));
     threadField.value = "";
     paintThreadSend();
     threadScroll.scrollTop = threadScroll.scrollHeight;
