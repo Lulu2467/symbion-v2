@@ -1,6 +1,5 @@
 # V2.0 蓝色颜色
 
-来源：`index.html`。
 主题：`html[data-theme="blue"]`。
 蓝色里 `--green` 是 `#3c7a94`。
 
