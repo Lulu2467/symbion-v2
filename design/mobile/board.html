@@ -937,17 +937,112 @@
   .note img { width: 100%; height: 156px; object-fit: cover; object-position: center 12%; display: block; }
   .note p { margin: 0; padding: 12px 14px 14px; font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: -0.02em; }
   .note.quote p { font-weight: 500; line-height: 22px; }
-  .me-hero { display: flex; flex-direction: column; align-items: center; padding-top: 36px; }
+  .phone.me .scroll { overflow-y: auto; scrollbar-width: none; }
+  .phone.me .scroll::-webkit-scrollbar { display: none; }
+  .phone.me .me-title {
+    margin: 10px 0 0; text-align: center; color: #1a1d21;
+    font-size: 17px; line-height: 24px; font-weight: 650; letter-spacing: -0.02em;
+  }
+  .me-id {
+    display: flex; align-items: center; gap: 14px; margin-top: 18px;
+    padding: 14px 16px; background: #fff; border-radius: 22px;
+    box-shadow: 0 10px 28px rgba(0,0,0,.04), 0 0 0 1px rgba(0,0,0,.03);
+  }
+  .me-av {
+    width: 64px; height: 64px; border-radius: 32px; background: #fff; color: #1a1d21;
+    display: grid; place-items: center; flex: none; overflow: hidden;
+    font-size: 20px; font-weight: 650; letter-spacing: -0.03em;
+    box-shadow: 0 10px 28px rgba(0,0,0,.08);
+    outline: 1px solid oklch(0 0 0 / 0.1); outline-offset: -1px;
+  }
+  .me-av img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .me-id .who { min-width: 0; flex: 1; }
+  .me-id .me-name {
+    margin: 0; color: #1a1d21; font-size: 20px; line-height: 26px; font-weight: 650;
+    letter-spacing: -0.03em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .me-id p {
+    margin: 4px 0 0; color: #656d76; font-size: 13px; line-height: 18px;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .me-k {
+    margin: 22px 4px 8px; color: #656d76; font-size: 13px; line-height: 18px; font-weight: 500;
+  }
+  .me-list {
+    background: #fff; border-radius: 22px; overflow: hidden;
+    box-shadow: 0 10px 28px rgba(0,0,0,.04), 0 0 0 1px rgba(0,0,0,.03);
+  }
+  .me-row {
+    position: relative;
+    display: flex; align-items: center; gap: 12px; width: 100%; min-height: 52px;
+    padding: 0 16px; border: 0; background: transparent; color: #1a1d21;
+    font: inherit; font-size: 15px; line-height: 20px; font-weight: 500; text-align: left;
+  }
+  .me-row + .me-row::before {
+    content: ""; position: absolute; left: 50px; right: 16px; top: 0;
+    height: 1px; background: #eceef1;
+  }
+  .me-row:active { background: #f4f5f6; }
+  .me-row .ico { width: 22px; height: 22px; display: grid; place-items: center; flex: none; color: #1a1d21; }
+  .me-row .ico svg { width: 22px; height: 22px; display: block; }
+  .me-row span.lab { flex: 1; min-width: 0; }
+  .me-row .chev { width: 16px; height: 16px; color: #656d76; flex: none; }
+  .phone.me .me-file { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+  .phone.me .me-edit {
+    position: absolute; inset: 0; z-index: 8;
+  }
+  .phone.me .me-edit[hidden] { display: none; }
+  .phone.me .me-edit-scrim {
+    position: absolute; inset: 0; border: 0; padding: 0; background: rgba(28, 32, 36, .42);
+  }
+  .phone.me .me-edit-sheet {
+    position: absolute; left: 0; right: 0; bottom: 0;
+    padding: 8px 16px 32px; background: #fff;
+    border-radius: 32px 32px 0 0;
+    box-shadow: 0 -12px 32px rgba(0,0,0,.1);
+  }
+  .phone.me .me-edit-handle {
+    display: block; width: 36px; height: 5px; margin: 2px auto 10px;
+    border-radius: 100px; background: #d0d4d8;
+  }
+  .phone.me .me-edit-head {
+    position: relative; display: flex; align-items: center; justify-content: space-between;
+    min-height: 44px; margin: 0 0 14px;
+  }
+  .phone.me .me-edit-close {
+    width: 32px; height: 32px; border: 0; border-radius: 16px; padding: 0;
+    background: #f2f3f5; color: #1a1d21; display: grid; place-items: center;
+    position: relative;
+  }
+  .phone.me .me-edit-close::before { content: ""; position: absolute; inset: -6px; }
+  .phone.me .me-edit-close svg { width: 14px; height: 14px; }
+  .phone.me .me-edit-title {
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    margin: 0; color: #1a1d21; font-size: 16px; line-height: 22px; font-weight: 650;
+    letter-spacing: -0.02em; pointer-events: none;
+  }
+  .phone.me .me-edit-save {
+    border: 0; background: transparent; padding: 10px 0 10px 8px;
+    color: #3c7a94; font: inherit; font-size: 15px; line-height: 20px; font-weight: 600;
+  }
+  .phone.me .me-edit-save:disabled { color: #9ea7b3; cursor: default; }
+  .phone.me .me-edit-field {
+    display: block; width: 100%; height: 48px; padding: 0 14px; border: 0; border-radius: 16px;
+    background: #f3f4f6; color: #1a1d21; font: inherit; font-size: 16px;
+  }
+  .phone.me .me-edit-field:focus { outline: none; background: #f3f4f6; }
+  .phone.me .me-edit-close:active,
+  .phone.me .me-edit-save:not(:disabled):active { transform: scale(0.96); }
+  @media (prefers-reduced-motion: reduce) {
+    .phone.me .me-edit-close:active,
+    .phone.me .me-edit-save:not(:disabled):active { transform: none; }
+  }
+  .drawer-av img, .chat-face.lu img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: inherit; }
+  .drawer-av.has-photo, .chat-face.lu.has-photo { overflow: hidden; padding: 0; }
   button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
   button:focus { outline: none; }
   button:focus-visible { outline: 2px solid #9eb8c6; outline-offset: 2px; }
   ::selection { background: #e6e8ec; color: #000; }
-  .me-av { width: 88px; height: 88px; border-radius: 44px; background: #fff; color: #1a1d21; display: grid; place-items: center; font-size: 28px; font-weight: 650; letter-spacing: -0.03em; box-shadow: 0 10px 28px rgba(0,0,0,.08); }
-  .me-hero h1 { margin: 14px 0 0; font-size: 24px; letter-spacing: -0.03em; font-weight: 650; }
-  .me-hero p { margin: 6px 0 0; color: #656d76; font-size: 13px; }
-  .shortcuts { margin-top: 28px; background: #fff; border-radius: 22px; box-shadow: 0 10px 28px rgba(0,0,0,.04), 0 0 0 1px rgba(0,0,0,.03); display: grid; grid-template-columns: 1fr 1fr; padding: 20px 6px 16px; }
-  .shortcuts div { display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 12px; font-weight: 500; }
-  .shortcuts svg { width: 26px; height: 26px; color: #1a1d21; }
   svg.glyph path { fill: currentColor; }
 </style>
 </head>
@@ -1299,14 +1394,39 @@
     <section class="phone me">
       <div class="status"><span>9:41</span><span class="status-r" aria-hidden="true"><svg class="sig" width="17" height="12" viewBox="0 0 17 12"><rect x="0" y="7" width="3" height="5" rx="0.6" fill="#000"/><rect x="4.5" y="5" width="3" height="7" rx="0.6" fill="#000"/><rect x="9" y="2.5" width="3" height="9.5" rx="0.6" fill="#000"/><rect x="13.5" y="0" width="3" height="12" rx="0.6" fill="#000"/></svg><svg class="bat" width="25" height="12" viewBox="0 0 25 12"><rect x="0.5" y="0.5" width="21" height="11" rx="2.5" fill="none" stroke="#000"/><rect x="2" y="2" width="16" height="8" rx="1.2" fill="#000"/><path d="M22.6 4h1.2a.8.8 0 0 1 .8.8v2.4a.8.8 0 0 1-.8.8h-1.2V4z" fill="#000"/></svg></span></div>
       <div class="scroll">
-        <div class="me-hero">
-          <div class="me-av">LU</div>
-          <h1>Lulu</h1>
-          <p>2849182439@qq.com</p>
+        <h1 class="me-title">Me</h1>
+        <div class="me-id">
+          <div class="me-av" aria-hidden="true">LU</div>
+          <div class="who">
+            <p class="me-name">Lulu</p>
+            <p class="me-mail">2849182439@qq.com</p>
+          </div>
         </div>
-        <div class="shortcuts">
-          <div><span class="mark"><svg width="22" height="22"><use href="#i-me"/></svg></span>Edit profile</div>
-          <div><span class="mark"><svg width="22" height="22"><use href="#i-gear"/></svg></span>Settings</div>
+        <p class="me-k">Account</p>
+        <div class="me-list">
+          <button class="me-row" type="button" data-me="avatar">
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><circle cx="9" cy="10.5" r="1.6"/><path d="M7.2 16.2l3.1-3.2 2.2 2.2 2.4-2.8 3.9 3.8"/></svg></span>
+            <span class="lab">Change avatar</span>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button class="me-row" type="button" data-me="name">
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.25"/><path d="M5.5 19.2c.7-3.1 3.2-5 6.5-5s5.8 1.9 6.5 5"/></svg></span>
+            <span class="lab">Change name</span>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </div>
+      <input class="me-file" type="file" accept="image/*" aria-label="Choose avatar photo">
+      <div class="me-edit" hidden>
+        <button class="me-edit-scrim" type="button" aria-label="Close"></button>
+        <div class="me-edit-sheet" role="dialog" aria-modal="true" aria-labelledby="me-edit-title">
+          <span class="me-edit-handle" aria-hidden="true"></span>
+          <div class="me-edit-head">
+            <button class="me-edit-close" type="button" aria-label="Close"><svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 3l8 8M11 3L3 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+            <p class="me-edit-title" id="me-edit-title">Change name</p>
+            <button class="me-edit-save" type="button">Save</button>
+          </div>
+          <input class="me-edit-field" type="text" maxlength="40" autocomplete="name" aria-label="Name">
         </div>
       </div>
       
@@ -1523,6 +1643,126 @@ function paintSchedule() {
   root.querySelector(".sched-body").innerHTML = (rows || '<p class="sched-empty">Nothing scheduled.</p>') + (schedule.selected === schedule.today ? "" : add);
 }
 paintSchedule();
+
+const ME_NAME_KEY = "symbion-me-name";
+const ME_AVATAR_KEY = "symbion-me-avatar";
+const mePhone = document.querySelector(".phone.me");
+const meNameNode = mePhone.querySelector(".me-name");
+const meAvNode = mePhone.querySelector(".me-av");
+const meFile = mePhone.querySelector(".me-file");
+const meEdit = mePhone.querySelector(".me-edit");
+const meEditField = mePhone.querySelector(".me-edit-field");
+const meEditSave = mePhone.querySelector(".me-edit-save");
+const readStore = (key, fallback) => {
+  try { return localStorage.getItem(key) || fallback; } catch (_) { return fallback; }
+};
+const writeStore = (key, value) => {
+  try {
+    if (value) localStorage.setItem(key, value);
+    else localStorage.removeItem(key);
+  } catch (_) {}
+};
+const meInitials = (name) => {
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  if (!parts.length) return "LU";
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+};
+const meState = {
+  name: readStore(ME_NAME_KEY, "Lulu"),
+  avatar: readStore(ME_AVATAR_KEY, ""),
+};
+window.meProfile = meState;
+const paintFace = (node, sizeClass) => {
+  if (!node) return;
+  const initials = meInitials(meState.name);
+  node.classList.toggle("has-photo", Boolean(meState.avatar));
+  if (meState.avatar) {
+    node.innerHTML = "";
+    const img = document.createElement("img");
+    img.src = meState.avatar;
+    img.alt = "";
+    node.appendChild(img);
+  } else {
+    node.textContent = initials;
+  }
+  if (sizeClass) node.classList.add(sizeClass);
+};
+const paintMe = () => {
+  meNameNode.textContent = meState.name;
+  paintFace(meAvNode);
+  document.querySelectorAll(".drawer-av").forEach((node) => paintFace(node));
+  document.querySelectorAll(".phone.history .who b").forEach((node) => {
+    if (node.nextElementSibling && node.nextElementSibling.classList.contains("model-badge")) {
+      node.textContent = meState.name;
+    }
+  });
+  document.querySelectorAll(".chat-face.lu").forEach((node) => paintFace(node));
+  document.querySelectorAll(".chat-msg.is-mine .who").forEach((node) => {
+    node.textContent = meState.name;
+  });
+};
+const closeNameEdit = () => {
+  meEdit.hidden = true;
+  meEditField.blur();
+};
+const openNameEdit = () => {
+  meEditField.value = meState.name;
+  meEditSave.disabled = !meState.name.trim();
+  meEdit.hidden = false;
+  meEditField.focus();
+  meEditField.select();
+};
+const saveName = () => {
+  const next = meEditField.value.replace(/\s+/g, " ").trim();
+  if (!next) return;
+  meState.name = next;
+  writeStore(ME_NAME_KEY, next === "Lulu" ? "" : next);
+  paintMe();
+  closeNameEdit();
+};
+mePhone.querySelector('[data-me="avatar"]').addEventListener("click", () => meFile.click());
+mePhone.querySelector('[data-me="name"]').addEventListener("click", openNameEdit);
+mePhone.querySelector(".me-edit-scrim").addEventListener("click", closeNameEdit);
+mePhone.querySelector(".me-edit-close").addEventListener("click", closeNameEdit);
+meEditSave.addEventListener("click", saveName);
+meEditField.addEventListener("input", () => {
+  meEditSave.disabled = !meEditField.value.replace(/\s+/g, " ").trim();
+});
+meEditField.addEventListener("keydown", (event) => {
+  if (event.key === "Enter") {
+    event.preventDefault();
+    saveName();
+  }
+  if (event.key === "Escape") closeNameEdit();
+});
+meFile.addEventListener("change", () => {
+  const file = meFile.files && meFile.files[0];
+  meFile.value = "";
+  if (!file || !file.type.startsWith("image/")) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    const raw = String(reader.result || "");
+    const image = new Image();
+    image.onload = () => {
+      const size = 256;
+      const canvas = document.createElement("canvas");
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext("2d");
+      const scale = Math.max(size / image.width, size / image.height);
+      const w = image.width * scale;
+      const h = image.height * scale;
+      ctx.drawImage(image, (size - w) / 2, (size - h) / 2, w, h);
+      meState.avatar = canvas.toDataURL("image/jpeg", 0.86);
+      writeStore(ME_AVATAR_KEY, meState.avatar);
+      paintMe();
+    };
+    image.src = raw;
+  };
+  reader.readAsDataURL(file);
+});
+paintMe();
 
 if (sim) {
   fit();
@@ -2297,12 +2537,23 @@ if (sim) {
     article.className = "chat-msg is-mine";
     const face = document.createElement("span");
     face.className = "chat-face lu";
-    face.textContent = "LU";
+    const profile = window.meProfile || { name: "Lulu", avatar: "" };
+    if (profile.avatar) {
+      face.classList.add("has-photo");
+      const img = document.createElement("img");
+      img.src = profile.avatar;
+      img.alt = "";
+      face.appendChild(img);
+    } else {
+      const parts = profile.name.trim().split(/\s+/).filter(Boolean);
+      face.textContent = !parts.length ? "LU" : parts.length === 1 ? parts[0].slice(0, 2).toUpperCase() : (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+    }
     const col = document.createElement("div");
     col.className = "chat-col";
     const meta = document.createElement("div");
     meta.className = "chat-meta";
-    meta.innerHTML = '<span class="who">Lulu</span>';
+    meta.innerHTML = '<span class="who"></span>';
+    meta.querySelector(".who").textContent = profile.name;
     const bubble = document.createElement("div");
     bubble.className = "chat-bubble";
     if (file) {
