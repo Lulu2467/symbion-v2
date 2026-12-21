@@ -619,7 +619,19 @@
   .phone.thread .chat-face.lu { background: #ebf5fa; color: #316479; }
   .phone.thread .chat-face.gr { background: #3c7a94; color: #fff; }
   .phone.thread .chat-face.ci { background: #ebf5fa; color: #316479; }
-  .phone.thread .chat-face.lw { background: #f3f4f6; color: #1a1d21; }
+  .phone.thread .chat-face.lw,
+  .phone.thread .chat-face.cd,
+  .phone.thread .chat-face.mc,
+  .phone.thread .chat-face.ao,
+  .phone.thread .chat-face.ps,
+  .phone.thread .chat-face.hz,
+  .phone.thread .chat-face.hip,
+  .phone.thread .chat-face.wb,
+  .phone.thread .chat-face.rt { background: #f3f4f6; color: #1a1d21; }
+  .phone.thread .chat-sys {
+    margin: 10px 0 2px; text-align: center;
+    color: #8f959e; font-size: 12px; font-weight: 500; line-height: 18px;
+  }
   .phone.thread .chat-col { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; }
   .phone.thread .chat-msg.is-mine .chat-face { grid-column: 2; grid-row: 1; }
   .phone.thread .chat-msg.is-mine .chat-col { grid-column: 1; grid-row: 1; align-items: flex-end; }
@@ -1229,11 +1241,11 @@
           <button class="icon-btn" type="button" aria-label="Add a friend"><svg viewBox="0 0 16 16" width="18" height="18" fill="none"><path d="M8 3.25v9.5M3.25 8h9.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg></button>
         </div>
         <div class="search"><svg width="22" height="22"><use href="#i-search"/></svg>Search chats</div>
-        <div class="row"><span class="av">GR</span><span class="meta"><b>Prof. Roland's twin</b><small>Got it — working on “但是此时”.</small></span><span class="time">5:20</span></div>
-        <div class="row"><span class="av">HIP</span><span class="meta"><b>Heavy-ion Physics</b><small>Chris Dalton · Lecture 5 is at 2:30 in 6-120.</small></span><span class="time">2:30</span></div>
-        <div class="row"><span class="av">MC</span><span class="meta"><b>Maya Chen</b><small>The reading report is 820 / 1,500 words, due tomorrow.</small></span><span class="time">Yday</span></div>
-        <div class="row"><span class="av">WB</span><span class="meta"><b>Wuhan Branch Team</b><small>Hao Zou · Improved leave-approval entry in 1014.docx</small></span><span class="time">Oct 19</span></div>
-        <div class="row"><span class="av">RT</span><span class="meta"><b>Research_Test</b><small>Research will become Roland’s standalone Research Hub</small></span><span class="time">Sep 20</span></div>
+        <div class="row go" data-chat="roland"><span class="av">GR</span><span class="meta"><b>Prof. Roland's twin</b><small>Got it — working on “但是此时”.</small></span><span class="time">5:20</span></div>
+        <div class="row go" data-chat="hip"><span class="av">HIP</span><span class="meta"><b>Heavy-ion Physics</b><small>Chris Dalton · Lecture 5 is at 2:30 in 6-120.</small></span><span class="time">2:30</span></div>
+        <div class="row go" data-chat="maya"><span class="av">MC</span><span class="meta"><b>Maya Chen</b><small>The reading report is 820 / 1,500 words, due tomorrow.</small></span><span class="time">Yday</span></div>
+        <div class="row go" data-chat="wuhan"><span class="av">WB</span><span class="meta"><b>Wuhan Branch Team</b><small>Hao Zou · Improved leave-approval entry in 1014.docx</small></span><span class="time">Oct 19</span></div>
+        <div class="row go" data-chat="research"><span class="av">RT</span><span class="meta"><b>Research_Test</b><small>Research will become Roland’s standalone Research Hub</small></span><span class="time">Sep 20</span></div>
       </div>
       
       <nav class="tabbar" data-i="1" aria-label="Primary">
@@ -1798,11 +1810,12 @@ if (sim) {
     const back = phone.querySelector(".back");
     if (back && backTo[id]) back.addEventListener("click", () => show(phone.dataset.back || backTo[id]));
   });
-  const hip = document.querySelector(".phone.chats .row");
-  hip.classList.add("go");
-  hip.addEventListener("click", () => {
-    paintRolandThread();
-    show("thread");
+  document.querySelectorAll(".phone.chats .row").forEach((row) => {
+    row.classList.add("go");
+    row.addEventListener("click", () => {
+      openListedChat(row.dataset.chat);
+      show("thread");
+    });
   });
   document.querySelector(".phone.chats .icon-btn").addEventListener("click", () => show("add-avatar"));
   document.querySelector(".phone.add-avatar .add").addEventListener("click", () => show("added"));
@@ -2625,6 +2638,96 @@ if (sim) {
     threadSend.hidden = voiceOn || !hasDraft;
     threadSend.disabled = threadSend.hidden;
   };
+  const HUMAN_PEOPLE = {
+    chris: { name: "Chris Dalton", mark: "CD", face: "cd" },
+    maya: { name: "Maya Chen", mark: "MC", face: "mc" },
+    alex: { name: "Alex Okonkwo", mark: "AO", face: "ao" },
+    priya: { name: "Priya Shah", mark: "PS", face: "ps" },
+    roland: { name: "Prof. Roland's twin", mark: "GR", face: "gr", twin: true },
+    hao: { name: "Hao Zou", mark: "HZ", face: "hz" },
+  };
+  const HUMAN_CHATS = {
+    hip: {
+      title: "Heavy-ion Physics",
+      mark: "HIP",
+      face: "hip",
+      day: "Today",
+      sys: "Chris Dalton invited you",
+      messages: [
+        { who: "chris", time: "1:12 PM", text: "Lecture 5 is at 2:30 in 6-120. Slides are in Files. Three quiz questions at the end — short answers only." },
+        { who: "maya", time: "1:24 PM", text: "@Lulu The reading report is 820 / 1,500 words, due tomorrow. Are you counting the phase diagram?" },
+        { who: "alex", time: "1:31 PM", text: "I'm stopping at jet quenching so I don't go over the cap." },
+        { who: "priya", time: "1:48 PM", text: "Lecture-5-slides.pdf" },
+        { who: "roland", time: "2:02 PM", text: "I can turn those slides into study notes if you want them beside the deck." },
+        { who: "lulu", text: "I'll bring a 10-slide deck. Citta drafted it from the lecture." },
+      ],
+    },
+    maya: {
+      title: "Maya Chen",
+      mark: "MC",
+      face: "mc",
+      day: "Yesterday",
+      messages: [
+        { who: "maya", time: "Yesterday", text: "Slides, not the notes. The notes skip the phase diagram." },
+        { who: "lulu", text: "I'll start from the slides, then check the word cap." },
+      ],
+    },
+    wuhan: {
+      title: "Wuhan Branch Team",
+      mark: "WB",
+      face: "wb",
+      day: "Oct 19",
+      messages: [
+        { who: "hao", time: "Oct 19", text: "Improved leave-approval entry in 1014.docx" },
+      ],
+    },
+    research: {
+      title: "Research_Test",
+      mark: "RT",
+      face: "rt",
+      day: "Sep 20",
+      messages: [
+        { who: "hao", time: "Sep 20", text: "Research will become Roland’s standalone Research Hub" },
+      ],
+    },
+  };
+  const humanLogs = { hip: [], maya: [], wuhan: [], research: [] };
+  const humanMessage = (item) => {
+    if (item.who === "lulu") return mineMessage(item.text, null);
+    const person = HUMAN_PEOPLE[item.who] || { name: item.who, mark: "?", face: "lw" };
+    const article = document.createElement("article");
+    article.className = "chat-msg";
+    const face = document.createElement("span");
+    face.className = "chat-face " + person.face;
+    face.textContent = person.mark;
+    const col = document.createElement("div");
+    col.className = "chat-col";
+    const meta = document.createElement("div");
+    meta.className = "chat-meta";
+    const who = document.createElement("span");
+    who.className = "who";
+    who.textContent = person.name;
+    meta.appendChild(who);
+    if (person.twin) {
+      const twin = document.createElement("span");
+      twin.className = "twin";
+      twin.textContent = "Twin";
+      meta.appendChild(twin);
+    }
+    if (item.time) {
+      const time = document.createElement("time");
+      time.textContent = item.time;
+      meta.appendChild(time);
+    }
+    const bubble = document.createElement("div");
+    bubble.className = "chat-bubble";
+    bubble.textContent = item.text || "";
+    col.appendChild(meta);
+    col.appendChild(bubble);
+    article.appendChild(face);
+    article.appendChild(col);
+    return article;
+  };
   const paintRolandThread = () => {
     threadPhone.dataset.back = "chats";
     threadPhone.dataset.chat = "roland";
@@ -2640,6 +2743,36 @@ if (sim) {
     paintThreadVoice(false);
     startAiTools();
     threadScroll.scrollTop = threadScroll.scrollHeight;
+  };
+  const paintHumanThread = (id) => {
+    const chat = HUMAN_CHATS[id];
+    if (!chat) return;
+    threadPhone.dataset.back = "chats";
+    threadPhone.dataset.chat = id;
+    threadPhone.querySelector(".navline").innerHTML = '<button class="back" type="button" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M15 6L9 12l6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="av ' + escapeChat(chat.face) + '">' + escapeChat(chat.mark) + '</span><span class="who"><b>' + escapeChat(chat.title) + "</b></span>";
+    threadPhone.querySelector(".back").addEventListener("click", () => show(threadPhone.dataset.back || "chats"));
+    [...threadScroll.children].filter((node) => !node.classList.contains("navline")).forEach((node) => node.remove());
+    if (chat.sys) {
+      const sys = document.createElement("p");
+      sys.className = "chat-sys";
+      sys.textContent = chat.sys;
+      threadScroll.appendChild(sys);
+    }
+    if (chat.day) {
+      const day = document.createElement("p");
+      day.className = "chat-day";
+      day.textContent = chat.day;
+      threadScroll.appendChild(day);
+    }
+    chat.messages.forEach((item) => threadScroll.appendChild(humanMessage(item)));
+    (humanLogs[id] || []).forEach((item) => threadScroll.appendChild(mineMessage(item.text, item.file)));
+    threadField.value = "";
+    paintThreadVoice(false);
+    threadScroll.scrollTop = threadScroll.scrollHeight;
+  };
+  const openListedChat = (id) => {
+    if (id === "roland") paintRolandThread();
+    else paintHumanThread(id);
   };
   const paintCittaThread = (liveLast) => {
     const model = modelName();
@@ -2674,16 +2807,24 @@ if (sim) {
       threadScroll.appendChild(mineMessage(text, null));
       ai = aiMessage(model, text, null, true);
       threadScroll.appendChild(ai);
-    } else {
+    } else if (threadPhone.dataset.chat === "roland") {
       rolandLog.push(item);
-      const preview = document.querySelector(".phone.chats .row small");
+      const preview = document.querySelector('.phone.chats .row[data-chat="roland"] small');
       if (preview) preview.textContent = text;
       threadScroll.appendChild(mineMessage(text, null));
       ai = aiMessage("Prof. Roland", text, null, true);
       threadScroll.appendChild(ai);
+    } else {
+      const id = threadPhone.dataset.chat;
+      (humanLogs[id] || (humanLogs[id] = [])).push(item);
+      const preview = document.querySelector('.phone.chats .row[data-chat="' + id + '"] small');
+      if (preview) preview.textContent = text;
+      threadScroll.appendChild(mineMessage(text, null));
     }
-    startAiTools();
-    playAiReply(ai, text, null);
+    if (ai) {
+      startAiTools();
+      playAiReply(ai, text, null);
+    }
     threadField.value = "";
     paintThreadSend();
     threadScroll.scrollTop = threadScroll.scrollHeight;
