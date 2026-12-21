@@ -174,13 +174,14 @@
   .phone.home .ag b { display: block; margin-top: 0; color: #1a1d21; font-size: 13px; line-height: 16px; font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .phone.home .ag.is-done b { color: #8b919a; font-weight: 500; }
   .phone.home .ag.is-done i { color: #8b919a; }
-  .phone.home .desk-mini { display: flex; align-items: center; gap: 8px; flex: 1 1 0; width: 100%; min-width: 0; min-height: 0; padding: 6px 8px 6px 14px; border: 0; border-radius: 18px; background: #fff; color: inherit; font: inherit; text-align: left; cursor: pointer; box-shadow: 0 6px 16px rgba(0,0,0,.04), 0 1px 2px rgba(0,0,0,.03); }
+  .phone.home .desk-mini { display: flex; align-items: center; gap: 8px; flex: 1 1 0; width: 100%; min-width: 0; min-height: 0; padding: 10px 8px 10px 14px; border: 0; border-radius: 18px; background: #fff; color: inherit; font: inherit; text-align: left; cursor: pointer; box-shadow: 0 6px 16px rgba(0,0,0,.04), 0 1px 2px rgba(0,0,0,.03); }
   .phone.home .desk-mini:active, .phone.home .agenda:active { transform: scale(0.96); }
   .phone.home .desk-mini img, .phone.home .desk-mini .av { width: 32px; height: 32px; border-radius: 16px; object-fit: cover; object-position: center 18%; flex: none; }
   .phone.home .desk-mini .av { display: grid; place-items: center; background: #ebf5fa; color: #3c7a94; font-size: 12px; font-weight: 650; }
   .phone.home .desk-mail .mail-mark, .phone.home .desk-cosmo .cosmo-mark { order: 2; width: 48px; height: 48px; margin-left: auto; flex: none; }
-  .phone.home .desk-mini .txt { order: 1; min-width: 0; flex: 1; }
+  .phone.home .desk-mini .txt { order: 1; min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 2px; }
   .phone.home .desk-mini b { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #1a1d21; font-size: 13px; line-height: 16px; font-weight: 650; }
+  .phone.home .desk-mini .desk-sub { margin: 0; color: #656d76; font-size: 11px; line-height: 14px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .phone.schedule { background: #f3f4f6; }
   .phone.history { background: #fff; }
   .phone.mail .scroll { height: 790px; padding: 2px 16px 32px; }
@@ -437,7 +438,7 @@
             <span class="ag" data-id="read"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.2c-1.5-1.1-3.6-1.6-5.7-1.4v12.4c2.1-.2 4.2.3 5.7 1.4 1.5-1.1 3.6-1.6 5.7-1.4V4.8c-2.1-.2-4.2.3-5.7 1.4z"/></svg></i><span><small>Tomorrow</small><b>Reading report</b></span></span>
           </button>
           <div class="desk-side">
-          <button class="desk-mini desk-cosmo" type="button" data-desk="cosmo" aria-label="Cosmo">
+          <button class="desk-mini desk-cosmo" type="button" data-desk="cosmo" aria-label="Cosmo, explore people and spaces">
             <svg class="cosmo-mark" viewBox="0 0 48 48" aria-hidden="true">
               <ellipse cx="23" cy="25.5" rx="21.5" ry="7.6" fill="none" stroke="#6aa0b4" stroke-width="2.5" transform="rotate(-26 23 25.5)"/>
               <circle cx="22.6" cy="24.4" r="13" fill="#3c7a94"/>
@@ -445,9 +446,9 @@
               <path d="M6.8 30.2c6.8 5.2 20.2 3.4 28.6-3.8" fill="none" stroke="#d4edf5" stroke-width="2.7" stroke-linecap="round"/>
               <path d="M38.4 6.4 39.6 10 43.2 11.2 39.6 12.4 38.4 16 37.2 12.4 33.6 11.2 37.2 10Z" fill="#3c7a94"/>
             </svg>
-            <span class="txt"><b>Cosmo</b></span>
+            <span class="txt"><b>Cosmo</b><span class="desk-sub">Explore people and spaces</span></span>
           </button>
-          <button class="desk-mini desk-mail" type="button" data-desk="mail" aria-label="Email">
+          <button class="desk-mini desk-mail" type="button" data-desk="mail" aria-label="Email, read what needs a reply">
             <svg class="mail-mark" viewBox="0 0 48 48" aria-hidden="true">
               <rect x="4" y="11" width="40" height="27" rx="6" fill="#b7d7e4"/>
               <path d="M6.2 14.4 24 28.6 41.8 14.4V33.4a4 4 0 0 1-4 4H10.2a4 4 0 0 1-4-4Z" fill="#e8f5f9"/>
@@ -456,7 +457,7 @@
               <path d="M41.4 34.6 28.8 24.4" fill="none" stroke="#6aa0b4" stroke-width="1.6" stroke-linecap="round"/>
               <rect x="4" y="11" width="40" height="27" rx="6" fill="none" stroke="#3c7a94" stroke-width="1.8"/>
             </svg>
-            <span class="txt"><b>Email</b></span>
+            <span class="txt"><b>Email</b><span class="desk-sub">Read what needs a reply</span></span>
           </button>
           </div>
         </div>
