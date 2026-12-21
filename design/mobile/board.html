@@ -18,6 +18,17 @@
 </style>
 <style>
   * { box-sizing: border-box; }
+  .phone, .phone * {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  .phone input:not([readonly]):not([type="file"]),
+  .phone textarea:not([readonly]) {
+    -webkit-touch-callout: default;
+    -webkit-user-select: text;
+    user-select: text;
+  }
   html, body { margin: 0; overflow-x: hidden; }
   body {
     font-family: Inter, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
@@ -1246,6 +1257,14 @@ const sim = !shot && !params.has("board");
 if (shot) document.body.dataset.shot = shot;
 if (shot === "history") document.querySelector(".phone.history .models").hidden = false;
 if (sim) document.body.dataset.mode = "sim";
+
+document.addEventListener("selectstart", (event) => {
+  const target = event.target;
+  if (!(target instanceof Element) || !target.closest(".phone")) return;
+  const field = target.closest("input, textarea");
+  if (field && !field.readOnly && field.type !== "file") return;
+  event.preventDefault();
+});
 
 const screenOf = {
   home: "home",
