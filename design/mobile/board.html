@@ -397,19 +397,8 @@
   }
   .phone.home .composer.is-voice .ask-ph { text-align: center; color: #1a1d21; font-weight: 560; }
   .phone.home .composer.is-voice .ask-ph::placeholder { color: #1a1d21; }
-  .phone.home.is-ask { background: #fff; }
-  .phone.home.is-ask .scroll {
-    height: 790px; display: flex; flex-direction: column; padding: 2px 16px 28px;
-  }
-  .phone.home.is-ask .stage { flex: 1; min-height: 0; }
   .phone.home.is-ask .greet,
-  .phone.home.is-ask .people,
-  .phone.home.is-ask .tabbar { display: none; }
-  .phone.home.is-ask .ask { margin-top: auto; }
-  .phone.home .ask-back { display: none; }
-  body[data-mode="sim"][data-fill="1"] .phone.home.is-ask .scroll {
-    flex: 1; height: auto; min-height: 0;
-  }
+  .phone.home.is-ask .people { display: none; }
   .phone.home .ask-photo {
     display: flex; align-items: center; gap: 8px; margin: 0 0 8px;
   }
@@ -836,7 +825,6 @@
       <div class="status"><span>9:41</span><span class="status-r" aria-hidden="true"><svg class="sig" width="17" height="12" viewBox="0 0 17 12"><rect x="0" y="7" width="3" height="5" rx="0.6" fill="#000"/><rect x="4.5" y="5" width="3" height="7" rx="0.6" fill="#000"/><rect x="9" y="2.5" width="3" height="9.5" rx="0.6" fill="#000"/><rect x="13.5" y="0" width="3" height="12" rx="0.6" fill="#000"/></svg><svg class="bat" width="25" height="12" viewBox="0 0 25 12"><rect x="0.5" y="0.5" width="21" height="11" rx="2.5" fill="none" stroke="#000"/><rect x="2" y="2" width="16" height="8" rx="1.2" fill="#000"/><path d="M22.6 4h1.2a.8.8 0 0 1 .8.8v2.4a.8.8 0 0 1-.8.8h-1.2V4z" fill="#000"/></svg></span></div>
       <div class="scroll">
         <div class="home-bar">
-          <button class="back ask-back" type="button" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M15 6L9 12l6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
           <button class="model-pill" type="button" aria-label="Switch Citta" aria-haspopup="dialog" aria-expanded="false" aria-controls="citta-panel"><b>Citta</b></button>
         </div>
         <div class="stage">
@@ -1518,10 +1506,8 @@ if (sim) {
   const closeAsk = () => {
     if (!home.classList.contains("is-ask")) return;
     home.classList.remove("is-ask");
-    placeholder.value = "";
     placeholder.readOnly = true;
-    placeholder.blur();
-    paintVoice(false);
+    if (document.activeElement === placeholder) placeholder.blur();
   };
   ask.addEventListener("pointerdown", (event) => {
     if (event.button && event.button !== 0) return;
@@ -1536,6 +1522,10 @@ if (sim) {
       return;
     }
     openAsk();
+  });
+  placeholder.addEventListener("blur", () => {
+    if (!attach.hidden) return;
+    closeAsk();
   });
   home.querySelector(".plus").addEventListener("pointerdown", (event) => {
     event.stopPropagation();
@@ -1592,10 +1582,14 @@ if (sim) {
     badge.setAttribute("aria-expanded", showModels ? "true" : "false");
     show("history");
   };
-  home.querySelector(".ask-back").addEventListener("click", closeAsk);
   home.querySelector(".stage").addEventListener("pointerdown", (event) => {
     if (!home.classList.contains("is-ask")) return;
     if (event.target.closest(".ask")) return;
+    closeAsk();
+  });
+  home.querySelector(".home-bar").addEventListener("pointerdown", (event) => {
+    if (!home.classList.contains("is-ask")) return;
+    if (event.target.closest(".model-pill")) return;
     closeAsk();
   });
   const cittaPill = home.querySelector(".model-pill");
