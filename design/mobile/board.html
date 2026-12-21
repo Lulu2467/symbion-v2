@@ -189,6 +189,7 @@
   .plus, .send { width: 32px; height: 32px; border: 0; border-radius: 16px; display: grid; place-items: center; background: #f3f4f6; color: #1a1d21; }
   .send { margin-left: auto; background: #e6e8eb; color: #6b7076; }
   .send:disabled { cursor: default; opacity: .45; }
+  .send:not(:disabled) { background: #1a1d21; color: #fff; }
   .plus svg, .send svg { width: 16px; height: 16px; }
   .citta { height: 32px; padding: 0 12px; border: 0; border-radius: 16px; background: #ebf5fa; color: #316479; font: inherit; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; }
   .citta svg { width: 14px; height: 14px; }
@@ -480,7 +481,14 @@
     .phone.home .attach-close:active,
     .phone.home .attach-all:active { transform: none; }
   }
+  .phone.home .send {
+    width: 32px; height: 32px; border: 0; border-radius: 16px; margin: 0; padding: 0;
+    display: grid; place-items: center; flex: none; background: #1a1d21; color: #fff;
+  }
+  .phone.home .send[hidden] { display: none; }
+  .phone.home .send svg { width: 16px; height: 16px; }
   .phone.home .voice { width: 32px; height: 32px; border: 0; border-radius: 16px; background: #f3f4f6; color: #1a1d21; display: grid; place-items: center; padding: 0; flex: none; }
+  .phone.home .voice[hidden] { display: none; }
   .phone.home .voice svg { width: 18px; height: 18px; grid-area: 1 / 1; }
   .phone.home .voice .keys { display: none; width: 20px; height: 20px; }
   .phone.home .composer.is-voice .voice .mic { display: none; }
@@ -643,6 +651,21 @@
     box-shadow: 0 4px 16px rgba(0,0,0,.04), 0 1px 2px rgba(0,0,0,.03); color: #656d76; font-size: 15px;
   }
   .dock span { flex: 1; }
+  .dock input {
+    flex: 1; min-width: 0; margin: 0; padding: 0; border: 0;
+    background: transparent; color: #1a1d21; font: inherit; font-size: 15px;
+    outline: none; box-shadow: none; appearance: none; -webkit-appearance: none;
+  }
+  .dock input::placeholder { color: #656d76; }
+  .dock input:focus,
+  .dock input:focus-visible {
+    outline: none; border: 0; background: transparent; box-shadow: none;
+  }
+  .phone.thread .chat-bubble img {
+    display: block; max-width: 180px; max-height: 180px; border-radius: 8px;
+    outline: 1px solid oklch(0 0 0 / 0.1);
+  }
+  .phone.thread .chat-bubble img + span { display: block; margin-top: 6px; }
   .hit { display: flex; gap: 12px; align-items: center; padding: 14px 2px; }
   .hit > img, .hit > .av { width: 48px; height: 48px; border-radius: 16px; object-fit: cover; object-position: center 18%; flex: none; outline: 1px solid oklch(0 0 0 / 0.1); outline-offset: -1px; }
   .hit .meta { min-width: 0; flex: 1; }
@@ -884,7 +907,8 @@
         <div class="composer">
           <div class="composer-main">
           <button class="plus" type="button" aria-label="Attach"><svg viewBox="0 0 16 16" fill="none"><path d="M8 3.25v9.5M3.25 8h9.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg></button>
-          <input class="ask-ph" type="text" placeholder="Ask Citta" aria-label="Ask Citta" autocomplete="off" readonly>
+          <input class="ask-ph" type="text" placeholder="Ask Citta" aria-label="Ask Citta" autocomplete="off" enterkeyhint="send" readonly>
+          <button class="send" type="button" aria-label="Send" hidden disabled><svg viewBox="0 0 24 24" width="16" height="16" fill="none"><path d="M12 19V5M6 11l6-6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
           <button class="voice" type="button" aria-label="Voice" aria-pressed="false"><svg class="mic" viewBox="0 0 1024 1024" aria-hidden="true"><path d="M674.80640791 77.12605038A46.00840342 46.00840342 0 0 0 608.62993701 77.12605038a46.00840342 46.00840342 0 0 0 0 63.02521056 520.58823487 520.58823487 0 0 1 0 735.50420156 47.26890791 47.26890791 0 0 0 0 66.80672227 47.26890791 47.26890791 0 0 0 66.80672226 0A614.49579844 614.49579844 0 0 0 674.80640791 77.12605038z" fill="currentColor"/><path d="M467.45346641 242.88235332a47.26890791 47.26890791 0 0 0-63.02520967 0 46.63865566 46.63865566 0 0 0 0 63.02520967 299.36974747 299.36974747 0 0 1 0 422.26890732 47.26890791 47.26890791 0 0 0 0 63.02521055 46.63865566 46.63865566 0 0 0 63.02520967 0 393.90756329 393.90756329 0 0 0 0-548.31932753zM190.14254229 457.79831914a78.15126094 78.15126094 0 0 0 0 110.92436982 78.7815123 78.7815123 0 1 0 0-110.92436982z" fill="currentColor"/></svg><svg class="keys" viewBox="128 237 768 614" aria-hidden="true"><path d="M320 400m-48 0a48 48 0 1 0 96 0 48 48 0 1 0-96 0Z" fill="currentColor"/><path d="M448 448A48 48 0 1 0 400 400a48 48 0 0 0 48 48zM576 352a48 48 0 1 0 48 48 48 48 0 0 0-48-48zM704 352a48 48 0 1 0 48 48 48 48 0 0 0-48-48z" fill="currentColor"/><path d="M320 528m-48 0a48 48 0 1 0 96 0 48 48 0 1 0-96 0Z" fill="currentColor"/><path d="M448 576a48 48 0 1 0-48-48 48 48 0 0 0 48 48zM576 640H448a48 48 0 0 0 0 96h128a48 48 0 1 0 0-96zM576 480a48 48 0 1 0 48 48 48 48 0 0 0-48-48zM704 480a48 48 0 1 0 48 48 48 48 0 0 0-48-48z" fill="currentColor"/></svg></button>
         </div>
       </div>
@@ -1077,7 +1101,7 @@
           </div>
         </article>
       </div>
-      <div class="dock"><button class="plus" type="button" aria-label="Attach"><svg viewBox="0 0 16 16" width="16" height="16" fill="none"><path d="M8 3.25v9.5M3.25 8h9.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg></button><span>Message</span><button class="send" type="button" aria-label="Send" disabled><svg viewBox="0 0 24 24" width="16" height="16" fill="none"><path d="M12 19V5M6 11l6-6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+      <div class="dock"><button class="plus" type="button" aria-label="Attach"><svg viewBox="0 0 16 16" width="16" height="16" fill="none"><path d="M8 3.25v9.5M3.25 8h9.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg></button><input type="text" placeholder="Message" aria-label="Message" autocomplete="off" enterkeyhint="send"><button class="send" type="button" aria-label="Send" disabled><svg viewBox="0 0 24 24" width="16" height="16" fill="none"><path d="M12 19V5M6 11l6-6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
       <div class="indicator" aria-hidden="true"></div>
     </section>
   </div>
@@ -1443,11 +1467,14 @@ if (sim) {
   document.querySelectorAll(".phone").forEach((phone) => {
     const id = Object.keys(screenOf).find((name) => phone.classList.contains(name));
     const back = phone.querySelector(".back");
-    if (back && backTo[id]) back.addEventListener("click", () => show(backTo[id]));
+    if (back && backTo[id]) back.addEventListener("click", () => show(phone.dataset.back || backTo[id]));
   });
   const hip = document.querySelector(".phone.chats .row");
   hip.classList.add("go");
-  hip.addEventListener("click", () => show("thread"));
+  hip.addEventListener("click", () => {
+    paintRolandThread();
+    show("thread");
+  });
   document.querySelector(".phone.chats .icon-btn").addEventListener("click", () => show("add-avatar"));
   document.querySelector(".phone.add-avatar .add").addEventListener("click", () => show("added"));
   const openLuoEntry = (from) => {
@@ -1472,6 +1499,7 @@ if (sim) {
     voice.setAttribute("aria-pressed", on ? "true" : "false");
     voice.setAttribute("aria-label", on ? "Keyboard" : "Voice");
     writePlaceholder();
+    paintAskDraft();
   };
   const attach = home.querySelector(".attach");
   const cameraInput = home.querySelector(".attach-camera");
@@ -1481,6 +1509,7 @@ if (sim) {
   const sessionPhotos = [];
   let photoImg = null;
   let photoUrl = "";
+  let photoFile = null;
   const closeAttach = () => {
     attach.hidden = true;
     home.classList.remove("is-picking");
@@ -1517,16 +1546,19 @@ if (sim) {
   const clearPhoto = () => {
     if (photoUrl) URL.revokeObjectURL(photoUrl);
     photoUrl = "";
+    photoFile = null;
     if (photoImg) photoImg.remove();
     photoImg = null;
     photoChip.hidden = true;
     cameraInput.value = "";
     libraryInput.value = "";
+    paintAskDraft();
   };
   const takePhoto = (file, keepInRow) => {
     if (!file || !file.type.startsWith("image/")) return;
     if (keepInRow !== false) rememberPhoto(file);
     if (photoUrl) URL.revokeObjectURL(photoUrl);
+    photoFile = file;
     photoUrl = URL.createObjectURL(file);
     if (!photoImg) {
       photoImg = document.createElement("img");
@@ -1536,6 +1568,7 @@ if (sim) {
     photoImg.alt = file.name || "Photo";
     photoChip.hidden = false;
     closeAttach();
+    paintAskDraft();
   };
   const openAsk = () => {
     closeAttach();
@@ -1569,7 +1602,7 @@ if (sim) {
   };
   ask.addEventListener("pointerdown", (event) => {
     if (event.button && event.button !== 0) return;
-    if (event.target.closest(".plus") || event.target.closest(".voice")) return;
+    if (event.target.closest(".plus") || event.target.closest(".voice") || event.target.closest(".send")) return;
     if (ask.classList.contains("is-voice")) return;
     openAsk();
   });
@@ -1581,8 +1614,9 @@ if (sim) {
     }
     openAsk();
   });
-  placeholder.addEventListener("blur", () => {
+  placeholder.addEventListener("blur", (event) => {
     if (!attach.hidden) return;
+    if (event.relatedTarget && event.relatedTarget.closest(".ask")) return;
     closeAsk();
   });
   home.querySelector(".plus").addEventListener("pointerdown", (event) => {
@@ -1603,6 +1637,39 @@ if (sim) {
   photoChip.querySelector(".ask-photo-clear").addEventListener("click", (event) => {
     event.stopPropagation();
     clearPhoto();
+  });
+  const sendBtn = home.querySelector(".send");
+  const paintAskDraft = () => {
+    const voiceOn = ask.classList.contains("is-voice");
+    const hasDraft = Boolean(placeholder.value.trim() || photoFile);
+    sendBtn.hidden = voiceOn || !hasDraft;
+    sendBtn.disabled = sendBtn.hidden;
+    home.querySelector(".voice").hidden = !voiceOn && hasDraft;
+  };
+  const sendAsk = () => {
+    const text = placeholder.value.trim();
+    if (!text && !photoFile) return;
+    cittaLog.push({ text, file: photoFile });
+    placeholder.value = "";
+    clearPhoto();
+    paintAskDraft();
+    paintCittaThread();
+    show("thread");
+  };
+  placeholder.addEventListener("input", paintAskDraft);
+  placeholder.addEventListener("keydown", (event) => {
+    if (event.key !== "Enter" || event.isComposing) return;
+    event.preventDefault();
+    sendAsk();
+  });
+  sendBtn.addEventListener("pointerdown", (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+  });
+  sendBtn.addEventListener("click", (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+    sendAsk();
   });
   document.addEventListener("keydown", (event) => {
     if (event.key !== "Escape") return;
@@ -1911,6 +1978,102 @@ if (sim) {
       badge.setAttribute("aria-expanded", "false");
     });
   });
+  const threadPhone = document.querySelector(".phone.thread");
+  const threadScroll = threadPhone.querySelector(".scroll");
+  const threadDock = threadPhone.querySelector(".dock");
+  const threadField = threadDock.querySelector("input");
+  const threadSend = threadDock.querySelector(".send");
+  const rolandHead = threadPhone.querySelector(".navline").innerHTML;
+  const rolandBody = [...threadScroll.children].filter((node) => !node.classList.contains("navline")).map((node) => node.outerHTML).join("");
+  const cittaLog = [];
+  const rolandLog = [];
+  const chatClock = () => "9:41 AM";
+  const escapeChat = (value) => String(value).replace(/[&<>"]/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
+  const mineMessage = (text, file) => {
+    const article = document.createElement("article");
+    article.className = "chat-msg is-mine";
+    const face = document.createElement("span");
+    face.className = "chat-face lu";
+    face.textContent = "LU";
+    const col = document.createElement("div");
+    col.className = "chat-col";
+    const meta = document.createElement("div");
+    meta.className = "chat-meta";
+    meta.innerHTML = '<span class="who">Lulu</span><time>' + chatClock() + "</time>";
+    const bubble = document.createElement("div");
+    bubble.className = "chat-bubble";
+    if (file) {
+      const img = document.createElement("img");
+      img.src = URL.createObjectURL(file);
+      img.alt = file.name || "Photo";
+      bubble.appendChild(img);
+    }
+    if (text) {
+      const span = document.createElement("span");
+      span.textContent = text;
+      bubble.appendChild(span);
+    }
+    col.appendChild(meta);
+    col.appendChild(bubble);
+    article.appendChild(face);
+    article.appendChild(col);
+    return article;
+  };
+  const paintThreadSend = () => {
+    threadSend.disabled = !threadField.value.trim();
+  };
+  const paintRolandThread = () => {
+    threadPhone.dataset.back = "chats";
+    threadPhone.dataset.chat = "roland";
+    threadPhone.querySelector(".navline").innerHTML = rolandHead;
+    threadPhone.querySelector(".back").addEventListener("click", () => show(threadPhone.dataset.back || "chats"));
+    [...threadScroll.children].filter((node) => !node.classList.contains("navline")).forEach((node) => node.remove());
+    threadScroll.insertAdjacentHTML("beforeend", rolandBody);
+    rolandLog.forEach((item) => threadScroll.appendChild(mineMessage(item.text, item.file)));
+    threadField.value = "";
+    paintThreadSend();
+    threadScroll.scrollTop = threadScroll.scrollHeight;
+  };
+  const paintCittaThread = () => {
+    const model = modelName();
+    threadPhone.dataset.back = "home";
+    threadPhone.dataset.chat = "citta";
+    const mark = escapeChat(model.slice(0, 1) || "C");
+    threadPhone.querySelector(".navline").innerHTML = '<button class="back" type="button" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M15 6L9 12l6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="av">' + mark + '</span><span class="who"><b>' + escapeChat(model) + "</b></span>";
+    threadPhone.querySelector(".back").addEventListener("click", () => show(threadPhone.dataset.back || "home"));
+    [...threadScroll.children].filter((node) => !node.classList.contains("navline")).forEach((node) => node.remove());
+    threadScroll.insertAdjacentHTML("beforeend", '<p class="chat-day">Today</p>');
+    cittaLog.forEach((item) => threadScroll.appendChild(mineMessage(item.text, item.file)));
+    threadField.value = "";
+    paintThreadSend();
+    threadScroll.scrollTop = threadScroll.scrollHeight;
+  };
+  const sendThread = () => {
+    const text = threadField.value.trim();
+    if (!text) return;
+    const item = { text, file: null };
+    if (threadPhone.dataset.chat === "citta") cittaLog.push(item);
+    else {
+      rolandLog.push(item);
+      const preview = document.querySelector(".phone.chats .row small");
+      if (preview) preview.textContent = text;
+    }
+    threadScroll.appendChild(mineMessage(text, null));
+    threadField.value = "";
+    paintThreadSend();
+    threadScroll.scrollTop = threadScroll.scrollHeight;
+    threadField.focus();
+  };
+  threadField.addEventListener("input", paintThreadSend);
+  threadField.addEventListener("keydown", (event) => {
+    if (event.key !== "Enter" || event.isComposing) return;
+    event.preventDefault();
+    sendThread();
+  });
+  threadSend.addEventListener("click", sendThread);
+  threadPhone.dataset.chat = "roland";
+  threadPhone.dataset.back = "chats";
+  paintAskDraft();
   document.querySelector(".phone.cosmo-entry .back").addEventListener("click", () => {
     show(document.querySelector(".phone.cosmo-entry").dataset.back || "cosmo-home");
   });
