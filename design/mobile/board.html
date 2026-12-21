@@ -381,7 +381,7 @@
   .phone.home .composer.is-voice .ask-ph::placeholder { color: #1a1d21; }
   .phone.home.is-ask { background: #fff; }
   .phone.home.is-ask .scroll {
-    height: 790px; display: flex; flex-direction: column; padding: 2px 20px 28px;
+    height: 790px; display: flex; flex-direction: column; padding: 2px 16px 28px;
   }
   .phone.home.is-ask .stage { flex: 1; min-height: 0; }
   .phone.home.is-ask .greet,
@@ -389,11 +389,6 @@
   .phone.home.is-ask .tabbar { display: none; }
   .phone.home.is-ask .ask { margin-top: auto; }
   .phone.home .ask-back { display: none; }
-  .phone.home.is-ask .ask-back {
-    display: grid; width: 36px; height: 36px; margin-left: 0; border-radius: 18px;
-    background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.08);
-  }
-  .phone.home.is-ask .model-pill { margin-left: auto; }
   body[data-mode="sim"][data-fill="1"] .phone.home.is-ask .scroll {
     flex: 1; height: auto; min-height: 0;
   }
@@ -1430,6 +1425,7 @@ if (sim) {
   const closeAsk = () => {
     if (!home.classList.contains("is-ask")) return;
     home.classList.remove("is-ask");
+    placeholder.value = "";
     placeholder.readOnly = true;
     placeholder.blur();
     paintVoice(false);
@@ -1503,6 +1499,11 @@ if (sim) {
     show("history");
   };
   home.querySelector(".ask-back").addEventListener("click", closeAsk);
+  home.querySelector(".stage").addEventListener("pointerdown", (event) => {
+    if (!home.classList.contains("is-ask")) return;
+    if (event.target.closest(".ask")) return;
+    closeAsk();
+  });
   const cittaPill = home.querySelector(".model-pill");
   const cittaSwitch = home.querySelector(".citta-switch");
   const cittaPanel = home.querySelector(".citta-panel");
