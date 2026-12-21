@@ -8,6 +8,15 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
+  @font-face {
+    font-family: Jura;
+    src: url("../../luo/assets/jura-600.woff2") format("woff2");
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+  }
+</style>
+<style>
   * { box-sizing: border-box; }
   html, body { margin: 0; overflow-x: hidden; }
   body {
@@ -35,6 +44,7 @@
   body[data-shot="add-person"] .phone.add-person,
   body[data-shot="added"] .phone.added,
   body[data-shot="cosmo-home"] .phone.cosmo-home,
+  body[data-shot="cosmo-entry"] .phone.cosmo-entry,
   body[data-shot="cosmo"] .phone.cosmo,
   body[data-shot="roland"] .phone.roland,
   body[data-shot="history"] .phone.history,
@@ -51,6 +61,10 @@
     border-radius: 0;
     box-shadow: none;
   }
+  body[data-shot="cosmo-entry"] .phone.cosmo-entry {
+    display: flex;
+    flex-direction: column;
+  }
   body[data-mode="sim"] { height: 100dvh; overflow: hidden; background: #e7e9ec; }
   body[data-mode="sim"] .board { display: block; padding: 0; height: 100dvh; overflow: hidden; }
   body[data-mode="sim"] .cap { display: none; }
@@ -61,6 +75,10 @@
     left: 50%;
     top: 50%;
     transform: translate(-50%, -50%) scale(var(--fit, 1));
+  }
+  body[data-mode="sim"] .phone.cosmo-entry.show {
+    display: flex;
+    flex-direction: column;
   }
   body[data-mode="sim"][data-fill="1"] { background: #fff; }
   body[data-mode="sim"][data-fill="1"] .phone.show {
@@ -387,6 +405,144 @@
   .cosmo-hero h1 { margin: 12px 0 0; font-size: 22px; letter-spacing: -0.03em; font-weight: 650; }
   .cosmo-hero p { margin: 4px 0 0; color: #656d76; font-size: 13px; }
   .cosmo-hero + .note { margin-top: 22px; }
+  .phone.cosmo-entry {
+    display: flex;
+    flex-direction: column;
+    padding: 12px 16px 41px;
+    background:
+      linear-gradient(158deg, #e5eef5 8%, rgba(229, 238, 245, 0) 48%) left top / 100% 275px no-repeat,
+      linear-gradient(338deg, #e5eef5 8%, rgba(229, 238, 245, 0) 48%) right bottom / 100% 275px no-repeat,
+      #fff;
+    color: #5d6b82;
+    font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+  .phone.cosmo-entry .luo-bar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: 46px;
+    margin: 0 0 16px;
+    flex: none;
+  }
+  .phone.cosmo-entry .back {
+    width: 44px;
+    height: 44px;
+    margin: 0 0 0 -10px;
+    color: #000;
+  }
+  .phone.cosmo-entry .luo-mark {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: Jura, sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    line-height: 1;
+    color: #000;
+  }
+  .phone.cosmo-entry .luo-mark svg {
+    width: 28px;
+    height: auto;
+    aspect-ratio: 588 / 403;
+    display: block;
+    flex-shrink: 0;
+  }
+  .phone.cosmo-entry .luo-hero {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    text-align: center;
+    flex: 1;
+    min-height: 0;
+  }
+  .phone.cosmo-entry .luo-portrait-frame {
+    position: absolute;
+    top: calc(-8px - 6%);
+    right: -16px;
+    bottom: -8px;
+    left: -16px;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    overflow: hidden;
+    pointer-events: none;
+    background: radial-gradient(ellipse 62% 40% at 56% 40%, rgba(196, 214, 234, 0.75), rgba(229, 238, 245, 0) 72%);
+    -webkit-mask-image: linear-gradient(180deg, #000 58%, rgba(0, 0, 0, 0.6) 70%, transparent 88%);
+    mask-image: linear-gradient(180deg, #000 58%, rgba(0, 0, 0, 0.6) 70%, transparent 88%);
+  }
+  .phone.cosmo-entry .luo-portrait {
+    width: auto;
+    max-width: none;
+    height: 108%;
+    transform: translateX(2%);
+    display: block;
+    background: transparent;
+  }
+  .phone.cosmo-entry .luo-kicker {
+    position: relative;
+    z-index: 1;
+    margin: 0 0 6px;
+    font-size: 12px;
+    line-height: 20px;
+    letter-spacing: 0.16em;
+    color: #5d6b82;
+  }
+  .phone.cosmo-entry .luo-hero h1 {
+    position: relative;
+    z-index: 1;
+    margin: 0 0 9px;
+    font-size: 36px;
+    line-height: 56px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    color: #1a2744;
+  }
+  .phone.cosmo-entry .luo-tags {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+    font-size: 14px;
+    letter-spacing: 0.18em;
+    color: #5d6b82;
+  }
+  .phone.cosmo-entry .luo-tags span { padding: 0 14px; }
+  .phone.cosmo-entry .luo-tags span:first-child { padding-left: 0; }
+  .phone.cosmo-entry .luo-tags span + span { border-left: 1px solid rgba(26, 39, 68, 0.22); }
+  .phone.cosmo-entry .luo-enter {
+    align-self: center;
+    width: 251px;
+    max-width: 100%;
+    height: 50px;
+    margin-top: 19px;
+    border: 0;
+    border-radius: 16px;
+    background: #1a2744;
+    color: #fff;
+    font: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    box-shadow: 0 10px 24px rgba(26, 39, 68, 0.16);
+    cursor: pointer;
+    transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .phone.cosmo-entry .luo-enter:active { transform: scale(0.96); }
+  .phone.cosmo-entry .indicator { z-index: 2; }
+  @media (prefers-reduced-motion: reduce) {
+    .phone.cosmo-entry .luo-enter { transition: none; }
+    .phone.cosmo-entry .luo-enter:active { transform: none; }
+  }
   .phone.cosmo-home { background: #fff; }
   .phone.cosmo-home .scroll { height: 790px; padding: 2px 16px 96px; overflow-y: auto; scrollbar-width: none; }
   .phone.cosmo-home .scroll::-webkit-scrollbar { display: none; }
@@ -687,6 +843,22 @@
       <div class="indicator" aria-hidden="true"></div>
     </section>
   </div>
+  <div class="col"><p class="cap">Cosmo · 骆王宇 进入</p>
+    <section class="phone cosmo-entry">
+      <div class="luo-bar">
+        <button class="back" type="button" aria-label="返回"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M15 6L9 12l6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <span class="luo-mark"><svg viewBox="0 0 588 403" fill="none" aria-hidden="true"><path fill="currentColor" d="M185.04 0C187.182 3.06253e-05 189.308 0.132502 191.416 0.392578H286.586V0.400391C341.645 1.26989 386.18 90.4861 386.501 200.658H386.502C386.502 256.016 397.767 306.114 415.962 342.356C434.169 378.623 459.247 400.902 486.827 400.902C507.519 400.902 526.803 388.362 542.833 366.783C529.371 380.528 514.049 388.306 497.791 388.307C479.154 388.306 461.745 378.087 446.961 360.373C471.082 323.732 486.693 217.758 486.821 152.566C527.76 167.042 549.726 138.984 587.553 124.762L587.551 124.766H587.965C587.965 180.223 576.681 306.343 558.418 342.722C540.167 379.076 514.879 401.715 486.827 401.715C484.625 401.715 482.44 401.576 480.273 401.301H385.281V401.293C330.226 400.423 285.693 311.22 285.366 201.058H285.365C285.365 145.699 274.1 95.6005 255.905 59.3574C237.699 23.0909 212.62 0.812901 185.04 0.8125C164.357 0.812501 145.082 13.3405 129.056 34.9014C142.512 21.1704 157.827 13.3994 174.076 13.3994C192.713 13.3996 210.122 23.6195 224.906 41.333C201.594 76.7453 186.233 132.003 185.112 194.521C188.22 199.377 191.517 203.495 195.087 207.117C207.406 219.616 226.5 229.76 263.77 239.379L267.474 299.194C231.961 313.226 210.157 325.952 194.709 340.73C179.655 355.132 168.548 373.497 158.114 402.569L98.7021 402.298C88.1495 372.03 79.0104 353.078 65.9092 338.014C52.9951 323.165 34.0985 309.707 0 294.966L4.2041 235.645C38.3376 226.325 56.6173 216.907 69.2891 204.628C74.6055 199.476 79.4868 193.287 84.2051 185.356C86.115 136.155 96.9255 91.9056 113.448 58.9932C131.699 22.6387 156.988 1.2262e-06 185.04 0ZM131.692 227.95C126.189 235.865 120.071 243.174 113.145 249.887C104.752 258.019 95.5671 264.895 85.5312 270.848C96.0057 278.698 105.241 287.203 113.463 296.656C119.726 303.858 125.214 311.402 130.13 319.292C136.342 310.725 143.28 302.715 151.144 295.191C159.464 287.232 168.565 280.065 178.521 273.458C168.069 267.181 158.645 259.921 150.202 251.355C143.112 244.161 137.019 236.352 131.692 227.95Z"/></svg><span>Symbion</span></span>
+      </div>
+      <div class="luo-hero">
+        <figure class="luo-portrait-frame"><img class="luo-portrait" src="../../luo/assets/luo-hero.png" alt="骆王宇"></figure>
+        <p class="luo-kicker">Symbion · 私屿</p>
+        <h1>骆王宇</h1>
+        <p class="luo-tags"><span>科学</span><span>极简</span><span>高效</span></p>
+      </div>
+      <button class="luo-enter" type="button">进入</button>
+      <div class="indicator" aria-hidden="true"></div>
+    </section>
+  </div>
   <div class="col"><p class="cap">Cosmo · 骆王宇</p>
     <section class="phone cosmo">
       <div class="status"><span>9:41</span><span class="status-r" aria-hidden="true"><svg class="sig" width="17" height="12" viewBox="0 0 17 12"><rect x="0" y="7" width="3" height="5" rx="0.6" fill="#000"/><rect x="4.5" y="5" width="3" height="7" rx="0.6" fill="#000"/><rect x="9" y="2.5" width="3" height="9.5" rx="0.6" fill="#000"/><rect x="13.5" y="0" width="3" height="12" rx="0.6" fill="#000"/></svg><svg class="bat" width="25" height="12" viewBox="0 0 25 12"><rect x="0.5" y="0.5" width="21" height="11" rx="2.5" fill="none" stroke="#000"/><rect x="2" y="2" width="16" height="8" rx="1.2" fill="#000"/><path d="M22.6 4h1.2a.8.8 0 0 1 .8.8v2.4a.8.8 0 0 1-.8.8h-1.2V4z" fill="#000"/></svg></span></div>
@@ -762,6 +934,7 @@ const screenOf = {
   "add-person": "add-person",
   added: "added",
   cosmo: "cosmo",
+  "cosmo-entry": "cosmo-entry",
   "cosmo-home": "cosmo-home",
   roland: "roland",
   me: "me",
@@ -957,10 +1130,11 @@ if (sim) {
   hip.addEventListener("click", () => show("thread"));
   document.querySelector(".phone.chats .icon-btn").addEventListener("click", () => show("add-avatar"));
   document.querySelector(".phone.add-avatar .add").addEventListener("click", () => show("added"));
-  document.querySelector(".phone.added .add").addEventListener("click", () => {
-    document.querySelector(".phone.cosmo").dataset.back = "added";
-    show("cosmo");
-  });
+  const openLuoEntry = (from) => {
+    document.querySelector(".phone.cosmo-entry").dataset.back = from;
+    show("cosmo-entry");
+  };
+  document.querySelector(".phone.added .add").addEventListener("click", () => openLuoEntry("added"));
   document.querySelector(".phone.add-avatar .search").addEventListener("click", () => show("add-person"));
   document.querySelector(".phone.add-person .search").addEventListener("click", () => show("add-avatar"));
   const home = document.querySelector(".phone.home");
@@ -1036,8 +1210,7 @@ if (sim) {
         return;
       }
       if (card.dataset.who === "luo") {
-        document.querySelector(".phone.cosmo").dataset.back = "cosmo-home";
-        show("cosmo");
+        openLuoEntry("cosmo-home");
       } else {
         show("roland");
       }
@@ -1120,9 +1293,16 @@ if (sim) {
       badge.setAttribute("aria-expanded", "false");
     });
   });
+  document.querySelector(".phone.cosmo-entry .back").addEventListener("click", () => {
+    show(document.querySelector(".phone.cosmo-entry").dataset.back || "cosmo-home");
+  });
+  document.querySelector(".phone.cosmo-entry .luo-enter").addEventListener("click", () => {
+    document.querySelector(".phone.cosmo").dataset.back = "cosmo-entry";
+    show("cosmo");
+  });
   document.querySelector(".phone.cosmo .back").addEventListener("click", (event) => {
     event.stopPropagation();
-    show(document.querySelector(".phone.cosmo").dataset.back || "added");
+    show(document.querySelector(".phone.cosmo").dataset.back || "cosmo-entry");
   });
   page.querySelectorAll(".hist").forEach((btn) => {
     btn.addEventListener("click", () => {
