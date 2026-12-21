@@ -40,6 +40,7 @@
   body[data-shot="history"] .phone.history,
   body[data-shot="schedule"] .phone.schedule,
   body[data-shot="mail"] .phone.mail,
+  body[data-shot="mail-detail"] .phone.mail-detail,
   body[data-shot="me"] .phone.me {
     display: block;
     position: fixed;
@@ -76,6 +77,7 @@
   body[data-mode="sim"][data-fill="1"] .phone.show .scroll,
   body[data-mode="sim"][data-fill="1"] .phone.home .scroll,
   body[data-mode="sim"][data-fill="1"] .phone.mail .scroll,
+  body[data-mode="sim"][data-fill="1"] .phone.mail-detail .scroll,
   body[data-mode="sim"][data-fill="1"] .phone.schedule .scroll,
   body[data-mode="sim"][data-fill="1"] .phone.history .scroll,
   body[data-mode="sim"][data-fill="1"] .phone.cosmo-home .scroll {
@@ -185,7 +187,41 @@
   .phone.home .desk-mini .desk-sub { display: block; min-width: 0; color: #656d76; font-size: 11px; line-height: 14px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .phone.schedule { background: #f3f4f6; }
   .phone.history { background: #fff; }
-  .phone.mail .scroll { height: 790px; padding: 2px 16px 32px; }
+  .phone.mail .scroll, .phone.mail-detail .scroll { height: 790px; padding: 2px 16px 32px; overflow-y: auto; scrollbar-width: none; }
+  .phone.mail .scroll::-webkit-scrollbar, .phone.mail-detail .scroll::-webkit-scrollbar { display: none; }
+  .phone.mail .mail-head { display: flex; align-items: center; gap: 2px; min-height: 48px; }
+  .phone.mail .mail-head .back { margin-left: -8px; }
+  .phone.mail .mail-head h1 { margin: 0; color: #1a1d21; font-size: 28px; line-height: 34px; font-weight: 650; letter-spacing: -0.03em; }
+  .phone.mail .search { margin-top: 8px; }
+  .phone.mail .search:focus-within { background: rgba(255,255,255,.9); box-shadow: 0 8px 18px rgba(0,0,0,.04); }
+  .phone.mail .mail-list { margin-top: 8px; }
+  .phone.mail .mail-row {
+    display: flex; align-items: flex-start; gap: 12px; width: 100%; min-height: 72px;
+    margin: 0; padding: 12px 0; border: 0; border-bottom: 1px solid #e6e8ec;
+    background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer;
+  }
+  .phone.mail .mail-row[hidden] { display: none; }
+  .phone.mail .mail-row:active { background: #f4f5f6; }
+  .phone.mail .mail-row .av { width: 44px; height: 44px; border-radius: 22px; margin-top: 2px; }
+  .phone.mail .mail-row .meta { min-width: 0; flex: 1; }
+  .phone.mail .mail-top { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+  .phone.mail .mail-top b { min-width: 0; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #1a1d21; font-size: 15px; line-height: 20px; font-weight: 600; letter-spacing: -0.02em; }
+  .phone.mail .mail-top time { flex: none; color: #656d76; font-size: 12px; line-height: 16px; font-variant-numeric: tabular-nums; }
+  .phone.mail .mail-sub, .phone.mail .mail-row small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .phone.mail .mail-sub { margin-top: 2px; color: #1a1d21; font-size: 14px; line-height: 18px; font-weight: 500; }
+  .phone.mail .mail-row small { margin-top: 2px; color: #656d76; font-size: 13px; line-height: 18px; }
+  .phone.mail .mail-row.is-unread .mail-top b, .phone.mail .mail-row.is-unread .mail-sub { font-weight: 700; }
+  .phone.mail .mail-row.is-unread .mail-top time { color: #3c7a94; font-weight: 650; }
+  .phone.mail .mail-dot { width: 8px; height: 8px; margin-top: 8px; border-radius: 4px; background: #3c7a94; flex: none; }
+  .phone.mail .mail-row:not(.is-unread) .mail-dot { visibility: hidden; }
+  .phone.mail .mail-miss { margin: 18px 2px 0; color: #656d76; font-size: 14px; line-height: 20px; }
+  .phone.mail .mail-miss[hidden] { display: none; }
+  @media (hover: hover) {
+    .phone.mail .mail-row:hover { background: #f7f8f9; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .phone.mail .mail-row:active { transform: none; }
+  }
   .phone.schedule .scroll { height: 790px; padding: 0; display: flex; flex-direction: column; overflow-y: auto; scrollbar-width: none; }
   .phone.schedule .scroll::-webkit-scrollbar { display: none; }
   .sched-head { display: flex; align-items: center; gap: 2px; min-height: 48px; padding: 2px 16px 0 6px; }
@@ -489,6 +525,31 @@
     <section class="phone mail">
       <div class="status"><span>9:41</span><span class="status-r" aria-hidden="true"><svg class="sig" width="17" height="12" viewBox="0 0 17 12"><rect x="0" y="7" width="3" height="5" rx="0.6" fill="#000"/><rect x="4.5" y="5" width="3" height="7" rx="0.6" fill="#000"/><rect x="9" y="2.5" width="3" height="9.5" rx="0.6" fill="#000"/><rect x="13.5" y="0" width="3" height="12" rx="0.6" fill="#000"/></svg><svg class="bat" width="25" height="12" viewBox="0 0 25 12"><rect x="0.5" y="0.5" width="21" height="11" rx="2.5" fill="none" stroke="#000"/><rect x="2" y="2" width="16" height="8" rx="1.2" fill="#000"/><path d="M22.6 4h1.2a.8.8 0 0 1 .8.8v2.4a.8.8 0 0 1-.8.8h-1.2V4z" fill="#000"/></svg></span></div>
       <div class="scroll">
+        <div class="mail-head">
+          <button class="back" type="button" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M15 6L9 12l6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <h1>Email</h1>
+        </div>
+        <label class="search"><svg width="22" height="22"><use href="#i-search"/></svg><input type="search" placeholder="Search mail" aria-label="Search mail" autocomplete="off"></label>
+        <div class="mail-list">
+          <button class="mail-row is-unread" type="button" data-mail="roland" data-find="prof. roland lab report reply to prof. roland about the lab report received 9:12">
+            <span class="av">GR</span>
+            <span class="meta">
+              <span class="mail-top"><b>Prof. Roland</b><time>9:12</time></span>
+              <span class="mail-sub">Lab report</span>
+              <small>Reply to Prof. Roland about the lab report.</small>
+            </span>
+            <i class="mail-dot" aria-hidden="true"></i>
+          </button>
+        </div>
+        <p class="mail-miss" hidden></p>
+      </div>
+      <div class="indicator" aria-hidden="true"></div>
+    </section>
+  </div>
+  <div class="col"><p class="cap">Email · Lab report</p>
+    <section class="phone mail-detail">
+      <div class="status"><span>9:41</span><span class="status-r" aria-hidden="true"><svg class="sig" width="17" height="12" viewBox="0 0 17 12"><rect x="0" y="7" width="3" height="5" rx="0.6" fill="#000"/><rect x="4.5" y="5" width="3" height="7" rx="0.6" fill="#000"/><rect x="9" y="2.5" width="3" height="9.5" rx="0.6" fill="#000"/><rect x="13.5" y="0" width="3" height="12" rx="0.6" fill="#000"/></svg><svg class="bat" width="25" height="12" viewBox="0 0 25 12"><rect x="0.5" y="0.5" width="21" height="11" rx="2.5" fill="none" stroke="#000"/><rect x="2" y="2" width="16" height="8" rx="1.2" fill="#000"/><path d="M22.6 4h1.2a.8.8 0 0 1 .8.8v2.4a.8.8 0 0 1-.8.8h-1.2V4z" fill="#000"/></svg></span></div>
+      <div class="scroll">
         <div class="navline">
           <button class="back" type="button" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M15 6L9 12l6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
           <span class="av">GR</span>
@@ -703,6 +764,7 @@ const screenOf = {
   history: "history",
   schedule: "schedule",
   mail: "mail",
+  "mail-detail": "mail-detail",
 };
 const tabFor = { home: 0, chats: 1, me: 2 };
 let tabIndex = 0;
@@ -877,6 +939,7 @@ if (sim) {
     history: "home",
     schedule: "home",
     mail: "home",
+    "mail-detail": "mail",
     "cosmo-home": "home",
     roland: "cosmo-home",
   };
@@ -977,6 +1040,29 @@ if (sim) {
     });
   });
   home.querySelector('[data-desk="mail"]').addEventListener("click", () => show("mail"));
+  const mailPage = document.querySelector(".phone.mail");
+  const mailQuery = mailPage.querySelector("input");
+  const mailMiss = mailPage.querySelector(".mail-miss");
+  const filterMail = () => {
+    const raw = mailQuery.value.trim();
+    const q = raw.toLowerCase();
+    mailPage.querySelector(".search").classList.toggle("on", q.length > 0);
+    let shown = 0;
+    mailPage.querySelectorAll(".mail-row").forEach((row) => {
+      const hit = !q || row.dataset.find.toLowerCase().includes(q);
+      row.hidden = !hit;
+      if (hit) shown += 1;
+    });
+    mailMiss.hidden = !q || shown > 0;
+    mailMiss.textContent = q && !shown ? "No mail matches “" + raw + "”." : "";
+  };
+  mailQuery.addEventListener("input", filterMail);
+  mailPage.querySelectorAll(".mail-row").forEach((row) => {
+    row.addEventListener("click", () => {
+      row.classList.remove("is-unread");
+      show("mail-detail");
+    });
+  });
   const sched = document.querySelector(".phone.schedule");
   sched.addEventListener("click", (event) => {
     const day = event.target.closest("[data-day]");
