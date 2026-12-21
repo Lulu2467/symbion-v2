@@ -320,6 +320,9 @@
     height: 32px; padding: 1px 16px 0; border-radius: 999px; border: 1px solid #c5d4de; background: #fff; color: #3c7a94;
     font: inherit; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; flex: none;
   }
+  .add:has(svg) { width: 32px; padding: 0; border-radius: 16px; position: relative; }
+  .add:has(svg)::before { content: ""; position: absolute; inset: -6px; }
+  .add svg { width: 18px; height: 18px; }
   .cosmo-hero { display: flex; flex-direction: column; align-items: center; padding: 8px 0 4px; }
   .cosmo-hero img { width: 88px; height: 88px; border-radius: 44px; object-fit: cover; object-position: center 18%; outline: 1px solid oklch(0 0 0 / 0.1); outline-offset: -1px; }
   .cosmo-hero h1 { margin: 12px 0 0; font-size: 22px; letter-spacing: -0.03em; font-weight: 650; }
@@ -523,7 +526,7 @@
       <div class="scroll">
         <div class="navline"><button class="back" type="button" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M15 6L9 12l6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button><b>Add a friend</b></div>
         <div class="search on"><svg width="22" height="22"><use href="#i-search"/></svg>骆王宇</div>
-        <div class="hit-card"><div class="hit"><img src="../../assets/luo-wangyu.png" alt=""><span class="meta"><b>骆王宇<span class="kind avatar">Avatar</span></b><small>Skincare</small></span><button class="add" type="button">Add</button></div></div>
+        <div class="hit-card"><div class="hit"><img src="../../assets/luo-wangyu.png" alt=""><span class="meta"><b>骆王宇<span class="kind avatar">Avatar</span></b><small>Skincare</small></span><button class="add" type="button" aria-label="Add"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12.001 4.00101V20.001"/><path d="M20.001 12.001L4.00098 12.001"/></svg></button></div></div>
       </div>
       <div class="indicator" aria-hidden="true"></div>
     </section>
@@ -534,7 +537,7 @@
       <div class="scroll">
         <div class="navline"><button class="back" type="button" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M15 6L9 12l6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button><b>Add a friend</b></div>
         <div class="search on"><svg width="22" height="22"><use href="#i-search"/></svg>elena@symbion.test</div>
-        <div class="hit-card"><div class="hit"><span class="av">EV</span><span class="meta"><b>Elena Voss<span class="kind person">Person</span></b><small>elena@symbion.test</small></span><button class="add" type="button">Add</button></div></div>
+        <div class="hit-card"><div class="hit"><span class="av">EV</span><span class="meta"><b>Elena Voss<span class="kind person">Person</span></b><small>elena@symbion.test</small></span><button class="add" type="button" aria-label="Add"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12.001 4.00101V20.001"/><path d="M20.001 12.001L4.00098 12.001"/></svg></button></div></div>
       </div>
       <div class="indicator" aria-hidden="true"></div>
     </section>
@@ -560,12 +563,12 @@
           <article class="cosmo-card" data-who="roland" data-find="prof. roland heavy-ion physics avatar gr" hidden>
             <img src="../../luo/assets/cosmo-roland.jpg" alt="">
             <span class="meta"><b><span>Prof. Roland</span><span class="kind avatar">Avatar</span></b><small>Heavy-ion physics. Trained on lectures 1–5.</small></span>
-            <button class="add" type="button">Add</button>
+            <button class="add" type="button" aria-label="Add"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12.001 4.00101V20.001"/><path d="M20.001 12.001L4.00098 12.001"/></svg></button>
           </article>
           <article class="cosmo-card" data-who="luo" data-find="骆王宇 luo wangyu skincare avatar" hidden>
             <img src="../../assets/luo-wangyu.png" alt="">
             <span class="meta"><b><span>骆王宇</span><span class="kind avatar">Avatar</span></b><small>Skincare creator. Cover for the new skincare collection.</small></span>
-            <button class="add" type="button">Add</button>
+            <button class="add" type="button" aria-label="Add"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12.001 4.00101V20.001"/><path d="M20.001 12.001L4.00098 12.001"/></svg></button>
           </article>
         </div>
         <p class="cosmo-miss" hidden>No avatars match.</p>
@@ -897,6 +900,7 @@ if (sim) {
       if (!card.classList.contains("is-friend")) {
         card.classList.add("is-friend");
         btn.textContent = "Open Cosmo";
+        btn.removeAttribute("aria-label");
         return;
       }
       if (card.dataset.who === "luo") {
