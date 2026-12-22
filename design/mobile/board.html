@@ -121,7 +121,10 @@
   .row.go:active { background: #f4f5f6; }
   .status { height: 54px; display: flex; align-items: flex-end; justify-content: space-between; padding: 0 24px 8px; font-size: 15px; font-weight: 600; letter-spacing: -0.02em; }
   .status-r { display: flex; align-items: center; gap: 6px; }
-  .scroll { height: 790px; padding: 2px 20px 118px; }
+  .scroll { height: 790px; padding: 2px 20px 118px; scrollbar-width: none; }
+  .scroll::-webkit-scrollbar,
+  .hist-list::-webkit-scrollbar { display: none; }
+  .hist-list { scrollbar-width: none; }
   .tabbar {
     position: absolute; left: 0; right: 0; bottom: 22px; width: 240px; height: 56px;
     margin: 0 auto; z-index: 4;
