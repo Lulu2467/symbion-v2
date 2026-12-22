@@ -737,7 +737,9 @@
     font-size: 16px; line-height: 24px;
   }
   .phone.thread .chat-msg.is-ai .chat-bubble {
-    width: 100%; padding: 0; background: transparent; box-shadow: none;
+    width: fit-content; max-width: 100%; padding: 10px 13px;
+    background: #eceef1; box-shadow: none;
+    border-radius: 12px;
   }
   .phone.thread .chat-msg:not(.is-mine):not(.is-ai) .chat-bubble {
     width: fit-content; max-width: 100%; padding: 10px 13px;
@@ -749,7 +751,7 @@
   .phone.thread .chat-step,
   .phone.thread .ai-tools .tool-call {
     position: relative; display: flex; align-items: center; gap: 8px; min-width: 0;
-    color: #7b838d; font-size: 14px; line-height: 20px;
+    color: #656d76; font-size: 14px; line-height: 20px;
   }
   .phone.thread .chat-step svg,
   .phone.thread .ai-tools svg { width: 16px; height: 16px; flex: none; display: block; overflow: visible; }
@@ -757,7 +759,7 @@
   .phone.thread .ai-tools .lbl b { font-weight: 500; flex: none; }
   .phone.thread .chat-step span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .phone.thread .ai-tools .ink,
-  .phone.thread .ai-tools .glint { display: flex; align-items: center; gap: 8px; width: 100%; min-width: 0; color: #7b838d; }
+  .phone.thread .ai-tools .glint { display: flex; align-items: center; gap: 8px; width: 100%; min-width: 0; color: #656d76; }
   .phone.thread .ai-tools .lbl { display: flex; align-items: center; gap: .35em; flex: 1; min-width: 0; overflow: hidden; }
   .phone.thread .ai-tools .detail { display: block; flex: 1; min-width: 0; height: 20px; overflow: hidden; font-weight: 400; }
   .phone.thread .ai-tools .detail-view { display: block; height: 20px; overflow: hidden; }
