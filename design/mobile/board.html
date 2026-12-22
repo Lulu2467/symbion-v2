@@ -46,8 +46,8 @@
     box-shadow: 0 18px 50px rgba(0, 0, 0, .12);
   }
   .phone.home,
-  .phone.chats,
-  .phone.thread { background: #FAFAFA; }
+  .phone.chats { background: #FAFAFA; }
+  .phone.thread { background: #fff; }
   body[data-shot] { background: #fff; }
   body[data-shot] .board { display: block; padding: 0; }
   body[data-shot] .cap, body[data-shot] .phone { display: none; }
@@ -665,7 +665,7 @@
   .sheet b { display: block; font-size: 13px; line-height: 18px; font-weight: 600; color: #656d76; }
   .sheet p { margin: 6px 0 0; font-size: 16px; line-height: 23px; font-weight: 500; letter-spacing: -0.02em; }
   .sheet time { display: block; margin-top: 12px; color: #8b919a; font-size: 12px; font-variant-numeric: tabular-nums; }
-  .phone.thread .scroll { overflow: auto; padding-bottom: 96px; }
+  .phone.thread .scroll { overflow: auto; padding: 2px 12px 96px; }
   .phone.thread .chat-day {
     margin: 10px 0 2px; text-align: center;
     color: #8f959e; font-size: 13px; font-weight: 500; line-height: 20px;
@@ -710,24 +710,41 @@
     font-variant-numeric: tabular-nums;
   }
   .phone.thread .chat-bubble {
-    max-width: 100%; padding: 8px 12px;
-    background: #eceef1; color: #000;
-    border-radius: 4px 12px 12px 12px;
-    font-size: 15px; line-height: 1.45;
+    max-width: 100%; padding: 2px 0 0;
+    background: transparent; color: #171718;
+    border-radius: 0;
+    font-size: 16px; line-height: 24px;
   }
+  .phone.thread .chat-msg:not(.is-mine) {
+    grid-template-columns: 32px minmax(0, 1fr);
+    column-gap: 20px; padding: 12px 0 4px;
+  }
+  .phone.thread .chat-msg.is-ai .chat-meta,
+  .phone.thread:not(.is-group) .chat-msg:not(.is-mine) .chat-meta { display: none; }
+  .phone.thread.is-group .chat-msg:not(.is-mine) .chat-meta { margin: 0 0 2px; }
+  .phone.thread .chat-meta time { display: none; }
+  .phone.thread .chat-msg.is-mine {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 8px 0;
+  }
+  .phone.thread .chat-msg.is-mine .chat-face,
+  .phone.thread .chat-msg.is-mine .chat-meta { display: none; }
+  .phone.thread .chat-msg.is-mine .chat-col { grid-column: 1; align-items: flex-end; }
   .phone.thread .chat-msg.is-mine .chat-bubble {
-    background: #ebf5fa; border-radius: 12px 4px 12px 12px;
+    width: fit-content; max-width: 78%; padding: 10px 13px;
+    background: #ebf5fa; color: #171718;
+    border-radius: 12px;
+    font-size: 16px; line-height: 24px;
   }
   .phone.thread .chat-msg.is-ai .chat-bubble {
-    width: 100%; padding: 10px 12px 12px; background: #fff;
-    box-shadow: 0 6px 16px rgba(0,0,0,.04), 0 1px 2px rgba(0,0,0,.03);
+    width: 100%; padding: 0; background: transparent; box-shadow: none;
   }
   .phone.thread .chat-steps,
   .phone.thread .ai-tools { display: flex; flex-direction: column; gap: 8px; }
   .phone.thread .chat-step,
   .phone.thread .ai-tools .tool-call {
-    position: relative; display: flex; align-items: center; min-width: 0;
-    color: #656d76; font-size: 13px; line-height: 20px;
+    position: relative; display: flex; align-items: center; gap: 8px; min-width: 0;
+    color: #7b838d; font-size: 14px; line-height: 20px;
   }
   .phone.thread .chat-step svg,
   .phone.thread .ai-tools svg { width: 16px; height: 16px; flex: none; display: block; overflow: visible; }
@@ -735,7 +752,7 @@
   .phone.thread .ai-tools .lbl b { font-weight: 500; flex: none; }
   .phone.thread .chat-step span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .phone.thread .ai-tools .ink,
-  .phone.thread .ai-tools .glint { display: flex; align-items: center; gap: 8px; width: 100%; min-width: 0; color: #656d76; }
+  .phone.thread .ai-tools .glint { display: flex; align-items: center; gap: 8px; width: 100%; min-width: 0; color: #7b838d; }
   .phone.thread .ai-tools .lbl { display: flex; align-items: center; gap: .35em; flex: 1; min-width: 0; overflow: hidden; }
   .phone.thread .ai-tools .detail { display: block; flex: 1; min-width: 0; height: 20px; overflow: hidden; font-weight: 400; }
   .phone.thread .ai-tools .detail-view { display: block; height: 20px; overflow: hidden; }
@@ -763,7 +780,7 @@
   .phone.thread .ai-tools svg path[fill="currentColor"] { fill: currentColor; }
   .phone.thread .chat-reply,
   .phone.thread .ai-reply {
-    margin: 8px 0 0; color: #1d1d1f; font-size: 14px; line-height: 1.45; overflow-wrap: anywhere;
+    margin: 12px 0 0; color: #171718; font-size: 16px; line-height: 24px; overflow-wrap: anywhere;
   }
   .phone.thread .ai-reply.is-streaming { white-space: pre-wrap; }
   .phone.thread .ai-reply .w { white-space: nowrap; }
@@ -3157,6 +3174,7 @@ if (sim) {
   const paintRolandThread = () => {
     threadPhone.dataset.back = "chats";
     threadPhone.dataset.chat = "roland";
+    threadPhone.classList.remove("is-group");
     threadPhone.querySelector(".navline").innerHTML = rolandHead;
     threadPhone.querySelector(".back").addEventListener("click", () => show(threadPhone.dataset.back || "chats"));
     [...threadScroll.children].filter((node) => !node.classList.contains("navline")).forEach((node) => node.remove());
@@ -3175,6 +3193,7 @@ if (sim) {
     if (!chat) return;
     threadPhone.dataset.back = "chats";
     threadPhone.dataset.chat = id;
+    threadPhone.classList.toggle("is-group", id === "hip" || id === "wuhan" || id === "research");
     threadPhone.querySelector(".navline").innerHTML = '<button class="back" type="button" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M15 6L9 12l6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="av ' + escapeChat(chat.face) + '">' + escapeChat(chat.mark) + '</span><span class="who"><b>' + escapeChat(chat.title) + "</b></span>";
     threadPhone.querySelector(".back").addEventListener("click", () => show(threadPhone.dataset.back || "chats"));
     [...threadScroll.children].filter((node) => !node.classList.contains("navline")).forEach((node) => node.remove());
@@ -3208,6 +3227,7 @@ if (sim) {
     threadPhone.dataset.back = "home";
     threadPhone.dataset.chat = "citta";
     threadPhone.dataset.model = model;
+    threadPhone.classList.remove("is-group");
     threadPhone.querySelector(".navline").innerHTML = '<button class="back" type="button" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M15 6L9 12l6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="model-pill"><b>' + escapeChat(model) + "</b></span>";
     threadPhone.querySelector(".back").addEventListener("click", () => show(threadPhone.dataset.back || "home"));
     [...threadScroll.children].filter((node) => !node.classList.contains("navline")).forEach((node) => node.remove());
