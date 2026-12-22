@@ -1157,11 +1157,14 @@
   .phone.profile .profile-go svg { width: 16px; height: 16px; display: block; }
   .phone.profile .me-file { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
   .phone.profile .profile-photo-page,
-  .phone.profile .profile-name-page {
+  .phone.profile .profile-name-page,
+  .phone.profile .profile-crop-page {
     position: absolute; inset: 0; z-index: 8;
   }
+  .phone.profile .profile-crop-page { z-index: 9; }
   .phone.profile .profile-photo-page[hidden],
   .phone.profile .profile-name-page[hidden],
+  .phone.profile .profile-crop-page[hidden],
   .phone.profile .profile-sheet[hidden] { display: none; }
   .phone.profile .profile-photo-page { background: #000; color: #fff; }
   .phone.profile .profile-photo-page .status { color: #fff; }
@@ -1256,6 +1259,79 @@
   .phone.profile .profile-name-clear::before { content: ""; position: absolute; inset: -12px; }
   .phone.profile .profile-name-clear[hidden] { display: none; }
   .phone.profile .profile-name-clear svg { width: 10px; height: 10px; display: block; }
+  .phone.profile .profile-crop-page {
+    display: flex; flex-direction: column; background: #000; color: #fff;
+  }
+  .phone.profile .profile-crop-page .status { color: #fff; flex: none; }
+  .phone.profile .profile-crop-page .status-r svg rect,
+  .phone.profile .profile-crop-page .status-r svg path { fill: #fff; stroke: #fff; }
+  .phone.profile .profile-crop-stage {
+    position: relative; flex: 1; min-height: 0; overflow: hidden;
+    background: #000; touch-action: none; cursor: grab;
+  }
+  .phone.profile .profile-crop-stage:active { cursor: grabbing; }
+  .phone.profile .profile-crop-stage canvas {
+    position: absolute; inset: 0; width: 100%; height: 100%; display: block;
+  }
+  .phone.profile .profile-crop-box {
+    position: absolute; box-sizing: border-box;
+    border: 1px solid #fff; box-shadow: 0 0 0 999px rgba(0,0,0,.55);
+    pointer-events: none;
+  }
+  .phone.profile .profile-crop-handle {
+    position: absolute; width: 44px; height: 44px; pointer-events: auto;
+    background: transparent;
+  }
+  .phone.profile .profile-crop-handle::before,
+  .phone.profile .profile-crop-handle::after {
+    content: ""; position: absolute; background: #fff;
+  }
+  .phone.profile .profile-crop-handle[data-handle="nw"] { left: -22px; top: -22px; cursor: nwse-resize; }
+  .phone.profile .profile-crop-handle[data-handle="ne"] { right: -22px; top: -22px; cursor: nesw-resize; }
+  .phone.profile .profile-crop-handle[data-handle="sw"] { left: -22px; bottom: -22px; cursor: nesw-resize; }
+  .phone.profile .profile-crop-handle[data-handle="se"] { right: -22px; bottom: -22px; cursor: nwse-resize; }
+  .phone.profile .profile-crop-handle[data-handle="n"] { left: 50%; top: -22px; margin-left: -22px; cursor: ns-resize; }
+  .phone.profile .profile-crop-handle[data-handle="s"] { left: 50%; bottom: -22px; margin-left: -22px; cursor: ns-resize; }
+  .phone.profile .profile-crop-handle[data-handle="w"] { left: -22px; top: 50%; margin-top: -22px; cursor: ew-resize; }
+  .phone.profile .profile-crop-handle[data-handle="e"] { right: -22px; top: 50%; margin-top: -22px; cursor: ew-resize; }
+  .phone.profile .profile-crop-handle[data-handle="nw"]::before { left: 18px; top: 18px; width: 16px; height: 3px; }
+  .phone.profile .profile-crop-handle[data-handle="nw"]::after { left: 18px; top: 18px; width: 3px; height: 16px; }
+  .phone.profile .profile-crop-handle[data-handle="ne"]::before { right: 18px; top: 18px; width: 16px; height: 3px; }
+  .phone.profile .profile-crop-handle[data-handle="ne"]::after { right: 18px; top: 18px; width: 3px; height: 16px; }
+  .phone.profile .profile-crop-handle[data-handle="sw"]::before { left: 18px; bottom: 18px; width: 16px; height: 3px; }
+  .phone.profile .profile-crop-handle[data-handle="sw"]::after { left: 18px; bottom: 18px; width: 3px; height: 16px; }
+  .phone.profile .profile-crop-handle[data-handle="se"]::before { right: 18px; bottom: 18px; width: 16px; height: 3px; }
+  .phone.profile .profile-crop-handle[data-handle="se"]::after { right: 18px; bottom: 18px; width: 3px; height: 16px; }
+  .phone.profile .profile-crop-handle[data-handle="n"]::before { left: 14px; top: 20px; width: 16px; height: 3px; }
+  .phone.profile .profile-crop-handle[data-handle="s"]::before { left: 14px; bottom: 20px; width: 16px; height: 3px; }
+  .phone.profile .profile-crop-handle[data-handle="w"]::before { left: 20px; top: 14px; width: 3px; height: 16px; }
+  .phone.profile .profile-crop-handle[data-handle="e"]::before { right: 20px; top: 14px; width: 3px; height: 16px; }
+  .phone.profile .profile-crop-tools {
+    display: flex; align-items: center; justify-content: space-between;
+    flex: none; min-height: 48px; padding: 0 8px 0 4px;
+  }
+  .phone.profile .profile-crop-rotate {
+    width: 44px; height: 44px; border: 0; padding: 0; background: transparent; color: #fff;
+    display: grid; place-items: center;
+  }
+  .phone.profile .profile-crop-rotate svg { width: 22px; height: 22px; display: block; }
+  .phone.profile .profile-crop-restore {
+    border: 0; background: transparent; padding: 10px 12px;
+    color: #fff; font: inherit; font-size: 16px; line-height: 22px;
+  }
+  .phone.profile .profile-crop-restore:disabled { color: #8b919a; cursor: default; }
+  .phone.profile .profile-crop-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    flex: none; min-height: 56px; padding: 0 8px 18px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.12);
+  }
+  .phone.profile .profile-crop-cancel,
+  .phone.profile .profile-crop-done {
+    border: 0; background: transparent; padding: 12px;
+    color: #fff; font: inherit; font-size: 16px; line-height: 22px;
+  }
+  .phone.profile .profile-crop-page .indicator { background: #fff; }
+  .phone.profile .profile-crop-page[hidden] { display: none; }
   .drawer-av img, .chat-face.lu img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: inherit; }
   .drawer-av.has-photo, .chat-face.lu.has-photo { overflow: hidden; padding: 0; }
   button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
@@ -1682,6 +1758,31 @@
         </div>
         <div class="indicator" aria-hidden="true"></div>
       </div>
+      <div class="profile-crop-page" hidden>
+        <div class="status"><span>9:41</span><span class="status-r" aria-hidden="true"><svg class="sig" width="17" height="12" viewBox="0 0 17 12"><rect x="0" y="7" width="3" height="5" rx="0.6" fill="#fff"/><rect x="4.5" y="5" width="3" height="7" rx="0.6" fill="#fff"/><rect x="9" y="2.5" width="3" height="9.5" rx="0.6" fill="#fff"/><rect x="13.5" y="0" width="3" height="12" rx="0.6" fill="#fff"/></svg><svg class="bat" width="25" height="12" viewBox="0 0 25 12"><rect x="0.5" y="0.5" width="21" height="11" rx="2.5" fill="none" stroke="#fff"/><rect x="2" y="2" width="16" height="8" rx="1.2" fill="#fff"/><path d="M22.6 4h1.2a.8.8 0 0 1 .8.8v2.4a.8.8 0 0 1-.8.8h-1.2V4z" fill="#fff"/></svg></span></div>
+        <div class="profile-crop-stage">
+          <canvas></canvas>
+          <div class="profile-crop-box">
+            <i class="profile-crop-handle" data-handle="nw"></i>
+            <i class="profile-crop-handle" data-handle="n"></i>
+            <i class="profile-crop-handle" data-handle="ne"></i>
+            <i class="profile-crop-handle" data-handle="e"></i>
+            <i class="profile-crop-handle" data-handle="se"></i>
+            <i class="profile-crop-handle" data-handle="s"></i>
+            <i class="profile-crop-handle" data-handle="sw"></i>
+            <i class="profile-crop-handle" data-handle="w"></i>
+          </div>
+        </div>
+        <div class="profile-crop-tools">
+          <button class="profile-crop-rotate" type="button" aria-label="Rotate"><svg viewBox="0 0 24 24" fill="none"><path d="M7 7H4V4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.6 7A8 8 0 1 0 7 4.6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/><rect x="9" y="9" width="8" height="8" rx="1" stroke="currentColor" stroke-width="1.75"/></svg></button>
+          <button class="profile-crop-restore" type="button" disabled>Restore</button>
+        </div>
+        <div class="profile-crop-bar">
+          <button class="profile-crop-cancel" type="button">Cancel</button>
+          <button class="profile-crop-done" type="button">Done</button>
+        </div>
+        <div class="indicator" aria-hidden="true"></div>
+      </div>
       <input class="me-file me-file-album" type="file" accept="image/*" aria-label="Choose photo">
       <input class="me-file me-file-camera" type="file" accept="image/*" capture="user" aria-label="Take photo">
       <div class="indicator" aria-hidden="true"></div>
@@ -1789,9 +1890,11 @@ function show(name) {
   if (profilePhoneNow) {
     const photoPage = profilePhoneNow.querySelector(".profile-photo-page");
     const namePage = profilePhoneNow.querySelector(".profile-name-page");
+    const cropPage = profilePhoneNow.querySelector(".profile-crop-page");
     const sheet = profilePhoneNow.querySelector(".profile-sheet");
     if (photoPage) photoPage.hidden = true;
     if (namePage) namePage.hidden = true;
+    if (cropPage) cropPage.hidden = true;
     if (sheet) sheet.hidden = true;
   }
   if (tabFor[name] === undefined) return;
@@ -1915,6 +2018,11 @@ const profileNameDone = profilePhone.querySelector(".profile-name-done");
 const profileNameClear = profilePhone.querySelector(".profile-name-clear");
 const profilePhotoPage = profilePhone.querySelector(".profile-photo-page");
 const profileNamePage = profilePhone.querySelector(".profile-name-page");
+const profileCropPage = profilePhone.querySelector(".profile-crop-page");
+const profileCropStage = profilePhone.querySelector(".profile-crop-stage");
+const profileCropCanvas = profileCropStage.querySelector("canvas");
+const profileCropBox = profilePhone.querySelector(".profile-crop-box");
+const profileCropRestore = profilePhone.querySelector(".profile-crop-restore");
 const profilePhotoStage = profilePhone.querySelector(".profile-photo-stage");
 const profileSheet = profilePhone.querySelector(".profile-sheet");
 const meFileAlbum = profilePhone.querySelector(".me-file-album");
@@ -1979,6 +2087,7 @@ const paintNameDone = () => {
 const closeProfileLayers = () => {
   profilePhotoPage.hidden = true;
   profileNamePage.hidden = true;
+  profileCropPage.hidden = true;
   profileSheet.hidden = true;
 };
 const paintMe = () => {
@@ -2053,30 +2162,281 @@ const saveAvatarImage = () => {
   ctx.fillText(meInitials(meState.name), size / 2, size / 2 + 4);
   trigger(canvas.toDataURL("image/jpeg", 0.86));
 };
+const cropState = {
+  image: null,
+  rotation: 0,
+  scale: 1,
+  x: 0,
+  y: 0,
+  crop: { x: 0, y: 0, size: 0 },
+  start: null,
+};
+const cropRotatedSize = () => {
+  const swap = cropState.rotation % 180 !== 0;
+  return {
+    w: swap ? cropState.image.height : cropState.image.width,
+    h: swap ? cropState.image.width : cropState.image.height,
+  };
+};
+const cropSnapshot = () => JSON.stringify({
+  rotation: cropState.rotation,
+  scale: cropState.scale,
+  x: cropState.x,
+  y: cropState.y,
+  crop: cropState.crop,
+});
+const paintCropRestore = () => {
+  profileCropRestore.disabled = !cropState.start || cropSnapshot() === cropState.start;
+};
+const clampCropImage = () => {
+  const rot = cropRotatedSize();
+  const dw = rot.w * cropState.scale;
+  const dh = rot.h * cropState.scale;
+  const crop = cropState.crop;
+  if (dw < crop.size || dh < crop.size) {
+    cropState.scale = Math.max(crop.size / rot.w, crop.size / rot.h);
+  }
+  const nextW = rot.w * cropState.scale;
+  const nextH = rot.h * cropState.scale;
+  cropState.x = Math.min(crop.x, Math.max(crop.x + crop.size - nextW, cropState.x));
+  cropState.y = Math.min(crop.y, Math.max(crop.y + crop.size - nextH, cropState.y));
+};
+const paintCropBox = () => {
+  const crop = cropState.crop;
+  profileCropBox.style.left = crop.x + "px";
+  profileCropBox.style.top = crop.y + "px";
+  profileCropBox.style.width = crop.size + "px";
+  profileCropBox.style.height = crop.size + "px";
+};
+const drawCrop = () => {
+  if (!cropState.image) return;
+  const stage = profileCropStage.getBoundingClientRect();
+  const ratio = window.devicePixelRatio || 1;
+  profileCropCanvas.width = Math.max(1, Math.round(stage.width * ratio));
+  profileCropCanvas.height = Math.max(1, Math.round(stage.height * ratio));
+  const ctx = profileCropCanvas.getContext("2d");
+  ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+  ctx.clearRect(0, 0, stage.width, stage.height);
+  const rot = cropRotatedSize();
+  const dw = rot.w * cropState.scale;
+  const dh = rot.h * cropState.scale;
+  ctx.save();
+  ctx.translate(cropState.x + dw / 2, cropState.y + dh / 2);
+  ctx.rotate((cropState.rotation * Math.PI) / 180);
+  ctx.drawImage(
+    cropState.image,
+    (-cropState.image.width * cropState.scale) / 2,
+    (-cropState.image.height * cropState.scale) / 2,
+    cropState.image.width * cropState.scale,
+    cropState.image.height * cropState.scale
+  );
+  ctx.restore();
+  paintCropBox();
+  paintCropRestore();
+};
+const resetCropLayout = () => {
+  const stage = profileCropStage.getBoundingClientRect();
+  const size = Math.max(120, Math.min(stage.width - 32, stage.height - 32));
+  cropState.crop = {
+    x: (stage.width - size) / 2,
+    y: (stage.height - size) / 2,
+    size,
+  };
+  cropState.rotation = 0;
+  const rot = cropRotatedSize();
+  cropState.scale = Math.max(size / rot.w, size / rot.h);
+  cropState.x = cropState.crop.x + (size - rot.w * cropState.scale) / 2;
+  cropState.y = cropState.crop.y + (size - rot.h * cropState.scale) / 2;
+  clampCropImage();
+  cropState.start = cropSnapshot();
+  drawCrop();
+};
+const openCropPage = (image) => {
+  cropState.image = image;
+  profileSheet.hidden = true;
+  profileNamePage.hidden = true;
+  profilePhotoPage.hidden = false;
+  profileCropPage.hidden = false;
+  const ready = () => {
+    const stage = profileCropStage.getBoundingClientRect();
+    if (stage.width < 40 || stage.height < 40) {
+      requestAnimationFrame(ready);
+      return;
+    }
+    resetCropLayout();
+  };
+  requestAnimationFrame(ready);
+};
+const closeCropPage = () => {
+  profileCropPage.hidden = true;
+  cropState.image = null;
+  cropState.start = null;
+};
+const rotatedCropSource = () => {
+  const rot = cropRotatedSize();
+  const canvas = document.createElement("canvas");
+  canvas.width = rot.w;
+  canvas.height = rot.h;
+  const ctx = canvas.getContext("2d");
+  ctx.translate(rot.w / 2, rot.h / 2);
+  ctx.rotate((cropState.rotation * Math.PI) / 180);
+  ctx.drawImage(cropState.image, -cropState.image.width / 2, -cropState.image.height / 2);
+  return canvas;
+};
+const finishCrop = () => {
+  if (!cropState.image) return;
+  const source = rotatedCropSource();
+  const sx = (cropState.crop.x - cropState.x) / cropState.scale;
+  const sy = (cropState.crop.y - cropState.y) / cropState.scale;
+  const sSize = cropState.crop.size / cropState.scale;
+  const size = 512;
+  const canvas = document.createElement("canvas");
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext("2d");
+  ctx.drawImage(source, sx, sy, sSize, sSize, 0, 0, size, size);
+  meState.avatar = canvas.toDataURL("image/jpeg", 0.86);
+  writeStore(ME_AVATAR_KEY, meState.avatar);
+  closeCropPage();
+  paintMe();
+  openPhotoPage();
+};
+const cropPointer = { mode: "", handle: "", x: 0, y: 0, crop: null, imageX: 0, imageY: 0 };
+const stagePoint = (event) => {
+  const box = profileCropStage.getBoundingClientRect();
+  return { x: event.clientX - box.left, y: event.clientY - box.top };
+};
+profileCropStage.addEventListener("pointerdown", (event) => {
+  if (!cropState.image) return;
+  const handle = event.target.closest(".profile-crop-handle");
+  const point = stagePoint(event);
+  cropPointer.mode = handle ? "resize" : "pan";
+  cropPointer.handle = handle ? handle.dataset.handle : "";
+  cropPointer.x = point.x;
+  cropPointer.y = point.y;
+  cropPointer.crop = { ...cropState.crop };
+  cropPointer.imageX = cropState.x;
+  cropPointer.imageY = cropState.y;
+  profileCropStage.setPointerCapture(event.pointerId);
+});
+profileCropStage.addEventListener("pointermove", (event) => {
+  if (!cropPointer.mode || !cropState.image) return;
+  const point = stagePoint(event);
+  const dx = point.x - cropPointer.x;
+  const dy = point.y - cropPointer.y;
+  if (cropPointer.mode === "pan") {
+    cropState.x = cropPointer.imageX + dx;
+    cropState.y = cropPointer.imageY + dy;
+    clampCropImage();
+    drawCrop();
+    return;
+  }
+  const stage = profileCropStage.getBoundingClientRect();
+  const start = cropPointer.crop;
+  const handle = cropPointer.handle;
+  let left = start.x;
+  let top = start.y;
+  let right = start.x + start.size;
+  let bottom = start.y + start.size;
+  if (handle.includes("w")) left += dx;
+  if (handle.includes("e")) right += dx;
+  if (handle.includes("n")) top += dy;
+  if (handle.includes("s")) bottom += dy;
+  let size = start.size;
+  if (handle === "e" || handle === "w") size = right - left;
+  else if (handle === "n" || handle === "s") size = bottom - top;
+  else size = Math.max(right - left, bottom - top);
+  size = Math.max(96, Math.min(size, stage.width - 16, stage.height - 16));
+  if (handle === "e") {
+    right = left + size;
+    top = start.y + (start.size - size) / 2;
+    bottom = top + size;
+  } else if (handle === "w") {
+    left = right - size;
+    top = start.y + (start.size - size) / 2;
+    bottom = top + size;
+  } else if (handle === "s") {
+    bottom = top + size;
+    left = start.x + (start.size - size) / 2;
+    right = left + size;
+  } else if (handle === "n") {
+    top = bottom - size;
+    left = start.x + (start.size - size) / 2;
+    right = left + size;
+  } else if (handle === "se") {
+    right = left + size;
+    bottom = top + size;
+  } else if (handle === "sw") {
+    left = right - size;
+    bottom = top + size;
+  } else if (handle === "ne") {
+    right = left + size;
+    top = bottom - size;
+  } else if (handle === "nw") {
+    left = right - size;
+    top = bottom - size;
+  }
+  if (left < 8) {
+    right += 8 - left;
+    left = 8;
+  }
+  if (top < 8) {
+    bottom += 8 - top;
+    top = 8;
+  }
+  if (right > stage.width - 8) {
+    left -= right - (stage.width - 8);
+    right = stage.width - 8;
+  }
+  if (bottom > stage.height - 8) {
+    top -= bottom - (stage.height - 8);
+    bottom = stage.height - 8;
+  }
+  size = Math.min(right - left, bottom - top);
+  cropState.crop = { x: left, y: top, size };
+  clampCropImage();
+  drawCrop();
+});
+const endCropPointer = () => {
+  cropPointer.mode = "";
+  cropPointer.handle = "";
+};
+profileCropStage.addEventListener("pointerup", endCropPointer);
+profileCropStage.addEventListener("pointercancel", endCropPointer);
+profilePhone.querySelector(".profile-crop-rotate").addEventListener("click", () => {
+  if (!cropState.image) return;
+  cropState.rotation = (cropState.rotation + 90) % 360;
+  const rot = cropRotatedSize();
+  cropState.scale = Math.max(cropState.crop.size / rot.w, cropState.crop.size / rot.h);
+  cropState.x = cropState.crop.x + (cropState.crop.size - rot.w * cropState.scale) / 2;
+  cropState.y = cropState.crop.y + (cropState.crop.size - rot.h * cropState.scale) / 2;
+  clampCropImage();
+  drawCrop();
+});
+profileCropRestore.addEventListener("click", () => {
+  if (!cropState.start) return;
+  const start = JSON.parse(cropState.start);
+  cropState.rotation = start.rotation;
+  cropState.scale = start.scale;
+  cropState.x = start.x;
+  cropState.y = start.y;
+  cropState.crop = start.crop;
+  drawCrop();
+});
+profilePhone.querySelector(".profile-crop-cancel").addEventListener("click", () => {
+  closeCropPage();
+  openPhotoPage();
+});
+profilePhone.querySelector(".profile-crop-done").addEventListener("click", finishCrop);
 const takeAvatarFile = (input) => {
   const file = input.files && input.files[0];
   input.value = "";
   if (!file || !file.type.startsWith("image/")) return;
   const reader = new FileReader();
   reader.onload = () => {
-    const raw = String(reader.result || "");
     const image = new Image();
-    image.onload = () => {
-      const size = 256;
-      const canvas = document.createElement("canvas");
-      canvas.width = size;
-      canvas.height = size;
-      const ctx = canvas.getContext("2d");
-      const scale = Math.max(size / image.width, size / image.height);
-      const w = image.width * scale;
-      const h = image.height * scale;
-      ctx.drawImage(image, (size - w) / 2, (size - h) / 2, w, h);
-      meState.avatar = canvas.toDataURL("image/jpeg", 0.86);
-      writeStore(ME_AVATAR_KEY, meState.avatar);
-      paintMe();
-      openPhotoPage();
-    };
-    image.src = raw;
+    image.onload = () => openCropPage(image);
+    image.src = String(reader.result || "");
   };
   reader.readAsDataURL(file);
 };
