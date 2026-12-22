@@ -979,54 +979,59 @@
   .note.quote p { font-weight: 500; line-height: 22px; }
   .phone.me .scroll { overflow-y: auto; scrollbar-width: none; }
   .phone.me .scroll::-webkit-scrollbar { display: none; }
-  .phone.me .me-title {
-    margin: 10px 0 0; text-align: center; color: #1a1d21;
-    font-size: 17px; line-height: 24px; font-weight: 650; letter-spacing: -0.02em;
-  }
-  .me-id {
-    display: flex; align-items: center; gap: 14px; margin-top: 18px;
-    padding: 14px 16px; background: #fff; border-radius: 22px;
-    box-shadow: 0 10px 28px rgba(0,0,0,.04), 0 0 0 1px rgba(0,0,0,.03);
+  .me-hero {
+    display: flex; flex-direction: column; align-items: center;
+    padding: 32px 8px 0; text-align: center;
   }
   .me-av {
-    width: 64px; height: 64px; border-radius: 32px; background: #fff; color: #1a1d21;
+    width: 80px; height: 80px; border-radius: 40px; background: #fff; color: #1a1d21;
     display: grid; place-items: center; flex: none; overflow: hidden;
-    font-size: 20px; font-weight: 650; letter-spacing: -0.03em;
+    font-size: 22px; font-weight: 650; letter-spacing: -0.03em;
     box-shadow: 0 10px 28px rgba(0,0,0,.08);
     outline: 1px solid oklch(0 0 0 / 0.1); outline-offset: -1px;
   }
   .me-av img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .me-id .who { min-width: 0; flex: 1; }
-  .me-id .me-name {
-    margin: 0; color: #1a1d21; font-size: 20px; line-height: 26px; font-weight: 650;
-    letter-spacing: -0.03em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-  }
-  .me-id p {
-    margin: 4px 0 0; color: #656d76; font-size: 13px; line-height: 18px;
+  .me-name {
+    margin: 16px 0 0; width: 100%; min-width: 0; color: #1a1d21;
+    font-size: 20px; line-height: 26px; font-weight: 650; letter-spacing: -0.03em;
     overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   }
-  .me-k {
-    margin: 22px 4px 8px; color: #656d76; font-size: 13px; line-height: 18px; font-weight: 500;
+  .me-mail {
+    margin: 8px 0 0; width: 100%; min-width: 0; color: #656d76;
+    font-size: 13px; line-height: 18px;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   }
-  .me-list {
-    background: #fff; border-radius: 22px; overflow: hidden;
+  .me-card {
+    display: flex; align-items: center; gap: 16px; width: 100%;
+    min-height: 72px; margin-top: 32px; padding: 16px 16px 16px 20px;
+    border: 0; border-radius: 22px; background: #fff; color: #1a1d21;
+    font: inherit; text-align: left;
     box-shadow: 0 10px 28px rgba(0,0,0,.04), 0 0 0 1px rgba(0,0,0,.03);
+    transition-property: background-color, box-shadow;
+    transition-duration: 150ms; transition-timing-function: ease-out;
   }
-  .me-row {
-    position: relative;
-    display: flex; align-items: center; gap: 12px; width: 100%; min-height: 52px;
-    padding: 0 16px; border: 0; background: transparent; color: #1a1d21;
-    font: inherit; font-size: 15px; line-height: 20px; font-weight: 500; text-align: left;
+  .me-card:hover {
+    background: #f7f8f9;
+    box-shadow: 0 10px 28px rgba(0,0,0,.06), 0 0 0 1px rgba(0,0,0,.04);
   }
-  .me-row + .me-row::before {
-    content: ""; position: absolute; left: 50px; right: 16px; top: 0;
-    height: 1px; background: #eceef1;
+  .me-card:active { background: #f4f5f6; }
+  .me-card .lab {
+    flex: 1; min-width: 0;
+    font-size: 17px; line-height: 24px; font-weight: 650; letter-spacing: -0.02em;
   }
-  .me-row:active { background: #f4f5f6; }
-  .me-row .ico { width: 22px; height: 22px; display: grid; place-items: center; flex: none; color: #1a1d21; }
-  .me-row .ico svg { width: 22px; height: 22px; display: block; }
-  .me-row span.lab { flex: 1; min-width: 0; }
-  .me-row .chev { width: 16px; height: 16px; color: #656d76; flex: none; }
+  .me-go {
+    width: 36px; height: 36px; border-radius: 18px; flex: none;
+    display: grid; place-items: center;
+    background: #3c7a94; color: #fff;
+    transition-property: transform, background-color;
+    transition-duration: 150ms; transition-timing-function: ease-out;
+  }
+  .me-go svg { width: 16px; height: 16px; display: block; margin-left: 1px; }
+  .me-card:hover .me-go { background: #356e86; }
+  .me-card:active .me-go { transform: scale(0.96); }
+  @media (prefers-reduced-motion: reduce) {
+    .me-card:active .me-go { transform: none; }
+  }
   .phone.me .me-file { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
   .phone.me .me-edit {
     position: absolute; inset: 0; z-index: 8;
@@ -1434,22 +1439,15 @@
     <section class="phone me">
       <div class="status"><span>9:41</span><span class="status-r" aria-hidden="true"><svg class="sig" width="17" height="12" viewBox="0 0 17 12"><rect x="0" y="7" width="3" height="5" rx="0.6" fill="#000"/><rect x="4.5" y="5" width="3" height="7" rx="0.6" fill="#000"/><rect x="9" y="2.5" width="3" height="9.5" rx="0.6" fill="#000"/><rect x="13.5" y="0" width="3" height="12" rx="0.6" fill="#000"/></svg><svg class="bat" width="25" height="12" viewBox="0 0 25 12"><rect x="0.5" y="0.5" width="21" height="11" rx="2.5" fill="none" stroke="#000"/><rect x="2" y="2" width="16" height="8" rx="1.2" fill="#000"/><path d="M22.6 4h1.2a.8.8 0 0 1 .8.8v2.4a.8.8 0 0 1-.8.8h-1.2V4z" fill="#000"/></svg></span></div>
       <div class="scroll">
-        <h1 class="me-title">Me</h1>
-        <div class="me-id">
+        <div class="me-hero">
           <div class="me-av" aria-hidden="true">LU</div>
-          <div class="who">
-            <p class="me-name">Lulu</p>
-            <p class="me-mail">2849182439@qq.com</p>
-          </div>
+          <p class="me-name">Lulu</p>
+          <p class="me-mail">2849182439@qq.com</p>
         </div>
-        <p class="me-k">Account</p>
-        <div class="me-list">
-          <button class="me-row" type="button" data-me="name">
-            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.25"/><path d="M5.5 19.2c.7-3.1 3.2-5 6.5-5s5.8 1.9 6.5 5"/></svg></span>
-            <span class="lab">Profile</span>
-            <svg class="chev" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-        </div>
+        <button class="me-card" type="button" data-me="name">
+          <span class="lab">Profile</span>
+          <span class="me-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </button>
       </div>
       <input class="me-file" type="file" accept="image/*" aria-label="Choose avatar photo">
       <div class="me-edit" hidden>
