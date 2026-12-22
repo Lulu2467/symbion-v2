@@ -237,10 +237,10 @@
   }
   .phone.home .home-intro[hidden] { display: none; }
   .phone.home .home-bubble {
-    margin: 0; max-width: 82%; padding: 12px 14px;
+    margin: 0; max-width: 82%; width: fit-content; padding: 12px;
     background: #e8eaed; color: #171718;
-    border-radius: 18px;
-    font-size: 16px; line-height: 22px; text-wrap: pretty;
+    border-radius: 5px 20px 20px 20px;
+    font-size: 16px; line-height: 23px; text-wrap: pretty;
   }
   .phone.home .home-ops { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
   .phone.home .home-ops button {
@@ -258,12 +258,12 @@
   }
   .phone.home.has-chat .home-chat { display: flex; }
   .phone.home .home-chat::-webkit-scrollbar { display: none; }
-  .phone.home .home-msg { max-width: 82%; }
+  .phone.home .home-msg { max-width: 82%; width: fit-content; }
   .phone.home .home-msg.is-mine {
-    align-self: flex-end; width: fit-content; padding: 10px 13px;
+    align-self: flex-end; width: fit-content; padding: 12px;
     background: #ebf5fa; color: #171718;
-    border-radius: 12px 0 12px 12px;
-    font-size: 16px; line-height: 24px;
+    border-radius: 20px 5px 20px 20px;
+    font-size: 16px; line-height: 23px;
   }
   .phone.home .home-msg.is-mine img {
     display: block; width: 160px; max-width: 100%; border-radius: 10px;
@@ -271,9 +271,9 @@
   }
   .phone.home .home-msg.is-mine img + span { display: block; margin-top: 8px; }
   .phone.home .home-msg.is-ai {
-    align-self: stretch; max-width: 100%; padding: 12px;
+    align-self: flex-start; max-width: 100%; padding: 12px;
     background: #e8eaed; color: #171718;
-    border-radius: 0 12px 12px 12px;
+    border-radius: 5px 20px 20px 20px;
   }
   .phone.home .ai-tools { display: flex; flex-direction: column; gap: 8px; }
   .phone.home .ai-tools .tool-call {
@@ -857,20 +857,35 @@
   .phone.thread .chat-msg.is-mine .chat-face { grid-column: 2; grid-row: 1; }
   .phone.thread .chat-msg.is-mine .chat-col { grid-column: 1; grid-row: 1; align-items: flex-end; }
   .phone.thread .chat-msg.is-mine .chat-bubble {
-    width: fit-content; max-width: 78%; padding: 10px 13px;
+    width: fit-content; max-width: 78%; padding: 12px;
     background: #ebf5fa; color: #171718;
-    border-radius: 12px 0 12px 12px;
-    font-size: 16px; line-height: 24px;
+    border-radius: 20px 5px 20px 20px;
+    font-size: 16px; line-height: 23px;
   }
   .phone.thread .chat-msg.is-ai .chat-bubble {
-    width: 100%; max-width: calc(100% - 33px); padding: 12px;
+    width: fit-content; max-width: calc(100% - 33px); padding: 12px;
     background: #f9fafc; box-shadow: none;
-    border-radius: 0 12px 12px 12px;
+    border-radius: 5px 20px 20px 20px;
   }
   .phone.thread .chat-msg:not(.is-mine):not(.is-ai) .chat-bubble {
-    width: fit-content; max-width: 100%; padding: 10px 13px;
+    width: fit-content; max-width: 100%; padding: 12px;
     background: #f9fafc; color: #171718;
-    border-radius: 0 12px 12px 12px;
+    border-radius: 5px 20px 20px 20px;
+    font-size: 16px; line-height: 23px;
+  }
+  @supports (corner-shape: superellipse(1.7863)) {
+    .phone.home .home-bubble,
+    .phone.home .home-msg.is-ai,
+    .phone.thread .chat-msg.is-ai .chat-bubble,
+    .phone.thread .chat-msg:not(.is-mine):not(.is-ai) .chat-bubble {
+      border-radius: 8px 32px 32px 32px;
+      corner-shape: superellipse(1.7863);
+    }
+    .phone.home .home-msg.is-mine,
+    .phone.thread .chat-msg.is-mine .chat-bubble {
+      border-radius: 32px 8px 32px 32px;
+      corner-shape: superellipse(1.7863);
+    }
   }
   .phone.thread .chat-steps,
   .phone.thread .ai-tools { display: flex; flex-direction: column; gap: 8px; }
@@ -3226,6 +3241,83 @@ if (sim) {
       paint(card);
       ro.observe(card);
     });
+  })();
+  (function paintBubbleSmoothCorners() {
+    if (CSS.supports("corner-shape", "superellipse(1.7863)")) return;
+    const smoothing = 0.6;
+    const toRad = (deg) => (deg * Math.PI) / 180;
+    const n = (v) => v.toFixed(3);
+    const cornerParams = (cornerRadius, budget) => {
+      let p = (1 + smoothing) * cornerRadius;
+      const arcMeasure = 90 * (1 - smoothing);
+      const arcSectionLength = Math.sin(toRad(arcMeasure / 2)) * cornerRadius * Math.SQRT2;
+      const angleAlpha = (90 - arcMeasure) / 2;
+      const p3ToP4 = cornerRadius * Math.tan(toRad(angleAlpha / 2));
+      const angleBeta = 45 * smoothing;
+      const c = p3ToP4 * Math.cos(toRad(angleBeta));
+      const d = c * Math.tan(toRad(angleBeta));
+      let b = (p - arcSectionLength - c - d) / 3;
+      let a = 2 * b;
+      if (p > budget) {
+        const p1ToP3Max = budget - d - arcSectionLength - c;
+        const minA = p1ToP3Max / 6;
+        const maxB = p1ToP3Max - minA;
+        b = Math.min(b, maxB);
+        a = p1ToP3Max - b;
+        p = Math.min(p, budget);
+      }
+      return { a, b, c, d, p, r: cornerRadius, arc: arcSectionLength };
+    };
+    const bubblePath = (w, h, radii) => {
+      const budget = Math.min(w, h) / 2;
+      const tl = cornerParams(Math.min(radii[0], budget), budget);
+      const tr = cornerParams(Math.min(radii[1], budget), budget);
+      const br = cornerParams(Math.min(radii[2], budget), budget);
+      const bl = cornerParams(Math.min(radii[3], budget), budget);
+      return [
+        `M${n(tl.p)} 0`,
+        `L${n(w - tr.p)} 0`,
+        `c${n(tr.a)} 0 ${n(tr.a + tr.b)} 0 ${n(tr.a + tr.b + tr.c)} ${n(tr.d)}`,
+        `a${n(tr.r)} ${n(tr.r)} 0 0 1 ${n(tr.arc)} ${n(tr.arc)}`,
+        `c${n(tr.d)} ${n(tr.c)} ${n(tr.d)} ${n(tr.b + tr.c)} ${n(tr.d)} ${n(tr.a + tr.b + tr.c)}`,
+        `L${n(w)} ${n(h - br.p)}`,
+        `c0 ${n(br.a)} 0 ${n(br.a + br.b)} ${n(-br.d)} ${n(br.a + br.b + br.c)}`,
+        `a${n(br.r)} ${n(br.r)} 0 0 1 ${n(-br.arc)} ${n(br.arc)}`,
+        `c${n(-br.c)} ${n(br.d)} ${n(-(br.b + br.c))} ${n(br.d)} ${n(-(br.a + br.b + br.c))} ${n(br.d)}`,
+        `L${n(bl.p)} ${n(h)}`,
+        `c${n(-bl.a)} 0 ${n(-(bl.a + bl.b))} 0 ${n(-(bl.a + bl.b + bl.c))} ${n(-bl.d)}`,
+        `a${n(bl.r)} ${n(bl.r)} 0 0 1 ${n(-bl.arc)} ${n(-bl.arc)}`,
+        `c${n(-bl.d)} ${n(-bl.c)} ${n(-bl.d)} ${n(-(bl.b + bl.c))} ${n(-bl.d)} ${n(-(bl.a + bl.b + bl.c))}`,
+        `L0 ${n(tl.p)}`,
+        `c0 ${n(-tl.a)} 0 ${n(-(tl.a + tl.b))} ${n(tl.d)} ${n(-(tl.a + tl.b + tl.c))}`,
+        `a${n(tl.r)} ${n(tl.r)} 0 0 1 ${n(tl.arc)} ${n(-tl.arc)}`,
+        `c${n(tl.c)} ${n(-tl.d)} ${n(tl.b + tl.c)} ${n(-tl.d)} ${n(tl.a + tl.b + tl.c)} ${n(-tl.d)}`,
+        "Z",
+      ].join("");
+    };
+    const radiiOf = (node) => node.classList.contains("is-mine") || node.closest(".is-mine")
+      ? [20, 5, 20, 20]
+      : [5, 20, 20, 20];
+    const paint = (node) => {
+      const w = node.offsetWidth;
+      const h = node.offsetHeight;
+      if (w < 2 || h < 2) return;
+      node.style.clipPath = `path("${bubblePath(w, h, radiiOf(node))}")`;
+    };
+    const ro = new ResizeObserver((entries) => {
+      entries.forEach((entry) => paint(entry.target));
+    });
+    const watch = (node) => {
+      if (node._bubbleSmooth) return;
+      node._bubbleSmooth = true;
+      paint(node);
+      ro.observe(node);
+    };
+    const scan = () => {
+      document.querySelectorAll(".phone.home .home-bubble, .phone.home .home-msg, .phone.thread .chat-bubble").forEach(watch);
+    };
+    scan();
+    new MutationObserver(scan).observe(document.body, { childList: true, subtree: true });
   })();
   document.querySelector(".phone.roland .back").addEventListener("click", () => {
     show(document.querySelector(".phone.roland").dataset.back || "home");
