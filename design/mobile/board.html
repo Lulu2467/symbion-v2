@@ -2105,10 +2105,13 @@ function syncThreadDock() {
   const dock = phone.querySelector(".dock");
   const mount = phone.querySelector(".voice-beam-mount");
   const scroll = phone.querySelector(".scroll");
-  if (!dock) return;
-  const dockH = Math.round(dock.getBoundingClientRect().height);
+  if (!dock || !scroll) return;
+  const dockH = Math.round(dock.offsetHeight);
+  if (!dockH) return;
   if (mount) mount.style.height = dockH + "px";
-  if (scroll) scroll.style.paddingBottom = dockH + 48 + "px";
+  const stick = scroll.scrollHeight - scroll.scrollTop - scroll.clientHeight < 24;
+  scroll.style.paddingBottom = dockH + 48 + "px";
+  if (stick) scroll.scrollTop = scroll.scrollHeight;
 }
 function resizeField(el) {
   if (!el) return;
@@ -2201,6 +2204,11 @@ function show(name) {
     if (namePage) namePage.hidden = true;
     if (cropPage) cropPage.hidden = true;
     if (sheet) sheet.hidden = true;
+  }
+  if (name === "thread") {
+    syncThreadDock();
+    const threadScrollNow = document.querySelector(".phone.thread .scroll");
+    if (threadScrollNow) threadScrollNow.scrollTop = threadScrollNow.scrollHeight;
   }
   if (tabFor[name] === undefined) return;
   const next = tabFor[name];
