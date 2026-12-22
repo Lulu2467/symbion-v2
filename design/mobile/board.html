@@ -45,7 +45,7 @@
     border-radius: 28px;
     box-shadow: 0 18px 50px rgba(0, 0, 0, .12);
   }
-  .phone.home,
+  .phone.home { background: #fff; }
   .phone.chats { background: #FAFAFA; }
   .phone.thread { background: #fff; }
   body[data-shot] { background: #fff; }
@@ -210,55 +210,40 @@
   .plus svg, .send svg { width: 16px; height: 16px; }
   .citta { height: 32px; padding: 0 12px; border: 0; border-radius: 16px; background: #ebf5fa; color: #316479; font: inherit; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; }
   .citta svg { width: 14px; height: 14px; }
-  .phone.home .scroll { height: 766px; display: flex; flex-direction: column; padding: 2px 16px 72px; overflow: hidden; scrollbar-width: none; }
+  .phone.home .scroll { height: 766px; display: flex; flex-direction: column; padding: 0 16px 68px; overflow: hidden; scrollbar-width: none; }
   .phone.home .scroll::-webkit-scrollbar { display: none; }
+  body[data-mode="sim"][data-fill="1"] .phone.home .scroll { padding-bottom: 92px; }
   .phone.home .stage { display: flex; flex-direction: column; flex: 1; min-height: 0; }
   .phone.home .home-hero {
     display: flex; flex-direction: column; align-items: center; text-align: center;
-    width: 100%; margin: 0; padding: 16px 0 0; border: 0; background: transparent;
+    width: 100%; margin: 0; padding: 1px 0 0; border: 0; background: transparent;
     color: inherit; font: inherit;
   }
   .phone.home .home-face {
-    width: 64px; height: 64px; border-radius: 32px; object-fit: cover; object-position: center 18%;
-    background: #fff; outline: 1px solid oklch(0 0 0 / 0.1); outline-offset: -1px;
+    width: 66px; height: 66px; object-fit: contain; object-position: center bottom;
+    background: transparent;
   }
-  .phone.home .home-face[data-who="roland"] { object-position: center 30%; }
+  .phone.home .home-face[data-who="roland"] {
+    width: 56px; height: 56px; margin-top: 8px; border-radius: 28px;
+    object-fit: cover; object-position: center 30%;
+    outline: 1px solid oklch(0 0 0 / 0.1); outline-offset: -1px;
+  }
   .phone.home .home-who {
-    margin-top: 8px; padding: 4px 12px; border-radius: 14px;
-    background: #f3f4f6; color: #1a1d21; font-size: 15px; line-height: 20px; font-weight: 650; letter-spacing: -0.02em;
-  }
-  .phone.home .home-state {
-    margin-top: 6px; padding: 3px 10px; border-radius: 12px;
-    background: #eceef1; color: #656d76; font-size: 13px; line-height: 18px; font-weight: 500;
-  }
-  .phone.home .home-intro {
-    display: flex; flex-direction: column; align-items: flex-start; gap: 8px;
-    margin-top: auto; padding: 16px 0 0;
-  }
-  .phone.home .home-intro[hidden] { display: none; }
-  .phone.home .home-bubble {
-    margin: 0; max-width: 82%; width: fit-content; padding: 12px;
-    background: #e8eaed; color: #171718;
-    border-radius: 5px 20px 20px 20px;
-    font-size: 16px; line-height: 23px; text-wrap: pretty;
-  }
-  .phone.home .home-ops { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
-  .phone.home .home-ops button {
-    min-height: 40px; padding: 0 14px; border: 0; border-radius: 18px;
-    background: #e8eaed; color: #1a1d21; font: inherit; font-size: 15px; font-weight: 500;
-  }
-  .phone.home .home-ops button:active { transform: scale(0.96); background: #e0e3e7; }
-  @media (prefers-reduced-motion: reduce) {
-    .phone.home .home-ops button:active { transform: none; }
+    margin-top: 4px; color: #000; font-size: 15px; line-height: 20px; font-weight: 600; letter-spacing: -0.02em;
   }
   .phone.home .home-chat {
-    display: none; flex-direction: column; gap: 10px;
-    flex: 1; min-height: 0; margin-top: 16px; padding-bottom: 4px;
+    display: none; flex-direction: column; gap: 20px;
+    flex: 1; min-height: 0; margin-top: 0; padding: 0 0 4px;
     overflow-y: auto; scrollbar-width: none;
   }
   .phone.home.has-chat .home-chat { display: flex; }
   .phone.home .home-chat::-webkit-scrollbar { display: none; }
-  .phone.home .home-msg { max-width: 82%; width: fit-content; }
+  .phone.home .home-time {
+    align-self: center; margin: 28px 0 0;
+    color: #656d76; font-size: 12px; line-height: 16px; font-weight: 400;
+    font-variant-numeric: tabular-nums;
+  }
+  .phone.home .home-msg { max-width: 84%; width: fit-content; }
   .phone.home .home-msg.is-mine {
     align-self: flex-end; width: fit-content; padding: 12px;
     background: #ebf5fa; color: #171718;
@@ -271,9 +256,10 @@
   }
   .phone.home .home-msg.is-mine img + span { display: block; margin-top: 8px; }
   .phone.home .home-msg.is-ai {
-    align-self: flex-start; max-width: 100%; padding: 12px;
-    background: #e8eaed; color: #171718;
+    align-self: flex-start; max-width: calc(100% - 30px); padding: 12px 16px;
+    background: #f9fafc; color: #171718;
     border-radius: 5px 20px 20px 20px;
+    font-size: 16px; line-height: 23px;
   }
   .phone.home .ai-tools { display: flex; flex-direction: column; gap: 8px; }
   .phone.home .ai-tools .tool-call {
@@ -310,7 +296,7 @@
   .phone.home .ai-tools svg path[fill="black"],
   .phone.home .ai-tools svg path[fill="currentColor"] { fill: currentColor; }
   .phone.home .ai-reply {
-    margin: 20px 0 0; color: #171718; font-size: 16px; line-height: 26px; overflow-wrap: anywhere;
+    margin: 0; color: #171718; font-size: 16px; line-height: 23px; overflow-wrap: anywhere;
   }
   .phone.home .ai-reply.is-streaming { white-space: pre-wrap; }
   .phone.home .ai-reply .w { white-space: nowrap; }
@@ -497,11 +483,10 @@
   .sched-add i { width: 22px; height: 22px; flex: none; border-radius: 11px; background: #3c7a94; color: #fff; display: grid; place-items: center; font-style: normal; font-size: 16px; line-height: 1; font-weight: 500; }
   .sched-add:active, .sched-item .check:active, .sched-week button:active { transform: scale(0.96); }
   .phone.home .ask { margin-top: auto; padding-top: 16px; }
-  .phone.home:not(.is-ask):not(.is-switch) .home-intro:not([hidden]) + .ask { margin-top: 0; }
   .phone.home .ask, .phone.home .ask > div, .phone.home .voice-beam-host { width: 100%; }
   .phone.home .voice-beam-host { position: relative; z-index: 5; }
   .phone.home .ask [data-voice-beam] { width: 100%; border-radius: 28px; background: rgba(255,255,255,.85); backdrop-filter: blur(3px) saturate(1.5); -webkit-backdrop-filter: blur(3px) saturate(1.5); box-shadow: 0 6px 16px rgba(0,0,0,.04), 0 1px 2px rgba(0,0,0,.03); }
-  .phone.home .composer { display: flex; align-items: center; min-height: 52px; margin: 0; padding: 8px; border-radius: 28px; background: rgba(255,255,255,.85); backdrop-filter: blur(3px) saturate(1.5); -webkit-backdrop-filter: blur(3px) saturate(1.5); box-shadow: 0 6px 16px rgba(0,0,0,.04), 0 1px 2px rgba(0,0,0,.03); }
+  .phone.home .composer { display: flex; align-items: center; min-height: 50px; margin: 0; padding: 8px 10px; border-radius: 25px; background: #fff; box-shadow: 0 8px 24px rgba(0,0,0,.06), 0 1px 2px rgba(0,0,0,.04); }
   .phone.home .ask [data-voice-beam] .composer { background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: none; }
   .phone.home .composer.is-voice { touch-action: none; user-select: none; }
   @media (prefers-reduced-motion: reduce) {
@@ -529,8 +514,6 @@
   }
   .phone.home .composer.is-voice.is-listening .ask-ph::placeholder,
   .phone.home .composer.is-voice.is-holding .ask-ph::placeholder { color: transparent; }
-  .phone.home.is-ask .home-intro,
-  .phone.home.has-chat .home-intro { display: none; }
   .phone.home .ask { position: relative; z-index: 7; }
   .phone.home .ask-photo {
     display: flex; align-items: center; gap: 8px; margin: 0 0 8px;
@@ -699,7 +682,6 @@
   }
   .phone.home .citta-switch[hidden] { display: none; }
   .phone.home.is-switch .home-hero,
-  .phone.home.is-switch .home-intro,
   .phone.home.is-switch .home-chat { display: none; }
   .phone.home .citta-panel {
     position: absolute; left: 50%; right: auto; width: 280px; margin-left: -140px; pointer-events: auto;
@@ -874,7 +856,6 @@
     font-size: 16px; line-height: 23px;
   }
   @supports (corner-shape: superellipse(1.7863)) {
-    .phone.home .home-bubble,
     .phone.home .home-msg.is-ai,
     .phone.thread .chat-msg.is-ai .chat-bubble,
     .phone.thread .chat-msg:not(.is-mine):not(.is-ai) .chat-bubble {
@@ -1518,18 +1499,9 @@
       <div class="scroll">
         <div class="stage">
         <button class="home-hero" type="button" aria-label="Switch Citta" aria-haspopup="dialog" aria-expanded="false" aria-controls="citta-panel">
-          <img class="home-face" src="../../assets/citta-avatar.png" alt="">
+          <img class="home-face" src="../../assets/citta-avatar.jpg" alt="" width="66" height="66">
           <b class="home-who">Citta</b>
-          <span class="home-state">Ready</span>
         </button>
-        <div class="home-intro">
-          <p class="home-bubble home-intro-lead">I'm Citta. I can help with your schedule, chats, and questions.</p>
-          <p class="home-bubble">What do you want to work on?</p>
-          <div class="home-ops">
-            <button type="button" data-home-op="schedule">Schedule</button>
-            <button type="button" data-home-op="chats">Chats</button>
-          </div>
-        </div>
         <div class="home-chat" hidden></div>
       <div class="ask">
         <div class="ask-photo" hidden>
@@ -2828,21 +2800,7 @@ if (sim) {
   const home = document.querySelector(".phone.home");
   const homeFace = home.querySelector(".home-face");
   const homeWho = home.querySelector(".home-who");
-  const homeState = home.querySelector(".home-state");
-  const homeIntro = home.querySelector(".home-intro");
-  const homeIntroLead = home.querySelector(".home-intro-lead");
   const ask = home.querySelector(".composer");
-  const HOME_INTRO_KEY = "symbion-home-intro";
-  const introDone = () => {
-    try { return localStorage.getItem(HOME_INTRO_KEY) === "1"; } catch (_) { return false; }
-  };
-  const markIntroDone = () => {
-    try { localStorage.setItem(HOME_INTRO_KEY, "1"); } catch (_) {}
-    homeIntro.hidden = true;
-  };
-  const paintIntro = () => {
-    homeIntro.hidden = shot === "home" ? false : introDone();
-  };
   const placeholder = home.querySelector(".ask-ph");
   const modelName = () => home.dataset.model || "Citta";
   const writePlaceholder = () => {
@@ -3026,12 +2984,11 @@ if (sim) {
     const text = placeholder.value.trim();
     if (!text && !photoFile) return;
     const model = modelName();
-    (aiLogs[model] || (aiLogs[model] = [])).push({ text, file: photoFile });
+    (aiLogs[model] || (aiLogs[model] = [])).push({ text, file: photoFile, at: Date.now() });
     placeholder.value = "";
     askDraft = "";
     clearPhoto();
     paintAskDraft();
-    markIntroDone();
     paintHomeChat(true);
     placeholder.readOnly = false;
     placeholder.focus();
@@ -3116,9 +3073,9 @@ if (sim) {
   };
   const cittaNames = new Set([...cittaPanel.querySelectorAll("[data-model]")].map((item) => item.dataset.model));
   const homeFaces = {
-    Citta: { src: "../../assets/citta-avatar.png", state: "Ready", lead: "I'm Citta. I can help with your schedule, chats, and questions.", who: "" },
-    "骆王宇": { src: "../../assets/luo-wangyu.png", state: "Skincare", lead: "I'm 骆王宇. Ask me about skincare.", who: "luo" },
-    "Prof. Roland": { src: "../../luo/assets/cosmo-roland.jpg", state: "Heavy-ion physics", lead: "I'm Prof. Roland. Ask me about heavy-ion physics.", who: "roland" },
+    Citta: { src: "../../assets/citta-avatar.jpg", who: "" },
+    "骆王宇": { src: "../../assets/luo-wangyu.png", who: "luo" },
+    "Prof. Roland": { src: "../../luo/assets/cosmo-roland.jpg", who: "roland" },
   };
   const paintCitta = (name) => {
     if (!cittaNames.has(name)) name = "Citta";
@@ -3129,9 +3086,6 @@ if (sim) {
     homeFace.src = face.src;
     homeFace.dataset.who = face.who;
     homeWho.textContent = name;
-    homeState.textContent = face.state;
-    homeIntroLead.textContent = face.lead;
-    paintIntro();
     page.querySelectorAll(".models button").forEach((item) => item.classList.toggle("on", item.dataset.model === name));
     cittaPanel.querySelectorAll("[data-model]").forEach((item) => {
       const on = item.dataset.model === name;
@@ -3141,12 +3095,6 @@ if (sim) {
     writePlaceholder();
   };
   paintCitta(home.dataset.model || "Citta");
-  home.querySelectorAll("[data-home-op]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      markIntroDone();
-      show(btn.dataset.homeOp);
-    });
-  });
   cittaPill.addEventListener("click", (event) => {
     event.stopPropagation();
     if (cittaSwitch.hidden) openCitta();
@@ -3314,7 +3262,7 @@ if (sim) {
       ro.observe(node);
     };
     const scan = () => {
-      document.querySelectorAll(".phone.home .home-bubble, .phone.home .home-msg, .phone.thread .chat-bubble").forEach(watch);
+      document.querySelectorAll(".phone.home .home-msg, .phone.thread .chat-bubble").forEach(watch);
     };
     scan();
     new MutationObserver(scan).observe(document.body, { childList: true, subtree: true });
@@ -3649,7 +3597,11 @@ if (sim) {
   };
   const playAiReply = (article, text, file) => {
     const card = article.querySelector(".ai-tools");
-    if (!card) return;
+    if (!card) {
+      const reply = article.querySelector(".ai-reply");
+      if (reply) streamAiSoft(reply, aiReplyFor(text, file));
+      return;
+    }
     window.setTimeout(() => {
       if (!card.isConnected) return;
       let reply = card.querySelector(".ai-reply");
@@ -3937,18 +3889,29 @@ if (sim) {
   const homeAi = (text, file, pending) => {
     const bubble = document.createElement("div");
     bubble.className = "home-msg is-ai";
-    bubble.innerHTML = aiToolsHTML({
-      pending: Boolean(pending),
-      tools: AI_TOOLS,
-      text: pending ? "" : aiReplyFor(text, file)
-    });
+    const reply = document.createElement("div");
+    reply.className = "ai-reply";
+    if (!pending) reply.textContent = aiReplyFor(text, file);
+    bubble.appendChild(reply);
     return bubble;
+  };
+  const homeTime = (at) => {
+    const stamp = Number(at) || Date.now();
+    const node = document.createElement("time");
+    node.className = "home-time";
+    node.dateTime = new Date(stamp).toISOString();
+    node.textContent = new Date(stamp).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+    return node;
   };
   const paintHomeChat = (liveLast) => {
     const rows = aiLogs[modelName()] || [];
     homeChat.replaceChildren();
     homeChat.hidden = rows.length === 0;
     home.classList.toggle("has-chat", rows.length > 0);
+    if (rows.length) {
+      if (!rows[0].at) rows[0].at = Date.now();
+      homeChat.appendChild(homeTime(rows[0].at));
+    }
     rows.forEach((item, index) => {
       const live = Boolean(liveLast) && index === rows.length - 1;
       homeChat.appendChild(homeMine(item.text, item.file));
@@ -3956,7 +3919,6 @@ if (sim) {
       homeChat.appendChild(ai);
       if (live) playAiReply(ai, item.text, item.file);
     });
-    startAiTools();
     homeChat.scrollTop = homeChat.scrollHeight;
   };
   const paintCittaThread = (liveLast) => {
@@ -3991,7 +3953,7 @@ if (sim) {
     let ai;
     if (threadPhone.dataset.chat === "citta") {
       const model = threadPhone.dataset.model || modelName();
-      (aiLogs[model] || (aiLogs[model] = [])).push(item);
+      (aiLogs[model] || (aiLogs[model] = [])).push({ text, file: null, at: Date.now() });
       threadScroll.appendChild(mineMessage(text, null));
       ai = aiMessage(model, text, null, true);
       threadScroll.appendChild(ai);
