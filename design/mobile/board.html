@@ -1052,7 +1052,7 @@
   .note img { width: 100%; height: 156px; object-fit: cover; object-position: center 12%; display: block; }
   .note p { margin: 0; padding: 12px 14px 14px; font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: -0.02em; }
   .note.quote p { font-weight: 500; line-height: 22px; }
-  .phone.me .scroll { overflow-y: auto; scrollbar-width: none; }
+  .phone.me .scroll { overflow-y: auto; scrollbar-width: none; padding-left: 16px; padding-right: 16px; }
   .phone.me .scroll::-webkit-scrollbar { display: none; }
   .me-hero {
     display: flex; flex-direction: column; align-items: center;
@@ -1077,36 +1077,26 @@
     overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   }
   .me-card {
-    display: flex; align-items: center; gap: 16px; width: 100%;
-    min-height: 72px; margin-top: 32px; padding: 16px 16px 16px 20px;
-    border: 0; border-radius: 22px; background: #fff; color: #1a1d21;
+    display: flex; align-items: center; gap: 12px; width: 100%;
+    min-height: 52px; margin-top: 40px; padding: 0 18px;
+    border: 0; border-radius: 16px; background: #fff; color: #1a1d21;
     font: inherit; text-align: left;
-    box-shadow: 0 10px 28px rgba(0,0,0,.04), 0 0 0 1px rgba(0,0,0,.03);
-    transition-property: background-color, box-shadow;
+    box-shadow: 0 8px 20px rgba(0,0,0,.04), 0 1px 2px rgba(0,0,0,.03);
+    transition-property: background-color;
     transition-duration: 150ms; transition-timing-function: ease-out;
   }
-  .me-card:hover {
-    background: #f7f8f9;
-    box-shadow: 0 10px 28px rgba(0,0,0,.06), 0 0 0 1px rgba(0,0,0,.04);
-  }
+  .me-card:hover { background: #f7f8f9; }
   .me-card:active { background: #f4f5f6; }
   .me-card .lab {
     flex: 1; min-width: 0;
-    font-size: 17px; line-height: 24px; font-weight: 650; letter-spacing: -0.02em;
+    font-size: 16px; line-height: 22px; font-weight: 650; letter-spacing: -0.02em;
   }
   .me-go {
-    width: 36px; height: 36px; border-radius: 18px; flex: none;
+    width: 16px; height: 16px; flex: none;
     display: grid; place-items: center;
-    background: #3c7a94; color: #fff;
-    transition-property: transform, background-color;
-    transition-duration: 150ms; transition-timing-function: ease-out;
+    background: transparent; color: #1a1d21;
   }
-  .me-go svg { width: 16px; height: 16px; display: block; margin-left: 1px; }
-  .me-card:hover .me-go { background: #356e86; }
-  .me-card:active .me-go { transform: scale(0.96); }
-  @media (prefers-reduced-motion: reduce) {
-    .me-card:active .me-go { transform: none; }
-  }
+  .me-go svg { width: 16px; height: 16px; display: block; }
   .phone.me .me-file { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
   .phone.me .me-edit {
     position: absolute; inset: 0; z-index: 8;
@@ -1643,7 +1633,7 @@
         </div>
         <button class="me-card" type="button" data-me="name">
           <span class="lab">Profile</span>
-          <span class="me-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="me-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         </button>
       </div>
       <input class="me-file" type="file" accept="image/*" aria-label="Choose avatar photo">
