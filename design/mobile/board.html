@@ -411,12 +411,19 @@
     box-shadow: inset 0 0 0 2px #9eb8c6;
   }
   .who-card:active { transform: scale(0.96); }
-  .who-card img {
+  .who-card:has(.who-cosmo:active) { transform: none; }
+  .who-card .who-open img {
     width: 40px; height: 40px; border-radius: 20px; object-fit: cover; flex: none;
     outline: 1px solid oklch(0 0 0 / 0.1);
   }
-  .who-card[data-who="roland"] img { object-position: center 30%; }
-  .who-card[data-who="luo"] img { object-position: center 18%; }
+  .who-card[data-who="roland"] .who-open img { object-position: center 30%; }
+  .who-card[data-who="luo"] .who-open img { object-position: center 18%; }
+  .who-open {
+    display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1;
+    margin: 0; padding: 0; border: 0; background: transparent; color: inherit;
+    font: inherit; text-align: left; cursor: pointer;
+  }
+  .who-open:focus-visible { outline: none; box-shadow: inset 0 0 0 2px #9eb8c6; border-radius: 12px; }
   .who-card .txt { min-width: 0; flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 4px; }
   .who-card b {
     display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
@@ -426,8 +433,22 @@
     display: block; margin-top: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
     color: #656d76; font-size: 11px; line-height: 14px; font-weight: 500;
   }
+  .who-cosmo {
+    position: relative; flex: none;
+    display: inline-flex; flex-direction: row; align-items: center; justify-content: center;
+    gap: 6px; width: 70px; height: 23px; padding: 3px 6px;
+    border: 0; border-radius: 21px; background: #EBF5FA; color: #3c7a94;
+    font: inherit; font-size: 13px; line-height: 16px; font-weight: 500;
+  }
+  .who-cosmo::before { content: ""; position: absolute; inset: -8px -4px; }
+  .who-card .who-cosmo img {
+    width: 12px; height: 12px; border-radius: 0; object-fit: contain; flex: none;
+    outline: none;
+  }
+  .who-cosmo:active { transform: scale(0.96); }
+  .who-cosmo:focus-visible { outline: none; box-shadow: inset 0 0 0 2px #9eb8c6; }
   @media (prefers-reduced-motion: reduce) {
-    .who-card:active { transform: none; }
+    .who-card:active, .who-card:has(.who-cosmo:active), .who-cosmo:active { transform: none; }
   }
   .phone.schedule { background: #f3f4f6; }
   .phone.history { background: #fff; }
@@ -1933,14 +1954,20 @@
           <span class="me-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         </button>
         <div class="people">
-          <button class="who-card" type="button" data-who="roland" aria-label="Gunther Roland, Heavy-ion physics">
-            <img src="../../luo/assets/cosmo-roland.jpg" alt="">
-            <span class="txt"><b>Gunther Roland</b><small>Heavy-ion physics</small></span>
-          </button>
-          <button class="who-card" type="button" data-who="luo" aria-label="骆王宇, Skincare">
-            <img src="../../assets/luo-wangyu.png" alt="">
-            <span class="txt"><b>骆王宇</b><small>Skincare</small></span>
-          </button>
+          <div class="who-card" data-who="roland">
+            <button class="who-open" type="button" aria-label="Gunther Roland, Heavy-ion physics">
+              <img src="../../luo/assets/cosmo-roland.jpg" alt="">
+              <span class="txt"><b>Gunther Roland</b><small>Heavy-ion physics</small></span>
+            </button>
+            <button class="who-cosmo" type="button" aria-label="Gunther Roland Cosmo"><img src="cosmo-mark.png" alt=""><span>cosmo</span></button>
+          </div>
+          <div class="who-card" data-who="luo">
+            <button class="who-open" type="button" aria-label="骆王宇, Skincare">
+              <img src="../../assets/luo-wangyu.png" alt="">
+              <span class="txt"><b>骆王宇</b><small>Skincare</small></span>
+            </button>
+            <button class="who-cosmo" type="button" aria-label="骆王宇 Cosmo"><img src="cosmo-mark.png" alt=""><span>cosmo</span></button>
+          </div>
         </div>
       </div>
       <nav class="tabbar" data-i="2" aria-label="Primary">
@@ -3352,6 +3379,14 @@ if (sim) {
   };
   mePhone.querySelector('[data-who="roland"]').addEventListener("click", () => openRoland("me"));
   mePhone.querySelector('[data-who="luo"]').addEventListener("click", () => openLuoEntry("me"));
+  mePhone.querySelectorAll(".who-cosmo").forEach((btn) => {
+    btn.addEventListener("click", (event) => {
+      event.stopPropagation();
+      const who = btn.closest(".who-card")?.dataset.who;
+      if (who === "roland") openRoland("me");
+      else if (who === "luo") openLuoEntry("me");
+    });
+  });
   (function paintWhoCardSmoothCorners() {
     if (CSS.supports("corner-shape", "superellipse(1.7863)")) return;
     const radius = 30;
