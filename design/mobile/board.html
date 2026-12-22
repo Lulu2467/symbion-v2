@@ -1313,7 +1313,7 @@
   .phone.profile .profile-crop-box {
     position: absolute; box-sizing: border-box;
     border: 1px solid #fff; box-shadow: 0 0 0 999px rgba(0,0,0,.55);
-    pointer-events: none;
+    pointer-events: auto; cursor: move; touch-action: none;
   }
   .phone.profile .profile-crop-handle {
     position: absolute; width: 44px; height: 44px; pointer-events: auto;
@@ -2255,6 +2255,19 @@ const paintCropBox = () => {
   profileCropBox.style.width = crop.size + "px";
   profileCropBox.style.height = crop.size + "px";
 };
+const clampCropBox = () => {
+  const stage = profileCropStage.getBoundingClientRect();
+  const rot = cropRotatedSize();
+  const dw = rot.w * cropState.scale;
+  const dh = rot.h * cropState.scale;
+  const size = cropState.crop.size;
+  const minX = Math.max(8, cropState.x);
+  const minY = Math.max(8, cropState.y);
+  const maxX = Math.min(stage.width - 8, cropState.x + dw) - size;
+  const maxY = Math.min(stage.height - 8, cropState.y + dh) - size;
+  cropState.crop.x = Math.min(Math.max(cropState.crop.x, minX), Math.max(minX, maxX));
+  cropState.crop.y = Math.min(Math.max(cropState.crop.y, minY), Math.max(minY, maxY));
+};
 const drawCrop = () => {
   if (!cropState.image) return;
   const stage = profileCropStage.getBoundingClientRect();
@@ -2356,8 +2369,9 @@ const stagePoint = (event) => {
 profileCropStage.addEventListener("pointerdown", (event) => {
   if (!cropState.image) return;
   const handle = event.target.closest(".profile-crop-handle");
+  const inBox = event.target.closest(".profile-crop-box");
   const point = stagePoint(event);
-  cropPointer.mode = handle ? "resize" : "pan";
+  cropPointer.mode = handle ? "resize" : inBox ? "move" : "pan";
   cropPointer.handle = handle ? handle.dataset.handle : "";
   cropPointer.x = point.x;
   cropPointer.y = point.y;
@@ -2375,6 +2389,13 @@ profileCropStage.addEventListener("pointermove", (event) => {
     cropState.x = cropPointer.imageX + dx;
     cropState.y = cropPointer.imageY + dy;
     clampCropImage();
+    drawCrop();
+    return;
+  }
+  if (cropPointer.mode === "move") {
+    cropState.crop.x = cropPointer.crop.x + dx;
+    cropState.crop.y = cropPointer.crop.y + dy;
+    clampCropBox();
     drawCrop();
     return;
   }
