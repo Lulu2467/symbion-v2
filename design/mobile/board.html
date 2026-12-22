@@ -199,9 +199,12 @@
     button.search-clear:active { transform: none; }
   }
   .icon-btn {
-    width: 40px; height: 40px; border: 0; border-radius: 20px; background: rgba(255,255,255,.9);
+    position: relative;
+    width: 32px; height: 32px; border: 0; border-radius: 16px; background: rgba(255,255,255,.9);
     color: #000; display: grid; place-items: center; box-shadow: 0 8px 18px rgba(0,0,0,.04);
   }
+  .icon-btn::before { content: ""; position: absolute; inset: -6px; }
+  .icon-btn svg { width: 16px; height: 16px; }
   .hello { margin: 28px 4px 16px; font-size: 26px; line-height: 32px; font-weight: 650; letter-spacing: -0.03em; }
   .composer { background: #fff; border-radius: 22px; padding: 16px 14px 12px; box-shadow: 0 10px 28px rgba(0,0,0,.04), 0 0 0 1px rgba(0,0,0,.04); }
   .composer p { margin: 0 0 36px; color: #656d76; font-size: 16px; }
@@ -759,15 +762,16 @@
   .models button:active, .hist:active { background: #f4f5f6; }
   .phone.history .k { margin: 18px 8px 4px; color: #656d76; font-size: 13px; font-weight: 600; }
   .hist-list { min-height: 0; overflow: auto; }
-  h1.page { margin: 8px 0 6px; font-size: 28px; line-height: 34px; font-weight: 650; letter-spacing: -0.03em; }
+  h1.page { margin: 8px 0 6px; font-size: 16px; line-height: 22px; font-weight: 650; letter-spacing: -0.02em; }
   .row { display: flex; gap: 12px; align-items: center; padding: 13px 0; border-bottom: 1px solid #e6e8ec; }
   .av { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; font-size: 13px; font-weight: 650; flex: none; background: #f3f4f6; color: #1a1d21; }
   .row b { display: block; font-size: 15px; font-weight: 600; letter-spacing: -0.02em; }
   .row small { display: block; margin-top: 2px; color: #656d76; font-size: 13px; line-height: 18px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .meta { min-width: 0; flex: 1; }
   .time { color: #656d76; font-size: 12px; font-variant-numeric: tabular-nums; flex: none; align-self: flex-start; margin-top: 2px; }
-  .head { display: flex; align-items: center; justify-content: space-between; margin: 4px 0 12px; }
-  .head .page { margin: 0; }
+  .head { display: flex; align-items: center; justify-content: center; position: relative; min-height: 48px; margin: 0 0 12px; }
+  .head .page { margin: 0; text-align: center; }
+  .head .icon-btn { position: absolute; right: 0; top: 50%; margin-top: -16px; }
   .navline { display: flex; align-items: center; gap: 8px; min-height: 48px; }
   .navline:has(> b) { position: relative; justify-content: center; }
   .navline:has(> b) > .back { position: absolute; left: -8px; }
@@ -1665,7 +1669,7 @@
       <div class="scroll">
         <div class="head">
           <h1 class="page">Chats</h1>
-          <button class="icon-btn" type="button" aria-label="Add a friend"><svg viewBox="0 0 16 16" width="18" height="18" fill="none"><path d="M8 3.25v9.5M3.25 8h9.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg></button>
+          <button class="icon-btn" type="button" aria-label="Add a friend"><svg viewBox="0 0 16 16" width="16" height="16" fill="none"><path d="M8 3.25v9.5M3.25 8h9.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg></button>
         </div>
         <label class="search"><svg width="22" height="22"><use href="#i-search"/></svg><input type="search" placeholder="Search chats" aria-label="Search chats" autocomplete="off"><button class="search-clear" type="button" aria-label="Clear search" hidden><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 3l6 6M9 3L3 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></label>
         <p class="chat-miss" hidden></p>
