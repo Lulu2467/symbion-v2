@@ -409,7 +409,13 @@
   }
   .phone.home .composer.is-voice .ask-ph { text-align: center; color: #1a1d21; font-weight: 560; }
   .phone.home .composer.is-voice .ask-ph::placeholder { color: #1a1d21; }
-  .phone.home .composer.is-voice.is-voice-error .ask-ph::placeholder { color: #9b2c2c; }
+  .phone.home .composer.is-voice.is-listening .ask-ph,
+  .phone.home .composer.is-voice.is-holding .ask-ph {
+    color: transparent;
+    caret-color: transparent;
+  }
+  .phone.home .composer.is-voice.is-listening .ask-ph::placeholder,
+  .phone.home .composer.is-voice.is-holding .ask-ph::placeholder { color: transparent; }
   .phone.home.is-ask .greet,
   .phone.home.is-ask .people { display: none; }
   .phone.home .ask-photo {
@@ -750,7 +756,13 @@
   .dock.is-voice { touch-action: none; }
   .dock.is-voice input { text-align: center; color: #1a1d21; font-weight: 560; }
   .dock.is-voice input::placeholder { color: #1a1d21; }
-  .dock.is-voice.is-voice-error input::placeholder { color: #9b2c2c; }
+  .dock.is-voice.is-listening input,
+  .dock.is-voice.is-holding input {
+    color: transparent;
+    caret-color: transparent;
+  }
+  .dock.is-voice.is-listening input::placeholder,
+  .dock.is-voice.is-holding input::placeholder { color: transparent; }
   @media (prefers-reduced-motion: reduce) {
     .dock .voice:active { transform: none; }
   }
@@ -2856,20 +2868,26 @@ if (sim) {
     let holding = false;
     let finishing = false;
     let spoken = "";
-    let failed = "";
-    const showFail = (message) => {
-      failed = message;
+    let recFailed = false;
+    const restoreIdle = () => {
       holding = false;
       finishing = false;
       rec = null;
-      root.classList.remove("is-listening");
-      root.classList.add("is-voice-error");
+      root.classList.remove("is-listening", "is-holding", "is-voice-error");
       field.value = "";
-      field.placeholder = message;
-      field.setAttribute("aria-invalid", "true");
+      field.placeholder = idleText();
+      field.removeAttribute("aria-invalid");
     };
-    const clearFail = () => {
-      failed = "";
+    const failDuringHold = () => {
+      rec = null;
+      recFailed = true;
+      if (!holding) {
+        restoreIdle();
+        return;
+      }
+      field.value = "";
+      field.placeholder = "";
+      root.classList.add("is-holding");
       root.classList.remove("is-voice-error");
       field.removeAttribute("aria-invalid");
     };
@@ -2881,17 +2899,13 @@ if (sim) {
     const finish = () => {
       if (!finishing) return;
       finishing = false;
-      root.classList.remove("is-listening");
+      root.classList.remove("is-listening", "is-holding");
       const text = spoken;
       spoken = "";
       rec = null;
-      if (text) {
-        clearFail();
-        field.placeholder = idleText();
-        deliver(text);
-        return;
-      }
-      showFail("Couldn’t hear that. Try again.");
+      field.placeholder = idleText();
+      field.removeAttribute("aria-invalid");
+      if (text) deliver(text);
     };
     const startRec = () => {
       rec = new SpeechRec();
@@ -2901,20 +2915,15 @@ if (sim) {
       rec.onresult = collect;
       rec.onerror = (event) => {
         if (event.error === "aborted" || event.error === "no-speech") return;
-        rec = null;
-        if (event.error === "not-allowed" || event.error === "service-not-allowed") {
-          showFail("Allow the microphone");
-          return;
-        }
-        showFail("Couldn’t hear that. Try again.");
+        failDuringHold();
       };
       rec.onend = () => {
         rec = null;
-        if (failed) return;
-        if (holding) {
-          try { startRec(); } catch (_) { showFail("Voice input isn’t available"); }
+        if (holding && !recFailed) {
+          try { startRec(); } catch (_) { failDuringHold(); }
           return;
         }
+        if (holding) return;
         finish();
       };
       rec.start();
@@ -2924,27 +2933,30 @@ if (sim) {
       if (event.button && event.button !== 0) return;
       if (event.target.closest(".plus") || event.target.closest(".voice") || event.target.closest(".send")) return;
       event.preventDefault();
-      clearFail();
+      field.removeAttribute("aria-invalid");
+      root.classList.remove("is-voice-error");
       if (!SpeechRec) {
-        showFail("Voice input isn’t available");
+        restoreIdle();
         return;
       }
       holding = true;
       finishing = false;
       spoken = "";
-      root.classList.add("is-listening");
-      field.placeholder = "Listening…";
+      recFailed = false;
+      root.classList.add("is-listening", "is-holding");
+      field.value = "";
+      field.placeholder = "";
       try { startRec(); }
       catch (_) {
-        holding = false;
-        showFail("Voice input isn’t available");
+        failDuringHold();
       }
     };
     const endHold = () => {
       if (!holding) return;
       holding = false;
       finishing = true;
-      field.placeholder = spoken || "Recognizing…";
+      root.classList.remove("is-holding");
+      field.placeholder = "";
       if (!rec) {
         finish();
         return;
@@ -2962,9 +2974,8 @@ if (sim) {
       holding = false;
       finishing = false;
       spoken = "";
-      failed = "";
-      if (root.classList.contains("is-listening") || root.classList.contains("is-voice-error")) {
-        root.classList.remove("is-listening", "is-voice-error");
+      if (root.classList.contains("is-listening") || root.classList.contains("is-holding") || root.classList.contains("is-voice-error")) {
+        root.classList.remove("is-listening", "is-holding", "is-voice-error");
       }
       if (rec) {
         try { rec.abort(); } catch (_) {}
@@ -3005,6 +3016,6 @@ if (sim) {
   });
 }
 </script>
-<script src="voice-glow.js?v=hold3"></script>
+<script src="voice-glow.js?v=hold6"></script>
 </body>
 </html>
