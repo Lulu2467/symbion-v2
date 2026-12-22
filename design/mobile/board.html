@@ -799,7 +799,12 @@
     .phone.thread .ai-tools .detail-track .detail-line { animation: none; }
     .phone.thread .ai-tools .glint { visibility: hidden; }
   }
-  .phone.thread .navline > .av.gr { background: #3c7a94; color: #fff; }
+  .phone.thread .navline > b {
+    max-width: calc(100% - 88px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
   .hit-list { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
   .hit-card {
     background: #fff; border-radius: 18px; padding: 12px 14px;
@@ -1498,7 +1503,7 @@
     <section class="phone thread">
       <div class="status"><span>9:41</span><span class="status-r" aria-hidden="true"><svg class="sig" width="17" height="12" viewBox="0 0 17 12"><rect x="0" y="7" width="3" height="5" rx="0.6" fill="#000"/><rect x="4.5" y="5" width="3" height="7" rx="0.6" fill="#000"/><rect x="9" y="2.5" width="3" height="9.5" rx="0.6" fill="#000"/><rect x="13.5" y="0" width="3" height="12" rx="0.6" fill="#000"/></svg><svg class="bat" width="25" height="12" viewBox="0 0 25 12"><rect x="0.5" y="0.5" width="21" height="11" rx="2.5" fill="none" stroke="#000"/><rect x="2" y="2" width="16" height="8" rx="1.2" fill="#000"/><path d="M22.6 4h1.2a.8.8 0 0 1 .8.8v2.4a.8.8 0 0 1-.8.8h-1.2V4z" fill="#000"/></svg></span></div>
       <div class="scroll">
-        <div class="navline"><button class="back" type="button" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M15 6L9 12l6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="av gr">GR</span><span class="who"><b>Prof. Roland's twin</b><small>Twin</small></span></div>
+        <div class="navline"><button class="back" type="button" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M15 6L9 12l6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button><b>Prof. Roland's twin</b></div>
         <p class="chat-day">Today</p>
         <article class="chat-msg is-mine">
           <span class="chat-face lu">LU</span>
@@ -3194,7 +3199,7 @@ if (sim) {
     threadPhone.dataset.back = "chats";
     threadPhone.dataset.chat = id;
     threadPhone.classList.toggle("is-group", id === "hip" || id === "wuhan" || id === "research");
-    threadPhone.querySelector(".navline").innerHTML = '<button class="back" type="button" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M15 6L9 12l6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="av ' + escapeChat(chat.face) + '">' + escapeChat(chat.mark) + '</span><span class="who"><b>' + escapeChat(chat.title) + "</b></span>";
+    threadPhone.querySelector(".navline").innerHTML = '<button class="back" type="button" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M15 6L9 12l6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button><b>' + escapeChat(chat.title) + "</b>";
     threadPhone.querySelector(".back").addEventListener("click", () => show(threadPhone.dataset.back || "chats"));
     [...threadScroll.children].filter((node) => !node.classList.contains("navline")).forEach((node) => node.remove());
     if (chat.sys) {
