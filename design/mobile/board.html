@@ -2160,7 +2160,7 @@ if (sim) {
   const ask = home.querySelector(".composer");
   const placeholder = home.querySelector(".ask-ph");
   const modelName = () => home.dataset.model || "Citta";
-  const askLine = () => modelName() === "Citta" ? "What do you want to work on?" : "Ask " + modelName();
+  const askLine = () => "What do you want to work on?";
   const writePlaceholder = () => {
     const voiceOn = ask.classList.contains("is-voice");
     placeholder.placeholder = voiceOn ? "Hold to talk" : "Ask " + modelName();
