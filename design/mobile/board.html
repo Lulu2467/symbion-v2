@@ -262,7 +262,7 @@
     align-self: flex-end; width: fit-content; padding: 12px;
     background: #ebf5fa; color: #171718;
     border-radius: 20px 5px 20px 20px;
-    font-size: 16px; line-height: 23px;
+    font-size: 16px; line-height: 23px; white-space: pre-wrap;
   }
   .phone.home .home-msg.is-mine img {
     display: block; width: 160px; max-width: 100%; border-radius: 10px;
@@ -273,7 +273,7 @@
     align-self: flex-start; max-width: calc(100% - 30px); padding: 12px 16px;
     background: #f9fafc; color: #171718;
     border-radius: 5px 20px 20px 20px;
-    font-size: 16px; line-height: 23px;
+    font-size: 16px; line-height: 23px; white-space: pre-wrap;
   }
   .phone.home .ai-tools { display: flex; flex-direction: column; gap: 8px; }
   .phone.home .ai-tools .tool-call {
@@ -500,20 +500,22 @@
   .phone.home .ask, .phone.home .ask > div, .phone.home .voice-beam-host { width: 100%; }
   .phone.home .voice-beam-host { position: relative; z-index: 5; }
   .phone.home .ask [data-voice-beam] { width: 100%; border-radius: 28px; background: rgba(255,255,255,.85); backdrop-filter: blur(3px) saturate(1.5); -webkit-backdrop-filter: blur(3px) saturate(1.5); box-shadow: 0 6px 16px rgba(0,0,0,.04), 0 1px 2px rgba(0,0,0,.03); }
-  .phone.home .composer { display: flex; align-items: center; min-height: 50px; margin: 0; padding: 8px 10px; border-radius: 25px; background: #fff; box-shadow: 0 8px 24px rgba(0,0,0,.06), 0 1px 2px rgba(0,0,0,.04); }
+  .phone.home .composer { display: flex; align-items: flex-end; min-height: 50px; margin: 0; padding: 9px 10px; border-radius: 25px; background: #fff; box-shadow: 0 8px 24px rgba(0,0,0,.06), 0 1px 2px rgba(0,0,0,.04); }
   .phone.home .ask [data-voice-beam] .composer { background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: none; }
   .phone.home .composer.is-voice { touch-action: none; user-select: none; }
   @media (prefers-reduced-motion: reduce) {
     .phone.home .ask [data-voice-beam][data-active],
     .phone.home .ask [data-voice-beam][data-fading] { animation-duration: 1ms; }
   }
-  .phone.home .composer-main { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; }
+  .phone.home .composer-main { display: flex; align-items: flex-end; gap: 8px; min-width: 0; flex: 1; }
   .phone.home .ask-ph {
-    flex: 1; min-width: 0; width: 100%; margin: 0; padding: 0; border: 0;
-    background: transparent; color: #1a1d21; font: inherit; font-size: 15px;
-    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    flex: 1; min-width: 0; width: 100%; margin: 6px 0; padding: 0; border: 0;
+    background: transparent; color: #1a1d21; font: inherit; font-size: 15px; line-height: 20px;
+    min-height: 20px; max-height: 100px; resize: none; overflow-x: hidden; overflow-y: auto;
+    white-space: pre-wrap; overflow-wrap: anywhere; scrollbar-width: none;
     outline: none; box-shadow: none; appearance: none; -webkit-appearance: none;
   }
+  .phone.home .ask-ph::-webkit-scrollbar { display: none; }
   .phone.home .ask-ph::placeholder { color: #656d76; }
   .phone.home .ask-ph:focus,
   .phone.home .ask-ph:focus-visible {
@@ -832,7 +834,7 @@
     max-width: 100%; padding: 2px 0 0;
     background: transparent; color: #171718;
     border-radius: 0;
-    font-size: 16px; line-height: 24px;
+    font-size: 16px; line-height: 24px; white-space: pre-wrap;
   }
   .phone.thread .chat-msg:not(.is-mine) {
     grid-template-columns: 32px minmax(0, 1fr);
@@ -961,19 +963,22 @@
   .hit-card[hidden] { display: none; }
   .back { width: 44px; height: 44px; margin-left: -8px; border: 0; background: transparent; color: #000; display: grid; place-items: center; padding: 0; flex: none; }
   .dock {
-    position: absolute; left: 12px; right: 12px; bottom: 28px; height: 48px;
-    background: #fff; border-radius: 24px; display: flex; align-items: center; gap: 8px; padding: 0 8px 0 6px;
+    position: absolute; left: 12px; right: 12px; bottom: 28px; min-height: 48px; height: auto;
+    background: #fff; border-radius: 24px; display: flex; align-items: flex-end; gap: 8px; padding: 8px 8px 8px 6px;
     box-shadow: 0 4px 16px rgba(0,0,0,.04), 0 1px 2px rgba(0,0,0,.03); color: #656d76; font-size: 15px;
   }
   .dock span { flex: 1; }
-  .dock input {
-    flex: 1; min-width: 0; margin: 0; padding: 0; border: 0;
-    background: transparent; color: #1a1d21; font: inherit; font-size: 15px;
+  .dock textarea {
+    flex: 1; min-width: 0; margin: 6px 0; padding: 0; border: 0;
+    background: transparent; color: #1a1d21; font: inherit; font-size: 15px; line-height: 20px;
+    min-height: 20px; max-height: 100px; resize: none; overflow-x: hidden; overflow-y: auto;
+    white-space: pre-wrap; overflow-wrap: anywhere; scrollbar-width: none;
     outline: none; box-shadow: none; appearance: none; -webkit-appearance: none;
   }
-  .dock input::placeholder { color: #656d76; }
-  .dock input:focus,
-  .dock input:focus-visible {
+  .dock textarea::-webkit-scrollbar { display: none; }
+  .dock textarea::placeholder { color: #656d76; }
+  .dock textarea:focus,
+  .dock textarea:focus-visible {
     outline: none; border: 0; background: transparent; box-shadow: none;
   }
   .dock .voice {
@@ -987,18 +992,18 @@
   .dock.is-voice .voice .keys { display: block; }
   .dock .voice:active { transform: scale(0.96); }
   .dock.is-voice { touch-action: none; }
-  .dock.is-voice input { text-align: center; color: #1a1d21; font-weight: 560; }
-  .dock.is-voice input::placeholder { color: #1a1d21; }
-  .dock.is-voice.is-listening input,
-  .dock.is-voice.is-holding input {
+  .dock.is-voice textarea { text-align: center; color: #1a1d21; font-weight: 560; }
+  .dock.is-voice textarea::placeholder { color: #1a1d21; }
+  .dock.is-voice.is-listening textarea,
+  .dock.is-voice.is-holding textarea {
     color: transparent;
     caret-color: transparent;
   }
-  .dock.is-voice.is-listening input::placeholder,
-  .dock.is-voice.is-holding input::placeholder { color: transparent; }
+  .dock.is-voice.is-listening textarea::placeholder,
+  .dock.is-voice.is-holding textarea::placeholder { color: transparent; }
   .phone.thread .voice-beam-mount {
     position: absolute; left: 12px; right: 12px; bottom: 28px;
-    width: auto; height: 48px; z-index: 4;
+    width: auto; height: auto; min-height: 48px; z-index: 4;
   }
   .phone.thread .voice-beam-mount [data-voice-beam],
   .phone.thread .voice-beam-mount .voice-beam-host { width: 100%; height: 100%; }
@@ -1009,7 +1014,7 @@
   }
   .phone.thread .voice-beam-mount .dock {
     position: relative; left: auto; right: auto; bottom: auto;
-    width: 100%; height: 100%; background: transparent; box-shadow: none;
+    width: 100%; height: auto; background: transparent; box-shadow: none;
   }
   @media (prefers-reduced-motion: reduce) {
     .dock .voice:active { transform: none; }
@@ -1526,7 +1531,7 @@
         <div class="composer">
           <div class="composer-main">
           <button class="plus" type="button" aria-label="Attach"><svg viewBox="0 0 16 16" fill="none"><path d="M8 3.25v9.5M3.25 8h9.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg></button>
-          <input class="ask-ph" type="text" placeholder="Ask Citta" aria-label="Ask Citta" autocomplete="off" enterkeyhint="send" readonly>
+          <textarea class="ask-ph" rows="1" placeholder="Ask Citta" aria-label="Ask Citta" autocomplete="off" enterkeyhint="send" readonly></textarea>
           <div class="composer-swap">
           <button class="voice" type="button" aria-label="Voice" aria-pressed="false"><svg class="mic" viewBox="0 0 1024 1024" aria-hidden="true"><path d="M674.80640791 77.12605038A46.00840342 46.00840342 0 0 0 608.62993701 77.12605038a46.00840342 46.00840342 0 0 0 0 63.02521056 520.58823487 520.58823487 0 0 1 0 735.50420156 47.26890791 47.26890791 0 0 0 0 66.80672227 47.26890791 47.26890791 0 0 0 66.80672226 0A614.49579844 614.49579844 0 0 0 674.80640791 77.12605038z" fill="currentColor"/><path d="M467.45346641 242.88235332a47.26890791 47.26890791 0 0 0-63.02520967 0 46.63865566 46.63865566 0 0 0 0 63.02520967 299.36974747 299.36974747 0 0 1 0 422.26890732 47.26890791 47.26890791 0 0 0 0 63.02521055 46.63865566 46.63865566 0 0 0 63.02520967 0 393.90756329 393.90756329 0 0 0 0-548.31932753zM190.14254229 457.79831914a78.15126094 78.15126094 0 0 0 0 110.92436982 78.7815123 78.7815123 0 1 0 0-110.92436982z" fill="currentColor"/></svg><svg class="keys" viewBox="128 237 768 614" aria-hidden="true"><path d="M320 400m-48 0a48 48 0 1 0 96 0 48 48 0 1 0-96 0Z" fill="currentColor"/><path d="M448 448A48 48 0 1 0 400 400a48 48 0 0 0 48 48zM576 352a48 48 0 1 0 48 48 48 48 0 0 0-48-48zM704 352a48 48 0 1 0 48 48 48 48 0 0 0-48-48z" fill="currentColor"/><path d="M320 528m-48 0a48 48 0 1 0 96 0 48 48 0 1 0-96 0Z" fill="currentColor"/><path d="M448 576a48 48 0 1 0-48-48 48 48 0 0 0 48 48zM576 640H448a48 48 0 0 0 0 96h128a48 48 0 1 0 0-96zM576 480a48 48 0 1 0 48 48 48 48 0 0 0-48-48zM704 480a48 48 0 1 0 48 48 48 48 0 0 0-48-48z" fill="currentColor"/></svg></button>
           <button class="send" type="button" aria-label="Send" aria-hidden="true" disabled><svg viewBox="0 0 24 24" width="16" height="16" fill="none"><path d="M12 19V5M6 11l6-6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -1721,7 +1726,7 @@
           </div>
         </article>
       </div>
-      <div class="dock"><button class="plus" type="button" aria-label="Attach"><svg viewBox="0 0 16 16" width="16" height="16" fill="none"><path d="M8 3.25v9.5M3.25 8h9.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg></button><input type="text" placeholder="Message" aria-label="Message" autocomplete="off" enterkeyhint="send"><div class="composer-swap"><button class="voice" type="button" aria-label="Voice" aria-pressed="false"><svg class="mic" viewBox="0 0 1024 1024" aria-hidden="true"><path d="M674.80640791 77.12605038A46.00840342 46.00840342 0 0 0 608.62993701 77.12605038a46.00840342 46.00840342 0 0 0 0 63.02521056 520.58823487 520.58823487 0 0 1 0 735.50420156 47.26890791 47.26890791 0 0 0 0 66.80672227 47.26890791 47.26890791 0 0 0 66.80672226 0A614.49579844 614.49579844 0 0 0 674.80640791 77.12605038z" fill="currentColor"/><path d="M467.45346641 242.88235332a47.26890791 47.26890791 0 0 0-63.02520967 0 46.63865566 46.63865566 0 0 0 0 63.02520967 299.36974747 299.36974747 0 0 1 0 422.26890732 47.26890791 47.26890791 0 0 0 0 63.02521055 46.63865566 46.63865566 0 0 0 63.02520967 0 393.90756329 393.90756329 0 0 0 0-548.31932753zM190.14254229 457.79831914a78.15126094 78.15126094 0 0 0 0 110.92436982 78.7815123 78.7815123 0 1 0 0-110.92436982z" fill="currentColor"/></svg><svg class="keys" viewBox="128 237 768 614" aria-hidden="true"><path d="M320 400m-48 0a48 48 0 1 0 96 0 48 48 0 1 0-96 0Z" fill="currentColor"/><path d="M448 448A48 48 0 1 0 400 400a48 48 0 0 0 48 48zM576 352a48 48 0 1 0 48 48 48 48 0 0 0-48-48zM704 352a48 48 0 1 0 48 48 48 48 0 0 0-48-48z" fill="currentColor"/><path d="M320 528m-48 0a48 48 0 1 0 96 0 48 48 0 1 0-96 0Z" fill="currentColor"/><path d="M448 576a48 48 0 1 0-48-48 48 48 0 0 0 48 48zM576 640H448a48 48 0 0 0 0 96h128a48 48 0 1 0 0-96zM576 480a48 48 0 1 0 48 48 48 48 0 0 0-48-48zM704 480a48 48 0 1 0 48 48 48 48 0 0 0-48-48z" fill="currentColor"/></svg></button><button class="send" type="button" aria-label="Send" aria-hidden="true" disabled><svg viewBox="0 0 24 24" width="16" height="16" fill="none"><path d="M12 19V5M6 11l6-6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
+      <div class="dock"><button class="plus" type="button" aria-label="Attach"><svg viewBox="0 0 16 16" width="16" height="16" fill="none"><path d="M8 3.25v9.5M3.25 8h9.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg></button><textarea rows="1" placeholder="Message" aria-label="Message" autocomplete="off" enterkeyhint="send"></textarea><div class="composer-swap"><button class="voice" type="button" aria-label="Voice" aria-pressed="false"><svg class="mic" viewBox="0 0 1024 1024" aria-hidden="true"><path d="M674.80640791 77.12605038A46.00840342 46.00840342 0 0 0 608.62993701 77.12605038a46.00840342 46.00840342 0 0 0 0 63.02521056 520.58823487 520.58823487 0 0 1 0 735.50420156 47.26890791 47.26890791 0 0 0 0 66.80672227 47.26890791 47.26890791 0 0 0 66.80672226 0A614.49579844 614.49579844 0 0 0 674.80640791 77.12605038z" fill="currentColor"/><path d="M467.45346641 242.88235332a47.26890791 47.26890791 0 0 0-63.02520967 0 46.63865566 46.63865566 0 0 0 0 63.02520967 299.36974747 299.36974747 0 0 1 0 422.26890732 47.26890791 47.26890791 0 0 0 0 63.02521055 46.63865566 46.63865566 0 0 0 63.02520967 0 393.90756329 393.90756329 0 0 0 0-548.31932753zM190.14254229 457.79831914a78.15126094 78.15126094 0 0 0 0 110.92436982 78.7815123 78.7815123 0 1 0 0-110.92436982z" fill="currentColor"/></svg><svg class="keys" viewBox="128 237 768 614" aria-hidden="true"><path d="M320 400m-48 0a48 48 0 1 0 96 0 48 48 0 1 0-96 0Z" fill="currentColor"/><path d="M448 448A48 48 0 1 0 400 400a48 48 0 0 0 48 48zM576 352a48 48 0 1 0 48 48 48 48 0 0 0-48-48zM704 352a48 48 0 1 0 48 48 48 48 0 0 0-48-48z" fill="currentColor"/><path d="M320 528m-48 0a48 48 0 1 0 96 0 48 48 0 1 0-96 0Z" fill="currentColor"/><path d="M448 576a48 48 0 1 0-48-48 48 48 0 0 0 48 48zM576 640H448a48 48 0 0 0 0 96h128a48 48 0 1 0 0-96zM576 480a48 48 0 1 0 48 48 48 48 0 0 0-48-48zM704 480a48 48 0 1 0 48 48 48 48 0 0 0-48-48z" fill="currentColor"/></svg></button><button class="send" type="button" aria-label="Send" aria-hidden="true" disabled><svg viewBox="0 0 24 24" width="16" height="16" fill="none"><path d="M12 19V5M6 11l6-6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
       <div class="indicator" aria-hidden="true"></div>
     </section>
   </div>
@@ -1986,6 +1991,32 @@ const screenOf = {
 };
 const tabFor = { home: 0, chats: 1, me: 2 };
 let tabIndex = 0;
+function syncThreadDock() {
+  const phone = document.querySelector(".phone.thread");
+  if (!phone) return;
+  const dock = phone.querySelector(".dock");
+  const mount = phone.querySelector(".voice-beam-mount");
+  const scroll = phone.querySelector(".scroll");
+  if (!dock) return;
+  const dockH = Math.round(dock.getBoundingClientRect().height);
+  if (mount) mount.style.height = dockH + "px";
+  if (scroll) scroll.style.paddingBottom = dockH + 48 + "px";
+}
+function resizeField(el) {
+  if (!el) return;
+  const style = getComputedStyle(el);
+  const maxRaw = style.maxHeight;
+  const cap = maxRaw.endsWith("px") ? parseFloat(maxRaw) : 0;
+  const min = parseFloat(style.minHeight) || 0;
+  const stick = el.scrollHeight - el.scrollTop - el.clientHeight < 8;
+  const atEnd = el.selectionStart === el.value.length;
+  el.style.height = "auto";
+  const full = el.scrollHeight;
+  const next = Math.max(min, cap && full > cap ? cap : full);
+  el.style.height = next + "px";
+  if (stick || atEnd) el.scrollTop = el.scrollHeight;
+  if (el.closest(".phone.thread")) syncThreadDock();
+}
 function paintBar(bar, i) {
   bar.dataset.i = String(i);
   [...bar.querySelectorAll(".tab")].forEach((t, n) => {
@@ -2041,10 +2072,11 @@ function show(name) {
       voiceBtn.setAttribute("aria-pressed", "false");
       voiceBtn.setAttribute("aria-label", "Voice");
     }
-    if (field && field.tagName === "INPUT") {
+    if (field) {
       field.readOnly = true;
       field.blur();
       field.placeholder = "Ask " + (homePhone.dataset.model || "Citta");
+      resizeField(field);
     }
   }
   const profilePhoneNow = document.querySelector(".phone.profile");
@@ -3022,6 +3054,7 @@ if (sim) {
     voiceBtn.hidden = false;
     voiceBtn.tabIndex = sendOn ? -1 : 0;
     voiceBtn.setAttribute("aria-hidden", sendOn ? "true" : "false");
+    resizeField(placeholder);
   };
   const sendAsk = () => {
     const text = placeholder.value.trim();
@@ -3038,7 +3071,7 @@ if (sim) {
   };
   placeholder.addEventListener("input", paintAskDraft);
   placeholder.addEventListener("keydown", (event) => {
-    if (event.key !== "Enter" || event.isComposing) return;
+    if (event.key !== "Enter" || event.shiftKey || event.isComposing) return;
     event.preventDefault();
     sendAsk();
   });
@@ -3432,7 +3465,7 @@ if (sim) {
   const threadPhone = document.querySelector(".phone.thread");
   const threadScroll = threadPhone.querySelector(".scroll");
   const threadDock = threadPhone.querySelector(".dock");
-  const threadField = threadDock.querySelector("input");
+  const threadField = threadDock.querySelector("textarea");
   const threadSend = threadDock.querySelector(".send");
   const threadVoice = threadDock.querySelector(".voice");
   const rolandHead = threadPhone.querySelector(".navline").innerHTML;
@@ -3761,6 +3794,7 @@ if (sim) {
     threadDock.classList.toggle("is-send", sendOn);
     threadVoice.tabIndex = sendOn ? -1 : 0;
     threadVoice.setAttribute("aria-hidden", sendOn ? "true" : "false");
+    resizeField(threadField);
   };
   const HUMAN_PEOPLE = {
     chris: { name: "Chris Dalton", mark: "CD", face: "cd" },
@@ -4034,7 +4068,7 @@ if (sim) {
   };
   threadField.addEventListener("input", paintThreadSend);
   threadField.addEventListener("keydown", (event) => {
-    if (event.key !== "Enter" || event.isComposing) return;
+    if (event.key !== "Enter" || event.shiftKey || event.isComposing) return;
     event.preventDefault();
     sendThread();
   });
@@ -4193,6 +4227,7 @@ if (sim) {
   startAiTools();
   paintHomeChat(false);
   paintAskDraft();
+  paintThreadSend();
   document.querySelector(".phone.cosmo-entry .back").addEventListener("click", () => {
     show(document.querySelector(".phone.cosmo-entry").dataset.back || "cosmo-home");
   });
