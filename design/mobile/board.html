@@ -719,6 +719,9 @@
     grid-template-columns: 32px minmax(0, 1fr);
     column-gap: 20px; padding: 12px 0 4px;
   }
+  .phone.thread .chat-msg.is-ai {
+    column-gap: 8px;
+  }
   .phone.thread .chat-msg.is-ai .chat-meta,
   .phone.thread:not(.is-group) .chat-msg:not(.is-mine) .chat-meta { display: none; }
   .phone.thread.is-group .chat-msg:not(.is-mine) .chat-meta { margin: 0 0 2px; }
@@ -738,7 +741,7 @@
     font-size: 16px; line-height: 24px;
   }
   .phone.thread .chat-msg.is-ai .chat-bubble {
-    width: fit-content; max-width: 100%; padding: 10px 13px;
+    width: 100%; max-width: calc(100% - 33px); padding: 12px;
     background: #f9fafc; box-shadow: none;
     border-radius: 0 12px 12px 12px;
   }
@@ -789,6 +792,10 @@
   .phone.thread .chat-reply,
   .phone.thread .ai-reply {
     margin: 12px 0 0; color: #171718; font-size: 16px; line-height: 24px; overflow-wrap: anywhere;
+  }
+  .phone.thread .chat-msg.is-ai .chat-reply,
+  .phone.thread .chat-msg.is-ai .ai-reply {
+    margin-top: 20px; line-height: 26px;
   }
   .phone.thread .ai-reply.is-streaming { white-space: pre-wrap; }
   .phone.thread .ai-reply .w { white-space: nowrap; }
