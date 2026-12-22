@@ -2158,7 +2158,15 @@ if (sim) {
     const voiceOn = ask.classList.contains("is-voice");
     placeholder.placeholder = voiceOn ? "Hold to talk" : "Ask " + modelName();
   };
+  let askDraft = "";
   const paintVoice = (on) => {
+    const wasVoice = ask.classList.contains("is-voice");
+    if (on && !wasVoice) {
+      askDraft = placeholder.value;
+      placeholder.value = "";
+    } else if (!on && wasVoice) {
+      placeholder.value = askDraft;
+    }
     ask.classList.toggle("is-voice", on);
     ask.classList.remove("is-listening", "is-voice-error");
     voice.setAttribute("aria-pressed", on ? "true" : "false");
@@ -2328,6 +2336,7 @@ if (sim) {
     const model = modelName();
     (aiLogs[model] || (aiLogs[model] = [])).push({ text, file: photoFile });
     placeholder.value = "";
+    askDraft = "";
     clearPhoto();
     paintAskDraft();
     paintCittaThread(true);
@@ -3069,7 +3078,15 @@ if (sim) {
     article.appendChild(col);
     return article;
   };
+  let threadDraft = "";
   const paintThreadVoice = (on) => {
+    const wasVoice = threadDock.classList.contains("is-voice");
+    if (on && !wasVoice) {
+      threadDraft = threadField.value;
+      threadField.value = "";
+    } else if (!on && wasVoice) {
+      threadField.value = threadDraft;
+    }
     threadDock.classList.toggle("is-voice", on);
     threadDock.classList.remove("is-listening", "is-voice-error");
     threadVoice.setAttribute("aria-pressed", on ? "true" : "false");
@@ -3188,6 +3205,8 @@ if (sim) {
       threadScroll.appendChild(mineMessage(item.text, item.file));
       threadScroll.appendChild(aiMessage("Prof. Roland", item.text, item.file));
     });
+    threadDraft = "";
+    threadDock.classList.remove("is-voice");
     threadField.value = "";
     paintThreadVoice(false);
     startAiTools();
@@ -3216,6 +3235,8 @@ if (sim) {
     }
     chat.messages.forEach((item) => threadScroll.appendChild(humanMessage(item)));
     (humanLogs[id] || []).forEach((item) => threadScroll.appendChild(mineMessage(item.text, item.file)));
+    threadDraft = "";
+    threadDock.classList.remove("is-voice");
     threadField.value = "";
     paintThreadVoice(false);
     threadScroll.scrollTop = threadScroll.scrollHeight;
@@ -3245,6 +3266,8 @@ if (sim) {
       threadScroll.appendChild(ai);
       if (live) playAiReply(ai, item.text, item.file);
     });
+    threadDraft = "";
+    threadDock.classList.remove("is-voice");
     threadField.value = "";
     paintThreadVoice(false);
     startAiTools();
@@ -3280,6 +3303,7 @@ if (sim) {
       playAiReply(ai, text, null);
     }
     threadField.value = "";
+    threadDraft = "";
     paintThreadSend();
     threadScroll.scrollTop = threadScroll.scrollHeight;
     threadField.focus();
