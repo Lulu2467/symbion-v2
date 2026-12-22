@@ -506,12 +506,44 @@
     .phone.home .attach-close:active,
     .phone.home .attach-all:active { transform: none; }
   }
-  .phone.home .send {
-    width: 32px; height: 32px; border: 0; border-radius: 16px; margin: 0; padding: 0;
-    display: grid; place-items: center; flex: none; background: #1a1d21; color: #fff;
+  .phone.home .send,
+  .dock .send {
+    width: 0; min-width: 0; height: 32px; margin: 0 0 0 -8px; padding: 0;
+    display: grid; place-items: center; flex: none; overflow: hidden;
+    border: 0; border-radius: 16px; background: #c8ccd2; color: #fff;
+    opacity: 0; transform: scale(0.42); transform-origin: center;
+    pointer-events: none;
+    transition:
+      width 200ms cubic-bezier(0.22, 1, 0.36, 1),
+      margin-left 200ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 160ms ease-out,
+      transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 180ms ease-out;
   }
-  .phone.home .send[hidden] { display: none; }
+  .phone.home .send.is-on,
+  .dock .send.is-on {
+    width: 32px; margin-left: 0; opacity: 1; transform: scale(1);
+    background: #1a1d21; pointer-events: auto;
+    transition:
+      width 280ms cubic-bezier(0.22, 1, 0.36, 1),
+      margin-left 280ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 220ms ease-out,
+      transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 240ms ease-out;
+  }
+  .phone.home .send:disabled,
+  .dock .send:disabled { opacity: 0; }
+  .phone.home .send.is-on:active,
+  .dock .send.is-on:active { transform: scale(0.96); }
   .phone.home .send svg { width: 16px; height: 16px; }
+  @media (prefers-reduced-motion: reduce) {
+    .phone.home .send,
+    .dock .send,
+    .phone.home .send.is-on,
+    .dock .send.is-on { transition: none; transform: none; }
+    .phone.home .send.is-on:active,
+    .dock .send.is-on:active { transform: none; }
+  }
   .phone.home .voice { width: 32px; height: 32px; border: 0; border-radius: 16px; background: #f3f4f6; color: #1a1d21; display: grid; place-items: center; padding: 0; flex: none; }
   .phone.home .voice[hidden] { display: none; }
   .phone.home .voice svg { width: 18px; height: 18px; grid-area: 1 / 1; }
@@ -799,8 +831,6 @@
   .dock.is-voice .voice .mic { display: none; }
   .dock.is-voice .voice .keys { display: block; }
   .dock .voice:active { transform: scale(0.96); }
-  .dock .send { margin-left: 0; }
-  .dock .send[hidden] { display: none; }
   .dock.is-voice { touch-action: none; }
   .dock.is-voice input { text-align: center; color: #1a1d21; font-weight: 560; }
   .dock.is-voice input::placeholder { color: #1a1d21; }
@@ -1173,7 +1203,7 @@
           <button class="plus" type="button" aria-label="Attach"><svg viewBox="0 0 16 16" fill="none"><path d="M8 3.25v9.5M3.25 8h9.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg></button>
           <input class="ask-ph" type="text" placeholder="Ask Citta" aria-label="Ask Citta" autocomplete="off" enterkeyhint="send" readonly>
           <button class="voice" type="button" aria-label="Voice" aria-pressed="false"><svg class="mic" viewBox="0 0 1024 1024" aria-hidden="true"><path d="M674.80640791 77.12605038A46.00840342 46.00840342 0 0 0 608.62993701 77.12605038a46.00840342 46.00840342 0 0 0 0 63.02521056 520.58823487 520.58823487 0 0 1 0 735.50420156 47.26890791 47.26890791 0 0 0 0 66.80672227 47.26890791 47.26890791 0 0 0 66.80672226 0A614.49579844 614.49579844 0 0 0 674.80640791 77.12605038z" fill="currentColor"/><path d="M467.45346641 242.88235332a47.26890791 47.26890791 0 0 0-63.02520967 0 46.63865566 46.63865566 0 0 0 0 63.02520967 299.36974747 299.36974747 0 0 1 0 422.26890732 47.26890791 47.26890791 0 0 0 0 63.02521055 46.63865566 46.63865566 0 0 0 63.02520967 0 393.90756329 393.90756329 0 0 0 0-548.31932753zM190.14254229 457.79831914a78.15126094 78.15126094 0 0 0 0 110.92436982 78.7815123 78.7815123 0 1 0 0-110.92436982z" fill="currentColor"/></svg><svg class="keys" viewBox="128 237 768 614" aria-hidden="true"><path d="M320 400m-48 0a48 48 0 1 0 96 0 48 48 0 1 0-96 0Z" fill="currentColor"/><path d="M448 448A48 48 0 1 0 400 400a48 48 0 0 0 48 48zM576 352a48 48 0 1 0 48 48 48 48 0 0 0-48-48zM704 352a48 48 0 1 0 48 48 48 48 0 0 0-48-48z" fill="currentColor"/><path d="M320 528m-48 0a48 48 0 1 0 96 0 48 48 0 1 0-96 0Z" fill="currentColor"/><path d="M448 576a48 48 0 1 0-48-48 48 48 0 0 0 48 48zM576 640H448a48 48 0 0 0 0 96h128a48 48 0 1 0 0-96zM576 480a48 48 0 1 0 48 48 48 48 0 0 0-48-48zM704 480a48 48 0 1 0 48 48 48 48 0 0 0-48-48z" fill="currentColor"/></svg></button>
-          <button class="send" type="button" aria-label="Send" hidden disabled><svg viewBox="0 0 24 24" width="16" height="16" fill="none"><path d="M12 19V5M6 11l6-6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="send" type="button" aria-label="Send" aria-hidden="true" disabled><svg viewBox="0 0 24 24" width="16" height="16" fill="none"><path d="M12 19V5M6 11l6-6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </div>
       </div>
       </div>
@@ -1363,7 +1393,7 @@
           </div>
         </article>
       </div>
-      <div class="dock"><button class="plus" type="button" aria-label="Attach"><svg viewBox="0 0 16 16" width="16" height="16" fill="none"><path d="M8 3.25v9.5M3.25 8h9.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg></button><input type="text" placeholder="Message" aria-label="Message" autocomplete="off" enterkeyhint="send"><button class="voice" type="button" aria-label="Voice" aria-pressed="false"><svg class="mic" viewBox="0 0 1024 1024" aria-hidden="true"><path d="M674.80640791 77.12605038A46.00840342 46.00840342 0 0 0 608.62993701 77.12605038a46.00840342 46.00840342 0 0 0 0 63.02521056 520.58823487 520.58823487 0 0 1 0 735.50420156 47.26890791 47.26890791 0 0 0 0 66.80672227 47.26890791 47.26890791 0 0 0 66.80672226 0A614.49579844 614.49579844 0 0 0 674.80640791 77.12605038z" fill="currentColor"/><path d="M467.45346641 242.88235332a47.26890791 47.26890791 0 0 0-63.02520967 0 46.63865566 46.63865566 0 0 0 0 63.02520967 299.36974747 299.36974747 0 0 1 0 422.26890732 47.26890791 47.26890791 0 0 0 0 63.02521055 46.63865566 46.63865566 0 0 0 63.02520967 0 393.90756329 393.90756329 0 0 0 0-548.31932753zM190.14254229 457.79831914a78.15126094 78.15126094 0 0 0 0 110.92436982 78.7815123 78.7815123 0 1 0 0-110.92436982z" fill="currentColor"/></svg><svg class="keys" viewBox="128 237 768 614" aria-hidden="true"><path d="M320 400m-48 0a48 48 0 1 0 96 0 48 48 0 1 0-96 0Z" fill="currentColor"/><path d="M448 448A48 48 0 1 0 400 400a48 48 0 0 0 48 48zM576 352a48 48 0 1 0 48 48 48 48 0 0 0-48-48zM704 352a48 48 0 1 0 48 48 48 48 0 0 0-48-48z" fill="currentColor"/><path d="M320 528m-48 0a48 48 0 1 0 96 0 48 48 0 1 0-96 0Z" fill="currentColor"/><path d="M448 576a48 48 0 1 0-48-48 48 48 0 0 0 48 48zM576 640H448a48 48 0 0 0 0 96h128a48 48 0 1 0 0-96zM576 480a48 48 0 1 0 48 48 48 48 0 0 0-48-48zM704 480a48 48 0 1 0 48 48 48 48 0 0 0-48-48z" fill="currentColor"/></svg></button><button class="send" type="button" aria-label="Send" hidden disabled><svg viewBox="0 0 24 24" width="16" height="16" fill="none"><path d="M12 19V5M6 11l6-6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+      <div class="dock"><button class="plus" type="button" aria-label="Attach"><svg viewBox="0 0 16 16" width="16" height="16" fill="none"><path d="M8 3.25v9.5M3.25 8h9.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg></button><input type="text" placeholder="Message" aria-label="Message" autocomplete="off" enterkeyhint="send"><button class="voice" type="button" aria-label="Voice" aria-pressed="false"><svg class="mic" viewBox="0 0 1024 1024" aria-hidden="true"><path d="M674.80640791 77.12605038A46.00840342 46.00840342 0 0 0 608.62993701 77.12605038a46.00840342 46.00840342 0 0 0 0 63.02521056 520.58823487 520.58823487 0 0 1 0 735.50420156 47.26890791 47.26890791 0 0 0 0 66.80672227 47.26890791 47.26890791 0 0 0 66.80672226 0A614.49579844 614.49579844 0 0 0 674.80640791 77.12605038z" fill="currentColor"/><path d="M467.45346641 242.88235332a47.26890791 47.26890791 0 0 0-63.02520967 0 46.63865566 46.63865566 0 0 0 0 63.02520967 299.36974747 299.36974747 0 0 1 0 422.26890732 47.26890791 47.26890791 0 0 0 0 63.02521055 46.63865566 46.63865566 0 0 0 63.02520967 0 393.90756329 393.90756329 0 0 0 0-548.31932753zM190.14254229 457.79831914a78.15126094 78.15126094 0 0 0 0 110.92436982 78.7815123 78.7815123 0 1 0 0-110.92436982z" fill="currentColor"/></svg><svg class="keys" viewBox="128 237 768 614" aria-hidden="true"><path d="M320 400m-48 0a48 48 0 1 0 96 0 48 48 0 1 0-96 0Z" fill="currentColor"/><path d="M448 448A48 48 0 1 0 400 400a48 48 0 0 0 48 48zM576 352a48 48 0 1 0 48 48 48 48 0 0 0-48-48zM704 352a48 48 0 1 0 48 48 48 48 0 0 0-48-48z" fill="currentColor"/><path d="M320 528m-48 0a48 48 0 1 0 96 0 48 48 0 1 0-96 0Z" fill="currentColor"/><path d="M448 576a48 48 0 1 0-48-48 48 48 0 0 0 48 48zM576 640H448a48 48 0 0 0 0 96h128a48 48 0 1 0 0-96zM576 480a48 48 0 1 0 48 48 48 48 0 0 0-48-48zM704 480a48 48 0 1 0 48 48 48 48 0 0 0-48-48z" fill="currentColor"/></svg></button><button class="send" type="button" aria-label="Send" aria-hidden="true" disabled><svg viewBox="0 0 24 24" width="16" height="16" fill="none"><path d="M12 19V5M6 11l6-6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
       <div class="indicator" aria-hidden="true"></div>
     </section>
   </div>
@@ -2155,8 +2185,10 @@ if (sim) {
   const paintAskDraft = () => {
     const voiceOn = ask.classList.contains("is-voice");
     const hasDraft = Boolean(placeholder.value.trim() || photoFile);
-    sendBtn.hidden = voiceOn || !hasDraft;
-    sendBtn.disabled = sendBtn.hidden;
+    const sendOn = !voiceOn && hasDraft;
+    sendBtn.classList.toggle("is-on", sendOn);
+    sendBtn.disabled = !sendOn;
+    sendBtn.setAttribute("aria-hidden", sendOn ? "false" : "true");
     home.querySelector(".voice").hidden = false;
   };
   const sendAsk = () => {
@@ -2811,8 +2843,10 @@ if (sim) {
   const paintThreadSend = () => {
     const voiceOn = threadDock.classList.contains("is-voice");
     const hasDraft = Boolean(threadField.value.trim());
-    threadSend.hidden = voiceOn || !hasDraft;
-    threadSend.disabled = threadSend.hidden;
+    const sendOn = !voiceOn && hasDraft;
+    threadSend.classList.toggle("is-on", sendOn);
+    threadSend.disabled = !sendOn;
+    threadSend.setAttribute("aria-hidden", sendOn ? "false" : "true");
   };
   const HUMAN_PEOPLE = {
     chris: { name: "Chris Dalton", mark: "CD", face: "cd" },
