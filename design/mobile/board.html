@@ -50,12 +50,70 @@
   .phone.chats .row[hidden] { display: none; }
   .phone.chats .chat-miss { margin: 18px 0 0; color: #656d76; font-size: 14px; line-height: 20px; }
   .phone.chats .chat-miss[hidden] { display: none; }
+  .phone.chats .chats-plus-menu {
+    position: absolute; right: 0; top: 100%; z-index: 6;
+    width: 168px; padding: 6px; background: #fff; border-radius: 14px;
+    box-shadow: 0 10px 28px rgba(0,0,0,.08), 0 1px 3px rgba(0,0,0,.04);
+  }
+  .phone.chats .chats-plus-menu[hidden] { display: none; }
+  .phone.chats .chats-plus-menu button {
+    display: block; width: 100%; min-height: 44px; padding: 0 12px; border: 0; border-radius: 8px;
+    background: transparent; color: #1a1d21; font: inherit; font-size: 15px; line-height: 20px;
+    font-weight: 500; text-align: left;
+  }
+  .phone.chats .chats-plus-menu button:active { background: #f4f5f6; }
+  .phone.create-group { background: #FAFAFA; }
+  .phone.create-group .scroll { overflow-y: auto; }
+  .phone.create-group .navline > .group-create {
+    position: absolute; right: 0; top: 50%; margin-top: -16px;
+    height: 32px; padding: 0 4px; border: 0; background: transparent;
+    color: #3c7a94; font: inherit; font-size: 15px; line-height: 20px; font-weight: 650;
+  }
+  .phone.create-group .navline > .group-create:disabled { color: #9ea7b3; cursor: default; }
+  .phone.create-group .group-name {
+    display: flex; align-items: center; margin-top: 8px;
+    min-height: 52px; padding: 0 16px; background: #fff; border-radius: 16px;
+  }
+  .phone.create-group .group-name input {
+    width: 100%; height: 52px; margin: 0; padding: 0; border: 0;
+    background: #fff; color: #1a1d21; font: inherit; font-size: 16px;
+    outline: none; box-shadow: none;
+  }
+  .phone.create-group .group-name input:focus,
+  .phone.create-group .group-name input:focus-visible {
+    outline: none; background: #fff; box-shadow: none;
+  }
+  .phone.create-group .group-name input::placeholder { color: #656d76; }
+  .phone.create-group .group-people {
+    margin-top: 12px; overflow: hidden; background: #fff; border-radius: 16px;
+  }
+  .phone.create-group .group-person {
+    display: flex; align-items: center; gap: 12px; width: 100%;
+    min-height: 56px; padding: 8px 16px; border: 0; background: #fff;
+    color: #1a1d21; font: inherit; text-align: left;
+  }
+  .phone.create-group .group-person + .group-person { box-shadow: inset 0 1px 0 #eceef1; }
+  .phone.create-group .group-person:active { background: #f4f5f6; }
+  .phone.create-group .group-person img,
+  .phone.create-group .group-person .av {
+    width: 36px; height: 36px; border-radius: 18px; object-fit: cover; object-position: center 18%;
+    flex: none; outline: 1px solid oklch(0 0 0 / 0.1); outline-offset: -1px;
+  }
+  .phone.create-group .group-person .av {
+    display: grid; place-items: center; background: #f3f4f6; font-size: 12px; font-weight: 650;
+  }
+  .phone.create-group .group-person b {
+    min-width: 0; flex: 1; font-size: 15px; line-height: 20px; font-weight: 600; letter-spacing: -0.02em;
+  }
+  .phone.create-group .group-check { width: 18px; height: 18px; flex: none; color: #1a1d21; opacity: 0; }
+  .phone.create-group .group-person[aria-pressed="true"] .group-check { opacity: 1; }
   .phone.thread { background: #fff; }
   body[data-shot] { background: #fff; }
   body[data-shot] .board { display: block; padding: 0; }
   body[data-shot] .cap, body[data-shot] .phone { display: none; }
   body[data-shot="home"] .phone.home,
   body[data-shot="chats"] .phone.chats,
+  body[data-shot="create-group"] .phone.create-group,
   body[data-shot="thread"] .phone.thread,
   body[data-shot="add-avatar"] .phone.add-avatar,
   body[data-shot="add-person"] .phone.add-person,
@@ -117,7 +175,8 @@
   body[data-mode="sim"][data-fill="1"] .phone.schedule .scroll,
   body[data-mode="sim"][data-fill="1"] .phone.history .scroll,
   body[data-mode="sim"][data-fill="1"] .phone.profile .scroll,
-  body[data-mode="sim"][data-fill="1"] .phone.cosmo-home .scroll {
+  body[data-mode="sim"][data-fill="1"] .phone.cosmo-home .scroll,
+  body[data-mode="sim"][data-fill="1"] .phone.create-group .scroll {
     flex: 1;
     height: auto;
     min-height: 0;
@@ -779,6 +838,7 @@
   .head { display: flex; align-items: center; justify-content: center; position: relative; min-height: 48px; margin: 0 0 12px; }
   .head .page { margin: 0; text-align: center; }
   .head .icon-btn { position: absolute; right: 0; top: 50%; margin-top: -16px; }
+  .phone.chats .head { z-index: 5; }
   .navline { display: flex; align-items: center; gap: 8px; min-height: 48px; }
   .navline:has(> b) { position: relative; justify-content: center; }
   .navline:has(> b) > .back { position: absolute; left: -8px; }
@@ -1679,7 +1739,11 @@
       <div class="scroll">
         <div class="head">
           <h1 class="page">Chats</h1>
-          <button class="icon-btn" type="button" aria-label="Add a friend"><svg viewBox="0 0 16 16" width="16" height="16" fill="none"><path d="M8 3.25v9.5M3.25 8h9.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg></button>
+          <button class="icon-btn" type="button" aria-label="Add a friend or group" aria-haspopup="menu" aria-expanded="false" aria-controls="chats-plus-menu"><svg viewBox="0 0 16 16" width="16" height="16" fill="none"><path d="M8 3.25v9.5M3.25 8h9.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg></button>
+          <div class="chats-plus-menu" id="chats-plus-menu" role="menu" hidden>
+            <button type="button" role="menuitem" data-plus="friend">Add a friend</button>
+            <button type="button" role="menuitem" data-plus="group">Create a group</button>
+          </div>
         </div>
         <label class="search"><svg width="22" height="22"><use href="#i-search"/></svg><input type="search" placeholder="Search chats" aria-label="Search chats" autocomplete="off"><button class="search-clear" type="button" aria-label="Clear search" hidden><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 3l6 6M9 3L3 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></label>
         <p class="chat-miss" hidden></p>
@@ -1732,6 +1796,17 @@
         </article>
       </div>
       <div class="dock"><button class="plus" type="button" aria-label="Attach"><svg viewBox="0 0 16 16" width="16" height="16" fill="none"><path d="M8 3.25v9.5M3.25 8h9.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg></button><textarea rows="1" placeholder="Message" aria-label="Message" autocomplete="off" enterkeyhint="send"></textarea><div class="composer-swap"><button class="voice" type="button" aria-label="Voice" aria-pressed="false"><svg class="mic" viewBox="0 0 1024 1024" aria-hidden="true"><path d="M674.80640791 77.12605038A46.00840342 46.00840342 0 0 0 608.62993701 77.12605038a46.00840342 46.00840342 0 0 0 0 63.02521056 520.58823487 520.58823487 0 0 1 0 735.50420156 47.26890791 47.26890791 0 0 0 0 66.80672227 47.26890791 47.26890791 0 0 0 66.80672226 0A614.49579844 614.49579844 0 0 0 674.80640791 77.12605038z" fill="currentColor"/><path d="M467.45346641 242.88235332a47.26890791 47.26890791 0 0 0-63.02520967 0 46.63865566 46.63865566 0 0 0 0 63.02520967 299.36974747 299.36974747 0 0 1 0 422.26890732 47.26890791 47.26890791 0 0 0 0 63.02521055 46.63865566 46.63865566 0 0 0 63.02520967 0 393.90756329 393.90756329 0 0 0 0-548.31932753zM190.14254229 457.79831914a78.15126094 78.15126094 0 0 0 0 110.92436982 78.7815123 78.7815123 0 1 0 0-110.92436982z" fill="currentColor"/></svg><svg class="keys" viewBox="128 237 768 614" aria-hidden="true"><path d="M320 400m-48 0a48 48 0 1 0 96 0 48 48 0 1 0-96 0Z" fill="currentColor"/><path d="M448 448A48 48 0 1 0 400 400a48 48 0 0 0 48 48zM576 352a48 48 0 1 0 48 48 48 48 0 0 0-48-48zM704 352a48 48 0 1 0 48 48 48 48 0 0 0-48-48z" fill="currentColor"/><path d="M320 528m-48 0a48 48 0 1 0 96 0 48 48 0 1 0-96 0Z" fill="currentColor"/><path d="M448 576a48 48 0 1 0-48-48 48 48 0 0 0 48 48zM576 640H448a48 48 0 0 0 0 96h128a48 48 0 1 0 0-96zM576 480a48 48 0 1 0 48 48 48 48 0 0 0-48-48zM704 480a48 48 0 1 0 48 48 48 48 0 0 0-48-48z" fill="currentColor"/></svg></button><button class="send" type="button" aria-label="Send" aria-hidden="true" disabled><svg viewBox="0 0 24 24" width="16" height="16" fill="none"><path d="M12 19V5M6 11l6-6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
+      <div class="indicator" aria-hidden="true"></div>
+    </section>
+  </div>
+  <div class="col"><p class="cap">Create a group</p>
+    <section class="phone create-group">
+      <div class="status"><span>9:41</span><span class="status-r" aria-hidden="true"><svg class="sig" width="17" height="12" viewBox="0 0 17 12"><rect x="0" y="7" width="3" height="5" rx="0.6" fill="#000"/><rect x="4.5" y="5" width="3" height="7" rx="0.6" fill="#000"/><rect x="9" y="2.5" width="3" height="9.5" rx="0.6" fill="#000"/><rect x="13.5" y="0" width="3" height="12" rx="0.6" fill="#000"/></svg><svg class="bat" width="25" height="12" viewBox="0 0 25 12"><rect x="0.5" y="0.5" width="21" height="11" rx="2.5" fill="none" stroke="#000"/><rect x="2" y="2" width="16" height="8" rx="1.2" fill="#000"/><path d="M22.6 4h1.2a.8.8 0 0 1 .8.8v2.4a.8.8 0 0 1-.8.8h-1.2V4z" fill="#000"/></svg></span></div>
+      <div class="scroll">
+        <div class="navline"><button class="back" type="button" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M15 6L9 12l6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button><b>Create a group</b><button class="group-create" type="button" disabled>Create</button></div>
+        <label class="group-name"><input type="text" maxlength="40" placeholder="Group name" aria-label="Group name" autocomplete="off"></label>
+        <div class="group-people"></div>
+      </div>
       <div class="indicator" aria-hidden="true"></div>
     </section>
   </div>
@@ -1982,6 +2057,7 @@ const screenOf = {
   thread: "thread",
   "add-avatar": "add-avatar",
   "add-person": "add-person",
+  "create-group": "create-group",
   added: "added",
   cosmo: "cosmo",
   "cosmo-entry": "cosmo-entry",
@@ -2054,6 +2130,10 @@ function slideBar(bar, to, startX) {
   });
 }
 function show(name) {
+  const chatsMenu = document.querySelector(".phone.chats .chats-plus-menu");
+  const chatsPlusBtn = document.querySelector(".phone.chats .icon-btn");
+  if (chatsMenu) chatsMenu.hidden = true;
+  if (chatsPlusBtn) chatsPlusBtn.setAttribute("aria-expanded", "false");
   const current = document.querySelector(".phone.show .tabbar");
   const startX = current ? lensX(current) : tabIndex * 80;
   document.querySelectorAll(".phone").forEach((phone) => {
@@ -2817,16 +2897,63 @@ document.querySelectorAll(".tabbar").forEach((bar) => {
 });
 
 if (sim) {
+  const chatsPlus = document.querySelector(".phone.chats .icon-btn");
+  const chatsPlusMenu = document.querySelector(".phone.chats .chats-plus-menu");
+  const closeChatsPlus = () => {
+    if (!chatsPlusMenu) return;
+    chatsPlusMenu.hidden = true;
+    chatsPlus.setAttribute("aria-expanded", "false");
+  };
   const openAddFriend = () => {
+    closeChatsPlus();
     const phone = document.querySelector(".phone.add-avatar");
     resetFriendPhone(phone);
     show("add-avatar");
     phone.querySelector("input").focus();
   };
+  const createPhone = document.querySelector(".phone.create-group");
+  const createName = createPhone.querySelector(".group-name input");
+  const createGo = createPhone.querySelector(".group-create");
+  const createPeople = createPhone.querySelector(".group-people");
+  const groupPick = new Set();
+  const groupCandidates = () => {
+    const people = [
+      { id: "roland", name: "Prof. Roland's avatar", mark: "GR" },
+      { id: "maya", name: "Maya Chen", mark: "MC" },
+    ];
+    if (friendAdded.has("luo")) people.push({ id: "luo", name: "骆王宇", mark: "骆", img: "../../assets/luo-wangyu.png" });
+    if (friendAdded.has("elena")) people.push({ id: "elena", name: "Elena Voss", mark: "EV" });
+    return people;
+  };
+  const paintCreateGroup = () => {
+    createGo.disabled = !createName.value.trim();
+    createPeople.innerHTML = groupCandidates().map((person) => {
+      const face = person.img
+        ? '<img src="' + person.img + '" alt="">'
+        : '<span class="av">' + scheduleText(person.mark) + "</span>";
+      const on = groupPick.has(person.id);
+      return '<button class="group-person" type="button" data-member="' + person.id + '" aria-pressed="' + (on ? "true" : "false") + '">' + face + "<b>" + scheduleText(person.name) + '</b><svg class="group-check" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button>';
+    }).join("");
+  };
+  const openCreateGroup = () => {
+    closeChatsPlus();
+    groupPick.clear();
+    createName.value = "";
+    paintCreateGroup();
+    show("create-group");
+    createName.focus();
+  };
+  const groupMark = (name) => {
+    const parts = name.trim().split(/\s+/).filter(Boolean);
+    if (!parts.length) return "G";
+    if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+    return (parts[0][0] + parts[1][0]).toUpperCase();
+  };
   const backTo = {
     thread: "chats",
     "add-avatar": "chats",
     "add-person": "chats",
+    "create-group": "chats",
     added: "add-avatar",
     history: "home",
     schedule: "home",
@@ -2871,7 +2998,32 @@ if (sim) {
     filterChats();
     chatsQuery.focus();
   });
-  document.querySelector(".phone.chats .icon-btn").addEventListener("click", () => openAddFriend());
+  chatsPlus.addEventListener("click", (event) => {
+    event.stopPropagation();
+    const open = chatsPlusMenu.hidden;
+    chatsPlusMenu.hidden = !open;
+    chatsPlus.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  chatsPlusMenu.addEventListener("click", (event) => {
+    const btn = event.target.closest("[data-plus]");
+    if (!btn) return;
+    if (btn.dataset.plus === "friend") openAddFriend();
+    else openCreateGroup();
+  });
+  document.addEventListener("pointerdown", (event) => {
+    if (chatsPlusMenu.hidden) return;
+    if (event.target.closest(".chats-plus-menu") || event.target.closest(".phone.chats .icon-btn")) return;
+    closeChatsPlus();
+  });
+  createName.addEventListener("input", paintCreateGroup);
+  createPeople.addEventListener("click", (event) => {
+    const btn = event.target.closest("[data-member]");
+    if (!btn) return;
+    const id = btn.dataset.member;
+    if (groupPick.has(id)) groupPick.delete(id);
+    else groupPick.add(id);
+    paintCreateGroup();
+  });
   const openLuoEntry = (from) => {
     document.querySelector(".phone.cosmo-entry").dataset.back = from;
     show("cosmo-entry");
@@ -3091,6 +3243,10 @@ if (sim) {
   });
   document.addEventListener("keydown", (event) => {
     if (event.key !== "Escape") return;
+    if (!chatsPlusMenu.hidden) {
+      closeChatsPlus();
+      return;
+    }
     if (!attach.hidden) {
       closeAttach();
       return;
@@ -3915,7 +4071,7 @@ if (sim) {
     if (!chat) return;
     threadPhone.dataset.back = "chats";
     threadPhone.dataset.chat = id;
-    threadPhone.classList.toggle("is-group", id === "hip" || id === "wuhan" || id === "research");
+    threadPhone.classList.toggle("is-group", Boolean(chat.group) || id === "hip" || id === "wuhan" || id === "research");
     threadPhone.querySelector(".navline").innerHTML = '<button class="back" type="button" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M15 6L9 12l6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button><b>' + escapeChat(chat.title) + "</b>";
     threadPhone.querySelector(".back").addEventListener("click", () => show(threadPhone.dataset.back || "chats"));
     [...threadScroll.children].filter((node) => !node.classList.contains("navline")).forEach((node) => node.remove());
@@ -3946,6 +4102,27 @@ if (sim) {
   openFriendChat = openListedChat;
   friendHumanChats = HUMAN_CHATS;
   friendHumanLogs = humanLogs;
+  createGo.addEventListener("click", () => {
+    const name = createName.value.trim();
+    if (!name) return;
+    const id = "group-" + Date.now();
+    const mark = groupMark(name);
+    HUMAN_CHATS[id] = { title: name, mark, face: "grp", group: true, members: [...groupPick], messages: [] };
+    humanLogs[id] = [];
+    const chats = document.querySelector(".phone.chats .scroll");
+    const row = document.createElement("div");
+    row.className = "row go";
+    row.dataset.chat = id;
+    row.innerHTML = '<span class="av">' + scheduleText(mark) + '</span><span class="meta"><b>' + scheduleText(name) + '</b><small>No messages yet.</small></span><span class="time">Now</span>';
+    chats.querySelector(".search").after(row);
+    row.addEventListener("click", () => {
+      openListedChat(id);
+      show("thread");
+    });
+    if (typeof filterChats === "function") filterChats();
+    openListedChat(id);
+    show("thread");
+  });
   const homeChat = home.querySelector(".home-chat");
   const homeMine = (text, file) => {
     const bubble = document.createElement("div");

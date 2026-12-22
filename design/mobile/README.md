@@ -12,13 +12,13 @@
 
 用户流程画布：https://lulu2467.github.io/symbion-v2/design/mobile/journey/ 。源文件在私有仓库 symbion-mobile-journey，这一页是公开的，方便手机打开。
 
-在手机上打开 `design/mobile/board.html` 是一部可点的模拟器，画面铺满屏幕。电脑上仍是一部带圆角的手机，缩放到一屏里。底栏切 Home / Chats / Me。Chats 里点 Heavy-ion Physics 进会话，点 + 加好友，点加号之后可以 Open Cosmo。搜名字和搜邮箱这两屏可以互相点搜索条切换。要看这一排全部稿子，地址加上 `?board`。截图仍用 `?s=`。
+在手机上打开 `design/mobile/board.html` 是一部可点的模拟器，画面铺满屏幕。电脑上仍是一部带圆角的手机，缩放到一屏里。底栏切 Home / Chats / Me。Chats 里点 Heavy-ion Physics 进会话，点 + 可选 Add a friend 或 Create a group，加好友之后可以 Open Cosmo。搜名字和搜邮箱这两屏可以互相点搜索条切换。要看这一排全部稿子，地址加上 `?board`。截图仍用 `?s=`。
 
 首页从上往下排。左上是当前模型 Citta，没有通知铃，没有搜索条，也没有菜单。点 Citta 打开切换层：Citta、骆王宇、Prof. Roland、Add avatar。问题 What do you want to work on? 在顶栏下面。问题下面是两张并排的人：Gunther Roland · Heavy-ion physics，骆王宇 · Skincare，左边是圆头像。点 Gunther Roland 直接进他的 Cosmo。点骆王宇先到进入页：右上 SYMBION，中间是他的全身像，下面写 Symbion · 私屿、骆王宇，以及科学、极简、高效，底下是深蓝进入。点进入才到他原来的 Cosmo 主页。返回从进入页回到上一屏。中间留白。Ask Citta 停在底栏上方。点输入框进入打字页，点加号出照片层，点语音进入 Hold to talk。输入框聚焦时边框、底色、阴影不变。首页不再放 desk 和 Recommended。日程页、Cosmo 搜索列表、邮件列表仍在稿里，地址分别是 `?s=schedule`、`?s=cosmo-home`、`?s=mail`。Cosmo 搜索列表仍是白底：搜索 Prof. Roland 或骆王宇才出现对应卡片，介绍只写 Heavy-ion physics 或 Skincare。加上之后卡片留在列表里，按钮变成 Open。打开 Prof. Roland 仍直接进他的私域。Me 是 Edit profile / Settings 两格。邮件列表顶栏返回在左，标题 Email 居中，字号 17px。下面是搜索条 Search mail，再下面是邮件列表。列表按收件箱排：左边圆头像，中间发件人、标题、摘要，右边时间和未读点。现在只有 Prof. Roland 的 Lab report，时间 9:12，摘要是 Reply to Prof. Roland about the lab report。点这一行才看正文：左上返回，下面是标题 Lab report，再下面是 GR 头像、Prof. Roland 和 9:12，正文是 Reply to Prof. Roland about the lab report。返回回到邮件列表。搜索会按发件人、标题和摘要过滤这一列。日程页仍是一周的时间轴，可以换日期、勾完成、加一条待办。手机上打不开编辑器，所以没有 Doc、Deck、Numbers、SymTex、Code。输入框左右撑开。底栏位置不动。首页等页顶部有一点点很淡的蓝，很快淡成白。日程页是浅灰底，历史页是白底。底部的卡片带一点阴影。
 
 底栏三项：Home · Chats · Me，只显示图标。没有 Cosmo 这一项。底栏是居中的短白胶囊，不铺满屏幕。当前项是一块几乎贴满栏高的浅灰胶囊，图标填成黑色，点选时这块胶囊滑过去。房子填黑之后，内部那条横线是白色。没选中的是灰色线稿。Home 是房子，Chats 是气泡，Me 是圆头带肩的人。Citta 仍在首页输入框里。
 
-Chats 按微信：列表右上角 + 是 Add a friend；点进一条会话后底栏收起。二级页顶栏和一级页用同一套：返回、圆头像、名字。加好友结果右侧是加号圆钮，加上之后顶栏主操作是 Open Cosmo 胶囊。会话的内容是一块白卡片，带很轻的阴影，不用另一套气泡。邮件正文按标题、发件人、时间、正文排，不用卡片。邮件列表按发件人、标题、摘要排，时间和未读点在右边。加好友搜名字出 Avatar（骆王宇 · Skincare），搜邮箱出真人（Elena Voss · elena@symbion.test）。加上 Avatar 之后，顶栏的 Open Cosmo 进入骆王宇的进入页，点进入才到他的 Cosmo 主页。真人没有这条入口。
+Chats 按微信：列表右上角 + 打开 Add a friend 和 Create a group；点进一条会话后底栏收起。二级页顶栏和一级页用同一套：返回、圆头像、名字。加好友结果右侧是加号圆钮，加上之后顶栏主操作是 Open Cosmo 胶囊。会话的内容是一块白卡片，带很轻的阴影，不用另一套气泡。邮件正文按标题、发件人、时间、正文排，不用卡片。邮件列表按发件人、标题、摘要排，时间和未读点在右边。加好友搜名字出 Avatar（骆王宇 · Skincare），搜邮箱出真人（Elena Voss · elena@symbion.test）。加上 Avatar 之后，顶栏的 Open Cosmo 进入骆王宇的进入页，点进入才到他的 Cosmo 主页。真人没有这条入口。
 
 ## 已定 / 未定
 
