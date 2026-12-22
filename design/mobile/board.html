@@ -176,7 +176,8 @@
   body[data-mode="sim"][data-fill="1"] .phone.history .scroll,
   body[data-mode="sim"][data-fill="1"] .phone.profile .scroll,
   body[data-mode="sim"][data-fill="1"] .phone.cosmo-home .scroll,
-  body[data-mode="sim"][data-fill="1"] .phone.create-group .scroll {
+  body[data-mode="sim"][data-fill="1"] .phone.create-group .scroll,
+  body[data-mode="sim"][data-fill="1"] .phone.group-info .scroll {
     flex: 1;
     height: auto;
     min-height: 0;
@@ -873,6 +874,11 @@
   .sheet p { margin: 6px 0 0; font-size: 16px; line-height: 23px; font-weight: 500; letter-spacing: -0.02em; }
   .sheet time { display: block; margin-top: 12px; color: #8b919a; font-size: 12px; font-variant-numeric: tabular-nums; }
   .phone.thread .scroll { overflow: auto; padding: 2px 12px 96px; }
+  .phone.thread .navline {
+    position: sticky; top: 0; z-index: 4;
+    margin: 0 -12px; padding: 0 20px; background: #fff;
+  }
+  .phone.thread .navline:has(> b) > .back { left: 4px; }
   .phone.thread .chat-day {
     margin: 10px 0 2px; text-align: center;
     color: #8f959e; font-size: 13px; font-weight: 500; line-height: 20px;
@@ -1040,6 +1046,151 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+  }
+  .phone.thread.is-group .navline > b { max-width: calc(100% - 104px); }
+  .phone.thread .navline .more {
+    position: absolute; right: 4px; top: 50%; margin-top: -22px;
+    width: 44px; height: 44px; border: 0; padding: 0; background: transparent; color: #1a1d21;
+    display: grid; place-items: center;
+  }
+  .phone.thread .navline .more svg { width: 22px; height: 22px; display: block; }
+  .phone.thread .navline .more:active { transform: scale(0.96); }
+  .phone.thread.hide-names .chat-msg:not(.is-mine) .chat-meta { display: none; }
+  .phone.group-info { background: #FAFAFA; }
+  .phone.group-info .scroll { height: 790px; padding: 2px 0 32px; overflow: auto; scrollbar-width: none; }
+  .phone.group-info .scroll::-webkit-scrollbar { display: none; }
+  .phone.group-info .navline { padding: 0 16px; }
+  .phone.group-info .navline:has(> b) > .back { left: 8px; margin-left: 0; }
+  .phone.group-info .navline > b { max-width: calc(100% - 120px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .phone.group-info .gi-search {
+    position: absolute; right: 8px; top: 50%; margin-top: -22px;
+    width: 44px; height: 44px; border: 0; padding: 0; background: transparent; color: #1a1d21;
+    display: grid; place-items: center;
+  }
+  .phone.group-info .gi-search svg { width: 22px; height: 22px; display: block; }
+  .phone.group-info .gi-members {
+    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px 4px; padding: 16px 12px 18px; background: #fff;
+  }
+  .phone.group-info .gi-member,
+  .phone.group-info .gi-add {
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+    min-width: 0; border: 0; padding: 0; background: transparent; color: inherit; font: inherit;
+  }
+  .phone.group-info .gi-face,
+  .phone.group-info .gi-add span {
+    width: 48px; height: 48px; border-radius: 8px;
+    display: grid; place-items: center; background: #f3f4f6; color: #1a1d21;
+    font-size: 14px; font-weight: 650; letter-spacing: -0.03em;
+    outline: 1px solid oklch(0 0 0 / 0.1); outline-offset: -1px;
+  }
+  .phone.group-info .gi-member img,
+  .phone.group-info .gi-pick img {
+    width: 48px; height: 48px; border-radius: 8px; object-fit: cover; object-position: center;
+    display: block; background: #f3f4f6;
+    outline: 1px solid oklch(0 0 0 / 0.1); outline-offset: -1px;
+  }
+  .phone.group-info .gi-face.lu { background: #ebf5fa; color: #316479; }
+  .phone.group-info .gi-face.gr { background: #3c7a94; color: #fff; }
+  .phone.group-info .gi-add span {
+    background: #fff; color: #656d76; outline-style: dashed; font-size: 28px; font-weight: 400; line-height: 1;
+  }
+  .phone.group-info .gi-member b,
+  .phone.group-info .gi-add b {
+    display: block; width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    color: #656d76; font-size: 11px; line-height: 14px; font-weight: 500; text-align: center;
+  }
+  .phone.group-info .gi-list { margin-top: 8px; background: #fff; box-shadow: inset 0 1px 0 #eceef1, inset 0 -1px 0 #eceef1; }
+  .phone.group-info .gi-row {
+    display: flex; align-items: center; gap: 12px; width: 100%;
+    min-height: 56px; padding: 10px 16px; border: 0; background: #fff;
+    color: #1a1d21; font: inherit; text-align: left;
+  }
+  .phone.group-info .gi-row + .gi-row {
+    background-image: linear-gradient(#eceef1, #eceef1);
+    background-size: calc(100% - 16px) 1px; background-position: 16px 0; background-repeat: no-repeat;
+  }
+  .phone.group-info button.gi-row:active { background-color: #f7f8f9; }
+  .phone.group-info .gi-row .lab { flex: none; font-size: 16px; line-height: 22px; font-weight: 500; }
+  .phone.group-info .gi-row .val {
+    flex: 1; min-width: 0; color: #656d76; font-size: 16px; line-height: 22px;
+    text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .phone.group-info .gi-go { width: 16px; height: 16px; flex: none; color: #c5c9ce; display: grid; place-items: center; }
+  .phone.group-info .gi-go svg { width: 16px; height: 16px; display: block; }
+  .phone.group-info .gi-switch {
+    position: relative; width: 44px; height: 26px; margin-left: auto; flex: none;
+    border: 0; border-radius: 13px; padding: 0; background: #e6e8eb;
+  }
+  .phone.group-info .gi-switch i {
+    position: absolute; top: 2px; left: 2px; width: 22px; height: 22px; border-radius: 11px; background: #fff;
+    box-shadow: 0 1px 2px rgba(0,0,0,.12); transition: transform 160ms ease;
+  }
+  .phone.group-info .gi-switch[aria-checked="true"] { background: #3c7a94; }
+  .phone.group-info .gi-switch[aria-checked="true"] i { transform: translateX(18px); }
+  .phone.group-info .gi-leave {
+    display: block; width: calc(100% - 32px); margin: 16px auto 0; min-height: 48px;
+    border: 0; border-radius: 12px; background: #fff; color: #1a1d21;
+    font: inherit; font-size: 16px; line-height: 22px; font-weight: 500;
+    box-shadow: inset 0 0 0 1px #eceef1;
+  }
+  .phone.group-info .gi-leave:active { background: #f7f8f9; }
+  .phone.group-info .gi-page {
+    position: absolute; inset: 0; z-index: 6; display: flex; flex-direction: column; background: #FAFAFA;
+  }
+  .phone.group-info .gi-page[hidden],
+  .phone.group-info .gi-sheet[hidden] { display: none; }
+  .phone.group-info .gi-page .navline { padding: 0 16px; }
+  .phone.group-info .gi-page-body { flex: 1; min-height: 0; overflow: auto; scrollbar-width: none; padding-bottom: 24px; }
+  .phone.group-info .gi-page-body::-webkit-scrollbar { display: none; }
+  .phone.group-info .gi-name-bar {
+    display: flex; align-items: center; justify-content: space-between; min-height: 48px; padding: 8px 16px 0;
+  }
+  .phone.group-info .gi-name-bar b { font-size: 16px; line-height: 22px; font-weight: 650; }
+  .phone.group-info .gi-name-cancel { border: 0; background: transparent; padding: 10px 0; color: #1a1d21; font: inherit; font-size: 16px; }
+  .phone.group-info .gi-name-done {
+    min-width: 56px; height: 32px; padding: 0 12px; border: 0; border-radius: 8px;
+    background: #3c7a94; color: #fff; font: inherit; font-size: 15px; font-weight: 650;
+  }
+  .phone.group-info .gi-name-done:disabled { background: #e6e8eb; color: #9ea7b3; }
+  .phone.group-info .gi-name-field { display: flex; align-items: center; margin-top: 8px; min-height: 52px; padding: 0 16px; background: #fff; }
+  .phone.group-info .gi-name-field input {
+    width: 100%; height: 52px; margin: 0; padding: 0; border: 0; background: #fff; color: #1a1d21;
+    font: inherit; font-size: 16px; outline: none; box-shadow: none;
+  }
+  .phone.group-info .gi-name-field input:focus,
+  .phone.group-info .gi-name-field input:focus-visible { outline: none; background: #fff; box-shadow: none; }
+  .phone.group-info .gi-find { margin: 8px 16px 0; }
+  .phone.group-info .gi-hit {
+    display: block; width: 100%; padding: 12px 16px; border: 0; background: #fff; color: inherit; font: inherit; text-align: left;
+  }
+  .phone.group-info .gi-hit + .gi-hit { box-shadow: inset 0 1px 0 #eceef1; }
+  .phone.group-info .gi-hit b { display: block; font-size: 13px; line-height: 18px; font-weight: 600; color: #656d76; }
+  .phone.group-info .gi-hit span { display: block; margin-top: 2px; font-size: 15px; line-height: 21px; color: #1a1d21; }
+  .phone.group-info .gi-miss { margin: 18px 16px 0; color: #656d76; font-size: 14px; line-height: 20px; }
+  .phone.group-info .gi-pick {
+    display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 8px 16px;
+    border: 0; background: #fff; color: #1a1d21; font: inherit; text-align: left;
+  }
+  .phone.group-info .gi-pick + .gi-pick { box-shadow: inset 0 1px 0 #eceef1; }
+  .phone.group-info .gi-pick .gi-face,
+  .phone.group-info .gi-pick img { width: 36px; height: 36px; border-radius: 18px; font-size: 12px; }
+  .phone.group-info .gi-pick b { font-size: 15px; line-height: 20px; font-weight: 600; }
+  .phone.group-info .gi-sheet { position: absolute; inset: 0; z-index: 8; }
+  .phone.group-info .gi-sheet-scrim { position: absolute; inset: 0; border: 0; padding: 0; background: rgba(0,0,0,.45); }
+  .phone.group-info .gi-sheet-panel { position: absolute; left: 8px; right: 8px; bottom: 28px; display: flex; flex-direction: column; gap: 8px; }
+  .phone.group-info .gi-sheet-group { overflow: hidden; border-radius: 14px; background: #fff; }
+  .phone.group-info .gi-sheet-group p { margin: 0; padding: 16px; color: #656d76; font-size: 13px; line-height: 18px; text-align: center; }
+  .phone.group-info .gi-sheet-group button,
+  .phone.group-info .gi-sheet-cancel {
+    display: block; width: 100%; min-height: 56px; border: 0; background: #fff;
+    color: #1a1d21; font: inherit; font-size: 17px; line-height: 22px; font-weight: 500;
+  }
+  .phone.group-info .gi-sheet-group button { box-shadow: inset 0 1px 0 #eceef1; font-weight: 650; }
+  .phone.group-info .gi-sheet-cancel { border-radius: 14px; font-weight: 650; }
+  @media (prefers-reduced-motion: reduce) {
+    .phone.thread .navline .more:active { transform: none; }
+    .phone.group-info .gi-switch i { transition: none; }
   }
   .hit-list { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
   .hit-card {
@@ -1817,6 +1968,54 @@
         </article>
       </div>
       <div class="dock"><button class="plus" type="button" aria-label="Attach"><svg viewBox="0 0 16 16" width="16" height="16" fill="none"><path d="M8 3.25v9.5M3.25 8h9.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg></button><textarea rows="1" placeholder="Message" aria-label="Message" autocomplete="off" enterkeyhint="send"></textarea><div class="composer-swap"><button class="voice" type="button" aria-label="Voice" aria-pressed="false"><svg class="mic" viewBox="0 0 1024 1024" aria-hidden="true"><path d="M674.80640791 77.12605038A46.00840342 46.00840342 0 0 0 608.62993701 77.12605038a46.00840342 46.00840342 0 0 0 0 63.02521056 520.58823487 520.58823487 0 0 1 0 735.50420156 47.26890791 47.26890791 0 0 0 0 66.80672227 47.26890791 47.26890791 0 0 0 66.80672226 0A614.49579844 614.49579844 0 0 0 674.80640791 77.12605038z" fill="currentColor"/><path d="M467.45346641 242.88235332a47.26890791 47.26890791 0 0 0-63.02520967 0 46.63865566 46.63865566 0 0 0 0 63.02520967 299.36974747 299.36974747 0 0 1 0 422.26890732 47.26890791 47.26890791 0 0 0 0 63.02521055 46.63865566 46.63865566 0 0 0 63.02520967 0 393.90756329 393.90756329 0 0 0 0-548.31932753zM190.14254229 457.79831914a78.15126094 78.15126094 0 0 0 0 110.92436982 78.7815123 78.7815123 0 1 0 0-110.92436982z" fill="currentColor"/></svg><svg class="keys" viewBox="128 237 768 614" aria-hidden="true"><path d="M320 400m-48 0a48 48 0 1 0 96 0 48 48 0 1 0-96 0Z" fill="currentColor"/><path d="M448 448A48 48 0 1 0 400 400a48 48 0 0 0 48 48zM576 352a48 48 0 1 0 48 48 48 48 0 0 0-48-48zM704 352a48 48 0 1 0 48 48 48 48 0 0 0-48-48z" fill="currentColor"/><path d="M320 528m-48 0a48 48 0 1 0 96 0 48 48 0 1 0-96 0Z" fill="currentColor"/><path d="M448 576a48 48 0 1 0-48-48 48 48 0 0 0 48 48zM576 640H448a48 48 0 0 0 0 96h128a48 48 0 1 0 0-96zM576 480a48 48 0 1 0 48 48 48 48 0 0 0-48-48zM704 480a48 48 0 1 0 48 48 48 48 0 0 0-48-48z" fill="currentColor"/></svg></button><button class="send" type="button" aria-label="Send" aria-hidden="true" disabled><svg viewBox="0 0 24 24" width="16" height="16" fill="none"><path d="M12 19V5M6 11l6-6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
+      <div class="indicator" aria-hidden="true"></div>
+    </section>
+  </div>
+  <div class="col"><p class="cap">Group info</p>
+    <section class="phone group-info">
+      <div class="status"><span>9:41</span><span class="status-r" aria-hidden="true"><svg class="sig" width="17" height="12" viewBox="0 0 17 12"><rect x="0" y="7" width="3" height="5" rx="0.6" fill="#000"/><rect x="4.5" y="5" width="3" height="7" rx="0.6" fill="#000"/><rect x="9" y="2.5" width="3" height="9.5" rx="0.6" fill="#000"/><rect x="13.5" y="0" width="3" height="12" rx="0.6" fill="#000"/></svg><svg class="bat" width="25" height="12" viewBox="0 0 25 12"><rect x="0.5" y="0.5" width="21" height="11" rx="2.5" fill="none" stroke="#000"/><rect x="2" y="2" width="16" height="8" rx="1.2" fill="#000"/><path d="M22.6 4h1.2a.8.8 0 0 1 .8.8v2.4a.8.8 0 0 1-.8.8h-1.2V4z" fill="#000"/></svg></span></div>
+      <div class="scroll">
+        <div class="navline"><button class="back" type="button" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M15 6L9 12l6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button><b>Chat info</b><button class="gi-search" type="button" aria-label="Search chat history"><svg width="22" height="22"><use href="#i-search"/></svg></button></div>
+        <div class="gi-members"></div>
+        <div class="gi-list">
+          <button class="gi-row" type="button" data-gi="name"><span class="lab">Group name</span><span class="val gi-name-val"></span><span class="gi-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+        </div>
+        <div class="gi-list">
+          <button class="gi-row" type="button" data-gi="find"><span class="lab">Search chat history</span><span class="gi-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+        </div>
+        <div class="gi-list">
+          <div class="gi-row"><span class="lab">Show member names</span><button class="gi-switch" type="button" role="switch" data-gi="names" aria-checked="true" aria-label="Show member names"><i></i></button></div>
+          <div class="gi-row"><span class="lab">Pin chat</span><button class="gi-switch" type="button" role="switch" data-gi="pin" aria-checked="false" aria-label="Pin chat"><i></i></button></div>
+          <div class="gi-row"><span class="lab">My name</span><span class="val gi-me-val"></span></div>
+        </div>
+        <div class="gi-list">
+          <button class="gi-row" type="button" data-gi="clear"><span class="lab">Clear chat history</span></button>
+        </div>
+        <button class="gi-leave" type="button">Leave group</button>
+      </div>
+      <div class="gi-page gi-rename" hidden>
+        <div class="status"><span>9:41</span><span class="status-r" aria-hidden="true"><svg class="sig" width="17" height="12" viewBox="0 0 17 12"><rect x="0" y="7" width="3" height="5" rx="0.6" fill="#000"/><rect x="4.5" y="5" width="3" height="7" rx="0.6" fill="#000"/><rect x="9" y="2.5" width="3" height="9.5" rx="0.6" fill="#000"/><rect x="13.5" y="0" width="3" height="12" rx="0.6" fill="#000"/></svg><svg class="bat" width="25" height="12" viewBox="0 0 25 12"><rect x="0.5" y="0.5" width="21" height="11" rx="2.5" fill="none" stroke="#000"/><rect x="2" y="2" width="16" height="8" rx="1.2" fill="#000"/><path d="M22.6 4h1.2a.8.8 0 0 1 .8.8v2.4a.8.8 0 0 1-.8.8h-1.2V4z" fill="#000"/></svg></span></div>
+        <div class="gi-name-bar"><button class="gi-name-cancel" type="button">Cancel</button><b>Group name</b><button class="gi-name-done" type="button" disabled>Done</button></div>
+        <div class="gi-name-field"><input type="text" maxlength="40" aria-label="Group name" autocomplete="off"></div>
+      </div>
+      <div class="gi-page gi-find-page" hidden>
+        <div class="status"><span>9:41</span><span class="status-r" aria-hidden="true"><svg class="sig" width="17" height="12" viewBox="0 0 17 12"><rect x="0" y="7" width="3" height="5" rx="0.6" fill="#000"/><rect x="4.5" y="5" width="3" height="7" rx="0.6" fill="#000"/><rect x="9" y="2.5" width="3" height="9.5" rx="0.6" fill="#000"/><rect x="13.5" y="0" width="3" height="12" rx="0.6" fill="#000"/></svg><svg class="bat" width="25" height="12" viewBox="0 0 25 12"><rect x="0.5" y="0.5" width="21" height="11" rx="2.5" fill="none" stroke="#000"/><rect x="2" y="2" width="16" height="8" rx="1.2" fill="#000"/><path d="M22.6 4h1.2a.8.8 0 0 1 .8.8v2.4a.8.8 0 0 1-.8.8h-1.2V4z" fill="#000"/></svg></span></div>
+        <div class="navline"><button class="back gi-find-back" type="button" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M15 6L9 12l6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button><b>Search chat history</b></div>
+        <label class="search gi-find"><svg width="22" height="22"><use href="#i-search"/></svg><input type="search" placeholder="Search chat history" aria-label="Search chat history" autocomplete="off"></label>
+        <div class="gi-page-body gi-hits"></div>
+      </div>
+      <div class="gi-page gi-add-page" hidden>
+        <div class="status"><span>9:41</span><span class="status-r" aria-hidden="true"><svg class="sig" width="17" height="12" viewBox="0 0 17 12"><rect x="0" y="7" width="3" height="5" rx="0.6" fill="#000"/><rect x="4.5" y="5" width="3" height="7" rx="0.6" fill="#000"/><rect x="9" y="2.5" width="3" height="9.5" rx="0.6" fill="#000"/><rect x="13.5" y="0" width="3" height="12" rx="0.6" fill="#000"/></svg><svg class="bat" width="25" height="12" viewBox="0 0 25 12"><rect x="0.5" y="0.5" width="21" height="11" rx="2.5" fill="none" stroke="#000"/><rect x="2" y="2" width="16" height="8" rx="1.2" fill="#000"/><path d="M22.6 4h1.2a.8.8 0 0 1 .8.8v2.4a.8.8 0 0 1-.8.8h-1.2V4z" fill="#000"/></svg></span></div>
+        <div class="navline"><button class="back gi-add-back" type="button" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M15 6L9 12l6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button><b>Add member</b></div>
+        <div class="gi-page-body gi-picks"></div>
+      </div>
+      <div class="gi-sheet" hidden>
+        <button class="gi-sheet-scrim" type="button" aria-label="Cancel"></button>
+        <div class="gi-sheet-panel">
+          <div class="gi-sheet-group"><p class="gi-sheet-copy"></p><button class="gi-sheet-go" type="button"></button></div>
+          <button class="gi-sheet-cancel" type="button">Cancel</button>
+        </div>
+      </div>
       <div class="indicator" aria-hidden="true"></div>
     </section>
   </div>
@@ -4013,6 +4212,8 @@ if (sim) {
       title: "Heavy-ion Physics",
       mark: "HIP",
       face: "hip",
+      group: true,
+      members: ["chris", "maya", "alex", "priya", "roland"],
       day: "Today",
       sys: "Chris Dalton invited you",
       messages: [
@@ -4038,6 +4239,8 @@ if (sim) {
       title: "Wuhan Branch Team",
       mark: "WB",
       face: "wb",
+      group: true,
+      members: ["hao"],
       day: "Oct 19",
       messages: [
         { who: "hao", time: "Oct 19", text: "Improved leave-approval entry in 1014.docx" },
@@ -4047,6 +4250,8 @@ if (sim) {
       title: "Research_Test",
       mark: "RT",
       face: "rt",
+      group: true,
+      members: ["hao"],
       day: "Sep 20",
       messages: [
         { who: "hao", time: "Sep 20", text: "Research will become Roland’s standalone Research Hub" },
@@ -4090,10 +4295,200 @@ if (sim) {
     article.appendChild(col);
     return article;
   };
+  const groupPhone = document.querySelector(".phone.group-info");
+  const groupMembersBox = groupPhone.querySelector(".gi-members");
+  const groupNameVal = groupPhone.querySelector(".gi-name-val");
+  const groupMeVal = groupPhone.querySelector(".gi-me-val");
+  const groupNamesSwitch = groupPhone.querySelector('[data-gi="names"]');
+  const groupPinSwitch = groupPhone.querySelector('[data-gi="pin"]');
+  const groupRename = groupPhone.querySelector(".gi-rename");
+  const groupRenameField = groupRename.querySelector("input");
+  const groupRenameDone = groupRename.querySelector(".gi-name-done");
+  const groupFindPage = groupPhone.querySelector(".gi-find-page");
+  const groupFindField = groupFindPage.querySelector("input");
+  const groupHits = groupPhone.querySelector(".gi-hits");
+  const groupAddPage = groupPhone.querySelector(".gi-add-page");
+  const groupPicks = groupPhone.querySelector(".gi-picks");
+  const groupSheet = groupPhone.querySelector(".gi-sheet");
+  const groupSheetCopy = groupPhone.querySelector(".gi-sheet-copy");
+  const groupSheetGo = groupPhone.querySelector(".gi-sheet-go");
+  let groupInfoId = "";
+  let groupSheetAction = "";
+  const groupPerson = (id) => {
+    if (id === "lulu") return { id, name: meState.name || "Lulu", mark: meInitials(meState.name || "Lulu"), face: "lu", img: meState.avatar || "" };
+    if (id === "luo") return { id, name: "骆王宇", mark: "骆", face: "lw", img: "../../assets/luo-wangyu.png" };
+    if (id === "elena") return { id, name: "Elena Voss", mark: "EV", face: "ev", img: "" };
+    const person = HUMAN_PEOPLE[id];
+    if (person) return { id, name: person.name, mark: person.mark, face: person.face, img: "" };
+    return { id, name: id, mark: "?", face: "lw", img: "" };
+  };
+  const groupMemberIds = (chat) => ["lulu"].concat(chat.members || []);
+  const groupFaceHtml = (person) => person.img
+    ? '<img src="' + escapeChat(person.img) + '" alt="">'
+    : '<span class="gi-face ' + escapeChat(person.face) + '">' + escapeChat(person.mark) + "</span>";
+  const groupAddable = (chat) => {
+    const have = new Set(groupMemberIds(chat));
+    return groupCandidates().filter((person) => !have.has(person.id));
+  };
+  const chatRow = (id) => document.querySelector('.phone.chats .row[data-chat="' + id + '"]');
+  const orderChatRows = () => {
+    const scroll = document.querySelector(".phone.chats .scroll");
+    const rows = [...scroll.querySelectorAll(".row")];
+    rows.sort((a, b) => Number(Boolean(HUMAN_CHATS[b.dataset.chat]?.pinned)) - Number(Boolean(HUMAN_CHATS[a.dataset.chat]?.pinned)));
+    rows.forEach((row) => scroll.appendChild(row));
+  };
+  const paintGroupInfo = () => {
+    const chat = HUMAN_CHATS[groupInfoId];
+    if (!chat) return;
+    const ids = groupMemberIds(chat);
+    groupPhone.querySelector(".navline > b").textContent = "Chat info (" + ids.length + ")";
+    groupNameVal.textContent = chat.title;
+    groupMeVal.textContent = meState.name || "Lulu";
+    groupNamesSwitch.setAttribute("aria-checked", chat.showNames === false ? "false" : "true");
+    groupPinSwitch.setAttribute("aria-checked", chat.pinned ? "true" : "false");
+    const addable = groupAddable(chat);
+    groupMembersBox.innerHTML = ids.map((id) => {
+      const person = groupPerson(id);
+      return '<div class="gi-member">' + groupFaceHtml(person) + "<b>" + escapeChat(person.name) + "</b></div>";
+    }).join("") + (addable.length ? '<button class="gi-add" type="button" aria-label="Add member"><span>+</span><b>Add</b></button>' : "");
+    const addBtn = groupMembersBox.querySelector(".gi-add");
+    if (addBtn) addBtn.addEventListener("click", () => {
+      groupPicks.innerHTML = addable.map((person) => {
+        const info = groupPerson(person.id);
+        return '<button class="gi-pick" type="button" data-member="' + escapeChat(person.id) + '">' + groupFaceHtml(info) + "<b>" + escapeChat(info.name) + "</b></button>";
+      }).join("");
+      groupPicks.querySelectorAll(".gi-pick").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          chat.members = (chat.members || []).concat(btn.dataset.member);
+          groupAddPage.hidden = true;
+          paintGroupInfo();
+        });
+      });
+      groupAddPage.hidden = false;
+    });
+  };
+  const openGroupInfo = (id) => {
+    groupInfoId = id;
+    groupRename.hidden = true;
+    groupFindPage.hidden = true;
+    groupAddPage.hidden = true;
+    groupSheet.hidden = true;
+    paintGroupInfo();
+    groupPhone.querySelector(".scroll").scrollTop = 0;
+    show("group-info");
+  };
+  const closeGroupSheet = () => {
+    groupSheet.hidden = true;
+    groupSheetAction = "";
+  };
+  const openGroupSheet = (action, copy, label) => {
+    groupSheetAction = action;
+    groupSheetCopy.textContent = copy;
+    groupSheetGo.textContent = label;
+    groupSheet.hidden = false;
+  };
+  groupPhone.querySelector(".back").addEventListener("click", () => show("thread"));
+  groupPhone.querySelector(".gi-search").addEventListener("click", () => {
+    groupFindField.value = "";
+    groupHits.innerHTML = "";
+    groupFindPage.hidden = false;
+    groupFindField.focus();
+  });
+  groupPhone.querySelector('[data-gi="find"]').addEventListener("click", () => groupPhone.querySelector(".gi-search").click());
+  groupPhone.querySelector('[data-gi="name"]').addEventListener("click", () => {
+    const chat = HUMAN_CHATS[groupInfoId];
+    if (!chat) return;
+    groupRenameField.value = chat.title;
+    groupRenameDone.disabled = true;
+    groupRename.hidden = false;
+    groupRenameField.focus();
+  });
+  groupRename.querySelector(".gi-name-cancel").addEventListener("click", () => { groupRename.hidden = true; });
+  groupRenameField.addEventListener("input", () => {
+    const chat = HUMAN_CHATS[groupInfoId];
+    const next = groupRenameField.value.trim();
+    groupRenameDone.disabled = !next || !chat || next === chat.title;
+  });
+  groupRenameDone.addEventListener("click", () => {
+    const chat = HUMAN_CHATS[groupInfoId];
+    const next = groupRenameField.value.trim();
+    if (!chat || !next || next === chat.title) return;
+    chat.title = next;
+    const row = chatRow(groupInfoId);
+    if (row) row.querySelector("b").textContent = next;
+    if (threadPhone.dataset.chat === groupInfoId) threadPhone.querySelector(".navline > b").textContent = next;
+    groupRename.hidden = true;
+    paintGroupInfo();
+  });
+  const paintGroupHits = () => {
+    const chat = HUMAN_CHATS[groupInfoId];
+    const raw = groupFindField.value.trim();
+    const q = raw.toLowerCase();
+    if (!chat || !q) {
+      groupHits.innerHTML = "";
+      return;
+    }
+    const rows = [];
+    (chat.messages || []).forEach((item) => {
+      if ((item.text || "").toLowerCase().includes(q)) rows.push({ name: groupPerson(item.who).name, text: item.text });
+    });
+    (humanLogs[groupInfoId] || []).forEach((item) => {
+      if ((item.text || "").toLowerCase().includes(q)) rows.push({ name: meState.name || "Lulu", text: item.text });
+    });
+    groupHits.innerHTML = rows.length
+      ? rows.map((item) => '<button class="gi-hit" type="button"><b>' + escapeChat(item.name) + "</b><span>" + escapeChat(item.text) + "</span></button>").join("")
+      : '<p class="gi-miss">No messages match.</p>';
+    groupHits.querySelectorAll(".gi-hit").forEach((btn) => {
+      btn.addEventListener("click", () => show("thread"));
+    });
+  };
+  groupFindField.addEventListener("input", paintGroupHits);
+  groupFindPage.querySelector(".gi-find-back").addEventListener("click", () => { groupFindPage.hidden = true; });
+  groupAddPage.querySelector(".gi-add-back").addEventListener("click", () => { groupAddPage.hidden = true; });
+  groupNamesSwitch.addEventListener("click", () => {
+    const chat = HUMAN_CHATS[groupInfoId];
+    if (!chat) return;
+    chat.showNames = chat.showNames === false;
+    paintGroupInfo();
+    if (threadPhone.dataset.chat === groupInfoId) threadPhone.classList.toggle("hide-names", chat.showNames === false);
+  });
+  groupPinSwitch.addEventListener("click", () => {
+    const chat = HUMAN_CHATS[groupInfoId];
+    if (!chat) return;
+    chat.pinned = !chat.pinned;
+    paintGroupInfo();
+    orderChatRows();
+  });
+  groupPhone.querySelector('[data-gi="clear"]').addEventListener("click", () => openGroupSheet("clear", "Clear chat history?", "Clear"));
+  groupPhone.querySelector(".gi-leave").addEventListener("click", () => openGroupSheet("leave", "Leave this group?", "Leave"));
+  groupSheet.querySelector(".gi-sheet-scrim").addEventListener("click", closeGroupSheet);
+  groupSheet.querySelector(".gi-sheet-cancel").addEventListener("click", closeGroupSheet);
+  groupSheetGo.addEventListener("click", () => {
+    const chat = HUMAN_CHATS[groupInfoId];
+    const action = groupSheetAction;
+    closeGroupSheet();
+    if (!chat) return;
+    if (action === "clear") {
+      chat.messages = [];
+      humanLogs[groupInfoId] = [];
+      const row = chatRow(groupInfoId);
+      if (row) row.querySelector("small").textContent = "No messages yet.";
+      if (threadPhone.dataset.chat === groupInfoId) paintHumanThread(groupInfoId);
+      return;
+    }
+    if (action === "leave") {
+      const row = chatRow(groupInfoId);
+      if (row) row.remove();
+      delete HUMAN_CHATS[groupInfoId];
+      delete humanLogs[groupInfoId];
+      show("chats");
+    }
+  });
   const paintRolandThread = () => {
     threadPhone.dataset.back = "chats";
     threadPhone.dataset.chat = "roland";
     threadPhone.classList.remove("is-group");
+    threadPhone.classList.remove("hide-names");
     threadPhone.querySelector(".navline").innerHTML = rolandHead;
     threadPhone.querySelector(".back").addEventListener("click", () => show(threadPhone.dataset.back || "chats"));
     [...threadScroll.children].filter((node) => !node.classList.contains("navline")).forEach((node) => node.remove());
@@ -4114,9 +4509,13 @@ if (sim) {
     if (!chat) return;
     threadPhone.dataset.back = "chats";
     threadPhone.dataset.chat = id;
-    threadPhone.classList.toggle("is-group", Boolean(chat.group) || id === "hip" || id === "wuhan" || id === "research");
-    threadPhone.querySelector(".navline").innerHTML = '<button class="back" type="button" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M15 6L9 12l6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button><b>' + escapeChat(chat.title) + "</b>";
+    const grouped = Boolean(chat.group) || id === "hip" || id === "wuhan" || id === "research";
+    threadPhone.classList.toggle("is-group", grouped);
+    threadPhone.classList.toggle("hide-names", grouped && chat.showNames === false);
+    threadPhone.querySelector(".navline").innerHTML = '<button class="back" type="button" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M15 6L9 12l6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button><b>' + escapeChat(chat.title) + "</b>" + (grouped ? '<button class="more" type="button" aria-label="Chat info"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="6" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="18" cy="12" r="1.7"/></svg></button>' : "");
     threadPhone.querySelector(".back").addEventListener("click", () => show(threadPhone.dataset.back || "chats"));
+    const more = threadPhone.querySelector(".more");
+    if (more) more.addEventListener("click", () => openGroupInfo(id));
     [...threadScroll.children].filter((node) => !node.classList.contains("navline")).forEach((node) => node.remove());
     if (chat.sys) {
       const sys = document.createElement("p");
@@ -4237,6 +4636,7 @@ if (sim) {
     threadPhone.dataset.chat = "citta";
     threadPhone.dataset.model = model;
     threadPhone.classList.remove("is-group");
+    threadPhone.classList.remove("hide-names");
     threadPhone.querySelector(".navline").innerHTML = '<button class="back" type="button" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M15 6L9 12l6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="model-pill"><b>' + escapeChat(model) + "</b></span>";
     threadPhone.querySelector(".back").addEventListener("click", () => show(threadPhone.dataset.back || "home"));
     [...threadScroll.children].filter((node) => !node.classList.contains("navline")).forEach((node) => node.remove());
