@@ -65,7 +65,8 @@
   body[data-shot="schedule"] .phone.schedule,
   body[data-shot="mail"] .phone.mail,
   body[data-shot="mail-detail"] .phone.mail-detail,
-  body[data-shot="me"] .phone.me {
+  body[data-shot="me"] .phone.me,
+  body[data-shot="profile"] .phone.profile {
     display: block;
     position: fixed;
     left: 0;
@@ -112,6 +113,7 @@
   body[data-mode="sim"][data-fill="1"] .phone.mail-detail .scroll,
   body[data-mode="sim"][data-fill="1"] .phone.schedule .scroll,
   body[data-mode="sim"][data-fill="1"] .phone.history .scroll,
+  body[data-mode="sim"][data-fill="1"] .phone.profile .scroll,
   body[data-mode="sim"][data-fill="1"] .phone.cosmo-home .scroll {
     flex: 1;
     height: auto;
@@ -1134,55 +1136,50 @@
     background: transparent; color: #1a1d21;
   }
   .me-go svg { width: 16px; height: 16px; display: block; }
-  .phone.me .me-file { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
-  .phone.me .me-edit {
-    position: absolute; inset: 0; z-index: 8;
+  .phone.profile { background: #FAFAFA; }
+  .phone.profile .scroll { height: 790px; padding: 2px 16px 32px; overflow: auto; scrollbar-width: none; }
+  .phone.profile .scroll::-webkit-scrollbar { display: none; }
+  .phone.profile .navline { padding: 0 4px; }
+  .phone.profile .navline > b {
+    max-width: calc(100% - 120px);
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   }
-  .phone.me .me-edit[hidden] { display: none; }
-  .phone.me .me-edit-scrim {
-    position: absolute; inset: 0; border: 0; padding: 0; background: rgba(28, 32, 36, .42);
-  }
-  .phone.me .me-edit-sheet {
-    position: absolute; left: 0; right: 0; bottom: 0;
-    padding: 8px 16px 32px; background: #fff;
-    border-radius: 32px 32px 0 0;
-    box-shadow: 0 -12px 32px rgba(0,0,0,.1);
-  }
-  .phone.me .me-edit-handle {
-    display: block; width: 36px; height: 5px; margin: 2px auto 10px;
-    border-radius: 100px; background: #d0d4d8;
-  }
-  .phone.me .me-edit-head {
-    position: relative; display: flex; align-items: center; justify-content: space-between;
-    min-height: 44px; margin: 0 0 14px;
-  }
-  .phone.me .me-edit-close {
-    width: 32px; height: 32px; border: 0; border-radius: 16px; padding: 0;
-    background: #f2f3f5; color: #1a1d21; display: grid; place-items: center;
-    position: relative;
-  }
-  .phone.me .me-edit-close::before { content: ""; position: absolute; inset: -6px; }
-  .phone.me .me-edit-close svg { width: 14px; height: 14px; }
-  .phone.me .me-edit-title {
-    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
-    margin: 0; color: #1a1d21; font-size: 16px; line-height: 22px; font-weight: 650;
-    letter-spacing: -0.02em; pointer-events: none;
-  }
-  .phone.me .me-edit-save {
-    border: 0; background: transparent; padding: 10px 0 10px 8px;
+  .phone.profile .profile-save {
+    position: absolute; right: 4px; top: 50%; transform: translateY(-50%);
+    border: 0; background: transparent; padding: 10px 0;
     color: #3c7a94; font: inherit; font-size: 15px; line-height: 20px; font-weight: 600;
   }
-  .phone.me .me-edit-save:disabled { color: #9ea7b3; cursor: default; }
-  .phone.me .me-edit-field {
-    display: block; width: 100%; height: 48px; padding: 0 14px; border: 0; border-radius: 16px;
-    background: #f3f4f6; color: #1a1d21; font: inherit; font-size: 16px;
+  .phone.profile .profile-save:disabled { color: #9ea7b3; cursor: default; }
+  .phone.profile .profile-hero {
+    display: flex; flex-direction: column; align-items: center;
+    padding: 28px 8px 0; text-align: center;
   }
-  .phone.me .me-edit-field:focus { outline: none; background: #f3f4f6; }
-  .phone.me .me-edit-close:active,
-  .phone.me .me-edit-save:not(:disabled):active { transform: scale(0.96); }
+  .phone.profile .profile-av {
+    border: 0; padding: 0; cursor: pointer;
+  }
+  .phone.profile .profile-photo {
+    margin-top: 12px; border: 0; background: transparent; padding: 8px 4px;
+    color: #3c7a94; font: inherit; font-size: 15px; line-height: 20px; font-weight: 600;
+  }
+  .phone.profile .profile-field {
+    display: block; margin-top: 28px;
+  }
+  .phone.profile .profile-field span {
+    display: block; margin: 0 4px 8px; color: #656d76;
+    font-size: 13px; line-height: 18px; font-weight: 500;
+  }
+  .phone.profile .profile-name {
+    display: block; width: 100%; height: 52px; padding: 0 16px; border: 0; border-radius: 16px;
+    background: #fff; color: #1a1d21; font: inherit; font-size: 16px;
+    box-shadow: 0 8px 20px rgba(0,0,0,.04), 0 1px 2px rgba(0,0,0,.03);
+  }
+  .phone.profile .profile-name:focus { outline: none; background: #fff; }
+  .phone.profile .me-file { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+  .phone.profile .profile-photo:active,
+  .phone.profile .profile-av:active { transform: scale(0.96); }
   @media (prefers-reduced-motion: reduce) {
-    .phone.me .me-edit-close:active,
-    .phone.me .me-edit-save:not(:disabled):active { transform: none; }
+    .phone.profile .profile-photo:active,
+    .phone.profile .profile-av:active { transform: none; }
   }
   .drawer-av img, .chat-face.lu img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: inherit; }
   .drawer-av.has-photo, .chat-face.lu.has-photo { overflow: hidden; padding: 0; }
@@ -1672,26 +1669,27 @@
           <span class="me-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         </button>
       </div>
-      <input class="me-file" type="file" accept="image/*" aria-label="Choose avatar photo">
-      <div class="me-edit" hidden>
-        <button class="me-edit-scrim" type="button" aria-label="Close"></button>
-        <div class="me-edit-sheet" role="dialog" aria-modal="true" aria-labelledby="me-edit-title">
-          <span class="me-edit-handle" aria-hidden="true"></span>
-          <div class="me-edit-head">
-            <button class="me-edit-close" type="button" aria-label="Close"><svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 3l8 8M11 3L3 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
-            <p class="me-edit-title" id="me-edit-title">Change name</p>
-            <button class="me-edit-save" type="button">Save</button>
-          </div>
-          <input class="me-edit-field" type="text" maxlength="40" autocomplete="name" aria-label="Name">
-        </div>
-      </div>
-      
       <nav class="tabbar" data-i="2" aria-label="Primary">
         <span class="lens" aria-hidden="true"></span>
         <button class="tab" type="button"><span class="ico"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.9896V14.5C3 17.7998 3 19.4497 4.02513 20.4749C5.05025 21.5 6.70017 21.5 10 21.5H14C17.2998 21.5 18.9497 21.5 19.9749 20.4749C21 19.4497 21 17.7998 21 14.5V11.9896C21 10.3083 21 9.46773 20.6441 8.74005C20.2882 8.01237 19.6247 7.49628 18.2976 6.46411L16.2976 4.90855C14.2331 3.30285 13.2009 2.5 12 2.5C10.7991 2.5 9.76689 3.30285 7.70242 4.90855L5.70241 6.46411C4.37533 7.49628 3.71179 8.01237 3.3559 8.74005C3 9.46773 3 10.3083 3 11.9896Z"/><path class="slot" d="M16 17H8"/></svg></span></button>
         <button class="tab" type="button"><span class="ico"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21.9598 12.9919C21.6856 17.2342 18.3536 20.6134 14.1706 20.8915C13.4574 20.9389 12.7285 21.001 12 21.001C10.4054 21.001 8.95127 20.8637 7.44544 20.2902C7.44544 20.2902 5.56108 21.7589 3.69962 21.4587C3.31009 21.3959 3.11532 21.3644 3.00091 21.1343C2.8865 20.9042 3.00788 20.6756 3.25063 20.2185C3.65964 19.4483 3.92248 18.6737 3.80076 17.8306C3.73703 17.3892 3.50433 16.9974 3.27644 16.6136L3.26529 16.5948C2.62637 15.5188 2.12462 14.2975 2.04024 12.9919C1.98659 12.1617 1.98659 11.3019 2.04024 10.4717C2.31441 6.22935 5.64639 2.85011 9.8294 2.57205C11.2536 2.47738 12.7435 2.47719 14.1706 2.57205C18.3536 2.85011 21.6856 6.22935 21.9598 10.4717C22.0134 11.3019 22.0134 12.1617 21.9598 12.9919Z"/><path class="lines" d="M8.75 14.501H15.25M8.75 9.50098H12.25"/></svg></span></button>
         <button class="tab on" type="button"><span class="ico"><svg class="person" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="4"/><path d="M12 14C7 14 4 16.5 4 19C4 20.1046 4.89543 21 6 21H18C19.1046 21 20 20.1046 20 19C20 16.5 17 14 12 14Z"/></svg></span></button>
       </nav>
+      <div class="indicator" aria-hidden="true"></div>
+    </section>
+  </div>
+  <div class="col"><p class="cap">Profile</p>
+    <section class="phone profile">
+      <div class="status"><span>9:41</span><span class="status-r" aria-hidden="true"><svg class="sig" width="17" height="12" viewBox="0 0 17 12"><rect x="0" y="7" width="3" height="5" rx="0.6" fill="#000"/><rect x="4.5" y="5" width="3" height="7" rx="0.6" fill="#000"/><rect x="9" y="2.5" width="3" height="9.5" rx="0.6" fill="#000"/><rect x="13.5" y="0" width="3" height="12" rx="0.6" fill="#000"/></svg><svg class="bat" width="25" height="12" viewBox="0 0 25 12"><rect x="0.5" y="0.5" width="21" height="11" rx="2.5" fill="none" stroke="#000"/><rect x="2" y="2" width="16" height="8" rx="1.2" fill="#000"/><path d="M22.6 4h1.2a.8.8 0 0 1 .8.8v2.4a.8.8 0 0 1-.8.8h-1.2V4z" fill="#000"/></svg></span></div>
+      <div class="scroll">
+        <div class="navline"><button class="back" type="button" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M15 6L9 12l6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button><b>Profile</b><button class="profile-save" type="button" disabled>Save</button></div>
+        <div class="profile-hero">
+          <button class="me-av profile-av" type="button" aria-label="Change photo">LU</button>
+          <button class="profile-photo" type="button">Change photo</button>
+        </div>
+        <label class="profile-field"><span>Name</span><input class="profile-name" type="text" maxlength="40" autocomplete="name" aria-label="Name" value="Lulu"></label>
+      </div>
+      <input class="me-file" type="file" accept="image/*" aria-label="Choose avatar photo">
       <div class="indicator" aria-hidden="true"></div>
     </section>
   </div>
@@ -1724,6 +1722,7 @@ const screenOf = {
   "cosmo-home": "cosmo-home",
   roland: "roland",
   me: "me",
+  profile: "profile",
   history: "history",
   schedule: "schedule",
   mail: "mail",
@@ -1906,12 +1905,13 @@ paintSchedule();
 const ME_NAME_KEY = "symbion-me-name";
 const ME_AVATAR_KEY = "symbion-me-avatar";
 const mePhone = document.querySelector(".phone.me");
+const profilePhone = document.querySelector(".phone.profile");
 const meNameNode = mePhone.querySelector(".me-name");
 const meAvNode = mePhone.querySelector(".me-av");
-const meFile = mePhone.querySelector(".me-file");
-const meEdit = mePhone.querySelector(".me-edit");
-const meEditField = mePhone.querySelector(".me-edit-field");
-const meEditSave = mePhone.querySelector(".me-edit-save");
+const profileAvNode = profilePhone.querySelector(".profile-av");
+const profileNameField = profilePhone.querySelector(".profile-name");
+const profileSave = profilePhone.querySelector(".profile-save");
+const meFile = profilePhone.querySelector(".me-file");
 const readStore = (key, fallback) => {
   try { return localStorage.getItem(key) || fallback; } catch (_) { return fallback; }
 };
@@ -1947,9 +1947,17 @@ const paintFace = (node, sizeClass) => {
   }
   if (sizeClass) node.classList.add(sizeClass);
 };
+const cleanName = (value) => value.replace(/\s+/g, " ").trim();
+const paintProfileSave = () => {
+  const next = cleanName(profileNameField.value);
+  profileSave.disabled = !next || next === meState.name;
+};
 const paintMe = () => {
   meNameNode.textContent = meState.name;
   paintFace(meAvNode);
+  paintFace(profileAvNode);
+  if (document.activeElement !== profileNameField) profileNameField.value = meState.name;
+  paintProfileSave();
   document.querySelectorAll(".drawer-av").forEach((node) => paintFace(node));
   document.querySelectorAll(".phone.history .who b").forEach((node) => {
     if (node.nextElementSibling && node.nextElementSibling.classList.contains("model-badge")) {
@@ -1961,38 +1969,30 @@ const paintMe = () => {
     node.textContent = meState.name;
   });
 };
-const closeNameEdit = () => {
-  meEdit.hidden = true;
-  meEditField.blur();
-};
-const openNameEdit = () => {
-  meEditField.value = meState.name;
-  meEditSave.disabled = !meState.name.trim();
-  meEdit.hidden = false;
-  meEditField.focus();
-  meEditField.select();
+const openProfile = () => {
+  profileNameField.value = meState.name;
+  paintFace(profileAvNode);
+  paintProfileSave();
+  show("profile");
 };
 const saveName = () => {
-  const next = meEditField.value.replace(/\s+/g, " ").trim();
-  if (!next) return;
+  const next = cleanName(profileNameField.value);
+  if (!next || next === meState.name) return;
   meState.name = next;
   writeStore(ME_NAME_KEY, next === "Lulu" ? "" : next);
+  profileNameField.value = next;
   paintMe();
-  closeNameEdit();
 };
-mePhone.querySelector('[data-me="name"]').addEventListener("click", openNameEdit);
-mePhone.querySelector(".me-edit-scrim").addEventListener("click", closeNameEdit);
-mePhone.querySelector(".me-edit-close").addEventListener("click", closeNameEdit);
-meEditSave.addEventListener("click", saveName);
-meEditField.addEventListener("input", () => {
-  meEditSave.disabled = !meEditField.value.replace(/\s+/g, " ").trim();
-});
-meEditField.addEventListener("keydown", (event) => {
+mePhone.querySelector('[data-me="name"]').addEventListener("click", openProfile);
+profilePhone.querySelector(".profile-av").addEventListener("click", () => meFile.click());
+profilePhone.querySelector(".profile-photo").addEventListener("click", () => meFile.click());
+profileSave.addEventListener("click", saveName);
+profileNameField.addEventListener("input", paintProfileSave);
+profileNameField.addEventListener("keydown", (event) => {
   if (event.key === "Enter") {
     event.preventDefault();
     saveName();
   }
-  if (event.key === "Escape") closeNameEdit();
 });
 meFile.addEventListener("change", () => {
   const file = meFile.files && meFile.files[0];
@@ -2142,6 +2142,7 @@ if (sim) {
     schedule: "home",
     mail: "me",
     "mail-detail": "mail",
+    profile: "me",
     "cosmo-home": "home",
   };
   document.querySelectorAll(".phone").forEach((phone) => {
