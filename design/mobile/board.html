@@ -739,6 +739,11 @@
   .phone.thread .chat-msg.is-ai .chat-bubble {
     width: 100%; padding: 0; background: transparent; box-shadow: none;
   }
+  .phone.thread .chat-msg:not(.is-mine):not(.is-ai) .chat-bubble {
+    width: fit-content; max-width: 100%; padding: 10px 13px;
+    background: #eceef1; color: #171718;
+    border-radius: 12px;
+  }
   .phone.thread .chat-steps,
   .phone.thread .ai-tools { display: flex; flex-direction: column; gap: 8px; }
   .phone.thread .chat-step,
