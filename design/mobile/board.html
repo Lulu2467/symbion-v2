@@ -724,12 +724,13 @@
   .phone.thread.is-group .chat-msg:not(.is-mine) .chat-meta { margin: 0 0 2px; }
   .phone.thread .chat-meta time { display: none; }
   .phone.thread .chat-msg.is-mine {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) 32px;
+    column-gap: 8px;
     padding: 8px 0;
   }
-  .phone.thread .chat-msg.is-mine .chat-face,
   .phone.thread .chat-msg.is-mine .chat-meta { display: none; }
-  .phone.thread .chat-msg.is-mine .chat-col { grid-column: 1; align-items: flex-end; }
+  .phone.thread .chat-msg.is-mine .chat-face { grid-column: 2; grid-row: 1; }
+  .phone.thread .chat-msg.is-mine .chat-col { grid-column: 1; grid-row: 1; align-items: flex-end; }
   .phone.thread .chat-msg.is-mine .chat-bubble {
     width: fit-content; max-width: 78%; padding: 10px 13px;
     background: #ebf5fa; color: #171718;
