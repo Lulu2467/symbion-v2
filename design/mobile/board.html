@@ -605,9 +605,6 @@
     width: 18px; height: 18px; flex: none; color: #1a1d21; opacity: 0;
   }
   .phone.home .citta-panel button.on .citta-check { opacity: 1; }
-  .phone.home .citta-add { color: #1a1d21; }
-  .phone.home .citta-add span { flex: 1; font-size: 16px; line-height: 21px; font-weight: 600; letter-spacing: -0.02em; }
-  .phone.home .citta-add svg { width: 16px; height: 16px; flex: none; color: #8b919a; }
   .menu-btn, .model-pill {
     height: 40px; border: 0; border-radius: 20px; background: rgba(255,255,255,.6);
     backdrop-filter: blur(12px) saturate(1.5);
@@ -1265,7 +1262,6 @@
           <button type="button" class="on" data-model="Citta" role="option" aria-selected="true"><span class="citta-copy"><b>Citta</b></span><svg class="citta-check" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
           <button type="button" data-model="骆王宇" role="option" aria-selected="false"><span class="citta-copy"><b>骆王宇</b><small>Skincare</small></span><svg class="citta-check" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
           <button type="button" data-model="Prof. Roland" role="option" aria-selected="false"><span class="citta-copy"><b>Prof. Roland</b><small>Heavy-ion physics</small></span><svg class="citta-check" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-          <button class="citta-add" type="button"><span>Add avatar</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </div>
       </div>
       <div class="kb" data-layout="letters" aria-hidden="true">
@@ -2578,10 +2574,6 @@ if (sim) {
       paintCitta(btn.dataset.model);
       closeCitta();
     });
-  });
-  cittaPanel.querySelector(".citta-add").addEventListener("click", () => {
-    closeCitta();
-    openAddFriend();
   });
   document.addEventListener("pointerdown", (event) => {
     if (cittaSwitch.hidden) return;
