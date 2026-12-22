@@ -821,7 +821,7 @@
   }
   .phone.thread .chat-msg:not(.is-mine) {
     grid-template-columns: 32px minmax(0, 1fr);
-    column-gap: 20px; padding: 12px 0 4px;
+    column-gap: 8px; padding: 12px 0 4px;
   }
   .phone.thread .chat-msg.is-ai {
     column-gap: 8px;
@@ -850,7 +850,7 @@
     border-radius: 5px 20px 20px 20px;
   }
   .phone.thread .chat-msg:not(.is-mine):not(.is-ai) .chat-bubble {
-    width: fit-content; max-width: 100%; padding: 12px;
+    width: fit-content; max-width: calc(100% - 33px); padding: 12px;
     background: #f9fafc; color: #171718;
     border-radius: 5px 20px 20px 20px;
     font-size: 16px; line-height: 23px;
