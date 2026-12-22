@@ -543,22 +543,7 @@
     .dock .send.is-on { transition: none; transform: none; }
     .phone.home .send.is-on:active,
     .dock .send.is-on:active { transform: none; }
-    .phone.home .dictate:active,
-    .dock .dictate:active { transform: none; }
   }
-  .phone.home .dictate,
-  .dock .dictate {
-    width: 32px; height: 32px; border: 0; border-radius: 16px; background: #f3f4f6; color: #1a1d21;
-    display: grid; place-items: center; padding: 0; flex: none;
-  }
-  .phone.home .dictate svg,
-  .dock .dictate svg { width: 18px; height: 18px; }
-  .phone.home .dictate[aria-pressed="true"],
-  .dock .dictate[aria-pressed="true"] { background: #1a1d21; color: #fff; }
-  .phone.home .composer.is-voice .dictate,
-  .dock.is-voice .dictate { display: none; }
-  .phone.home .dictate:active,
-  .dock .dictate:active { transform: scale(0.96); }
   .phone.home .voice { width: 32px; height: 32px; border: 0; border-radius: 16px; background: #f3f4f6; color: #1a1d21; display: grid; place-items: center; padding: 0; flex: none; }
   .phone.home .voice[hidden] { display: none; }
   .phone.home .voice svg { width: 18px; height: 18px; grid-area: 1 / 1; }
@@ -841,7 +826,6 @@
     width: 32px; height: 32px; border: 0; border-radius: 16px; background: #f3f4f6; color: #1a1d21;
     display: grid; place-items: center; padding: 0; flex: none;
   }
-  .dock .dictate { background: #f3f4f6; }
   .dock .voice svg { width: 18px; height: 18px; grid-area: 1 / 1; }
   .dock .voice .keys { display: none; width: 20px; height: 20px; }
   .dock.is-voice .voice .mic { display: none; }
@@ -1218,7 +1202,6 @@
           <div class="composer-main">
           <button class="plus" type="button" aria-label="Attach"><svg viewBox="0 0 16 16" fill="none"><path d="M8 3.25v9.5M3.25 8h9.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg></button>
           <input class="ask-ph" type="text" placeholder="Ask Citta" aria-label="Ask Citta" autocomplete="off" enterkeyhint="send" readonly>
-          <button class="dictate" type="button" aria-label="Dictate" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 6.5C7 4.01472 9.01472 2 11.5 2C13.9853 2 16 4.01472 16 6.5V11.5C16 13.9853 13.9853 16 11.5 16C9.01472 16 7 13.9853 7 11.5V6.5Z"/><path d="M11.5 19H11.0828C7.57267 19 4.57706 16.4623 4 13M11.5 19H11.9172C15.4273 19 18.4229 16.4623 19 13M11.5 19V22"/></svg></button>
           <button class="voice" type="button" aria-label="Voice" aria-pressed="false"><svg class="mic" viewBox="0 0 1024 1024" aria-hidden="true"><path d="M674.80640791 77.12605038A46.00840342 46.00840342 0 0 0 608.62993701 77.12605038a46.00840342 46.00840342 0 0 0 0 63.02521056 520.58823487 520.58823487 0 0 1 0 735.50420156 47.26890791 47.26890791 0 0 0 0 66.80672227 47.26890791 47.26890791 0 0 0 66.80672226 0A614.49579844 614.49579844 0 0 0 674.80640791 77.12605038z" fill="currentColor"/><path d="M467.45346641 242.88235332a47.26890791 47.26890791 0 0 0-63.02520967 0 46.63865566 46.63865566 0 0 0 0 63.02520967 299.36974747 299.36974747 0 0 1 0 422.26890732 47.26890791 47.26890791 0 0 0 0 63.02521055 46.63865566 46.63865566 0 0 0 63.02520967 0 393.90756329 393.90756329 0 0 0 0-548.31932753zM190.14254229 457.79831914a78.15126094 78.15126094 0 0 0 0 110.92436982 78.7815123 78.7815123 0 1 0 0-110.92436982z" fill="currentColor"/></svg><svg class="keys" viewBox="128 237 768 614" aria-hidden="true"><path d="M320 400m-48 0a48 48 0 1 0 96 0 48 48 0 1 0-96 0Z" fill="currentColor"/><path d="M448 448A48 48 0 1 0 400 400a48 48 0 0 0 48 48zM576 352a48 48 0 1 0 48 48 48 48 0 0 0-48-48zM704 352a48 48 0 1 0 48 48 48 48 0 0 0-48-48z" fill="currentColor"/><path d="M320 528m-48 0a48 48 0 1 0 96 0 48 48 0 1 0-96 0Z" fill="currentColor"/><path d="M448 576a48 48 0 1 0-48-48 48 48 0 0 0 48 48zM576 640H448a48 48 0 0 0 0 96h128a48 48 0 1 0 0-96zM576 480a48 48 0 1 0 48 48 48 48 0 0 0-48-48zM704 480a48 48 0 1 0 48 48 48 48 0 0 0-48-48z" fill="currentColor"/></svg></button>
           <button class="send" type="button" aria-label="Send" aria-hidden="true" disabled><svg viewBox="0 0 24 24" width="16" height="16" fill="none"><path d="M12 19V5M6 11l6-6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </div>
@@ -1410,7 +1393,7 @@
           </div>
         </article>
       </div>
-      <div class="dock"><button class="plus" type="button" aria-label="Attach"><svg viewBox="0 0 16 16" width="16" height="16" fill="none"><path d="M8 3.25v9.5M3.25 8h9.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg></button><input type="text" placeholder="Message" aria-label="Message" autocomplete="off" enterkeyhint="send"><button class="dictate" type="button" aria-label="Dictate" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 6.5C7 4.01472 9.01472 2 11.5 2C13.9853 2 16 4.01472 16 6.5V11.5C16 13.9853 13.9853 16 11.5 16C9.01472 16 7 13.9853 7 11.5V6.5Z"/><path d="M11.5 19H11.0828C7.57267 19 4.57706 16.4623 4 13M11.5 19H11.9172C15.4273 19 18.4229 16.4623 19 13M11.5 19V22"/></svg></button><button class="voice" type="button" aria-label="Voice" aria-pressed="false"><svg class="mic" viewBox="0 0 1024 1024" aria-hidden="true"><path d="M674.80640791 77.12605038A46.00840342 46.00840342 0 0 0 608.62993701 77.12605038a46.00840342 46.00840342 0 0 0 0 63.02521056 520.58823487 520.58823487 0 0 1 0 735.50420156 47.26890791 47.26890791 0 0 0 0 66.80672227 47.26890791 47.26890791 0 0 0 66.80672226 0A614.49579844 614.49579844 0 0 0 674.80640791 77.12605038z" fill="currentColor"/><path d="M467.45346641 242.88235332a47.26890791 47.26890791 0 0 0-63.02520967 0 46.63865566 46.63865566 0 0 0 0 63.02520967 299.36974747 299.36974747 0 0 1 0 422.26890732 47.26890791 47.26890791 0 0 0 0 63.02521055 46.63865566 46.63865566 0 0 0 63.02520967 0 393.90756329 393.90756329 0 0 0 0-548.31932753zM190.14254229 457.79831914a78.15126094 78.15126094 0 0 0 0 110.92436982 78.7815123 78.7815123 0 1 0 0-110.92436982z" fill="currentColor"/></svg><svg class="keys" viewBox="128 237 768 614" aria-hidden="true"><path d="M320 400m-48 0a48 48 0 1 0 96 0 48 48 0 1 0-96 0Z" fill="currentColor"/><path d="M448 448A48 48 0 1 0 400 400a48 48 0 0 0 48 48zM576 352a48 48 0 1 0 48 48 48 48 0 0 0-48-48zM704 352a48 48 0 1 0 48 48 48 48 0 0 0-48-48z" fill="currentColor"/><path d="M320 528m-48 0a48 48 0 1 0 96 0 48 48 0 1 0-96 0Z" fill="currentColor"/><path d="M448 576a48 48 0 1 0-48-48 48 48 0 0 0 48 48zM576 640H448a48 48 0 0 0 0 96h128a48 48 0 1 0 0-96zM576 480a48 48 0 1 0 48 48 48 48 0 0 0-48-48zM704 480a48 48 0 1 0 48 48 48 48 0 0 0-48-48z" fill="currentColor"/></svg></button><button class="send" type="button" aria-label="Send" aria-hidden="true" disabled><svg viewBox="0 0 24 24" width="16" height="16" fill="none"><path d="M12 19V5M6 11l6-6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+      <div class="dock"><button class="plus" type="button" aria-label="Attach"><svg viewBox="0 0 16 16" width="16" height="16" fill="none"><path d="M8 3.25v9.5M3.25 8h9.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg></button><input type="text" placeholder="Message" aria-label="Message" autocomplete="off" enterkeyhint="send"><button class="voice" type="button" aria-label="Voice" aria-pressed="false"><svg class="mic" viewBox="0 0 1024 1024" aria-hidden="true"><path d="M674.80640791 77.12605038A46.00840342 46.00840342 0 0 0 608.62993701 77.12605038a46.00840342 46.00840342 0 0 0 0 63.02521056 520.58823487 520.58823487 0 0 1 0 735.50420156 47.26890791 47.26890791 0 0 0 0 66.80672227 47.26890791 47.26890791 0 0 0 66.80672226 0A614.49579844 614.49579844 0 0 0 674.80640791 77.12605038z" fill="currentColor"/><path d="M467.45346641 242.88235332a47.26890791 47.26890791 0 0 0-63.02520967 0 46.63865566 46.63865566 0 0 0 0 63.02520967 299.36974747 299.36974747 0 0 1 0 422.26890732 47.26890791 47.26890791 0 0 0 0 63.02521055 46.63865566 46.63865566 0 0 0 63.02520967 0 393.90756329 393.90756329 0 0 0 0-548.31932753zM190.14254229 457.79831914a78.15126094 78.15126094 0 0 0 0 110.92436982 78.7815123 78.7815123 0 1 0 0-110.92436982z" fill="currentColor"/></svg><svg class="keys" viewBox="128 237 768 614" aria-hidden="true"><path d="M320 400m-48 0a48 48 0 1 0 96 0 48 48 0 1 0-96 0Z" fill="currentColor"/><path d="M448 448A48 48 0 1 0 400 400a48 48 0 0 0 48 48zM576 352a48 48 0 1 0 48 48 48 48 0 0 0-48-48zM704 352a48 48 0 1 0 48 48 48 48 0 0 0-48-48z" fill="currentColor"/><path d="M320 528m-48 0a48 48 0 1 0 96 0 48 48 0 1 0-96 0Z" fill="currentColor"/><path d="M448 576a48 48 0 1 0-48-48 48 48 0 0 0 48 48zM576 640H448a48 48 0 0 0 0 96h128a48 48 0 1 0 0-96zM576 480a48 48 0 1 0 48 48 48 48 0 0 0-48-48zM704 480a48 48 0 1 0 48 48 48 48 0 0 0-48-48z" fill="currentColor"/></svg></button><button class="send" type="button" aria-label="Send" aria-hidden="true" disabled><svg viewBox="0 0 24 24" width="16" height="16" fill="none"><path d="M12 19V5M6 11l6-6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
       <div class="indicator" aria-hidden="true"></div>
     </section>
   </div>
@@ -1443,7 +1426,7 @@
         <div class="navline"><button class="back" type="button" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M15 6L9 12l6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button><img class="face" src="../../assets/luo-wangyu.png" alt=""><span class="who"><b>骆王宇</b><small>Avatar · Skincare</small></span><button class="add" type="button">Open Cosmo</button></div>
         <div class="sheet"><p>Added</p></div>
       </div>
-      <div class="dock"><button class="plus" type="button" aria-label="Attach"><svg viewBox="0 0 16 16" width="16" height="16" fill="none"><path d="M8 3.25v9.5M3.25 8h9.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg></button><span>Message</span><button class="dictate" type="button" aria-label="Dictate" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 6.5C7 4.01472 9.01472 2 11.5 2C13.9853 2 16 4.01472 16 6.5V11.5C16 13.9853 13.9853 16 11.5 16C9.01472 16 7 13.9853 7 11.5V6.5Z"/><path d="M11.5 19H11.0828C7.57267 19 4.57706 16.4623 4 13M11.5 19H11.9172C15.4273 19 18.4229 16.4623 19 13M11.5 19V22"/></svg></button><button class="voice" type="button" aria-label="Voice" aria-pressed="false"><svg class="mic" viewBox="0 0 1024 1024" aria-hidden="true"><path d="M674.80640791 77.12605038A46.00840342 46.00840342 0 0 0 608.62993701 77.12605038a46.00840342 46.00840342 0 0 0 0 63.02521056 520.58823487 520.58823487 0 0 1 0 735.50420156 47.26890791 47.26890791 0 0 0 0 66.80672227 47.26890791 47.26890791 0 0 0 66.80672226 0A614.49579844 614.49579844 0 0 0 674.80640791 77.12605038z" fill="currentColor"/><path d="M467.45346641 242.88235332a47.26890791 47.26890791 0 0 0-63.02520967 0 46.63865566 46.63865566 0 0 0 0 63.02520967 299.36974747 299.36974747 0 0 1 0 422.26890732 47.26890791 47.26890791 0 0 0 0 63.02521055 46.63865566 46.63865566 0 0 0 63.02520967 0 393.90756329 393.90756329 0 0 0 0-548.31932753zM190.14254229 457.79831914a78.15126094 78.15126094 0 0 0 0 110.92436982 78.7815123 78.7815123 0 1 0 0-110.92436982z" fill="currentColor"/></svg><svg class="keys" viewBox="128 237 768 614" aria-hidden="true"><path d="M320 400m-48 0a48 48 0 1 0 96 0 48 48 0 1 0-96 0Z" fill="currentColor"/><path d="M448 448A48 48 0 1 0 400 400a48 48 0 0 0 48 48zM576 352a48 48 0 1 0 48 48 48 48 0 0 0-48-48zM704 352a48 48 0 1 0 48 48 48 48 0 0 0-48-48z" fill="currentColor"/><path d="M320 528m-48 0a48 48 0 1 0 96 0 48 48 0 1 0-96 0Z" fill="currentColor"/><path d="M448 576a48 48 0 1 0-48-48 48 48 0 0 0 48 48zM576 640H448a48 48 0 0 0 0 96h128a48 48 0 1 0 0-96zM576 480a48 48 0 1 0 48 48 48 48 0 0 0-48-48zM704 480a48 48 0 1 0 48 48 48 48 0 0 0-48-48z" fill="currentColor"/></svg></button></div>
+      <div class="dock"><button class="plus" type="button" aria-label="Attach"><svg viewBox="0 0 16 16" width="16" height="16" fill="none"><path d="M8 3.25v9.5M3.25 8h9.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg></button><span>Message</span><button class="voice" type="button" aria-label="Voice" aria-pressed="false"><svg class="mic" viewBox="0 0 1024 1024" aria-hidden="true"><path d="M674.80640791 77.12605038A46.00840342 46.00840342 0 0 0 608.62993701 77.12605038a46.00840342 46.00840342 0 0 0 0 63.02521056 520.58823487 520.58823487 0 0 1 0 735.50420156 47.26890791 47.26890791 0 0 0 0 66.80672227 47.26890791 47.26890791 0 0 0 66.80672226 0A614.49579844 614.49579844 0 0 0 674.80640791 77.12605038z" fill="currentColor"/><path d="M467.45346641 242.88235332a47.26890791 47.26890791 0 0 0-63.02520967 0 46.63865566 46.63865566 0 0 0 0 63.02520967 299.36974747 299.36974747 0 0 1 0 422.26890732 47.26890791 47.26890791 0 0 0 0 63.02521055 46.63865566 46.63865566 0 0 0 63.02520967 0 393.90756329 393.90756329 0 0 0 0-548.31932753zM190.14254229 457.79831914a78.15126094 78.15126094 0 0 0 0 110.92436982 78.7815123 78.7815123 0 1 0 0-110.92436982z" fill="currentColor"/></svg><svg class="keys" viewBox="128 237 768 614" aria-hidden="true"><path d="M320 400m-48 0a48 48 0 1 0 96 0 48 48 0 1 0-96 0Z" fill="currentColor"/><path d="M448 448A48 48 0 1 0 400 400a48 48 0 0 0 48 48zM576 352a48 48 0 1 0 48 48 48 48 0 0 0-48-48zM704 352a48 48 0 1 0 48 48 48 48 0 0 0-48-48z" fill="currentColor"/><path d="M320 528m-48 0a48 48 0 1 0 96 0 48 48 0 1 0-96 0Z" fill="currentColor"/><path d="M448 576a48 48 0 1 0-48-48 48 48 0 0 0 48 48zM576 640H448a48 48 0 0 0 0 96h128a48 48 0 1 0 0-96zM576 480a48 48 0 1 0 48 48 48 48 0 0 0-48-48zM704 480a48 48 0 1 0 48 48 48 48 0 0 0-48-48z" fill="currentColor"/></svg></button></div>
       <div class="indicator" aria-hidden="true"></div>
     </section>
   </div>
@@ -1598,7 +1581,6 @@ const screenOf = {
 };
 const tabFor = { home: 0, chats: 1, me: 2 };
 let tabIndex = 0;
-let haltDictate = () => {};
 function paintBar(bar, i) {
   bar.dataset.i = String(i);
   [...bar.querySelectorAll(".tab")].forEach((t, n) => {
@@ -1631,7 +1613,6 @@ function slideBar(bar, to, startX) {
   });
 }
 function show(name) {
-  haltDictate();
   const current = document.querySelector(".phone.show .tabbar");
   const startX = current ? lensX(current) : tabIndex * 80;
   document.querySelectorAll(".phone").forEach((phone) => {
@@ -1650,15 +1631,10 @@ function show(name) {
     const field = homePhone.querySelector(".ask-ph");
     const composer = homePhone.querySelector(".composer");
     const voiceBtn = homePhone.querySelector(".voice");
-    const dictateBtn = homePhone.querySelector(".dictate");
-    if (composer) composer.classList.remove("is-voice", "is-dictating");
+    if (composer) composer.classList.remove("is-voice");
     if (voiceBtn) {
       voiceBtn.setAttribute("aria-pressed", "false");
       voiceBtn.setAttribute("aria-label", "Voice");
-    }
-    if (dictateBtn) {
-      dictateBtn.setAttribute("aria-pressed", "false");
-      dictateBtn.setAttribute("aria-label", "Dictate");
     }
     if (field && field.tagName === "INPUT") {
       field.readOnly = true;
@@ -2056,7 +2032,7 @@ if (sim) {
       placeholder.value = askDraft;
     }
     ask.classList.toggle("is-voice", on);
-    ask.classList.remove("is-listening", "is-voice-error", "is-dictating");
+    ask.classList.remove("is-listening", "is-voice-error");
     voice.setAttribute("aria-pressed", on ? "true" : "false");
     voice.setAttribute("aria-label", on ? "Keyboard" : "Voice");
     placeholder.removeAttribute("aria-invalid");
@@ -2139,7 +2115,6 @@ if (sim) {
   };
   const openAsk = () => {
     if (!attach.hidden) closeAttach();
-    haltDictate();
     home.classList.add("is-ask");
     paintVoice(false);
     placeholder.readOnly = false;
@@ -2170,7 +2145,7 @@ if (sim) {
   };
   ask.addEventListener("pointerdown", (event) => {
     if (event.button && event.button !== 0) return;
-    if (event.target.closest(".plus") || event.target.closest(".dictate") || event.target.closest(".voice") || event.target.closest(".send")) return;
+    if (event.target.closest(".plus") || event.target.closest(".voice") || event.target.closest(".send")) return;
     if (ask.classList.contains("is-voice")) return;
     openAsk();
   });
@@ -2856,7 +2831,7 @@ if (sim) {
       threadField.value = threadDraft;
     }
     threadDock.classList.toggle("is-voice", on);
-    threadDock.classList.remove("is-listening", "is-voice-error", "is-dictating");
+    threadDock.classList.remove("is-listening", "is-voice-error");
     threadVoice.setAttribute("aria-pressed", on ? "true" : "false");
     threadVoice.setAttribute("aria-label", on ? "Keyboard" : "Voice");
     threadField.placeholder = on ? "Hold to talk" : "Message";
@@ -3097,7 +3072,7 @@ if (sim) {
     if (!on) threadField.focus();
   });
   threadDock.addEventListener("pointerdown", (event) => {
-    if (event.target.closest(".plus") || event.target.closest(".dictate") || event.target.closest(".voice") || event.target.closest(".send")) return;
+    if (event.target.closest(".plus") || event.target.closest(".voice") || event.target.closest(".send")) return;
     if (threadDock.classList.contains("is-voice")) event.preventDefault();
   });
   threadField.addEventListener("focus", () => {
@@ -3105,80 +3080,6 @@ if (sim) {
     threadField.blur();
   });
   const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-  const bindDictate = (root, field, button, beforeStart) => {
-    let rec = null;
-    let listening = false;
-    let writing = false;
-    let base = "";
-    const paint = (on) => {
-      listening = on;
-      button.setAttribute("aria-pressed", on ? "true" : "false");
-      button.setAttribute("aria-label", on ? "Stop dictation" : "Dictate");
-      root.classList.toggle("is-dictating", on);
-    };
-    const writeField = (spoken) => {
-      const next = [base, spoken].filter(Boolean).join(" ");
-      writing = true;
-      field.value = next;
-      field.dispatchEvent(new Event("input", { bubbles: true }));
-      writing = false;
-    };
-    const stop = () => {
-      if (!listening && !rec) {
-        paint(false);
-        return;
-      }
-      paint(false);
-      const current = rec;
-      rec = null;
-      if (!current) return;
-      try { current.stop(); } catch (_) {
-        try { current.abort(); } catch (__) {}
-      }
-    };
-    const startRec = () => {
-      rec = new SpeechRec();
-      rec.continuous = true;
-      rec.interimResults = true;
-      rec.lang = navigator.language || "en-US";
-      rec.onresult = (event) => {
-        let said = "";
-        for (let i = 0; i < event.results.length; i++) said += event.results[i][0].transcript;
-        writeField(said.replace(/\s+/g, " ").trim());
-      };
-      rec.onerror = (event) => {
-        if (event.error === "aborted" || event.error === "no-speech") return;
-        stop();
-      };
-      rec.onend = () => {
-        rec = null;
-        if (!listening) return;
-        try { startRec(); } catch (_) { stop(); }
-      };
-      rec.start();
-    };
-    const start = () => {
-      if (!SpeechRec || root.classList.contains("is-voice")) return;
-      if (beforeStart) beforeStart();
-      base = field.value.trim();
-      paint(true);
-      try { startRec(); } catch (_) { stop(); }
-    };
-    button.addEventListener("pointerdown", (event) => {
-      event.preventDefault();
-      event.stopPropagation();
-    });
-    button.addEventListener("click", (event) => {
-      event.preventDefault();
-      event.stopPropagation();
-      if (listening) stop();
-      else start();
-    });
-    field.addEventListener("input", () => {
-      if (!writing && listening) stop();
-    });
-    return { stop };
-  };
   const bindHoldTalk = (root, field, voiceOn, idleText, deliver) => {
     let rec = null;
     let holding = false;
@@ -3247,7 +3148,7 @@ if (sim) {
     const startHold = (event) => {
       if (!voiceOn()) return;
       if (event.button && event.button !== 0) return;
-      if (event.target.closest(".plus") || event.target.closest(".dictate") || event.target.closest(".voice") || event.target.closest(".send")) return;
+      if (event.target.closest(".plus") || event.target.closest(".voice") || event.target.closest(".send")) return;
       event.preventDefault();
       field.removeAttribute("aria-invalid");
       root.classList.remove("is-voice-error");
@@ -3300,23 +3201,6 @@ if (sim) {
     });
     watch.observe(root, { attributes: true, attributeFilter: ["class"] });
   };
-  const homeDictate = bindDictate(ask, placeholder, home.querySelector(".dictate"), () => {
-    if (!attach.hidden) closeAttach();
-    home.classList.add("is-ask");
-    paintVoice(false);
-    placeholder.readOnly = false;
-    placeholder.focus();
-  });
-  const threadDictate = bindDictate(threadDock, threadField, threadDock.querySelector(".dictate"));
-  const stopDictation = () => {
-    homeDictate.stop();
-    threadDictate.stop();
-  };
-  haltDictate = stopDictation;
-  voice.addEventListener("click", stopDictation);
-  threadVoice.addEventListener("click", stopDictation);
-  sendBtn.addEventListener("click", stopDictation);
-  threadSend.addEventListener("click", stopDictation);
   bindHoldTalk(ask, placeholder, () => ask.classList.contains("is-voice"), () => "Hold to talk", (text) => {
     placeholder.value = text;
     sendAsk();
