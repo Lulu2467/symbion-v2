@@ -231,6 +231,12 @@
   .phone.home .home-who {
     margin-top: 4px; color: #000; font-size: 15px; line-height: 20px; font-weight: 600; letter-spacing: -0.02em;
   }
+  .phone.home .home-state {
+    display: none; margin: 2px 0 0;
+    color: #656d76; font-size: 12px; line-height: 16px; font-weight: 400; text-align: center;
+  }
+  .phone.home.is-working .home-state { display: block; }
+  .phone.home.is-working .home-time { margin-top: 24px; }
   .phone.home .home-chat {
     display: none; flex-direction: column; gap: 20px;
     flex: 1; min-height: 0; margin-top: 0; padding: 0 0 4px;
@@ -1502,6 +1508,7 @@
           <img class="home-face" src="../../assets/citta-avatar.jpg" alt="" width="66" height="66">
           <b class="home-who">Citta</b>
         </button>
+        <p class="home-state" hidden>is working</p>
         <div class="home-chat" hidden></div>
       <div class="ask">
         <div class="ask-photo" hidden>
@@ -3595,11 +3602,12 @@ if (sim) {
     push();
     raf = requestAnimationFrame(frame);
   };
-  const playAiReply = (article, text, file) => {
+  const playAiReply = (article, text, file, onDone) => {
     const card = article.querySelector(".ai-tools");
     if (!card) {
       const reply = article.querySelector(".ai-reply");
-      if (reply) streamAiSoft(reply, aiReplyFor(text, file));
+      if (reply) streamAiSoft(reply, aiReplyFor(text, file), onDone);
+      else if (onDone) onDone();
       return;
     }
     window.setTimeout(() => {
@@ -3903,8 +3911,16 @@ if (sim) {
     node.textContent = new Date(stamp).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
     return node;
   };
+  const homeState = home.querySelector(".home-state");
+  let homeWorkId = 0;
+  const setHomeWorking = (on) => {
+    home.classList.toggle("is-working", on);
+    if (homeState) homeState.hidden = !on;
+  };
   const paintHomeChat = (liveLast) => {
     const rows = aiLogs[modelName()] || [];
+    const workId = ++homeWorkId;
+    setHomeWorking(false);
     homeChat.replaceChildren();
     homeChat.hidden = rows.length === 0;
     home.classList.toggle("has-chat", rows.length > 0);
@@ -3917,7 +3933,12 @@ if (sim) {
       homeChat.appendChild(homeMine(item.text, item.file));
       const ai = homeAi(item.text, item.file, live);
       homeChat.appendChild(ai);
-      if (live) playAiReply(ai, item.text, item.file);
+      if (live) {
+        setHomeWorking(true);
+        playAiReply(ai, item.text, item.file, () => {
+          if (workId === homeWorkId) setHomeWorking(false);
+        });
+      }
     });
     homeChat.scrollTop = homeChat.scrollHeight;
   };
