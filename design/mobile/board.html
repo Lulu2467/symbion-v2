@@ -908,7 +908,6 @@
   .phone.add-person .hit .add:disabled { opacity: .55; cursor: default; }
   .kind { height: 18px; padding: 0 6px; border-radius: 9px; font-size: 11px; font-weight: 600; display: inline-flex; align-items: center; letter-spacing: 0; }
   .kind.avatar { background: #ebf5fa; color: #316479; }
-  .kind.person { background: #f3f4f6; color: #656d76; }
   .add {
     height: 32px; padding: 1px 16px 0; border-radius: 999px; border: 1px solid #c5d4de; background: #fff; color: #3c7a94;
     font: inherit; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; flex: none;
@@ -2047,7 +2046,8 @@ function paintFriendPhone(phone) {
   list.innerHTML = hits.map((person) => {
     const face = person.img ? '<img src="' + person.img + '" alt="">' : '<span class="av">' + person.initials + "</span>";
     const added = friendAdded.has(person.id);
-    return '<div class="hit-card"><div class="hit">' + face + '<span class="meta"><b>' + scheduleText(person.name) + '<span class="kind ' + person.kind + '">' + person.kindLabel + "</span></b><small>" + scheduleText(person.meta) + '</small></span><button class="add" type="button" data-friend="' + person.id + '"' + (added ? " disabled" : "") + ">" + (added ? "Added" : "Add") + "</button></div></div>";
+    const kind = person.kind === "person" ? "" : '<span class="kind ' + person.kind + '">' + person.kindLabel + "</span>";
+    return '<div class="hit-card"><div class="hit">' + face + '<span class="meta"><b>' + scheduleText(person.name) + kind + "</b><small>" + scheduleText(person.meta) + '</small></span><button class="add" type="button" data-friend="' + person.id + '"' + (added ? " disabled" : "") + ">" + (added ? "Added" : "Add") + "</button></div></div>";
   }).join("");
 }
 function resetFriendPhone(phone) {
