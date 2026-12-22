@@ -215,18 +215,21 @@
   .phone.home .stage { display: flex; flex-direction: column; flex: 1; min-height: 0; }
   .phone.home .home-hero {
     display: flex; flex-direction: column; align-items: center; text-align: center;
-    padding: 8px 0 0;
+    width: 100%; margin: 0; padding: 16px 0 0; border: 0; background: transparent;
+    color: inherit; font: inherit;
   }
   .phone.home .home-face {
-    width: 96px; height: 96px; border-radius: 48px; object-fit: cover; object-position: center 18%;
+    width: 64px; height: 64px; border-radius: 32px; object-fit: cover; object-position: center 18%;
     background: #fff; outline: 1px solid oklch(0 0 0 / 0.1); outline-offset: -1px;
   }
   .phone.home .home-face[data-who="roland"] { object-position: center 30%; }
   .phone.home .home-who {
-    margin-top: 8px; color: #1a1d21; font-size: 17px; line-height: 24px; font-weight: 650; letter-spacing: -0.02em;
+    margin-top: 8px; padding: 4px 12px; border-radius: 14px;
+    background: #f3f4f6; color: #1a1d21; font-size: 15px; line-height: 20px; font-weight: 650; letter-spacing: -0.02em;
   }
   .phone.home .home-state {
-    margin-top: 2px; color: #656d76; font-size: 13px; line-height: 18px; font-weight: 500;
+    margin-top: 6px; padding: 3px 10px; border-radius: 12px;
+    background: #eceef1; color: #656d76; font-size: 13px; line-height: 18px; font-weight: 500;
   }
   .phone.home .home-intro {
     display: flex; flex-direction: column; align-items: flex-start; gap: 8px;
@@ -234,18 +237,17 @@
   }
   .phone.home .home-intro[hidden] { display: none; }
   .phone.home .home-bubble {
-    margin: 0; max-width: 86%; padding: 10px 13px;
-    background: #f9fafc; color: #171718;
-    border-radius: 0 12px 12px 12px;
-    font-size: 16px; line-height: 24px; text-wrap: pretty;
+    margin: 0; max-width: 82%; padding: 12px 14px;
+    background: #e8eaed; color: #171718;
+    border-radius: 18px;
+    font-size: 16px; line-height: 22px; text-wrap: pretty;
   }
   .phone.home .home-ops { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
   .phone.home .home-ops button {
-    min-height: 44px; padding: 0 16px; border: 0; border-radius: 22px;
-    background: #fff; color: #1a1d21; font: inherit; font-size: 15px; font-weight: 600;
-    box-shadow: 0 6px 16px rgba(0,0,0,.04), 0 1px 2px rgba(0,0,0,.03);
+    min-height: 40px; padding: 0 14px; border: 0; border-radius: 18px;
+    background: #e8eaed; color: #1a1d21; font: inherit; font-size: 15px; font-weight: 500;
   }
-  .phone.home .home-ops button:active { transform: scale(0.96); }
+  .phone.home .home-ops button:active { transform: scale(0.96); background: #e0e3e7; }
   @media (prefers-reduced-motion: reduce) {
     .phone.home .home-ops button:active { transform: none; }
   }
@@ -585,7 +587,6 @@
   .phone.home .composer.is-voice .voice .mic { display: none; }
   .phone.home .composer.is-voice .voice .keys { display: block; }
   .phone.home .voice:active { transform: scale(0.96); }
-  .phone.home .home-bar { display: flex; align-items: center; gap: 8px; }
   .phone.home .citta-switch {
     position: absolute; inset: 0; z-index: 9; pointer-events: none;
   }
@@ -593,7 +594,7 @@
   .phone.home.is-switch .home-hero,
   .phone.home.is-switch .home-intro { display: none; }
   .phone.home .citta-panel {
-    position: absolute; left: 16px; right: auto; width: 280px; pointer-events: auto;
+    position: absolute; left: 50%; right: auto; width: 280px; margin-left: -140px; pointer-events: auto;
     max-height: 560px; overflow: auto; overscroll-behavior: contain;
     padding: 10px 14px 8px; background: #fff; border-radius: 24px;
     box-shadow: 0 10px 28px rgba(0,0,0,.08), 0 1px 3px rgba(0,0,0,.04);
@@ -1391,15 +1392,12 @@
     <section class="phone home">
       <div class="status"><span>9:41</span><span class="status-r" aria-hidden="true"><svg class="sig" width="17" height="12" viewBox="0 0 17 12"><rect x="0" y="7" width="3" height="5" rx="0.6" fill="#000"/><rect x="4.5" y="5" width="3" height="7" rx="0.6" fill="#000"/><rect x="9" y="2.5" width="3" height="9.5" rx="0.6" fill="#000"/><rect x="13.5" y="0" width="3" height="12" rx="0.6" fill="#000"/></svg><svg class="bat" width="25" height="12" viewBox="0 0 25 12"><rect x="0.5" y="0.5" width="21" height="11" rx="2.5" fill="none" stroke="#000"/><rect x="2" y="2" width="16" height="8" rx="1.2" fill="#000"/><path d="M22.6 4h1.2a.8.8 0 0 1 .8.8v2.4a.8.8 0 0 1-.8.8h-1.2V4z" fill="#000"/></svg></span></div>
       <div class="scroll">
-        <div class="home-bar">
-          <button class="model-pill" type="button" aria-label="Switch Citta" aria-haspopup="dialog" aria-expanded="false" aria-controls="citta-panel"><b>Citta</b></button>
-        </div>
         <div class="stage">
-        <div class="home-hero">
+        <button class="home-hero" type="button" aria-label="Switch Citta" aria-haspopup="dialog" aria-expanded="false" aria-controls="citta-panel">
           <img class="home-face" src="../../assets/citta-avatar.png" alt="">
           <b class="home-who">Citta</b>
           <span class="home-state">Ready</span>
-        </div>
+        </button>
         <div class="home-intro">
           <p class="home-bubble home-intro-lead">I'm Citta. I can help with your schedule, chats, and questions.</p>
           <p class="home-bubble">What do you want to work on?</p>
@@ -1916,9 +1914,9 @@ function show(name) {
     const sheet = homePhone.querySelector(".attach");
     if (sheet) sheet.hidden = true;
     const cittaSwitch = homePhone.querySelector(".citta-switch");
-    const cittaPill = homePhone.querySelector(".model-pill");
+    const homeHero = homePhone.querySelector(".home-hero");
     if (cittaSwitch) cittaSwitch.hidden = true;
-    if (cittaPill) cittaPill.setAttribute("aria-expanded", "false");
+    if (homeHero) homeHero.setAttribute("aria-expanded", "false");
     const field = homePhone.querySelector(".ask-ph");
     const composer = homePhone.querySelector(".composer");
     const voiceBtn = homePhone.querySelector(".voice");
@@ -2950,7 +2948,6 @@ if (sim) {
   const page = document.querySelector(".phone.history");
   const models = page.querySelector(".models");
   const badge = page.querySelector(".model-badge");
-  const pillName = home.querySelector(".model-pill b");
   const openHistory = (showModels) => {
     models.hidden = !showModels;
     badge.setAttribute("aria-expanded", showModels ? "true" : "false");
@@ -2961,12 +2958,7 @@ if (sim) {
     if (event.target.closest(".ask")) return;
     closeAsk();
   });
-  home.querySelector(".home-bar").addEventListener("pointerdown", (event) => {
-    if (!home.classList.contains("is-ask")) return;
-    if (event.target.closest(".model-pill")) return;
-    closeAsk();
-  });
-  const cittaPill = home.querySelector(".model-pill");
+  const cittaPill = home.querySelector(".home-hero");
   const cittaSwitch = home.querySelector(".citta-switch");
   const cittaPanel = home.querySelector(".citta-panel");
   const placeCitta = () => {
@@ -2999,7 +2991,7 @@ if (sim) {
   const paintCitta = (name) => {
     if (!cittaNames.has(name)) name = "Citta";
     home.dataset.model = name;
-    pillName.textContent = name;
+    cittaPill.setAttribute("aria-label", "Switch " + name);
     badge.textContent = name;
     const face = homeFaces[name] || homeFaces.Citta;
     homeFace.src = face.src;
@@ -3016,7 +3008,7 @@ if (sim) {
     });
     writePlaceholder();
   };
-  paintCitta(home.dataset.model || pillName.textContent || "Citta");
+  paintCitta(home.dataset.model || "Citta");
   home.querySelectorAll("[data-home-op]").forEach((btn) => {
     btn.addEventListener("click", () => {
       markIntroDone();
@@ -3036,7 +3028,7 @@ if (sim) {
   });
   document.addEventListener("pointerdown", (event) => {
     if (cittaSwitch.hidden) return;
-    if (event.target.closest(".citta-panel") || event.target.closest(".model-pill")) return;
+    if (event.target.closest(".citta-panel") || event.target.closest(".home-hero")) return;
     closeCitta();
   });
   window.addEventListener("resize", () => {
