@@ -418,6 +418,62 @@
   .phone.home .composer.is-voice.is-holding .ask-ph::placeholder { color: transparent; }
   .phone.home.is-ask .greet,
   .phone.home.is-ask .people { display: none; }
+  .phone.home .ask { position: relative; z-index: 7; }
+  .phone.home .scroll { transition: padding-bottom 220ms ease-out; }
+  .phone.home.has-kb .scroll { padding-bottom: var(--kb-lift, 250px); }
+  .phone.home .kb {
+    position: absolute; left: 0; right: 0; bottom: 0; z-index: 6;
+    width: 100%; padding: 10px 3px 26px;
+    background: #d5d8de;
+    box-shadow: 0 -1px 0 rgba(0,0,0,.08);
+    transform: translateY(100%);
+    transition: transform 220ms ease-out;
+    pointer-events: none;
+  }
+  .phone.home.has-kb .kb {
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+  .phone.home .kb-letters,
+  .phone.home .kb-numbers,
+  .phone.home .kb-symbols { display: none; flex-direction: column; gap: 10px; }
+  .phone.home .kb[data-layout="letters"] .kb-letters,
+  .phone.home .kb[data-layout="numbers"] .kb-numbers,
+  .phone.home .kb[data-layout="symbols"] .kb-symbols { display: flex; }
+  .phone.home .kb-row { display: flex; justify-content: center; gap: 6px; }
+  .phone.home .kb-row.is-mid { padding: 0 18px; }
+  .phone.home .kb-key {
+    flex: 1 1 0; min-width: 0; height: 44px; border: 0; border-radius: 6px; padding: 0;
+    background: #fff; color: #1a1d21; font: inherit; font-size: 16px; line-height: 44px;
+    font-weight: 500; letter-spacing: -0.02em;
+    box-shadow: 0 1px 0 rgba(0,0,0,.18);
+    transition: transform 120ms ease-out, background-color 80ms ease-out;
+  }
+  .phone.home .kb-key.is-fn {
+    flex: 0 0 44px; background: #b7bcc4; font-size: 13px; font-weight: 600;
+  }
+  .phone.home .kb-key.is-space { flex: 1 1 auto; font-size: 15px; font-weight: 500; }
+  .phone.home .kb-key.is-send { flex: 0 0 88px; background: #b7bcc4; font-size: 15px; font-weight: 600; }
+  .phone.home .kb-key.is-wide { flex: 0 0 88px; background: #b7bcc4; font-size: 14px; font-weight: 600; }
+  .phone.home .kb-key svg { width: 20px; height: 20px; display: block; margin: 0 auto; }
+  .phone.home .kb.is-shift .kb-shift,
+  .phone.home .kb.is-caps .kb-shift { background: #fff; }
+  .phone.home .kb-key:hover { background: #f4f5f7; }
+  .phone.home .kb-key.is-fn:hover,
+  .phone.home .kb-key.is-send:hover,
+  .phone.home .kb-key.is-wide:hover { background: #c5c9d0; }
+  .phone.home .kb-key:active { transform: scale(0.96); background: #c5c9d0; }
+  .phone.home .kb-key.is-fn:active,
+  .phone.home .kb-key.is-send:active,
+  .phone.home .kb-key.is-wide:active { background: #9ea3ab; }
+  .phone.home .kb-key:focus { outline: none; }
+  .phone.home .kb-key:focus-visible { outline: 2px solid #3c7a94; outline-offset: 1px; }
+  @media (prefers-reduced-motion: reduce) {
+    .phone.home .scroll,
+    .phone.home .kb,
+    .phone.home .kb-key { transition: none; }
+    .phone.home .kb-key:active { transform: none; }
+  }
   .phone.home .ask-photo {
     display: flex; align-items: center; gap: 8px; margin: 0 0 8px;
   }
@@ -656,15 +712,13 @@
     background: #eceef1; color: #000;
     border-radius: 4px 12px 12px 12px;
     font-size: 15px; line-height: 1.45;
-    box-shadow: inset 0 0 0 1px #e6e8ec;
   }
   .phone.thread .chat-msg.is-mine .chat-bubble {
     background: #ebf5fa; border-radius: 12px 4px 12px 12px;
-    box-shadow: inset 0 0 0 1px #c5d4de;
   }
   .phone.thread .chat-msg.is-ai .chat-bubble {
     width: 100%; padding: 10px 12px 12px; background: #fff;
-    box-shadow: 0 0 0 1px #e6e8ec, 0 6px 16px rgba(0,0,0,.04), 0 1px 2px rgba(0,0,0,.03);
+    box-shadow: 0 6px 16px rgba(0,0,0,.04), 0 1px 2px rgba(0,0,0,.03);
   }
   .phone.thread .chat-steps,
   .phone.thread .ai-tools { display: flex; flex-direction: column; gap: 8px; }
@@ -771,8 +825,25 @@
   }
   .dock.is-voice.is-listening input::placeholder,
   .dock.is-voice.is-holding input::placeholder { color: transparent; }
+  .phone.thread .voice-beam-mount {
+    position: absolute; left: 12px; right: 12px; bottom: 28px;
+    width: auto; height: 48px; z-index: 4;
+  }
+  .phone.thread .voice-beam-mount [data-voice-beam],
+  .phone.thread .voice-beam-mount .voice-beam-host { width: 100%; height: 100%; }
+  .phone.thread .voice-beam-mount .voice-beam-host { position: relative; z-index: 5; }
+  .phone.thread .voice-beam-mount [data-voice-beam] {
+    border-radius: 24px; background: #fff;
+    box-shadow: 0 4px 16px rgba(0,0,0,.04), 0 1px 2px rgba(0,0,0,.03);
+  }
+  .phone.thread .voice-beam-mount .dock {
+    position: relative; left: auto; right: auto; bottom: auto;
+    width: 100%; height: 100%; background: transparent; box-shadow: none;
+  }
   @media (prefers-reduced-motion: reduce) {
     .dock .voice:active { transform: none; }
+    .phone.thread .voice-beam-mount [data-voice-beam][data-active],
+    .phone.thread .voice-beam-mount [data-voice-beam][data-fading] { animation-duration: 1ms; }
   }
   .phone.thread .chat-bubble img {
     display: block; max-width: 180px; max-height: 180px; border-radius: 8px;
@@ -1173,6 +1244,129 @@
           <button class="citta-add" type="button"><span>Add avatar</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </div>
       </div>
+      <div class="kb" data-layout="letters" aria-hidden="true">
+        <div class="kb-letters">
+          <div class="kb-row">
+            <button class="kb-key" type="button" data-letter="q">q</button>
+            <button class="kb-key" type="button" data-letter="w">w</button>
+            <button class="kb-key" type="button" data-letter="e">e</button>
+            <button class="kb-key" type="button" data-letter="r">r</button>
+            <button class="kb-key" type="button" data-letter="t">t</button>
+            <button class="kb-key" type="button" data-letter="y">y</button>
+            <button class="kb-key" type="button" data-letter="u">u</button>
+            <button class="kb-key" type="button" data-letter="i">i</button>
+            <button class="kb-key" type="button" data-letter="o">o</button>
+            <button class="kb-key" type="button" data-letter="p">p</button>
+          </div>
+          <div class="kb-row is-mid">
+            <button class="kb-key" type="button" data-letter="a">a</button>
+            <button class="kb-key" type="button" data-letter="s">s</button>
+            <button class="kb-key" type="button" data-letter="d">d</button>
+            <button class="kb-key" type="button" data-letter="f">f</button>
+            <button class="kb-key" type="button" data-letter="g">g</button>
+            <button class="kb-key" type="button" data-letter="h">h</button>
+            <button class="kb-key" type="button" data-letter="j">j</button>
+            <button class="kb-key" type="button" data-letter="k">k</button>
+            <button class="kb-key" type="button" data-letter="l">l</button>
+          </div>
+          <div class="kb-row">
+            <button class="kb-key is-fn kb-shift" type="button" data-action="shift" aria-label="Shift"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4.5 5.5 12H9v7.5h6V12h3.5L12 4.5Z" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/></svg></button>
+            <button class="kb-key" type="button" data-letter="z">z</button>
+            <button class="kb-key" type="button" data-letter="x">x</button>
+            <button class="kb-key" type="button" data-letter="c">c</button>
+            <button class="kb-key" type="button" data-letter="v">v</button>
+            <button class="kb-key" type="button" data-letter="b">b</button>
+            <button class="kb-key" type="button" data-letter="n">n</button>
+            <button class="kb-key" type="button" data-letter="m">m</button>
+            <button class="kb-key is-fn" type="button" data-action="delete" aria-label="Delete"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9.2 6h10.3A1.5 1.5 0 0 1 21 7.5v9A1.5 1.5 0 0 1 19.5 18H9.2L4 12l5.2-6Z" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/><path d="M12.2 9.8 16.4 14M16.4 9.8 12.2 14" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg></button>
+          </div>
+          <div class="kb-row">
+            <button class="kb-key is-wide" type="button" data-action="numbers">123</button>
+            <button class="kb-key is-space" type="button" data-char=" ">space</button>
+            <button class="kb-key is-send" type="button" data-action="send">send</button>
+          </div>
+        </div>
+        <div class="kb-numbers">
+          <div class="kb-row">
+            <button class="kb-key" type="button" data-char="1">1</button>
+            <button class="kb-key" type="button" data-char="2">2</button>
+            <button class="kb-key" type="button" data-char="3">3</button>
+            <button class="kb-key" type="button" data-char="4">4</button>
+            <button class="kb-key" type="button" data-char="5">5</button>
+            <button class="kb-key" type="button" data-char="6">6</button>
+            <button class="kb-key" type="button" data-char="7">7</button>
+            <button class="kb-key" type="button" data-char="8">8</button>
+            <button class="kb-key" type="button" data-char="9">9</button>
+            <button class="kb-key" type="button" data-char="0">0</button>
+          </div>
+          <div class="kb-row">
+            <button class="kb-key" type="button" data-char="-">-</button>
+            <button class="kb-key" type="button" data-char="/">/</button>
+            <button class="kb-key" type="button" data-char=":">:</button>
+            <button class="kb-key" type="button" data-char=";">;</button>
+            <button class="kb-key" type="button" data-char="(">(</button>
+            <button class="kb-key" type="button" data-char=")">)</button>
+            <button class="kb-key" type="button" data-char="$">$</button>
+            <button class="kb-key" type="button" data-char="&">&amp;</button>
+            <button class="kb-key" type="button" data-char="@">@</button>
+            <button class="kb-key" type="button" data-char="&quot;">"</button>
+          </div>
+          <div class="kb-row">
+            <button class="kb-key is-wide" type="button" data-action="symbols">#+=</button>
+            <button class="kb-key" type="button" data-char=".">.</button>
+            <button class="kb-key" type="button" data-char=",">,</button>
+            <button class="kb-key" type="button" data-char="?">?</button>
+            <button class="kb-key" type="button" data-char="!">!</button>
+            <button class="kb-key" type="button" data-char="'">'</button>
+            <button class="kb-key is-fn" type="button" data-action="delete" aria-label="Delete"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9.2 6h10.3A1.5 1.5 0 0 1 21 7.5v9A1.5 1.5 0 0 1 19.5 18H9.2L4 12l5.2-6Z" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/><path d="M12.2 9.8 16.4 14M16.4 9.8 12.2 14" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg></button>
+          </div>
+          <div class="kb-row">
+            <button class="kb-key is-wide" type="button" data-action="letters">ABC</button>
+            <button class="kb-key is-space" type="button" data-char=" ">space</button>
+            <button class="kb-key is-send" type="button" data-action="send">send</button>
+          </div>
+        </div>
+        <div class="kb-symbols">
+          <div class="kb-row">
+            <button class="kb-key" type="button" data-char="[">[</button>
+            <button class="kb-key" type="button" data-char="]">]</button>
+            <button class="kb-key" type="button" data-char="{">{</button>
+            <button class="kb-key" type="button" data-char="}">}</button>
+            <button class="kb-key" type="button" data-char="#">#</button>
+            <button class="kb-key" type="button" data-char="%">%</button>
+            <button class="kb-key" type="button" data-char="^">^</button>
+            <button class="kb-key" type="button" data-char="*">*</button>
+            <button class="kb-key" type="button" data-char="+">+</button>
+            <button class="kb-key" type="button" data-char="=">=</button>
+          </div>
+          <div class="kb-row">
+            <button class="kb-key" type="button" data-char="_">_</button>
+            <button class="kb-key" type="button" data-char="\">\</button>
+            <button class="kb-key" type="button" data-char="|">|</button>
+            <button class="kb-key" type="button" data-char="~">~</button>
+            <button class="kb-key" type="button" data-char="<">&lt;</button>
+            <button class="kb-key" type="button" data-char=">">&gt;</button>
+            <button class="kb-key" type="button" data-char="€">€</button>
+            <button class="kb-key" type="button" data-char="£">£</button>
+            <button class="kb-key" type="button" data-char="¥">¥</button>
+            <button class="kb-key" type="button" data-char="•">•</button>
+          </div>
+          <div class="kb-row">
+            <button class="kb-key is-wide" type="button" data-action="numbers">123</button>
+            <button class="kb-key" type="button" data-char=".">.</button>
+            <button class="kb-key" type="button" data-char=",">,</button>
+            <button class="kb-key" type="button" data-char="?">?</button>
+            <button class="kb-key" type="button" data-char="!">!</button>
+            <button class="kb-key" type="button" data-char="'">'</button>
+            <button class="kb-key is-fn" type="button" data-action="delete" aria-label="Delete"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9.2 6h10.3A1.5 1.5 0 0 1 21 7.5v9A1.5 1.5 0 0 1 19.5 18H9.2L4 12l5.2-6Z" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/><path d="M12.2 9.8 16.4 14M16.4 9.8 12.2 14" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg></button>
+          </div>
+          <div class="kb-row">
+            <button class="kb-key is-wide" type="button" data-action="letters">ABC</button>
+            <button class="kb-key is-space" type="button" data-char=" ">space</button>
+            <button class="kb-key is-send" type="button" data-action="send">send</button>
+          </div>
+        </div>
+      </div>
       <div class="indicator" aria-hidden="true"></div>
     </section>
   </div>
@@ -1550,7 +1744,10 @@ function show(name) {
   const homePhone = document.querySelector(".phone.home");
   if (homePhone) {
     homePhone.classList.remove("is-ask");
+    homePhone.classList.remove("has-kb");
     homePhone.classList.remove("is-picking");
+    const kb = homePhone.querySelector(".kb");
+    if (kb) kb.setAttribute("aria-hidden", "true");
     const sheet = homePhone.querySelector(".attach");
     if (sheet) sheet.hidden = true;
     const cittaSwitch = homePhone.querySelector(".citta-switch");
@@ -1956,6 +2153,7 @@ if (sim) {
     placeholder.removeAttribute("aria-invalid");
     writePlaceholder();
     paintAskDraft();
+    syncKeyboard();
   };
   const attach = home.querySelector(".attach");
   const cameraInput = home.querySelector(".attach-camera");
@@ -1967,13 +2165,20 @@ if (sim) {
   let photoUrl = "";
   let photoFile = null;
   const closeAttach = () => {
+    const wasOpen = !attach.hidden;
     attach.hidden = true;
     home.classList.remove("is-picking");
+    if (wasOpen && home.classList.contains("is-ask") && !ask.classList.contains("is-voice")) {
+      placeholder.readOnly = false;
+      if (document.activeElement !== placeholder) placeholder.focus();
+    }
+    syncKeyboard();
   };
   const openAttach = () => {
     closeCitta();
     home.classList.add("is-picking");
     attach.hidden = false;
+    syncKeyboard();
   };
   const renderThumbs = () => {
     thumbRow.querySelectorAll(".attach-thumb").forEach((node) => node.remove());
@@ -2027,11 +2232,12 @@ if (sim) {
     paintAskDraft();
   };
   const openAsk = () => {
-    closeAttach();
+    if (!attach.hidden) closeAttach();
     home.classList.add("is-ask");
     paintVoice(false);
     placeholder.readOnly = false;
     placeholder.focus();
+    syncKeyboard();
   };
   const openVoiceAsk = () => {
     closeAttach();
@@ -2055,6 +2261,7 @@ if (sim) {
     home.classList.remove("is-ask");
     placeholder.readOnly = true;
     if (document.activeElement === placeholder) placeholder.blur();
+    syncKeyboard();
   };
   ask.addEventListener("pointerdown", (event) => {
     if (event.button && event.button !== 0) return;
@@ -2072,7 +2279,7 @@ if (sim) {
   });
   placeholder.addEventListener("blur", (event) => {
     if (!attach.hidden) return;
-    if (event.relatedTarget && event.relatedTarget.closest(".ask")) return;
+    if (event.relatedTarget && (event.relatedTarget.closest(".ask") || event.relatedTarget.closest(".kb"))) return;
     closeAsk();
   });
   home.querySelector(".plus").addEventListener("pointerdown", (event) => {
@@ -2113,6 +2320,120 @@ if (sim) {
     paintCittaThread(true);
     show("thread");
   };
+  const kb = home.querySelector(".kb");
+  let kbShift = false;
+  let kbCaps = false;
+  let kbShiftAt = 0;
+  const homeOnScreen = () => {
+    if (shot === "home") return true;
+    if (sim) return home.classList.contains("show");
+    return true;
+  };
+  const paintKbShift = () => {
+    kb.classList.toggle("is-shift", kbShift || kbCaps);
+    kb.classList.toggle("is-caps", kbCaps);
+    kb.querySelectorAll("[data-letter]").forEach((key) => {
+      const letter = key.dataset.letter;
+      key.textContent = (kbShift || kbCaps) ? letter.toUpperCase() : letter;
+    });
+  };
+  const setKbLayout = (layout) => {
+    kb.dataset.layout = layout;
+  };
+  const syncKeyboard = () => {
+    const on = homeOnScreen()
+      && home.classList.contains("is-ask")
+      && !ask.classList.contains("is-voice")
+      && attach.hidden;
+    home.classList.toggle("has-kb", on);
+    kb.setAttribute("aria-hidden", on ? "false" : "true");
+    kb.inert = !on;
+    if (on) {
+      const scroll = home.querySelector(".scroll");
+      const kbTop = home.offsetHeight - kb.offsetHeight;
+      const overlap = scroll.offsetTop + scroll.offsetHeight - kbTop;
+      home.style.setProperty("--kb-lift", Math.max(72, overlap + 8) + "px");
+    } else {
+      kbShift = false;
+      kbCaps = false;
+      paintKbShift();
+      setKbLayout("letters");
+    }
+  };
+  const keepAskFocus = () => {
+    if (placeholder.readOnly) return;
+    placeholder.focus();
+  };
+  const insertAsk = (text) => {
+    const start = placeholder.selectionStart ?? placeholder.value.length;
+    const end = placeholder.selectionEnd ?? start;
+    placeholder.value = placeholder.value.slice(0, start) + text + placeholder.value.slice(end);
+    const caret = start + text.length;
+    placeholder.setSelectionRange(caret, caret);
+    placeholder.dispatchEvent(new Event("input", { bubbles: true }));
+    keepAskFocus();
+  };
+  const deleteAsk = () => {
+    const start = placeholder.selectionStart ?? placeholder.value.length;
+    const end = placeholder.selectionEnd ?? start;
+    if (start !== end) {
+      placeholder.value = placeholder.value.slice(0, start) + placeholder.value.slice(end);
+      placeholder.setSelectionRange(start, start);
+    } else if (start > 0) {
+      placeholder.value = placeholder.value.slice(0, start - 1) + placeholder.value.slice(start);
+      placeholder.setSelectionRange(start - 1, start - 1);
+    }
+    placeholder.dispatchEvent(new Event("input", { bubbles: true }));
+    keepAskFocus();
+  };
+  kb.addEventListener("pointerdown", (event) => {
+    event.preventDefault();
+  });
+  kb.addEventListener("click", (event) => {
+    const key = event.target.closest(".kb-key");
+    if (!key || !home.classList.contains("has-kb")) return;
+    const action = key.dataset.action;
+    if (action === "shift") {
+      const now = Date.now();
+      if (kbCaps) {
+        kbCaps = false;
+        kbShift = false;
+      } else if (kbShift && now - kbShiftAt < 350) {
+        kbCaps = true;
+        kbShift = false;
+      } else {
+        kbShift = !kbShift;
+      }
+      kbShiftAt = now;
+      paintKbShift();
+      keepAskFocus();
+      return;
+    }
+    if (action === "delete") {
+      deleteAsk();
+      return;
+    }
+    if (action === "send") {
+      sendAsk();
+      return;
+    }
+    if (action === "numbers" || action === "symbols" || action === "letters") {
+      setKbLayout(action);
+      keepAskFocus();
+      return;
+    }
+    if (key.dataset.letter) {
+      const letter = key.dataset.letter;
+      insertAsk((kbShift || kbCaps) ? letter.toUpperCase() : letter);
+      if (kbShift && !kbCaps) {
+        kbShift = false;
+        paintKbShift();
+      }
+      return;
+    }
+    if (key.dataset.char) insertAsk(key.dataset.char);
+  });
+  syncKeyboard();
   placeholder.addEventListener("input", paintAskDraft);
   placeholder.addEventListener("keydown", (event) => {
     if (event.key !== "Enter" || event.isComposing) return;
@@ -3125,6 +3446,6 @@ if (sim) {
   });
 }
 </script>
-<script src="voice-glow.js?v=hold6"></script>
+<script src="voice-glow.js?v=hold7"></script>
 </body>
 </html>
