@@ -1494,7 +1494,7 @@
           <button class="icon-btn" type="button" aria-label="Add a friend"><svg viewBox="0 0 16 16" width="18" height="18" fill="none"><path d="M8 3.25v9.5M3.25 8h9.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg></button>
         </div>
         <div class="search"><svg width="22" height="22"><use href="#i-search"/></svg>Search chats</div>
-        <div class="row go" data-chat="roland"><span class="av">GR</span><span class="meta"><b>Prof. Roland's twin</b><small>Got it — working on “但是此时”.</small></span><span class="time">5:20</span></div>
+        <div class="row go" data-chat="roland"><span class="av">GR</span><span class="meta"><b>Prof. Roland's avatar</b><small>Got it — working on “但是此时”.</small></span><span class="time">5:20</span></div>
         <div class="row go" data-chat="hip"><span class="av">HIP</span><span class="meta"><b>Heavy-ion Physics</b><small>Chris Dalton · Lecture 5 is at 2:30 in 6-120.</small></span><span class="time">2:30</span></div>
         <div class="row go" data-chat="maya"><span class="av">MC</span><span class="meta"><b>Maya Chen</b><small>The reading report is 820 / 1,500 words, due tomorrow.</small></span><span class="time">Yday</span></div>
         <div class="row go" data-chat="wuhan"><span class="av">WB</span><span class="meta"><b>Wuhan Branch Team</b><small>Hao Zou · Improved leave-approval entry in 1014.docx</small></span><span class="time">Oct 19</span></div>
@@ -1514,7 +1514,7 @@
     <section class="phone thread">
       <div class="status"><span>9:41</span><span class="status-r" aria-hidden="true"><svg class="sig" width="17" height="12" viewBox="0 0 17 12"><rect x="0" y="7" width="3" height="5" rx="0.6" fill="#000"/><rect x="4.5" y="5" width="3" height="7" rx="0.6" fill="#000"/><rect x="9" y="2.5" width="3" height="9.5" rx="0.6" fill="#000"/><rect x="13.5" y="0" width="3" height="12" rx="0.6" fill="#000"/></svg><svg class="bat" width="25" height="12" viewBox="0 0 25 12"><rect x="0.5" y="0.5" width="21" height="11" rx="2.5" fill="none" stroke="#000"/><rect x="2" y="2" width="16" height="8" rx="1.2" fill="#000"/><path d="M22.6 4h1.2a.8.8 0 0 1 .8.8v2.4a.8.8 0 0 1-.8.8h-1.2V4z" fill="#000"/></svg></span></div>
       <div class="scroll">
-        <div class="navline"><button class="back" type="button" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M15 6L9 12l6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button><b>Prof. Roland's twin</b></div>
+        <div class="navline"><button class="back" type="button" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M15 6L9 12l6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button><b>Prof. Roland's avatar</b></div>
         <p class="chat-day">Today</p>
         <article class="chat-msg is-mine">
           <span class="chat-face lu">LU</span>
@@ -1526,7 +1526,7 @@
         <article class="chat-msg is-ai">
           <span class="chat-face gr">GR</span>
           <div class="chat-col">
-            <div class="chat-meta"><span class="who">Prof. Roland's twin</span><span class="twin">Twin</span><time>5:20 PM</time></div>
+            <div class="chat-meta"><span class="who">Prof. Roland's avatar</span><span class="twin">Avatar</span><time>5:20 PM</time></div>
             <div class="chat-bubble">
               <div class="chat-steps">
                 <div class="chat-step"><svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M10.4102 9.86719L11.6682 11.1253" stroke="currentColor" stroke-width="1.08333" stroke-linecap="round"/><path d="M10.0417 6.25C10.0417 8.34408 8.34408 10.0417 6.25 10.0417C4.15592 10.0417 2.45833 8.34408 2.45833 6.25C2.45833 4.15592 4.15592 2.45833 6.25 2.45833C8.34408 2.45833 10.0417 4.15592 10.0417 6.25Z" stroke="currentColor" stroke-width="1.08333"/></svg><b>Searching</b><span>lecture 5 slides</span></div>
@@ -3055,7 +3055,7 @@ if (sim) {
     return article;
   };
   const aiPeer = (model) => {
-    if (model === "Prof. Roland") return { name: "Prof. Roland's twin", mark: "GR", face: "gr", twin: true };
+    if (model === "Prof. Roland") return { name: "Prof. Roland's avatar", mark: "GR", face: "gr", twin: true };
     if (model === "骆王宇") return { name: "骆王宇", mark: "骆", face: "lw", twin: false };
     return { name: "Citta", mark: "C", face: "ci", twin: false };
   };
@@ -3075,7 +3075,7 @@ if (sim) {
     col.className = "chat-col";
     const meta = document.createElement("div");
     meta.className = "chat-meta";
-    meta.innerHTML = '<span class="who">' + escapeChat(peer.name) + "</span>" + (peer.twin ? '<span class="twin">Twin</span>' : "");
+    meta.innerHTML = '<span class="who">' + escapeChat(peer.name) + "</span>" + (peer.twin ? '<span class="twin">Avatar</span>' : "");
     const bubble = document.createElement("div");
     bubble.className = "chat-bubble";
     bubble.innerHTML = aiToolsHTML({
@@ -3119,7 +3119,7 @@ if (sim) {
     maya: { name: "Maya Chen", mark: "MC", face: "mc" },
     alex: { name: "Alex Okonkwo", mark: "AO", face: "ao" },
     priya: { name: "Priya Shah", mark: "PS", face: "ps" },
-    roland: { name: "Prof. Roland's twin", mark: "GR", face: "gr", twin: true },
+    roland: { name: "Prof. Roland's avatar", mark: "GR", face: "gr", twin: true },
     hao: { name: "Hao Zou", mark: "HZ", face: "hz" },
   };
   const HUMAN_CHATS = {
@@ -3187,7 +3187,7 @@ if (sim) {
     if (person.twin) {
       const twin = document.createElement("span");
       twin.className = "twin";
-      twin.textContent = "Twin";
+      twin.textContent = "Avatar";
       meta.appendChild(twin);
     }
     if (item.time) {
