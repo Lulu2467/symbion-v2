@@ -116,8 +116,6 @@
   }
   .row.go { cursor: pointer; }
   .row.go:active { background: #f4f5f6; }
-  body[data-mode="sim"] .phone.add-avatar .search,
-  body[data-mode="sim"] .phone.add-person .search { cursor: pointer; }
   .status { height: 54px; display: flex; align-items: flex-end; justify-content: space-between; padding: 0 24px 8px; font-size: 15px; font-weight: 600; letter-spacing: -0.02em; }
   .status-r { display: flex; align-items: center; gap: 6px; }
   .scroll { height: 790px; padding: 2px 20px 118px; }
@@ -725,6 +723,9 @@
   }
   .phone.thread .navline > .av.gr { background: #3c7a94; color: #fff; }
   .hit-card { margin-top: 14px; background: #fff; border-radius: 18px; padding: 2px 12px; box-shadow: 0 0 0 1px #e6e8ec; }
+  .hit-card[hidden] { display: none; }
+  .hit .add { min-width: 52px; }
+  .hit .add:disabled { opacity: .55; }
   .back { width: 44px; height: 44px; margin-left: -8px; border: 0; background: transparent; color: #000; display: grid; place-items: center; padding: 0; flex: none; }
   .dock {
     position: absolute; left: 12px; right: 12px; bottom: 28px; height: 48px;
@@ -1310,8 +1311,8 @@
       <div class="status"><span>9:41</span><span class="status-r" aria-hidden="true"><svg class="sig" width="17" height="12" viewBox="0 0 17 12"><rect x="0" y="7" width="3" height="5" rx="0.6" fill="#000"/><rect x="4.5" y="5" width="3" height="7" rx="0.6" fill="#000"/><rect x="9" y="2.5" width="3" height="9.5" rx="0.6" fill="#000"/><rect x="13.5" y="0" width="3" height="12" rx="0.6" fill="#000"/></svg><svg class="bat" width="25" height="12" viewBox="0 0 25 12"><rect x="0.5" y="0.5" width="21" height="11" rx="2.5" fill="none" stroke="#000"/><rect x="2" y="2" width="16" height="8" rx="1.2" fill="#000"/><path d="M22.6 4h1.2a.8.8 0 0 1 .8.8v2.4a.8.8 0 0 1-.8.8h-1.2V4z" fill="#000"/></svg></span></div>
       <div class="scroll">
         <div class="navline"><button class="back" type="button" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M15 6L9 12l6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button><b>Add a friend</b></div>
-        <div class="search on"><svg width="22" height="22"><use href="#i-search"/></svg><span class="search-q">骆王宇</span><span class="search-clear" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M3 3l6 6M9 3L3 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></div>
-        <div class="hit-card"><div class="hit"><img src="../../assets/luo-wangyu.png" alt=""><span class="meta"><b>骆王宇<span class="kind avatar">Avatar</span></b><small>Skincare</small></span><button class="add" type="button" aria-label="Add"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12.001 4.00101V20.001"/><path d="M20.001 12.001L4.00098 12.001"/></svg></button></div></div>
+        <label class="search"><svg width="22" height="22"><use href="#i-search"/></svg><input type="search" placeholder="Search name or email" aria-label="Search name or email" autocomplete="off"><button class="search-clear" type="button" aria-label="Clear search" hidden><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 3l6 6M9 3L3 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></label>
+        <div class="hit-list"></div>
       </div>
       <div class="indicator" aria-hidden="true"></div>
     </section>
@@ -1321,8 +1322,8 @@
       <div class="status"><span>9:41</span><span class="status-r" aria-hidden="true"><svg class="sig" width="17" height="12" viewBox="0 0 17 12"><rect x="0" y="7" width="3" height="5" rx="0.6" fill="#000"/><rect x="4.5" y="5" width="3" height="7" rx="0.6" fill="#000"/><rect x="9" y="2.5" width="3" height="9.5" rx="0.6" fill="#000"/><rect x="13.5" y="0" width="3" height="12" rx="0.6" fill="#000"/></svg><svg class="bat" width="25" height="12" viewBox="0 0 25 12"><rect x="0.5" y="0.5" width="21" height="11" rx="2.5" fill="none" stroke="#000"/><rect x="2" y="2" width="16" height="8" rx="1.2" fill="#000"/><path d="M22.6 4h1.2a.8.8 0 0 1 .8.8v2.4a.8.8 0 0 1-.8.8h-1.2V4z" fill="#000"/></svg></span></div>
       <div class="scroll">
         <div class="navline"><button class="back" type="button" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M15 6L9 12l6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button><b>Add a friend</b></div>
-        <div class="search on"><svg width="22" height="22"><use href="#i-search"/></svg><span class="search-q">elena@symbion.test</span><span class="search-clear" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M3 3l6 6M9 3L3 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></div>
-        <div class="hit-card"><div class="hit"><span class="av">EV</span><span class="meta"><b>Elena Voss<span class="kind person">Person</span></b><small>elena@symbion.test</small></span><button class="add" type="button" aria-label="Add"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12.001 4.00101V20.001"/><path d="M20.001 12.001L4.00098 12.001"/></svg></button></div></div>
+        <label class="search"><svg width="22" height="22"><use href="#i-search"/></svg><input type="search" placeholder="Search name or email" aria-label="Search name or email" autocomplete="off"><button class="search-clear" type="button" aria-label="Clear search" hidden><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 3l6 6M9 3L3 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></label>
+        <div class="hit-list"></div>
       </div>
       <div class="indicator" aria-hidden="true"></div>
     </section>
@@ -1782,6 +1783,93 @@ meFile.addEventListener("change", () => {
 });
 paintMe();
 
+const friendAdded = new Set();
+const friendDirectory = [
+  { id: "luo", kind: "avatar", kindLabel: "Avatar", name: "骆王宇", meta: "Skincare", img: "../../assets/luo-wangyu.png", find: "骆王宇 luo wangyu skincare avatar" },
+  { id: "elena", kind: "person", kindLabel: "Person", name: "Elena Voss", meta: "elena@symbion.test", initials: "EV", find: "elena voss elena@symbion.test person" },
+];
+let openFriendChat = null;
+let friendHumanChats = null;
+let friendHumanLogs = null;
+function friendHits(query) {
+  const q = query.trim().toLowerCase();
+  if (!q) return [];
+  return friendDirectory.filter((person) => person.name.toLowerCase().includes(q) || person.meta.toLowerCase().includes(q) || person.find.toLowerCase().includes(q));
+}
+function paintFriendPhone(phone) {
+  const input = phone.querySelector("input");
+  const clear = phone.querySelector(".search-clear");
+  const list = phone.querySelector(".hit-list");
+  if (!input || !clear || !list) return;
+  const raw = input.value.trim();
+  phone.querySelector(".search").classList.toggle("on", raw.length > 0);
+  clear.hidden = raw.length === 0;
+  const hits = friendHits(raw);
+  list.innerHTML = hits.map((person) => {
+    const face = person.img ? '<img src="' + person.img + '" alt="">' : '<span class="av">' + person.initials + "</span>";
+    const added = friendAdded.has(person.id);
+    return '<div class="hit-card"><div class="hit">' + face + '<span class="meta"><b>' + scheduleText(person.name) + '<span class="kind ' + person.kind + '">' + person.kindLabel + "</span></b><small>" + scheduleText(person.meta) + '</small></span><button class="add" type="button" data-friend="' + person.id + '"' + (added ? " disabled" : "") + ">" + (added ? "Added" : "Add") + "</button></div></div>";
+  }).join("");
+}
+function resetFriendPhone(phone) {
+  const input = phone.querySelector("input");
+  if (!input) return;
+  input.value = "";
+  paintFriendPhone(phone);
+}
+function ensureElenaChat() {
+  const chats = document.querySelector(".phone.chats .scroll");
+  if (!chats || chats.querySelector('[data-chat="elena"]')) return;
+  const row = document.createElement("div");
+  row.className = "row";
+  row.dataset.chat = "elena";
+  row.innerHTML = '<span class="av">EV</span><span class="meta"><b>Elena Voss</b><small>Added.</small></span><span class="time">Now</span>';
+  chats.querySelector(".search").after(row);
+  if (!sim) return;
+  row.classList.add("go");
+  row.addEventListener("click", () => {
+    if (friendHumanChats && !friendHumanChats.elena) {
+      friendHumanChats.elena = { title: "Elena Voss", mark: "EV", face: "ev", day: "Today", messages: [] };
+    }
+    if (friendHumanLogs && !friendHumanLogs.elena) friendHumanLogs.elena = [];
+    if (openFriendChat) openFriendChat("elena");
+    show("thread");
+  });
+}
+function addFriendFromCard(id) {
+  if (!id || friendAdded.has(id)) return;
+  friendAdded.add(id);
+  document.querySelectorAll(".phone.add-avatar, .phone.add-person").forEach(paintFriendPhone);
+  if (id === "luo") {
+    if (sim) show("added");
+    return;
+  }
+  if (id === "elena") {
+    ensureElenaChat();
+    if (sim) show("chats");
+  }
+}
+function bindFriendPhones() {
+  document.querySelectorAll(".phone.add-avatar, .phone.add-person").forEach((phone) => {
+    const input = phone.querySelector("input");
+    const clear = phone.querySelector(".search-clear");
+    const list = phone.querySelector(".hit-list");
+    if (!input || !clear || !list) return;
+    input.addEventListener("input", () => paintFriendPhone(phone));
+    clear.addEventListener("click", () => {
+      resetFriendPhone(phone);
+      input.focus();
+    });
+    list.addEventListener("click", (event) => {
+      const btn = event.target.closest(".add");
+      if (!btn) return;
+      addFriendFromCard(btn.dataset.friend);
+    });
+    paintFriendPhone(phone);
+  });
+}
+bindFriendPhones();
+
 if (sim) {
   fit();
   window.addEventListener("resize", fit);
@@ -1800,6 +1888,12 @@ document.querySelectorAll(".tabbar").forEach((bar) => {
 });
 
 if (sim) {
+  const openAddFriend = () => {
+    const phone = document.querySelector(".phone.add-avatar");
+    resetFriendPhone(phone);
+    show("add-avatar");
+    phone.querySelector("input").focus();
+  };
   const backTo = {
     thread: "chats",
     "add-avatar": "chats",
@@ -1823,15 +1917,12 @@ if (sim) {
       show("thread");
     });
   });
-  document.querySelector(".phone.chats .icon-btn").addEventListener("click", () => show("add-avatar"));
-  document.querySelector(".phone.add-avatar .add").addEventListener("click", () => show("added"));
+  document.querySelector(".phone.chats .icon-btn").addEventListener("click", () => openAddFriend());
   const openLuoEntry = (from) => {
     document.querySelector(".phone.cosmo-entry").dataset.back = from;
     show("cosmo-entry");
   };
   document.querySelector(".phone.added .add").addEventListener("click", () => openLuoEntry("added"));
-  document.querySelector(".phone.add-avatar .search").addEventListener("click", () => show("add-person"));
-  document.querySelector(".phone.add-person .search").addEventListener("click", () => show("add-avatar"));
   const home = document.querySelector(".phone.home");
   const greet = home.querySelector(".greet p");
   const ask = home.querySelector(".composer");
@@ -2119,7 +2210,7 @@ if (sim) {
   });
   cittaPanel.querySelector(".citta-add").addEventListener("click", () => {
     closeCitta();
-    show("add-avatar");
+    openAddFriend();
   });
   document.addEventListener("pointerdown", (event) => {
     if (cittaSwitch.hidden) return;
@@ -2780,6 +2871,9 @@ if (sim) {
     if (id === "roland") paintRolandThread();
     else paintHumanThread(id);
   };
+  openFriendChat = openListedChat;
+  friendHumanChats = HUMAN_CHATS;
+  friendHumanLogs = humanLogs;
   const paintCittaThread = (liveLast) => {
     const model = modelName();
     threadPhone.dataset.back = "home";
