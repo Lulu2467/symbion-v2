@@ -229,7 +229,9 @@
     outline: 1px solid oklch(0 0 0 / 0.1); outline-offset: -1px;
   }
   .phone.home .home-who {
-    margin-top: 4px; color: #000; font-size: 15px; line-height: 20px; font-weight: 600; letter-spacing: -0.02em;
+    margin-top: 4px; padding: 4px 14px; border-radius: 14px;
+    background: #fff; color: #000; font-size: 15px; line-height: 20px; font-weight: 600; letter-spacing: -0.02em;
+    box-shadow: 0 8px 18px rgba(0,0,0,.06), 0 1px 2px rgba(0,0,0,.04);
   }
   .phone.home .home-state {
     display: none; margin: 2px 0 0;
@@ -245,7 +247,7 @@
   .phone.home.has-chat .home-chat { display: flex; }
   .phone.home .home-chat::-webkit-scrollbar { display: none; }
   .phone.home .home-time {
-    align-self: center; margin: 46px 0 0;
+    align-self: center; margin: 32px 0 0;
     color: #656d76; font-size: 12px; line-height: 16px; font-weight: 400;
     font-variant-numeric: tabular-nums;
   }
@@ -1504,10 +1506,10 @@
       <div class="status"><span>9:41</span><span class="status-r" aria-hidden="true"><svg class="sig" width="17" height="12" viewBox="0 0 17 12"><rect x="0" y="7" width="3" height="5" rx="0.6" fill="#000"/><rect x="4.5" y="5" width="3" height="7" rx="0.6" fill="#000"/><rect x="9" y="2.5" width="3" height="9.5" rx="0.6" fill="#000"/><rect x="13.5" y="0" width="3" height="12" rx="0.6" fill="#000"/></svg><svg class="bat" width="25" height="12" viewBox="0 0 25 12"><rect x="0.5" y="0.5" width="21" height="11" rx="2.5" fill="none" stroke="#000"/><rect x="2" y="2" width="16" height="8" rx="1.2" fill="#000"/><path d="M22.6 4h1.2a.8.8 0 0 1 .8.8v2.4a.8.8 0 0 1-.8.8h-1.2V4z" fill="#000"/></svg></span></div>
       <div class="scroll">
         <div class="stage">
-        <button class="home-hero" type="button" aria-label="Switch Citta" aria-haspopup="dialog" aria-expanded="false" aria-controls="citta-panel">
+        <div class="home-hero">
           <img class="home-face" src="../../assets/citta-avatar.jpg" alt="" width="66" height="66">
           <b class="home-who">Citta</b>
-        </button>
+        </div>
         <p class="home-state" hidden>is working</p>
         <div class="home-chat" hidden></div>
       <div class="ask">
@@ -2022,7 +2024,7 @@ function show(name) {
     const cittaSwitch = homePhone.querySelector(".citta-switch");
     const homeHero = homePhone.querySelector(".home-hero");
     if (cittaSwitch) cittaSwitch.hidden = true;
-    if (homeHero) homeHero.setAttribute("aria-expanded", "false");
+    if (homeHero) homeHero.removeAttribute("aria-expanded");
     const field = homePhone.querySelector(".ask-ph");
     const composer = homePhone.querySelector(".composer");
     const voiceBtn = homePhone.querySelector(".voice");
@@ -3087,7 +3089,6 @@ if (sim) {
   const paintCitta = (name) => {
     if (!cittaNames.has(name)) name = "Citta";
     home.dataset.model = name;
-    cittaPill.setAttribute("aria-label", "Switch " + name);
     badge.textContent = name;
     const face = homeFaces[name] || homeFaces.Citta;
     homeFace.src = face.src;
@@ -3102,11 +3103,6 @@ if (sim) {
     writePlaceholder();
   };
   paintCitta(home.dataset.model || "Citta");
-  cittaPill.addEventListener("click", (event) => {
-    event.stopPropagation();
-    if (cittaSwitch.hidden) openCitta();
-    else closeCitta();
-  });
   cittaPanel.querySelectorAll("[data-model]").forEach((btn) => {
     btn.addEventListener("click", () => {
       paintCitta(btn.dataset.model);
