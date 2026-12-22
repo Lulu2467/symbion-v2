@@ -226,8 +226,13 @@
     color: inherit; font: inherit;
   }
   .phone.home .home-face {
-    width: 66px; height: 66px; object-fit: contain; object-position: center bottom;
+    width: 66px; height: 66px; border-radius: 50%;
+    object-fit: cover; object-position: center;
     background: transparent;
+  }
+  .phone.home .home-face[data-who="luo"] {
+    object-position: center 18%;
+    outline: 1px solid oklch(0 0 0 / 0.1); outline-offset: -1px;
   }
   .phone.home .home-face[data-who="roland"] {
     width: 56px; height: 56px; margin-top: 8px; border-radius: 28px;
@@ -1519,7 +1524,7 @@
       <div class="scroll">
         <div class="stage">
         <div class="home-hero">
-          <img class="home-face" src="../../assets/citta-avatar.jpg" alt="" width="66" height="66">
+          <img class="home-face" src="../../assets/citta-avatar.png" alt="" width="66" height="66">
           <b class="home-who">Citta</b>
         </div>
         <p class="home-state" hidden>is working</p>
@@ -3149,7 +3154,7 @@ if (sim) {
   };
   const cittaNames = new Set([...cittaPanel.querySelectorAll("[data-model]")].map((item) => item.dataset.model));
   const homeFaces = {
-    Citta: { src: "../../assets/citta-avatar.jpg", who: "" },
+    Citta: { src: "../../assets/citta-avatar.png", who: "" },
     "骆王宇": { src: "../../assets/luo-wangyu.png", who: "luo" },
     "Prof. Roland": { src: "../../luo/assets/cosmo-roland.jpg", who: "roland" },
   };
