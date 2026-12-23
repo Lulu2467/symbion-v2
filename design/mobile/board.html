@@ -1105,7 +1105,7 @@
     text-overflow: ellipsis;
     white-space: nowrap;
   }
-  .phone.thread.is-group .navline > b { max-width: calc(100% - 104px); }
+  .phone.thread .navline:has(.more) > b { max-width: calc(100% - 104px); }
   .phone.thread .navline .more {
     position: absolute; right: 4px; top: 50%; margin-top: -22px;
     width: 44px; height: 44px; border: 0; padding: 0; background: transparent; color: #1a1d21;
@@ -2007,7 +2007,7 @@
     <section class="phone thread">
       <div class="status"><span>9:41</span><span class="status-r" aria-hidden="true"><svg class="sig" width="17" height="12" viewBox="0 0 17 12"><rect x="0" y="7" width="3" height="5" rx="0.6" fill="#000"/><rect x="4.5" y="5" width="3" height="7" rx="0.6" fill="#000"/><rect x="9" y="2.5" width="3" height="9.5" rx="0.6" fill="#000"/><rect x="13.5" y="0" width="3" height="12" rx="0.6" fill="#000"/></svg><svg class="bat" width="25" height="12" viewBox="0 0 25 12"><rect x="0.5" y="0.5" width="21" height="11" rx="2.5" fill="none" stroke="#000"/><rect x="2" y="2" width="16" height="8" rx="1.2" fill="#000"/><path d="M22.6 4h1.2a.8.8 0 0 1 .8.8v2.4a.8.8 0 0 1-.8.8h-1.2V4z" fill="#000"/></svg></span></div>
       <div class="scroll">
-        <div class="navline"><button class="back" type="button" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M15 6L9 12l6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button><b>Prof. Roland's avatar</b></div>
+        <div class="navline"><button class="back" type="button" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M15 6L9 12l6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button><b>Prof. Roland's avatar</b><button class="more" type="button" aria-label="Chat info"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="6" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="18" cy="12" r="1.7"/></svg></button></div>
         <p class="chat-day">Today</p>
         <article class="chat-msg is-mine">
           <span class="chat-face lu">LU</span>
@@ -4605,10 +4605,10 @@ if (sim) {
     const grouped = Boolean(chat.group) || id === "hip" || id === "wuhan" || id === "research";
     threadPhone.classList.toggle("is-group", grouped);
     threadPhone.classList.toggle("hide-names", grouped && chat.showNames === false);
-    threadPhone.querySelector(".navline").innerHTML = '<button class="back" type="button" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M15 6L9 12l6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button><b>' + escapeChat(chat.title) + "</b>" + (grouped ? '<button class="more" type="button" aria-label="Chat info"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="6" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="18" cy="12" r="1.7"/></svg></button>' : "");
+    threadPhone.querySelector(".navline").innerHTML = '<button class="back" type="button" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M15 6L9 12l6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button><b>' + escapeChat(chat.title) + "</b>" + '<button class="more" type="button" aria-label="Chat info"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="6" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="18" cy="12" r="1.7"/></svg></button>';
     threadPhone.querySelector(".back").addEventListener("click", () => show(threadPhone.dataset.back || "chats"));
     const more = threadPhone.querySelector(".more");
-    if (more) more.addEventListener("click", () => openGroupInfo(id));
+    if (more && grouped) more.addEventListener("click", () => openGroupInfo(id));
     [...threadScroll.children].filter((node) => !node.classList.contains("navline")).forEach((node) => node.remove());
     if (chat.sys) {
       const sys = document.createElement("p");
