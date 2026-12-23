@@ -3471,7 +3471,8 @@
     gap: 4px;
   }
   html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-remind[data-collapsed] .home-remind-list {
-    display: none;
+    visibility: hidden;
+    pointer-events: none;
   }
   html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-remind-row {
     display: flex;
@@ -15627,7 +15628,7 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
                   <span>Reminders</span>
                   <span class="home-remind-chev" aria-hidden="true"><svg viewBox="0 0 1024 1024" fill="currentColor"><path d="M512 733.090909a35.141818 35.141818 0 0 1-24.669091-10.24l-372.363636-372.363636a34.909091 34.909091 0 1 1 49.338182-49.338182l372.363636 372.363636a34.676364 34.676364 0 0 1 0 49.338182 35.141818 35.141818 0 0 1-24.669091 10.24z"/><path d="M512 733.090909a35.141818 35.141818 0 0 1-24.669091-10.24 34.676364 34.676364 0 0 1 0-49.338182l372.363636-372.363636a34.909091 34.909091 0 0 1 49.338182 49.338182l-372.363636 372.363636a35.141818 35.141818 0 0 1-24.669091 10.24z"/></svg></span>
                 </button>
-                <div class="home-remind-list" id="homeRemindRows">
+                <div class="home-remind-list" id="homeRemindRows" aria-hidden="false">
                 <button type="button" class="home-remind-row" data-remind="email">
                   <span class="home-remind-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M21.5 7.99976L14.0518 11.5596C12.747 12.1468 11.253 12.1468 9.94818 11.5596L2.5 7.99976" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 4H15C18.2998 4 19.9497 4 20.9749 5.02513C22 6.05025 22 7.70017 22 11V13C22 16.2998 22 17.9497 20.9749 18.9749C19.9497 20 18.2998 20 15 20H9C5.70017 20 4.05025 20 3.02513 18.9749C2 17.9497 2 16.2998 2 13V11C2 7.70017 2 6.05025 3.02513 5.02513C4.05025 4 5.70017 4 9 4Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
                   <span class="home-remind-copy" id="homeRemindEmail">Email · No mailbox connected</span>
@@ -32135,6 +32136,11 @@ function onHomeRemindClick(event) {
     const open = toggle.getAttribute('aria-expanded') !== 'false';
     toggle.setAttribute('aria-expanded', open ? 'false' : 'true');
     remind?.toggleAttribute('data-collapsed', open);
+    const rows = document.getElementById('homeRemindRows');
+    if (rows) {
+      rows.toggleAttribute('inert', open);
+      rows.setAttribute('aria-hidden', open ? 'true' : 'false');
+    }
     return;
   }
   const row = event.target.closest('[data-remind]');
