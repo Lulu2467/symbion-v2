@@ -1240,7 +1240,20 @@
   .phone.group-info .gi-pick + .gi-pick { box-shadow: inset 0 1px 0 #eceef1; }
   .phone.group-info .gi-pick .gi-face,
   .phone.group-info .gi-pick img { width: 36px; height: 36px; border-radius: 18px; font-size: 12px; }
-  .phone.group-info .gi-pick b { font-size: 15px; line-height: 20px; font-weight: 600; }
+  .phone.group-info .gi-pick b { min-width: 0; flex: 1; font-size: 15px; line-height: 20px; font-weight: 600; }
+  .phone.group-info .gi-pick:active { background: #f4f5f6; }
+  .phone.group-info .gi-pick-check { width: 18px; height: 18px; flex: none; color: #1a1d21; opacity: 0; }
+  .phone.group-info .gi-pick[aria-pressed="true"] .gi-pick-check { opacity: 1; }
+  .phone.group-info .gi-add-page .navline > .gi-add-go {
+    position: absolute; right: 16px; top: 50%; margin-top: -14px;
+    min-width: 64px; height: 28px; padding: 0 11px; border: 0; border-radius: 12px;
+    background: #494949; color: #ebf5fa; font: inherit; font-size: 13px; line-height: 18px; font-weight: 600;
+  }
+  .phone.group-info .gi-add-page .navline > .gi-add-go:disabled { background: #ecf0f0; color: #7b838d; cursor: default; }
+  .phone.group-info .gi-add-page .navline > .gi-add-go:not(:disabled):active { transform: scale(0.96); }
+  @media (prefers-reduced-motion: reduce) {
+    .phone.group-info .gi-add-page .navline > .gi-add-go:not(:disabled):active { transform: none; }
+  }
   .phone.group-info .gi-sheet { position: absolute; inset: 0; z-index: 8; }
   .phone.group-info .gi-sheet-scrim { position: absolute; inset: 0; border: 0; padding: 0; background: rgba(0,0,0,.45); }
   .phone.group-info .gi-sheet-panel { position: absolute; left: 8px; right: 8px; bottom: 28px; display: flex; flex-direction: column; gap: 8px; }
@@ -2077,7 +2090,7 @@
       </div>
       <div class="gi-page gi-add-page" hidden>
         <div class="status"><span>9:41</span><span class="status-r" aria-hidden="true"><svg class="sig" width="17" height="12" viewBox="0 0 17 12"><rect x="0" y="7" width="3" height="5" rx="0.6" fill="#000"/><rect x="4.5" y="5" width="3" height="7" rx="0.6" fill="#000"/><rect x="9" y="2.5" width="3" height="9.5" rx="0.6" fill="#000"/><rect x="13.5" y="0" width="3" height="12" rx="0.6" fill="#000"/></svg><svg class="bat" width="25" height="12" viewBox="0 0 25 12"><rect x="0.5" y="0.5" width="21" height="11" rx="2.5" fill="none" stroke="#000"/><rect x="2" y="2" width="16" height="8" rx="1.2" fill="#000"/><path d="M22.6 4h1.2a.8.8 0 0 1 .8.8v2.4a.8.8 0 0 1-.8.8h-1.2V4z" fill="#000"/></svg></span></div>
-        <div class="navline"><button class="back gi-add-back" type="button" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M15 6L9 12l6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button><b>Add member</b></div>
+        <div class="navline"><button class="back gi-add-back" type="button" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M15 6L9 12l6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button><b>Add member</b><button class="gi-add-go" type="button" disabled>Add</button></div>
         <div class="gi-page-body gi-picks"></div>
       </div>
       <div class="gi-sheet" hidden>
@@ -4392,6 +4405,8 @@ if (sim) {
   const groupHits = groupPhone.querySelector(".gi-hits");
   const groupAddPage = groupPhone.querySelector(".gi-add-page");
   const groupPicks = groupPhone.querySelector(".gi-picks");
+  const groupAddGo = groupAddPage.querySelector(".gi-add-go");
+  const groupAddPick = new Set();
   const groupSheet = groupPhone.querySelector(".gi-sheet");
   const groupSheetCopy = groupPhone.querySelector(".gi-sheet-copy");
   const groupSheetGo = groupPhone.querySelector(".gi-sheet-go");
@@ -4458,15 +4473,18 @@ if (sim) {
     }).join("") + (addable.length ? '<button class="gi-add" type="button" aria-label="Add member"><span>+</span><b>Add</b></button>' : "");
     const addBtn = groupMembersBox.querySelector(".gi-add");
     if (addBtn) addBtn.addEventListener("click", () => {
+      groupAddPick.clear();
       groupPicks.innerHTML = addable.map((person) => {
         const info = groupPerson(person.id);
-        return '<button class="gi-pick" type="button" data-member="' + escapeChat(person.id) + '">' + groupFaceHtml(info) + "<b>" + escapeChat(info.name) + "</b></button>";
+        return '<button class="gi-pick" type="button" data-member="' + escapeChat(person.id) + '" aria-pressed="false">' + groupFaceHtml(info) + "<b>" + escapeChat(info.name) + '</b><svg class="gi-pick-check" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button>';
       }).join("");
+      groupAddGo.disabled = true;
       groupPicks.querySelectorAll(".gi-pick").forEach((btn) => {
         btn.addEventListener("click", () => {
-          chat.members = (chat.members || []).concat(btn.dataset.member);
-          groupAddPage.hidden = true;
-          paintGroupInfo();
+          if (groupAddPick.has(btn.dataset.member)) groupAddPick.delete(btn.dataset.member);
+          else groupAddPick.add(btn.dataset.member);
+          btn.setAttribute("aria-pressed", groupAddPick.has(btn.dataset.member) ? "true" : "false");
+          groupAddGo.disabled = groupAddPick.size === 0;
         });
       });
       groupAddPage.hidden = false;
@@ -4571,6 +4589,15 @@ if (sim) {
   });
   groupFindPage.querySelector(".gi-find-back").addEventListener("click", () => { groupFindPage.hidden = true; });
   groupAddPage.querySelector(".gi-add-back").addEventListener("click", () => { groupAddPage.hidden = true; });
+  groupAddGo.addEventListener("click", () => {
+    const chat = HUMAN_CHATS[groupInfoId];
+    if (!chat || !groupAddPick.size) return;
+    const have = new Set(chat.members || []);
+    chat.members = (chat.members || []).concat([...groupAddPick].filter((id) => !have.has(id)));
+    groupAddPick.clear();
+    groupAddPage.hidden = true;
+    paintGroupInfo();
+  });
   groupNamesSwitch.addEventListener("click", () => {
     const chat = HUMAN_CHATS[groupInfoId];
     if (!chat) return;
