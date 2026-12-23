@@ -3857,18 +3857,20 @@
   html[data-theme="blue"]:not([data-palette="green"]) .hub:has(#screen-home.on) .home-remind-win[data-remind-win="list"] #homeTaskBoard .desk-week.lane {
     grid-template-columns: 112px repeat(var(--cols), minmax(0, 1fr));
   }
-  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-remind-win[data-remind-win="list"] > .home-add {
+  html[data-theme="blue"] .hub:has(#screen-home.on) #tail-home .home-remind-win[data-remind-win="list"] > .home-add {
     position: absolute;
     right: 16px;
     bottom: 16px;
     z-index: 3;
     margin: 0;
     background: #fff;
+    box-shadow:
+      0 8px 18px -10px rgba(20, 24, 28, .22),
+      0 2px 6px -2px rgba(20, 24, 28, .10);
   }
-  html[data-theme="blue"]:not([data-palette="green"]) .hub:has(#screen-home.on) .home-remind-win[data-remind-win="list"] #homeTaskBoard .tk-list,
-  html[data-theme="blue"]:not([data-palette="green"]) .hub:has(#screen-home.on) .home-remind-win[data-remind-win="list"] #homeTaskBoard .home-kanban-body,
-  html[data-theme="blue"]:not([data-palette="green"]) .hub:has(#screen-home.on) .home-remind-win[data-remind-win="list"] #homeTaskBoard .kb-legend {
-    padding-bottom: 48px;
+  html[data-theme="blue"] .hub:has(#screen-home.on) #tail-home .home-remind-win[data-remind-win="list"] > .home-add:hover {
+    background: #fff;
+    color: #1d1d1f;
   }
   @media (prefers-reduced-motion: reduce) {
     html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-remind-chev { transition: none; }
