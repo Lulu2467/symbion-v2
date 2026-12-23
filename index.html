@@ -542,13 +542,31 @@
     bottom: auto;
     left: auto;
     width: max-content;
-    min-width: 220px;
+    min-width: 168px;
     max-width: min(360px, calc(100vw - 32px));
     padding: 6px;
-    border-radius: 14px;
+    border-radius: 12px;
+  }
+  html[data-theme="blue"] .osbar > .osbar-bell.is-open .osbar-bell-menu {
+    gap: 2px;
   }
   html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .osbar-bell-menu .home-remind-row {
     width: 100%;
+    gap: 8px;
+    min-height: 0;
+    padding: 8px 10px;
+    border-radius: 8px;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .osbar-bell-menu .home-remind-row:hover,
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .osbar-bell-menu .home-remind-row:focus-visible {
+    background: #ececee;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .osbar-bell-menu .home-remind-ico,
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .osbar-bell-menu .home-remind-ico svg {
+    width: 16px;
+    height: 16px;
   }
   html[data-theme="blue"] .rail.is-open .osbar-bell { width: 100%; justify-content: flex-start; padding: 0 8px; }
   html[data-theme="blue"] .osbar-bell .osbar-ico { width: 18px; height: 18px; }
@@ -23251,11 +23269,6 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     }
     function paintOsbarBell() {
       if (typeof paintHomeRemind === 'function') paintHomeRemind();
-      [['email', 'homeRemindEmail', 'osbarRemindEmail'], ['list', 'homeRemindList', 'osbarRemindList'], ['notes', 'homeRemindNotes', 'osbarRemindNotes']].forEach(([kind, sourceId, targetId]) => {
-        const source = document.getElementById(sourceId);
-        const target = document.getElementById(targetId);
-        if (target) target.textContent = source?.textContent || kind;
-      });
     }
     document.addEventListener('click', (e) => {
       const wrap = document.getElementById('osbarBell');
