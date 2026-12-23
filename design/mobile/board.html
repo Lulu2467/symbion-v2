@@ -459,7 +459,8 @@
     box-shadow: inset 0 0 0 2px #9eb8c6;
   }
   .who-card:active { transform: scale(0.96); }
-  .who-card:has(.who-cosmo:active) { transform: none; }
+  .who-card:has(.who-cosmo:active),
+  .who-card:has(.who-chat:active) { transform: none; }
   .who-card .who-open img {
     width: 40px; height: 40px; border-radius: 20px; object-fit: cover; flex: none;
     outline: 1px solid oklch(0 0 0 / 0.1);
@@ -495,8 +496,17 @@
   }
   .who-cosmo:active { transform: scale(0.96); }
   .who-cosmo:focus-visible { outline: none; box-shadow: inset 0 0 0 2px #9eb8c6; }
+  .who-chat {
+    position: relative; flex: none;
+    width: 30px; height: 23px; padding: 0; border: 0; background: transparent;
+    display: grid; place-items: center;
+  }
+  .who-chat::before { content: ""; position: absolute; inset: -10px -4px; }
+  .who-chat svg { width: 30px; height: 23px; display: block; }
+  .who-chat:active { transform: scale(0.96); }
+  .who-chat:focus-visible { outline: none; box-shadow: inset 0 0 0 2px #9eb8c6; border-radius: 12px; }
   @media (prefers-reduced-motion: reduce) {
-    .who-card:active, .who-card:has(.who-cosmo:active), .who-cosmo:active { transform: none; }
+    .who-card:active, .who-card:has(.who-cosmo:active), .who-card:has(.who-chat:active), .who-cosmo:active, .who-chat:active { transform: none; }
   }
   .phone.schedule { background: #f3f4f6; }
   .phone.history { background: #fff; }
@@ -2278,6 +2288,7 @@
               <img src="../../luo/assets/cosmo-roland.jpg" alt="">
               <span class="txt"><b>Gunther Roland</b><small>Heavy-ion physics</small></span>
             </button>
+            <button class="who-chat" type="button" aria-label="Chat with Gunther Roland"><svg width="30" height="23" viewBox="0 0 30 23" fill="none" aria-hidden="true"><rect width="30" height="23" rx="11.5" fill="#EBF5FA"/><path d="M9.5835 10.6875C9.5835 10.27 9.59079 9.86242 9.60467 9.4689C9.65002 8.18327 9.6727 7.54046 10.1956 7.01361C10.7185 6.48676 11.3795 6.45848 12.7014 6.40193C13.4267 6.37089 14.199 6.35416 15.0002 6.35416C15.8013 6.35416 16.5736 6.37089 17.2989 6.40193C18.6208 6.45848 19.2818 6.48676 19.8047 7.01361C20.3276 7.54046 20.3503 8.18327 20.3956 9.4689C20.4095 9.86242 20.4168 10.27 20.4168 10.6875C20.4168 11.105 20.4095 11.5126 20.3956 11.9061C20.3503 13.1917 20.3276 13.8345 19.8047 14.3614C19.2818 14.8882 18.6208 14.9165 17.2988 14.973C16.9013 14.9901 16.4896 15.0028 16.0669 15.0108C15.6654 15.0184 15.4647 15.0222 15.2883 15.0894C15.112 15.1566 14.9636 15.2838 14.6668 15.5383L13.4862 16.5506C13.4146 16.612 13.3233 16.6458 13.2289 16.6458C13.0105 16.6458 12.8335 16.4688 12.8335 16.2505V14.9785C12.7893 14.9767 12.7453 14.9749 12.7014 14.973C11.3795 14.9165 10.7185 14.8882 10.1956 14.3613C9.6727 13.8345 9.65002 13.1917 9.60467 11.9061C9.59079 11.5126 9.5835 11.105 9.5835 10.6875Z" stroke-width="0.8125" stroke-linecap="round" stroke-linejoin="round" stroke="#3C7A94"/><path d="M15.0679 10.6875H15.0002M12.9009 10.6875H12.8332M17.2342 10.6875H17.1665M15.1356 10.6875C15.1356 10.7623 15.075 10.8229 15.0002 10.8229C14.9255 10.8229 14.8648 10.7623 14.8648 10.6875C14.8648 10.6127 14.9255 10.5521 15.0002 10.5521C15.075 10.5521 15.1356 10.6127 15.1356 10.6875ZM12.9686 10.6875C12.9686 10.7623 12.908 10.8229 12.8332 10.8229C12.7584 10.8229 12.6978 10.7623 12.6978 10.6875C12.6978 10.6127 12.7584 10.5521 12.8332 10.5521C12.908 10.5521 12.9686 10.6127 12.9686 10.6875ZM17.3019 10.6875C17.3019 10.7623 17.2413 10.8229 17.1665 10.8229C17.0917 10.8229 17.0311 10.7623 17.0311 10.6875C17.0311 10.6127 17.0917 10.5521 17.1665 10.5521C17.2413 10.5521 17.3019 10.6127 17.3019 10.6875Z" stroke-width="0.8125" stroke-linecap="round" stroke-linejoin="round" stroke="#3C7A94"/></svg></button>
             <button class="who-cosmo" type="button" aria-label="Gunther Roland Cosmo"><img src="cosmo-mark.png" alt=""><span>cosmo</span></button>
           </div>
           <div class="who-card" data-who="luo">
@@ -2285,6 +2296,7 @@
               <img src="../../assets/luo-wangyu.png" alt="">
               <span class="txt"><b>骆王宇</b><small>Skincare</small></span>
             </button>
+            <button class="who-chat" type="button" aria-label="Chat with 骆王宇"><svg width="30" height="23" viewBox="0 0 30 23" fill="none" aria-hidden="true"><rect width="30" height="23" rx="11.5" fill="#EBF5FA"/><path d="M9.5835 10.6875C9.5835 10.27 9.59079 9.86242 9.60467 9.4689C9.65002 8.18327 9.6727 7.54046 10.1956 7.01361C10.7185 6.48676 11.3795 6.45848 12.7014 6.40193C13.4267 6.37089 14.199 6.35416 15.0002 6.35416C15.8013 6.35416 16.5736 6.37089 17.2989 6.40193C18.6208 6.45848 19.2818 6.48676 19.8047 7.01361C20.3276 7.54046 20.3503 8.18327 20.3956 9.4689C20.4095 9.86242 20.4168 10.27 20.4168 10.6875C20.4168 11.105 20.4095 11.5126 20.3956 11.9061C20.3503 13.1917 20.3276 13.8345 19.8047 14.3614C19.2818 14.8882 18.6208 14.9165 17.2988 14.973C16.9013 14.9901 16.4896 15.0028 16.0669 15.0108C15.6654 15.0184 15.4647 15.0222 15.2883 15.0894C15.112 15.1566 14.9636 15.2838 14.6668 15.5383L13.4862 16.5506C13.4146 16.612 13.3233 16.6458 13.2289 16.6458C13.0105 16.6458 12.8335 16.4688 12.8335 16.2505V14.9785C12.7893 14.9767 12.7453 14.9749 12.7014 14.973C11.3795 14.9165 10.7185 14.8882 10.1956 14.3613C9.6727 13.8345 9.65002 13.1917 9.60467 11.9061C9.59079 11.5126 9.5835 11.105 9.5835 10.6875Z" stroke-width="0.8125" stroke-linecap="round" stroke-linejoin="round" stroke="#3C7A94"/><path d="M15.0679 10.6875H15.0002M12.9009 10.6875H12.8332M17.2342 10.6875H17.1665M15.1356 10.6875C15.1356 10.7623 15.075 10.8229 15.0002 10.8229C14.9255 10.8229 14.8648 10.7623 14.8648 10.6875C14.8648 10.6127 14.9255 10.5521 15.0002 10.5521C15.075 10.5521 15.1356 10.6127 15.1356 10.6875ZM12.9686 10.6875C12.9686 10.7623 12.908 10.8229 12.8332 10.8229C12.7584 10.8229 12.6978 10.7623 12.6978 10.6875C12.6978 10.6127 12.7584 10.5521 12.8332 10.5521C12.908 10.5521 12.9686 10.6127 12.9686 10.6875ZM17.3019 10.6875C17.3019 10.7623 17.2413 10.8229 17.1665 10.8229C17.0917 10.8229 17.0311 10.7623 17.0311 10.6875C17.0311 10.6127 17.0917 10.5521 17.1665 10.5521C17.2413 10.5521 17.3019 10.6127 17.3019 10.6875Z" stroke-width="0.8125" stroke-linecap="round" stroke-linejoin="round" stroke="#3C7A94"/></svg></button>
             <button class="who-cosmo" type="button" aria-label="骆王宇 Cosmo"><img src="cosmo-mark.png" alt=""><span>cosmo</span></button>
           </div>
         </div>
@@ -3744,6 +3756,23 @@ if (sim) {
       const who = btn.closest(".who-card")?.dataset.who;
       if (who === "roland") openRoland("me");
       else if (who === "luo") openLuoEntry("me");
+    });
+  });
+  mePhone.querySelectorAll(".who-chat").forEach((btn) => {
+    btn.addEventListener("click", (event) => {
+      event.stopPropagation();
+      const who = btn.closest(".who-card")?.dataset.who;
+      if (who === "roland") {
+        paintRolandThread();
+        threadPhone.dataset.back = "me";
+        show("thread");
+        return;
+      }
+      if (who === "luo") {
+        const added = document.querySelector(".phone.added");
+        if (added) added.dataset.back = "me";
+        show("added");
+      }
     });
   });
   (function paintWhoCardSmoothCorners() {
