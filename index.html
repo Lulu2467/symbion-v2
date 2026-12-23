@@ -538,18 +538,16 @@
     gap: 2px;
   }
   html[data-theme="blue"] .osbar > .osbar-bell > .osbar-remind-btn {
+    width: 28px;
     height: 28px;
-    padding: 0 8px;
-    gap: 4px;
+    padding: 0;
     border: 0;
     border-radius: 8px;
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     background: transparent;
     color: #5f6368;
-    font: inherit;
-    font-size: 13px;
-    line-height: 18px;
     cursor: pointer;
   }
   html[data-theme="blue"] .osbar > .osbar-bell > .osbar-remind-btn:hover,
@@ -558,12 +556,9 @@
     color: #1f1f1f;
   }
   html[data-theme="blue"] .osbar-remind-btn svg {
-    width: 12px;
-    height: 12px;
+    width: 16px;
+    height: 16px;
     display: block;
-  }
-  html[data-theme="blue"] .osbar-bell.is-open > .osbar-remind-btn svg {
-    transform: rotate(180deg);
   }
   html[data-theme="blue"] .osbar > .osbar-bell .osbar-bell-menu {
     top: calc(100% + 8px);
@@ -15602,7 +15597,7 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
         </div>
         <span class="sp"></span>
         <div class="osbar-bell" id="osbarBell">
-          <button type="button" class="osbar-remind-btn" aria-label="Reminders" aria-haspopup="menu" aria-expanded="false" aria-controls="osbarRemindMenu" data-osbar="bell"><span>Reminders</span><svg viewBox="0 0 1024 1024" fill="currentColor" aria-hidden="true"><path d="M512 733.090909a35.141818 35.141818 0 0 1-24.669091-10.24l-372.363636-372.363636a34.909091 34.909091 0 1 1 49.338182-49.338182l372.363636 372.363636a34.676364 34.676364 0 0 1 0 49.338182 35.141818 35.141818 0 0 1-24.669091 10.24z"/><path d="M512 733.090909a35.141818 35.141818 0 0 1-24.669091-10.24 34.676364 34.676364 0 0 1 0-49.338182l372.363636-372.363636a34.909091 34.909091 0 0 1 49.338182 49.338182l-372.363636 372.363636a35.141818 35.141818 0 0 1-24.669091 10.24z"/></svg></button>
+          <button type="button" class="osbar-remind-btn" aria-label="Reminders" title="Reminders" aria-haspopup="menu" aria-expanded="false" aria-controls="osbarRemindMenu" data-osbar="bell"><svg class="osbar-ico" viewBox="0 0 1024 1024" aria-hidden="true"><path d="M298.666667 469.333333V405.333333h106.666666V298.666667A106.666667 106.666667 0 1 0 298.666667 405.333333V469.333333a170.666667 170.666667 0 1 1 170.666666-170.666666v128a42.666667 42.666667 0 0 1-42.666666 42.666666H298.666667zM725.333333 469.333333V405.333333h-106.666666V298.666667A106.666667 106.666667 0 1 1 725.333333 405.333333V469.333333a170.666667 170.666667 0 1 0-170.666666-170.666666v128a42.666667 42.666667 0 0 0 42.666666 42.666666h128zM725.333333 554.666667v64h-106.666666V725.333333a106.666667 106.666667 0 1 0 106.666666-106.666666V554.666667a170.666667 170.666667 0 1 1-170.666666 170.666666v-128a42.666667 42.666667 0 0 1 42.666666-42.666666h128zM298.666667 554.666667v64h106.666666V725.333333A106.666667 106.666667 0 1 1 298.666667 618.666667V554.666667a170.666667 170.666667 0 1 0 170.666666 170.666666v-128a42.666667 42.666667 0 0 0-42.666666-42.666666H298.666667z" fill="currentColor"/></svg></button>
           <div class="osbar-bell-menu" id="osbarRemindMenu" role="menu" aria-label="Reminders">
             <button type="button" class="home-remind-row" role="menuitem" data-remind="email"><span class="home-remind-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M21.5 7.99976L14.0518 11.5596C12.747 12.1468 11.253 12.1468 9.94818 11.5596L2.5 7.99976" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 4H15C18.2998 4 19.9497 4 20.9749 5.02513C22 6.05025 22 7.70017 22 11V13C22 16.2998 22 17.9497 20.9749 18.9749C19.9497 20 18.2998 20 15 20H9C5.70017 20 4.05025 20 3.02513 18.9749C2 17.9497 2 16.2998 2 13V11C2 7.70017 2 6.05025 3.02513 5.02513C4.05025 4 5.70017 4 9 4Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="home-remind-copy" id="osbarRemindEmail">Email</span></button>
             <button type="button" class="home-remind-row" role="menuitem" data-remind="list"><span class="home-remind-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M11 6L21 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M11 12L21 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M11 18L21 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M3 7.39286C3 7.39286 4 8.04466 4.5 9C4.5 9 6 5.25 8 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 18.3929C3 18.3929 4 19.0447 4.5 20C4.5 20 6 16.25 8 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="home-remind-copy" id="osbarRemindList">List</span></button>
