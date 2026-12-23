@@ -7,6 +7,7 @@
 | 文件 | 用途 |
 | --- | --- |
 | `board.html` | 工程对照。390×844。`?s=home` / `chats` / `thread` / `add-avatar` / `add-person` / `added` / `cosmo-home` / `cosmo-entry` / `cosmo` / `roland` / `schedule` / `mail` / `mail-detail` / `me`。 |
+| `board-v2.html` | 从 `board.html` 复制的新一版。打开：https://lulu2467.github.io/symbion-v2/design/mobile/board-v2.html |
 | `home.png` `chats.png` `thread.png` `add-avatar.png` `add-person.png` `added.png` `luo-cosmo-entry.png` `luo-cosmo.png` `me.png` | 各屏截图。 |
 | `style-ref-job-app-me.jpg` `ref-symbion-home-phone.png` | 招聘 App 版式、线上 Phone 截屏。只作对照。 |
 
