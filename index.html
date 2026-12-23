@@ -3772,10 +3772,16 @@
   }
   html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-remind-win .home-widget-hd,
   html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-remind-win .home-widget-x { display: none; }
-  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-remind-win .osbar-bell-hd { padding: 0 0 8px; }
-  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-remind-win .osbar-bell-hd b { display: none; }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-remind-notes-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex: none;
+    padding: 0 4px 12px;
+  }
   html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-remind-win .osbar-bell-mark { margin-left: auto; }
-  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-remind-win .osbar-bell-tabs { margin-left: 4px; }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-remind-win .osbar-bell-tabs { margin: 0; }
   html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-remind-win .osbar-bell-list {
     flex: 1 1 auto;
     max-height: none;
@@ -15937,8 +15943,10 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
                     <button type="button" class="home-remind-win-x" data-remind-close="notes" aria-label="Close Notifications"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.25 3.25 12.75 12.75M12.75 3.25 3.25 12.75" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
                   </header>
                   <div class="home-remind-win-body" data-remind-body="notes">
-                    <div class="osbar-bell-hd"><b>Notifications</b><button type="button" class="osbar-bell-mark" data-remind-bell-mark>Mark all as read</button></div>
-                    <div class="osbar-bell-tabs" role="tablist" aria-label="Filter notifications"><button type="button" role="tab" data-remind-bell-tab="all" aria-selected="true">All<span hidden></span></button><button type="button" role="tab" data-remind-bell-tab="unread" aria-selected="false">Unread<span hidden></span></button></div>
+                    <div class="home-remind-notes-bar">
+                      <div class="osbar-bell-tabs" role="tablist" aria-label="Filter notifications"><button type="button" role="tab" data-remind-bell-tab="all" aria-selected="true">All<span hidden></span></button><button type="button" role="tab" data-remind-bell-tab="unread" aria-selected="false">Unread<span hidden></span></button></div>
+                      <button type="button" class="osbar-bell-mark" data-remind-bell-mark>Mark all as read</button>
+                    </div>
                     <div class="osbar-bell-list" id="homeRemindNotesList"></div>
                   </div>
                 </section>
