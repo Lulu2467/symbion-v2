@@ -79,9 +79,20 @@
     min-height: 52px; padding: 0 16px; background: #fff; border-radius: 16px;
   }
   .phone.create-group .group-name input {
-    width: 100%; height: 52px; margin: 0; padding: 0; border: 0;
+    flex: 1; min-width: 0; height: 52px; margin: 0; padding: 0; border: 0;
     background: #fff; color: #1a1d21; font: inherit; font-size: 16px;
     outline: none; box-shadow: none;
+  }
+  .field-clear {
+    position: relative; width: 20px; height: 20px; margin-left: 8px; border: 0; border-radius: 10px; padding: 0;
+    background: #c5c9ce; color: #fff; display: grid; place-items: center; flex: none;
+  }
+  .field-clear::before { content: ""; position: absolute; inset: -12px; }
+  .field-clear[hidden] { display: none; }
+  .field-clear svg { width: 10px; height: 10px; display: block; }
+  .field-clear:active { transform: scale(0.96); }
+  @media (prefers-reduced-motion: reduce) {
+    .field-clear:active { transform: none; }
   }
   .phone.create-group .group-name input:focus,
   .phone.create-group .group-name input:focus-visible {
@@ -1207,7 +1218,7 @@
   }
   .phone.group-info .gi-name-field { display: flex; align-items: center; margin-top: 8px; min-height: 52px; padding: 0 16px; background: #fff; }
   .phone.group-info .gi-name-field input {
-    width: 100%; height: 52px; margin: 0; padding: 0; border: 0; background: #fff; color: #1a1d21;
+    flex: 1; min-width: 0; height: 52px; margin: 0; padding: 0; border: 0; background: #fff; color: #1a1d21;
     font: inherit; font-size: 16px; outline: none; box-shadow: none;
   }
   .phone.group-info .gi-name-field input:focus,
@@ -2054,12 +2065,12 @@
       <div class="gi-page gi-rename" hidden>
         <div class="status"><span>9:41</span><span class="status-r" aria-hidden="true"><svg class="sig" width="17" height="12" viewBox="0 0 17 12"><rect x="0" y="7" width="3" height="5" rx="0.6" fill="#000"/><rect x="4.5" y="5" width="3" height="7" rx="0.6" fill="#000"/><rect x="9" y="2.5" width="3" height="9.5" rx="0.6" fill="#000"/><rect x="13.5" y="0" width="3" height="12" rx="0.6" fill="#000"/></svg><svg class="bat" width="25" height="12" viewBox="0 0 25 12"><rect x="0.5" y="0.5" width="21" height="11" rx="2.5" fill="none" stroke="#000"/><rect x="2" y="2" width="16" height="8" rx="1.2" fill="#000"/><path d="M22.6 4h1.2a.8.8 0 0 1 .8.8v2.4a.8.8 0 0 1-.8.8h-1.2V4z" fill="#000"/></svg></span></div>
         <div class="gi-name-bar"><button class="gi-name-cancel" type="button">Cancel</button><b>Group name</b><button class="gi-name-done" type="button" disabled>Done</button></div>
-        <div class="gi-name-field"><input type="text" maxlength="40" aria-label="Group name" autocomplete="off"></div>
+        <div class="gi-name-field"><input type="text" maxlength="40" aria-label="Group name" autocomplete="off"><button class="field-clear gi-name-clear" type="button" aria-label="Clear group name" hidden><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 3l6 6M9 3L3 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div>
       </div>
       <div class="gi-page gi-find-page" hidden>
         <div class="status"><span>9:41</span><span class="status-r" aria-hidden="true"><svg class="sig" width="17" height="12" viewBox="0 0 17 12"><rect x="0" y="7" width="3" height="5" rx="0.6" fill="#000"/><rect x="4.5" y="5" width="3" height="7" rx="0.6" fill="#000"/><rect x="9" y="2.5" width="3" height="9.5" rx="0.6" fill="#000"/><rect x="13.5" y="0" width="3" height="12" rx="0.6" fill="#000"/></svg><svg class="bat" width="25" height="12" viewBox="0 0 25 12"><rect x="0.5" y="0.5" width="21" height="11" rx="2.5" fill="none" stroke="#000"/><rect x="2" y="2" width="16" height="8" rx="1.2" fill="#000"/><path d="M22.6 4h1.2a.8.8 0 0 1 .8.8v2.4a.8.8 0 0 1-.8.8h-1.2V4z" fill="#000"/></svg></span></div>
         <div class="navline"><button class="back gi-find-back" type="button" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M15 6L9 12l6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button><b>Search chat history</b></div>
-        <label class="search gi-find"><svg width="22" height="22"><use href="#i-search"/></svg><input type="search" placeholder="Search chat history" aria-label="Search chat history" autocomplete="off"></label>
+        <label class="search gi-find"><svg width="22" height="22"><use href="#i-search"/></svg><input type="search" placeholder="Search chat history" aria-label="Search chat history" autocomplete="off"><button class="search-clear" type="button" aria-label="Clear search" hidden><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 3l6 6M9 3L3 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></label>
         <div class="gi-page-body gi-hits"></div>
       </div>
       <div class="gi-page gi-add-page" hidden>
@@ -2082,7 +2093,7 @@
       <div class="status"><span>9:41</span><span class="status-r" aria-hidden="true"><svg class="sig" width="17" height="12" viewBox="0 0 17 12"><rect x="0" y="7" width="3" height="5" rx="0.6" fill="#000"/><rect x="4.5" y="5" width="3" height="7" rx="0.6" fill="#000"/><rect x="9" y="2.5" width="3" height="9.5" rx="0.6" fill="#000"/><rect x="13.5" y="0" width="3" height="12" rx="0.6" fill="#000"/></svg><svg class="bat" width="25" height="12" viewBox="0 0 25 12"><rect x="0.5" y="0.5" width="21" height="11" rx="2.5" fill="none" stroke="#000"/><rect x="2" y="2" width="16" height="8" rx="1.2" fill="#000"/><path d="M22.6 4h1.2a.8.8 0 0 1 .8.8v2.4a.8.8 0 0 1-.8.8h-1.2V4z" fill="#000"/></svg></span></div>
       <div class="scroll">
         <div class="navline"><button class="back" type="button" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M15 6L9 12l6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button><b>Create a group</b><button class="group-create" type="button" disabled>Create</button></div>
-        <label class="group-name"><input type="text" maxlength="40" placeholder="Group name" aria-label="Group name" autocomplete="off"></label>
+        <label class="group-name"><input type="text" maxlength="40" placeholder="Group name" aria-label="Group name" autocomplete="off"><button class="field-clear group-name-clear" type="button" aria-label="Clear group name" hidden><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 3l6 6M9 3L3 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></label>
         <div class="group-people"></div>
       </div>
       <div class="indicator" aria-hidden="true"></div>
@@ -3205,6 +3216,7 @@ if (sim) {
   };
   const createPhone = document.querySelector(".phone.create-group");
   const createName = createPhone.querySelector(".group-name input");
+  const createNameClear = createPhone.querySelector(".group-name-clear");
   const createGo = createPhone.querySelector(".group-create");
   const createPeople = createPhone.querySelector(".group-people");
   const groupPick = new Set();
@@ -3219,6 +3231,7 @@ if (sim) {
   };
   const paintCreateGroup = () => {
     createGo.disabled = !createName.value.trim();
+    createNameClear.hidden = createName.value.length === 0;
     createPeople.innerHTML = groupCandidates().map((person) => {
       const face = person.img
         ? '<img src="' + person.img + '" alt="">'
@@ -3308,6 +3321,12 @@ if (sim) {
     closeChatsPlus();
   });
   createName.addEventListener("input", paintCreateGroup);
+  createNameClear.addEventListener("click", (event) => {
+    event.preventDefault();
+    createName.value = "";
+    paintCreateGroup();
+    createName.focus();
+  });
   createPeople.addEventListener("click", (event) => {
     const btn = event.target.closest("[data-member]");
     if (!btn) return;
@@ -4362,8 +4381,10 @@ if (sim) {
   const groupRename = groupPhone.querySelector(".gi-rename");
   const groupRenameField = groupRename.querySelector("input");
   const groupRenameDone = groupRename.querySelector(".gi-name-done");
+  const groupRenameClear = groupRename.querySelector(".gi-name-clear");
   const groupFindPage = groupPhone.querySelector(".gi-find-page");
   const groupFindField = groupFindPage.querySelector("input");
+  const groupFindClear = groupFindPage.querySelector(".search-clear");
   const groupHits = groupPhone.querySelector(".gi-hits");
   const groupAddPage = groupPhone.querySelector(".gi-add-page");
   const groupPicks = groupPhone.querySelector(".gi-picks");
@@ -4448,6 +4469,7 @@ if (sim) {
   groupPhone.querySelector(".back").addEventListener("click", () => show("thread"));
   groupPhone.querySelector(".gi-search").addEventListener("click", () => {
     groupFindField.value = "";
+    groupFindClear.hidden = true;
     groupHits.innerHTML = "";
     groupFindPage.hidden = false;
     groupFindField.focus();
@@ -4458,14 +4480,22 @@ if (sim) {
     if (!chat) return;
     groupRenameField.value = chat.title;
     groupRenameDone.disabled = true;
+    groupRenameClear.hidden = groupRenameField.value.length === 0;
     groupRename.hidden = false;
     groupRenameField.focus();
   });
   groupRename.querySelector(".gi-name-cancel").addEventListener("click", () => { groupRename.hidden = true; });
-  groupRenameField.addEventListener("input", () => {
+  const paintGroupRename = () => {
     const chat = HUMAN_CHATS[groupInfoId];
     const next = groupRenameField.value.trim();
     groupRenameDone.disabled = !next || !chat || next === chat.title;
+    groupRenameClear.hidden = groupRenameField.value.length === 0;
+  };
+  groupRenameField.addEventListener("input", paintGroupRename);
+  groupRenameClear.addEventListener("click", () => {
+    groupRenameField.value = "";
+    paintGroupRename();
+    groupRenameField.focus();
   });
   groupRenameDone.addEventListener("click", () => {
     const chat = HUMAN_CHATS[groupInfoId];
@@ -4482,6 +4512,7 @@ if (sim) {
     const chat = HUMAN_CHATS[groupInfoId];
     const raw = groupFindField.value.trim();
     const q = raw.toLowerCase();
+    groupFindClear.hidden = groupFindField.value.length === 0;
     if (!chat || !q) {
       groupHits.innerHTML = "";
       return;
@@ -4501,6 +4532,11 @@ if (sim) {
     });
   };
   groupFindField.addEventListener("input", paintGroupHits);
+  groupFindClear.addEventListener("click", () => {
+    groupFindField.value = "";
+    paintGroupHits();
+    groupFindField.focus();
+  });
   groupFindPage.querySelector(".gi-find-back").addEventListener("click", () => { groupFindPage.hidden = true; });
   groupAddPage.querySelector(".gi-add-back").addEventListener("click", () => { groupAddPage.hidden = true; });
   groupNamesSwitch.addEventListener("click", () => {
