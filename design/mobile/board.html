@@ -286,9 +286,11 @@
     color: inherit; font: inherit;
   }
   .phone.home .home-face {
+    position: relative; z-index: 1;
     width: 66px; height: 66px; border-radius: 50%;
     object-fit: cover; object-position: center;
     background: transparent;
+    transition: width 320ms cubic-bezier(.22, 1, .36, 1), height 320ms cubic-bezier(.22, 1, .36, 1), margin-bottom 320ms cubic-bezier(.22, 1, .36, 1);
   }
   .phone.home .home-face[data-who="luo"] {
     object-position: center 18%;
@@ -299,30 +301,46 @@
     object-fit: cover; object-position: center 30%;
     outline: 1px solid oklch(0 0 0 / 0.1); outline-offset: -1px;
   }
-  .phone.home .home-who {
+  .phone.home .home-card {
+    display: flex; flex-direction: column; align-items: center;
     margin-top: 4px; padding: 4px 14px; border-radius: 14px;
-    background: #fff; color: #000; font-size: 15px; line-height: 20px; font-weight: 600; letter-spacing: -0.02em;
+    background: #fff;
     box-shadow: 0 8px 18px rgba(0,0,0,.06), 0 1px 2px rgba(0,0,0,.04);
+    transition: margin-top 320ms cubic-bezier(.22, 1, .36, 1), padding 320ms cubic-bezier(.22, 1, .36, 1), border-radius 320ms cubic-bezier(.22, 1, .36, 1), min-width 320ms cubic-bezier(.22, 1, .36, 1), box-shadow 220ms ease;
+  }
+  .phone.home .home-who {
+    margin: 0; padding: 0;
+    background: transparent; color: #000; font-size: 15px; line-height: 20px; font-weight: 600; letter-spacing: -0.02em;
+    transition: font-size 320ms cubic-bezier(.22, 1, .36, 1), line-height 320ms cubic-bezier(.22, 1, .36, 1);
   }
   .phone.home .home-state {
     display: grid; grid-template-rows: 0fr; justify-items: center;
     margin: 0; opacity: 0;
-    color: #656d76; font-size: 12px; line-height: 16px; font-weight: 400; text-align: center;
+    color: #656d76; font-size: 17px; line-height: 22px; font-weight: 400; text-align: center;
     transition: grid-template-rows 320ms cubic-bezier(.22, 1, .36, 1), opacity 220ms ease, margin-top 320ms cubic-bezier(.22, 1, .36, 1);
   }
   .phone.home .home-state-in {
-    display: flex; align-items: center; justify-content: center; gap: 6px;
     min-height: 0; overflow: hidden;
   }
-  .phone.home .home-state-mark {
-    width: 12px; height: 4px; border-radius: 2px; background: #c5c8cc; flex: none;
+  .phone.home.is-working .home-face { width: 96px; height: 96px; margin-bottom: -36px; }
+  .phone.home.is-working .home-face[data-who="roland"] { width: 82px; height: 82px; margin-bottom: -30px; border-radius: 41px; }
+  .phone.home.is-working .home-card {
+    margin-top: 0; min-width: 176px; padding: 52px 28px 22px; border-radius: 32px;
+    box-shadow: 0 12px 32px rgba(0,0,0,.08), 0 1px 3px rgba(0,0,0,.04);
+  }
+  .phone.home.is-working .home-who {
+    font-size: 22px; line-height: 26px; font-weight: 700;
   }
   .phone.home.is-working .home-state {
-    grid-template-rows: 1fr; opacity: 1; margin-top: 2px;
+    grid-template-rows: 1fr; opacity: 1; margin-top: 4px;
   }
   .phone.home .home-time { transition: margin-top 320ms cubic-bezier(.22, 1, .36, 1); }
   .phone.home.is-working .home-time { margin-top: 24px; }
   @media (prefers-reduced-motion: reduce) {
+    .phone.home .home-face,
+    .phone.home .home-face[data-who="roland"],
+    .phone.home .home-card,
+    .phone.home .home-who,
     .phone.home .home-state,
     .phone.home .home-time { transition: none; }
   }
@@ -1774,9 +1792,11 @@
         <div class="stage">
         <div class="home-hero">
           <img class="home-face" src="../../assets/citta-avatar.png" alt="" width="66" height="66">
-          <b class="home-who">Citta</b>
+          <div class="home-card">
+            <b class="home-who">Citta</b>
+            <p class="home-state" aria-hidden="true"><span class="home-state-in">is working</span></p>
+          </div>
         </div>
-        <p class="home-state" aria-hidden="true"><span class="home-state-in"><i class="home-state-mark" aria-hidden="true"></i>is working</span></p>
         <div class="home-chat" hidden></div>
       <div class="ask">
         <div class="ask-photo" hidden>
