@@ -241,7 +241,6 @@
   }
   @media (prefers-reduced-transparency: reduce) {
     .tabbar, .menu-btn, .model-pill, .phone.home .composer, .phone.home .ask [data-voice-beam], .phone.added .who-cosmo { background: #fff; backdrop-filter: none; -webkit-backdrop-filter: none; }
-    .phone.home .ask::before { backdrop-filter: none; -webkit-backdrop-filter: none; }
   }
   .indicator { position: absolute; left: 50%; bottom: 8px; width: 134px; height: 5px; margin-left: -67px; border-radius: 100px; background: #000; }
   .toprow { display: flex; gap: 8px; align-items: center; }
@@ -360,8 +359,8 @@
     display: none; flex-direction: column; gap: 20px;
     flex: 1; min-height: 0; margin-top: 0; padding: 12px 0 56px;
     overflow-y: auto; scrollbar-width: none;
-    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 20px, #000 calc(100% - 24px), transparent 100%);
-    mask-image: linear-gradient(to bottom, transparent 0, #000 20px, #000 calc(100% - 24px), transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 20px);
+    mask-image: linear-gradient(to bottom, transparent 0, #000 20px);
   }
   .phone.home.has-chat .home-chat { display: flex; }
   .phone.home .home-chat::-webkit-scrollbar { display: none; }
@@ -669,10 +668,7 @@
     content: "";
     position: absolute; left: -16px; right: -16px; bottom: 100%; height: 28px;
     pointer-events: none;
-    background: linear-gradient(to top, #fff 0%, rgba(255,255,255,.94) 32%, rgba(255,255,255,.55) 68%, rgba(255,255,255,0) 100%);
-    backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
-    -webkit-mask-image: linear-gradient(to top, #000 0%, #000 46%, transparent 100%);
-    mask-image: linear-gradient(to top, #000 0%, #000 46%, transparent 100%);
+    background: linear-gradient(0deg, #fff 0%, rgba(255,255,255,.75) 45%, rgba(255,255,255,0) 100%);
   }
   .phone.home .ask-photo {
     display: flex; align-items: center; gap: 8px; margin: 0 0 8px;
