@@ -3608,6 +3608,139 @@
     outline: none;
     background: #f6f7f8;
   }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-remind-wins {
+    position: fixed;
+    inset: 0;
+    z-index: 46;
+    pointer-events: none;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-remind-win {
+    pointer-events: auto;
+    position: fixed;
+    z-index: 46;
+    display: flex;
+    flex-direction: column;
+    width: 840px;
+    height: 580px;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid #e6e6e8;
+    border-radius: 16px;
+    box-shadow: 0 12px 32px rgba(20, 24, 28, .12);
+    box-sizing: border-box;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-remind-win[hidden] { display: none; }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-remind-win-hd {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: none;
+    height: 44px;
+    padding: 0 8px 0 16px;
+    cursor: grab;
+    user-select: none;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-remind-win.is-dragging .home-remind-win-hd { cursor: grabbing; }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-remind-win-hd b {
+    margin-right: auto;
+    font-size: 14px;
+    font-weight: 650;
+    line-height: 20px;
+    color: #1d1d1f;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-remind-win-x {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: #656d76;
+    cursor: pointer;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-remind-win-x:hover,
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-remind-win-x:focus-visible {
+    outline: none;
+    background: #f6f7f8;
+    color: #1d1d1f;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-remind-win-x svg { width: 14px; height: 14px; display: block; }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-remind-win-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 0 12px 12px;
+    overflow: hidden;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .hub:has(#screen-home.on) #tail-home .home-remind-win .two,
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .hub:has(#screen-home.on) #tail-home:not([data-remind-open]) .home-remind-win .two,
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .hub:has(#screen-home.on) #tail-home:not([data-widgets~="kanban"]) .home-remind-win .two {
+    display: flex !important;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+  }
+  html[data-theme="blue"] .hub:has(#screen-home.on) #tail-home .home-remind-win .two-grid,
+  html[data-theme="blue"] .hub:has(#screen-home.on) #tail-home .home-remind-win .two-col,
+  html[data-theme="blue"] .hub:has(#screen-home.on) #tail-home .home-remind-win .rem-card,
+  html[data-theme="blue"] .hub:has(#screen-home.on) #tail-home .home-remind-win #homeTaskBoard,
+  html[data-theme="blue"] .hub:has(#screen-home.on) #tail-home .home-remind-win .ws-kanban,
+  html[data-theme="blue"] .hub:has(#screen-home.on) #tail-home .home-remind-win .home-kanban-body,
+  html[data-theme="blue"] .hub:has(#screen-home.on) #tail-home .home-remind-win .tk-board {
+    flex: 1 1 auto;
+    min-height: 0;
+    height: 100%;
+    max-height: 100%;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .hub:has(#screen-home.on) #tail-home .home-remind-win .two-grid > .two-col:first-child {
+    grid-template-rows: 32px minmax(0, 1fr);
+    min-height: 0;
+    height: 100%;
+    overflow: hidden;
+  }
+  html[data-theme="blue"] .hub:has(#screen-home.on) #tail-home .home-remind-win .rem-card,
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-remind-win .home-mail-card {
+    padding: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    overflow: hidden;
+  }
+  html[data-theme="blue"] .hub:has(#screen-home.on) #tail-home .home-remind-win .tk-col,
+  html[data-theme="blue"] .hub:has(#screen-home.on) #tail-home .home-remind-win .tk-list {
+    min-height: 0;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-remind-win .home-mail-list {
+    overflow: auto;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-remind-win .home-mail {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-remind-win .home-mail-card {
+    flex: 1 1 auto;
+    height: auto;
+    min-height: 0;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-remind-win .home-widget-hd,
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-remind-win .home-widget-x { display: none; }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-remind-win .osbar-bell-hd { padding: 0 0 8px; }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-remind-win .osbar-bell-hd b { display: none; }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-remind-win .osbar-bell-mark { margin-left: auto; }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-remind-win .osbar-bell-tabs { margin-left: 4px; }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-remind-win .osbar-bell-list {
+    flex: 1 1 auto;
+    max-height: none;
+    min-height: 0;
+  }
   @media (prefers-reduced-motion: reduce) {
     html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-remind-chev { transition: none; }
   }
@@ -15720,24 +15853,47 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
                   <span class="home-remind-chev" aria-hidden="true"><svg viewBox="0 0 1024 1024" fill="currentColor"><path d="M512 733.090909a35.141818 35.141818 0 0 1-24.669091-10.24l-372.363636-372.363636a34.909091 34.909091 0 1 1 49.338182-49.338182l372.363636 372.363636a34.676364 34.676364 0 0 1 0 49.338182 35.141818 35.141818 0 0 1-24.669091 10.24z"/><path d="M512 733.090909a35.141818 35.141818 0 0 1-24.669091-10.24 34.676364 34.676364 0 0 1 0-49.338182l372.363636-372.363636a34.909091 34.909091 0 0 1 49.338182 49.338182l-372.363636 372.363636a35.141818 35.141818 0 0 1-24.669091 10.24z"/></svg></span>
                 </button>
                 <div class="home-remind-list" id="homeRemindRows" aria-hidden="false">
-                <button type="button" class="home-remind-row" data-remind="email" aria-haspopup="dialog" aria-expanded="false" aria-controls="homeRemindPop">
+                <button type="button" class="home-remind-row" data-remind="email" aria-haspopup="dialog" aria-expanded="false" aria-controls="homeRemindWinEmail">
                   <span class="home-remind-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M21.5 7.99976L14.0518 11.5596C12.747 12.1468 11.253 12.1468 9.94818 11.5596L2.5 7.99976" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 4H15C18.2998 4 19.9497 4 20.9749 5.02513C22 6.05025 22 7.70017 22 11V13C22 16.2998 22 17.9497 20.9749 18.9749C19.9497 20 18.2998 20 15 20H9C5.70017 20 4.05025 20 3.02513 18.9749C2 17.9497 2 16.2998 2 13V11C2 7.70017 2 6.05025 3.02513 5.02513C4.05025 4 5.70017 4 9 4Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
                   <span class="home-remind-copy" id="homeRemindEmail">Email · No mailbox connected</span>
                 </button>
-                <button type="button" class="home-remind-row" data-remind="list" aria-haspopup="dialog" aria-expanded="false" aria-controls="homeRemindPop">
+                <button type="button" class="home-remind-row" data-remind="list" aria-haspopup="dialog" aria-expanded="false" aria-controls="homeRemindWinList">
                   <span class="home-remind-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M11 6L21 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M11 12L21 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M11 18L21 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M3 7.39286C3 7.39286 4 8.04466 4.5 9C4.5 9 6 5.25 8 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 18.3929C3 18.3929 4 19.0447 4.5 20C4.5 20 6 16.25 8 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
                   <span class="home-remind-copy" id="homeRemindList">List · Nothing to do</span>
                 </button>
-                <button type="button" class="home-remind-row" data-remind="notes">
+                <button type="button" class="home-remind-row" data-remind="notes" aria-haspopup="dialog" aria-expanded="false" aria-controls="homeRemindWinNotes">
                   <span class="home-remind-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M19 18V9.5C19 5.63401 15.866 2.5 12 2.5C8.13401 2.5 5 5.63401 5 9.5V18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M20.5 18H3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M13.5 20C13.5 20.8284 12.8284 21.5 12 21.5M10.5 20C10.5 20.8284 11.1716 21.5 12 21.5M12 21.5V20" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
                   <span class="home-remind-copy" id="homeRemindNotes">Notifications · No notifications yet</span>
                 </button>
                 </div>
-                <div class="home-remind-pop" id="homeRemindPop" hidden role="dialog" aria-modal="false" aria-labelledby="homeRemindPopTitle">
-                  <div class="home-remind-pop-hd" id="homeRemindPopTitle"></div>
-                  <div class="home-remind-pop-body" id="homeRemindPopBody"></div>
-                </div>
               </section>
+              <div class="home-remind-wins" id="homeRemindWins">
+                <section class="home-remind-win" id="homeRemindWinEmail" data-remind-win="email" hidden role="dialog" aria-modal="false" aria-labelledby="homeRemindWinEmailTitle">
+                  <header class="home-remind-win-hd" data-remind-drag>
+                    <b id="homeRemindWinEmailTitle">Email</b>
+                    <button type="button" class="home-remind-win-x" data-remind-close="email" aria-label="Close Email"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.25 3.25 12.75 12.75M12.75 3.25 3.25 12.75" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+                  </header>
+                  <div class="home-remind-win-body" data-remind-body="email"></div>
+                </section>
+                <section class="home-remind-win" id="homeRemindWinList" data-remind-win="list" hidden role="dialog" aria-modal="false" aria-labelledby="homeRemindWinListTitle">
+                  <header class="home-remind-win-hd" data-remind-drag>
+                    <b id="homeRemindWinListTitle">List</b>
+                    <button type="button" class="home-remind-win-x" data-remind-close="list" aria-label="Close List"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.25 3.25 12.75 12.75M12.75 3.25 3.25 12.75" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+                  </header>
+                  <div class="home-remind-win-body" data-remind-body="list"></div>
+                </section>
+                <section class="home-remind-win" id="homeRemindWinNotes" data-remind-win="notes" hidden role="dialog" aria-modal="false" aria-labelledby="homeRemindWinNotesTitle">
+                  <header class="home-remind-win-hd" data-remind-drag>
+                    <b id="homeRemindWinNotesTitle">Notifications</b>
+                    <button type="button" class="home-remind-win-x" data-remind-close="notes" aria-label="Close Notifications"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.25 3.25 12.75 12.75M12.75 3.25 3.25 12.75" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+                  </header>
+                  <div class="home-remind-win-body" data-remind-body="notes">
+                    <div class="osbar-bell-hd"><b>Notifications</b><button type="button" class="osbar-bell-mark" data-remind-bell-mark>Mark all as read</button></div>
+                    <div class="osbar-bell-tabs" role="tablist" aria-label="Filter notifications"><button type="button" role="tab" data-remind-bell-tab="all" aria-selected="true">All<span hidden></span></button><button type="button" role="tab" data-remind-bell-tab="unread" aria-selected="false">Unread<span hidden></span></button></div>
+                    <div class="osbar-bell-list" id="homeRemindNotesList"></div>
+                  </div>
+                </section>
+              </div>
               <div class="home-dock-bar">
                 <button type="button" class="home-dock-add" id="homeDockEdit" aria-pressed="false" aria-label="Edit widgets" hidden><svg class="home-dock-edit-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3Z"/><path d="m13.5 6.5 3 3"/></svg><span class="home-dock-edit-label">Edit widgets</span></button>
                 <button type="button" class="home-dock-add" id="homeDockAdd" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3.25v9.5M3.25 8h9.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg>Add widget</button>
@@ -32249,15 +32405,14 @@ function homeRemindListItems() {
 function homeRemindEmailItems() {
   return [...document.querySelectorAll('#tail-home .two-main-l .rem')].filter((rem) => rem.querySelector('.badge.email') && !rem.classList.contains('is-done')).map(homeRemindRemItem);
 }
-function closeHomeRemindPop() {
-  const pop = document.getElementById('homeRemindPop');
-  if (pop) pop.hidden = true;
-  document.querySelectorAll('#homeRemind [data-remind="email"], #homeRemind [data-remind="list"]').forEach((row) => {
-    row.setAttribute('aria-expanded', 'false');
-  });
+const HOME_REMIND_WIN = { w: 840, h: 580 };
+let homeRemindWinZ = 46;
+let homeRemindNotesTab = 'all';
+function homeRemindWin(kind) {
+  return document.querySelector('[data-remind-win="' + kind + '"]');
 }
-function homeRemindPopRoot(pop) {
-  let node = pop.parentElement;
+function homeRemindWinRoot(win) {
+  let node = win.parentElement;
   while (node && node !== document.documentElement) {
     const cs = getComputedStyle(node);
     if (cs.transform !== 'none' || cs.filter !== 'none' || cs.perspective !== 'none' || /(paint|strict|content)/.test(cs.contain) || cs.willChange.includes('transform')) return node;
@@ -32265,129 +32420,243 @@ function homeRemindPopRoot(pop) {
   }
   return null;
 }
-function placeHomeRemindPop(row) {
-  const pop = document.getElementById('homeRemindPop');
-  if (!pop || !row) return;
-  if (pop.parentElement !== document.body) document.body.appendChild(pop);
-  const pad = 16;
-  const gap = 8;
-  const root = homeRemindPopRoot(pop);
+function homeRemindWinMetrics(win) {
+  const root = homeRemindWinRoot(win);
   const origin = root ? root.getBoundingClientRect() : { left: 0, top: 0, width: window.innerWidth, height: window.innerHeight };
   const scaleX = root && root.offsetWidth ? origin.width / root.offsetWidth : 1;
   const scaleY = root && root.offsetHeight ? origin.height / root.offsetHeight : 1;
-  const setPos = (left, top) => {
-    pop.style.left = ((left - origin.left) / scaleX) + 'px';
-    pop.style.top = ((top - origin.top) / scaleY) + 'px';
+  return { root, origin, scaleX, scaleY };
+}
+function sizeHomeRemindWins() {
+  const sample = document.querySelector('.home-remind-win');
+  if (!sample) return;
+  const { origin, scaleX, scaleY } = homeRemindWinMetrics(sample);
+  const width = Math.min(HOME_REMIND_WIN.w, Math.max(320, origin.width / scaleX - 32));
+  const height = Math.min(HOME_REMIND_WIN.h, Math.max(280, origin.height / scaleY - 32));
+  document.querySelectorAll('.home-remind-win').forEach((win) => {
+    win.style.width = width + 'px';
+    win.style.height = height + 'px';
+  });
+}
+function clampHomeRemindWin(win, left, top) {
+  const { origin, scaleX, scaleY } = homeRemindWinMetrics(win);
+  const pad = 16;
+  const maxLeft = origin.width / scaleX - win.offsetWidth - pad;
+  const maxTop = origin.height / scaleY - win.offsetHeight - pad;
+  return {
+    left: Math.min(Math.max(pad, left), Math.max(pad, maxLeft)),
+    top: Math.min(Math.max(pad, top), Math.max(pad, maxTop)),
   };
-  setPos(0, 0);
+}
+function placeHomeRemindWin(win, row) {
+  const { origin, scaleX, scaleY } = homeRemindWinMetrics(win);
   const rr = row.getBoundingClientRect();
-  const pr = pop.getBoundingClientRect();
   const rowRight = Math.max(...[...document.querySelectorAll('#homeRemind .home-remind-row')].map((item) => item.getBoundingClientRect().right));
-  let left = rowRight + gap;
-  let top = rr.top;
-  if (left + pr.width > window.innerWidth - pad) {
-    left = rr.left;
-    const list = document.getElementById('homeRemindRows');
-    top = (list ? list.getBoundingClientRect().bottom : rr.bottom) + gap;
-  }
-  if (top + pr.height > window.innerHeight - pad) top = window.innerHeight - pad - pr.height;
-  if (top < pad) top = pad;
-  if (left + pr.width > window.innerWidth - pad) left = window.innerWidth - pad - pr.width;
-  if (left < pad) left = pad;
-  setPos(left, top);
+  let left = (rowRight + 8 - origin.left) / scaleX;
+  let top = (rr.top - origin.top) / scaleY;
+  const next = clampHomeRemindWin(win, left, top);
+  win.style.left = next.left + 'px';
+  win.style.top = next.top + 'px';
 }
-function fillHomeRemindPop(kind) {
-  const title = document.getElementById('homeRemindPopTitle');
-  const body = document.getElementById('homeRemindPopBody');
-  if (!title || !body) return;
-  body.replaceChildren();
-  if (kind === 'email') {
-    title.textContent = 'Email';
-    if (!homeMailConnected()) {
-      const box = document.createElement('div');
-      box.className = 'home-remind-pop-connect';
-      const heading = document.createElement('b');
-      heading.textContent = 'No mailbox connected';
-      const copy = document.createElement('p');
-      copy.textContent = 'Connect a mailbox in Connected apps. Messages show up here after it’s connected.';
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.dataset.remindConnect = 'email';
-      btn.textContent = 'Connect email';
-      box.append(heading, copy, btn);
-      body.append(box);
-      return;
-    }
-    const items = homeRemindEmailItems();
-    if (!items.length) {
-      const empty = document.createElement('p');
-      empty.className = 'home-remind-pop-empty';
-      empty.textContent = 'Nothing needs a reply.';
-      body.append(empty);
-      return;
-    }
-    items.forEach((item) => body.append(homeRemindPopItem(item)));
-    return;
+function readHomeRemindBellSeen() {
+  try {
+    const raw = JSON.parse(localStorage.getItem('symbion-bell-read') || '[]');
+    return Array.isArray(raw) ? raw : [];
+  } catch (e) {
+    return [];
   }
-  title.textContent = 'List';
-  const items = homeRemindListItems();
-  if (!items.length) {
+}
+function markHomeRemindBellSeen(keys) {
+  const seen = readHomeRemindBellSeen();
+  keys.forEach((key) => { if (key && !seen.includes(key)) seen.push(key); });
+  localStorage.setItem('symbion-bell-read', JSON.stringify(seen));
+}
+function paintHomeRemindNotes() {
+  const win = homeRemindWin('notes');
+  const list = document.getElementById('homeRemindNotesList');
+  if (!win || !list) return;
+  const seen = readHomeRemindBellSeen();
+  const items = [...document.querySelectorAll('#tail-home .activity .act-item')].map((item) => {
+    const title = item.querySelector('.t')?.textContent?.trim() || '';
+    return { item, title, unread: !!title && !seen.includes(title) };
+  }).filter((row) => row.title);
+  const unread = items.filter((row) => row.unread).length;
+  win.querySelectorAll('[data-remind-bell-tab]').forEach((tab) => {
+    const n = tab.dataset.remindBellTab === 'unread' ? unread : items.length;
+    const badge = tab.querySelector('span');
+    tab.setAttribute('aria-selected', tab.dataset.remindBellTab === homeRemindNotesTab ? 'true' : 'false');
+    if (badge) {
+      badge.textContent = String(n);
+      badge.hidden = !n;
+    }
+  });
+  const mark = win.querySelector('[data-remind-bell-mark]');
+  if (mark) mark.disabled = !unread;
+  list.replaceChildren();
+  const shown = homeRemindNotesTab === 'unread' ? items.filter((row) => row.unread) : items;
+  if (!shown.length) {
     const empty = document.createElement('p');
-    empty.className = 'home-remind-pop-empty';
-    empty.textContent = 'Nothing to do';
-    body.append(empty);
+    empty.className = 'osbar-bell-empty';
+    empty.textContent = homeRemindNotesTab === 'unread' ? 'You’re all caught up.' : 'No notifications yet.';
+    list.append(empty);
+  }
+  shown.forEach(({ item, title, unread: isUnread }) => {
+    const row = document.createElement('div');
+    row.className = 'osbar-bell-row' + (isUnread ? ' is-unread' : '');
+    row.dataset.bellKey = title;
+    const av = item.querySelector('.aav')?.cloneNode(true) || document.createElement('span');
+    av.className = 'aav';
+    const copy = document.createElement('div');
+    copy.className = 'osbar-bell-copy';
+    const t = document.createElement('b');
+    t.textContent = title;
+    const meta = document.createElement('small');
+    meta.textContent = item.querySelector('small')?.textContent?.trim() || '';
+    copy.append(t, meta);
+    if (item.querySelector('.act-link')) {
+      row.setAttribute('role', 'button');
+      row.tabIndex = 0;
+      row.classList.add('is-link');
+    }
+    const dot = document.createElement('span');
+    dot.className = 'osbar-bell-dot';
+    dot.setAttribute('aria-hidden', 'true');
+    row.append(av, copy, dot);
+    list.append(row);
+  });
+  paintHomeRemind();
+}
+function mountHomeRemindWin(kind) {
+  const win = homeRemindWin(kind);
+  const body = win?.querySelector('[data-remind-body]');
+  if (!win || !body) return;
+  if (kind === 'email') {
+    const mail = document.querySelector('#tail-home [data-home-widget="email"]');
+    if (mail && mail.parentElement !== body) body.appendChild(mail);
+    if (mail) mail.hidden = false;
+    paintHomeEmail();
+  }
+  if (kind === 'list') {
+    const kanban = document.querySelector('#tail-home .two');
+    if (kanban && kanban.parentElement !== body) body.appendChild(kanban);
+    paintHomeTaskBoard();
+  }
+  if (kind === 'notes') paintHomeRemindNotes();
+}
+function unmountHomeRemindWin(kind) {
+  const tail = document.getElementById('tail-home');
+  const stack = document.getElementById('homeDockStack');
+  if (kind === 'email') {
+    const mail = document.querySelector('[data-home-widget="email"]');
+    if (mail && stack && mail.parentElement !== stack) stack.appendChild(mail);
+    if (mail) mail.hidden = true;
+  }
+  if (kind === 'list') {
+    const kanban = document.querySelector('.two[data-home-widget="kanban"], #tail-home .two, .home-remind-win .two');
+    if (kanban && tail && kanban.parentElement !== tail) tail.appendChild(kanban);
+  }
+}
+function closeHomeRemindWin(kind) {
+  const win = homeRemindWin(kind);
+  if (!win || win.hidden) return;
+  win.hidden = true;
+  unmountHomeRemindWin(kind);
+  document.querySelector('#homeRemind [data-remind="' + kind + '"]')?.setAttribute('aria-expanded', 'false');
+}
+function closeHomeRemindPop() {
+  ['email', 'list', 'notes'].forEach((kind) => closeHomeRemindWin(kind));
+}
+function raiseHomeRemindWin(win) {
+  homeRemindWinZ += 1;
+  win.style.zIndex = String(homeRemindWinZ);
+}
+function bindHomeRemindWins() {
+  const host = document.getElementById('homeRemindWins');
+  if (!host || host.dataset.bound) return;
+  host.dataset.bound = '1';
+  host.addEventListener('click', (event) => {
+    const close = event.target.closest('[data-remind-close]');
+    if (close) {
+      closeHomeRemindWin(close.dataset.remindClose);
+      return;
+    }
+    const tab = event.target.closest('[data-remind-bell-tab]');
+    if (tab) {
+      homeRemindNotesTab = tab.dataset.remindBellTab;
+      paintHomeRemindNotes();
+      return;
+    }
+    if (event.target.closest('[data-remind-bell-mark]')) {
+      markHomeRemindBellSeen([...document.querySelectorAll('#tail-home .activity .act-item .t')].map((t) => t.textContent.trim()));
+      paintHomeRemindNotes();
+      return;
+    }
+    const note = event.target.closest('#homeRemindNotesList .osbar-bell-row');
+    if (!note) return;
+    markHomeRemindBellSeen([note.dataset.bellKey]);
+    const source = [...document.querySelectorAll('#tail-home .activity .act-item')].find((item) => item.querySelector('.t')?.textContent?.trim() === note.dataset.bellKey);
+    paintHomeRemindNotes();
+    source?.querySelector('.act-link')?.click();
+  });
+  host.addEventListener('pointerdown', (event) => {
+    const win = event.target.closest('.home-remind-win');
+    if (!win) return;
+    raiseHomeRemindWin(win);
+    const hd = event.target.closest('[data-remind-drag]');
+    if (!hd || event.target.closest('[data-remind-close]')) return;
+    event.preventDefault();
+    const { origin, scaleX, scaleY } = homeRemindWinMetrics(win);
+    const startX = event.clientX;
+    const startY = event.clientY;
+    const startLeft = parseFloat(win.style.left) || 0;
+    const startTop = parseFloat(win.style.top) || 0;
+    win.classList.add('is-dragging');
+    const move = (ev) => {
+      const next = clampHomeRemindWin(win, startLeft + (ev.clientX - startX) / scaleX, startTop + (ev.clientY - startY) / scaleY);
+      win.style.left = next.left + 'px';
+      win.style.top = next.top + 'px';
+    };
+    const up = () => {
+      win.classList.remove('is-dragging');
+      window.removeEventListener('pointermove', move);
+      window.removeEventListener('pointerup', up);
+    };
+    window.addEventListener('pointermove', move);
+    window.addEventListener('pointerup', up);
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    const open = [...document.querySelectorAll('.home-remind-win')].filter((win) => !win.hidden);
+    if (!open.length) return;
+    open.sort((a, b) => Number(b.style.zIndex || 0) - Number(a.style.zIndex || 0));
+    const kind = open[0].dataset.remindWin;
+    closeHomeRemindWin(kind);
+    document.querySelector('#homeRemind [data-remind="' + kind + '"]')?.focus();
+  });
+  window.addEventListener('resize', () => {
+    sizeHomeRemindWins();
+    document.querySelectorAll('.home-remind-win').forEach((win) => {
+      if (win.hidden) return;
+      const next = clampHomeRemindWin(win, parseFloat(win.style.left) || 16, parseFloat(win.style.top) || 16);
+      win.style.left = next.left + 'px';
+      win.style.top = next.top + 'px';
+    });
+  });
+}
+function openHomeRemindWin(kind, row) {
+  const win = homeRemindWin(kind);
+  if (!win || !row) return;
+  bindHomeRemindWins();
+  if (!win.hidden) {
+    closeHomeRemindWin(kind);
     return;
   }
-  items.forEach((item) => body.append(homeRemindPopItem(item)));
-}
-function homeRemindPopItem(item) {
-  const row = document.createElement('div');
-  row.className = 'home-remind-pop-item';
-  const name = document.createElement('b');
-  name.textContent = item.title;
-  row.append(name);
-  const detail = [item.when, item.meta].filter(Boolean).join(' · ');
-  if (detail) {
-    const small = document.createElement('small');
-    small.textContent = detail;
-    row.append(small);
-  }
-  return row;
-}
-function openHomeRemindPop(kind, row) {
-  const pop = document.getElementById('homeRemindPop');
-  if (!pop || !row) return;
-  const same = !pop.hidden && row.getAttribute('aria-expanded') === 'true';
-  closeHomeRemindPop();
-  if (same) return;
-  fillHomeRemindPop(kind);
-  pop.hidden = false;
+  mountHomeRemindWin(kind);
+  sizeHomeRemindWins();
+  win.hidden = false;
   row.setAttribute('aria-expanded', 'true');
-  placeHomeRemindPop(row);
-  if (!pop.dataset.bound) {
-    pop.dataset.bound = '1';
-    pop.addEventListener('click', (event) => {
-      event.stopPropagation();
-      if (!event.target.closest('[data-remind-connect]')) return;
-      closeHomeRemindPop();
-      openMailBrowser();
-    });
-    document.addEventListener('click', (event) => {
-      if (pop.hidden || event.target.closest('#homeRemindPop') || event.target.closest('#homeRemind [data-remind="email"], #homeRemind [data-remind="list"]')) return;
-      closeHomeRemindPop();
-    });
-    document.addEventListener('keydown', (event) => {
-      if (event.key !== 'Escape' || pop.hidden) return;
-      const openRow = document.querySelector('#homeRemind [aria-expanded="true"][data-remind]');
-      closeHomeRemindPop();
-      openRow?.focus();
-    });
-    window.addEventListener('resize', () => {
-      if (pop.hidden) return;
-      const openRow = document.querySelector('#homeRemind [aria-expanded="true"][data-remind]');
-      if (openRow) placeHomeRemindPop(openRow);
-    });
-  }
+  raiseHomeRemindWin(win);
+  placeHomeRemindWin(win, row);
 }
 function onHomeRemindClick(event) {
   const toggle = event.target.closest('.home-remind-toggle');
@@ -32409,13 +32678,8 @@ function onHomeRemindClick(event) {
   if (!row) return;
   event.stopPropagation();
   const kind = row.dataset.remind;
-  if (kind === 'email' || kind === 'list') {
-    openHomeRemindPop(kind, row);
-    return;
-  }
-  if (kind === 'notes') {
-    closeHomeRemindPop();
-    document.querySelector('[data-osbar="bell"]')?.click();
+  if (kind === 'email' || kind === 'list' || kind === 'notes') {
+    openHomeRemindWin(kind, row);
   }
 }
 function syncHomeWidgets() {
@@ -32432,9 +32696,12 @@ function syncHomeWidgets() {
   if (tail.dataset.remindOpen !== 'list') {
     tail.dataset.widgets = '';
     kanban.dataset.homeWidget = 'kanban';
-    if (kanban.parentElement !== tail) tail.appendChild(kanban);
-    tail.querySelectorAll('.home-widget').forEach((el) => { el.hidden = true; });
+    if (!kanban.closest('.home-remind-win') && kanban.parentElement !== tail) tail.appendChild(kanban);
+    tail.querySelectorAll('.home-widget').forEach((el) => {
+      if (!el.closest('.home-remind-win')) el.hidden = true;
+    });
     paintHomeRemind();
+    if (!homeRemindWin('email')?.hidden) paintHomeEmail();
     if (!tail.dataset.widgetBound) {
       tail.dataset.widgetBound = '1';
       tail.addEventListener('click', onHomeWidgetClick);
