@@ -541,6 +541,14 @@
     right: 0;
     bottom: auto;
     left: auto;
+    width: max-content;
+    min-width: 220px;
+    max-width: min(360px, calc(100vw - 32px));
+    padding: 6px;
+    border-radius: 14px;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .osbar-bell-menu .home-remind-row {
+    width: 100%;
   }
   html[data-theme="blue"] .rail.is-open .osbar-bell { width: 100%; justify-content: flex-start; padding: 0 8px; }
   html[data-theme="blue"] .osbar-bell .osbar-ico { width: 18px; height: 18px; }
@@ -15371,8 +15379,12 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
           </div>
         </div>
         <div class="osbar-bell" id="osbarBell">
-          <button type="button" class="osbar-nav-btn" aria-label="Notifications" aria-expanded="false" data-osbar="bell"><svg class="osbar-ico" viewBox="70.28 66.28 881.45 881.45" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M808 712l-48-108.8V448c0-102.4-65.6-195.2-160-232-3.2-44.8-41.6-80-88-80s-83.2 35.2-88 80c-96 36.8-160 129.6-160 232v155.2l-48 108.8c-6.4 14.4-4.8 30.4 3.2 43.2 8 12.8 22.4 20.8 38.4 20.8h508.8c16 0 30.4-8 38.4-20.8s9.6-30.4 3.2-43.2z m-547.2 16l51.2-115.2V448c0-88 59.2-166.4 144-192l19.2-6.4-3.2-20.8V224c0-22.4 17.6-40 40-40s40 17.6 40 40v6.4l-3.2 20.8 19.2 6.4c84.8 25.6 144 104 144 192v164.8l51.2 115.2H260.8zM512 880c44.8 0 80-35.2 80-80H432c0 44.8 35.2 80 80 80z"/></svg></button>
-          <div class="osbar-bell-menu" role="region" aria-label="Notifications"><div class="osbar-bell-hd"><b>Notifications</b><button type="button" class="osbar-bell-mark" data-bell-mark>Mark all as read</button><button type="button" class="osbar-bell-x" data-osbar="bell-close" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.25 3.25 12.75 12.75M12.75 3.25 3.25 12.75" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button></div><div class="osbar-bell-tabs" role="tablist" aria-label="Filter notifications"><button type="button" role="tab" data-bell-tab="all" aria-selected="true">All<span hidden></span></button><button type="button" role="tab" data-bell-tab="unread" aria-selected="false">Unread<span hidden></span></button></div><div class="osbar-bell-list"></div></div>
+          <button type="button" class="osbar-nav-btn" aria-label="Reminders" aria-haspopup="menu" aria-expanded="false" aria-controls="osbarRemindMenu" data-osbar="bell"><svg class="osbar-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="5" cy="12" r="1.25" fill="currentColor"/><circle cx="12" cy="12" r="1.25" fill="currentColor"/><circle cx="19" cy="12" r="1.25" fill="currentColor"/></svg></button>
+          <div class="osbar-bell-menu" id="osbarRemindMenu" role="menu" aria-label="Reminders">
+            <button type="button" class="home-remind-row" role="menuitem" data-remind="email"><span class="home-remind-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M21.5 7.99976L14.0518 11.5596C12.747 12.1468 11.253 12.1468 9.94818 11.5596L2.5 7.99976" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 4H15C18.2998 4 19.9497 4 20.9749 5.02513C22 6.05025 22 7.70017 22 11V13C22 16.2998 22 17.9497 20.9749 18.9749C19.9497 20 18.2998 20 15 20H9C5.70017 20 4.05025 20 3.02513 18.9749C2 17.9497 2 16.2998 2 13V11C2 7.70017 2 6.05025 3.02513 5.02513C4.05025 4 5.70017 4 9 4Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="home-remind-copy" id="osbarRemindEmail">Email</span></button>
+            <button type="button" class="home-remind-row" role="menuitem" data-remind="list"><span class="home-remind-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M11 6L21 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M11 12L21 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M11 18L21 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M3 7.39286C3 7.39286 4 8.04466 4.5 9C4.5 9 6 5.25 8 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 18.3929C3 18.3929 4 19.0447 4.5 20C4.5 20 6 16.25 8 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="home-remind-copy" id="osbarRemindList">List</span></button>
+            <button type="button" class="home-remind-row" role="menuitem" data-remind="notes"><span class="home-remind-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M19 18V9.5C19 5.63401 15.866 2.5 12 2.5C8.13401 2.5 5 5.63401 5 9.5V18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M20.5 18H3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M13.5 20C13.5 20.8284 12.8284 21.5 12 21.5M10.5 20C10.5 20.8284 11.1716 21.5 12 21.5M12 21.5V20" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span><span class="home-remind-copy" id="osbarRemindNotes">Notifications</span></button>
+          </div>
         </div>
         <div class="osbar-mine-wrap">
           <button type="button" class="osbar-mine" aria-label="My Symbion" aria-haspopup="menu" aria-expanded="false" aria-controls="osbarMineMenu"><span class="osbar-mine-av" id="osbarMineAv" aria-hidden="true">LU</span>My Symbion</button>
@@ -23218,114 +23230,13 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
       if (!open) return;
       paintOsbarBell();
     }
-    let osbarBellTab = 'all';
-    let osbarBellFrom = '';
-    function readBellSeen() {
-      try {
-        const raw = JSON.parse(localStorage.getItem('symbion-bell-read') || '[]');
-        return Array.isArray(raw) ? raw : [];
-      } catch (err) {
-        return [];
-      }
-    }
-    function markBellSeen(keys) {
-      const seen = readBellSeen();
-      keys.forEach((key) => { if (!seen.includes(key)) seen.push(key); });
-      localStorage.setItem('symbion-bell-read', JSON.stringify(seen));
-    }
     function paintOsbarBell() {
-      const wrap = document.getElementById('osbarBell');
-      const list = wrap?.querySelector('.osbar-bell-list');
-      if (!list) return;
-      const seen = readBellSeen();
-      const items = [...document.querySelectorAll('#tail-home .activity .act-item')].map((item) => {
-        const title = item.querySelector('.t')?.textContent?.trim() || '';
-        return { item, title, unread: !seen.includes(title) };
+      if (typeof paintHomeRemind === 'function') paintHomeRemind();
+      [['email', 'homeRemindEmail', 'osbarRemindEmail'], ['list', 'homeRemindList', 'osbarRemindList'], ['notes', 'homeRemindNotes', 'osbarRemindNotes']].forEach(([kind, sourceId, targetId]) => {
+        const source = document.getElementById(sourceId);
+        const target = document.getElementById(targetId);
+        if (target) target.textContent = source?.textContent || kind;
       });
-      const unread = items.filter((row) => row.unread).length;
-      const tabCount = (tab, n) => {
-        const badge = wrap.querySelector('[data-bell-tab="' + tab + '"] span');
-        if (!badge) return;
-        badge.textContent = String(n);
-        badge.hidden = !n;
-      };
-      tabCount('all', items.length);
-      tabCount('unread', unread);
-      const tabs = wrap.querySelector('.osbar-bell-tabs');
-      const prevTab = osbarBellFrom && tabs ? tabs.querySelector('[data-bell-tab="' + osbarBellFrom + '"]') : null;
-      wrap.querySelectorAll('[data-bell-tab]').forEach((tab) => {
-        tab.setAttribute('aria-selected', tab.dataset.bellTab === osbarBellTab ? 'true' : 'false');
-      });
-      if (typeof gPlaceSlidingSeg === 'function') gPlaceSlidingSeg(tabs, prevTab);
-      osbarBellFrom = '';
-      const mark = wrap.querySelector('[data-bell-mark]');
-      if (mark) mark.disabled = !unread;
-      list.replaceChildren();
-      const shown = osbarBellTab === 'unread' ? items.filter((row) => row.unread) : items;
-      if (!shown.length) {
-        const empty = document.createElement('p');
-        empty.className = 'osbar-bell-empty';
-        empty.textContent = osbarBellTab === 'unread' ? 'You’re all caught up.' : 'No notifications yet.';
-        list.append(empty);
-      }
-      shown.forEach(({ item, title, unread: isUnread }) => {
-        const row = document.createElement('div');
-        row.className = 'osbar-bell-row' + (isUnread ? ' is-unread' : '');
-        row.dataset.bellKey = title;
-        const av = item.querySelector('.aav')?.cloneNode(true) || document.createElement('span');
-        av.className = 'aav';
-        const copy = document.createElement('div');
-        copy.className = 'osbar-bell-copy';
-        const t = document.createElement('b');
-        t.textContent = title;
-        const meta = document.createElement('small');
-        meta.textContent = item.querySelector('small')?.textContent?.trim() || '';
-        copy.append(t, meta);
-        if (item.querySelector('.act-link')) {
-          row.setAttribute('role', 'button');
-          row.tabIndex = 0;
-          row.classList.add('is-link');
-        }
-        const dot = document.createElement('span');
-        dot.className = 'osbar-bell-dot';
-        dot.setAttribute('aria-hidden', 'true');
-        row.append(av, copy, dot);
-        list.append(row);
-      });
-      list.scrollTop = 0;
-      requestAnimationFrame(() => list.classList.toggle('is-more', list.scrollHeight - list.clientHeight > 2));
-      if (!list.dataset.bound) {
-        list.dataset.bound = '1';
-        list.addEventListener('scroll', () => {
-          list.classList.toggle('is-more', list.scrollHeight - list.scrollTop - list.clientHeight > 2);
-        }, { passive: true });
-        wrap.querySelector('.osbar-bell-menu')?.addEventListener('click', (e) => {
-          const tab = e.target.closest('[data-bell-tab]');
-          if (tab) {
-            if (tab.dataset.bellTab !== osbarBellTab) osbarBellFrom = osbarBellTab;
-            osbarBellTab = tab.dataset.bellTab;
-            paintOsbarBell();
-            return;
-          }
-          if (e.target.closest('[data-bell-mark]')) {
-            markBellSeen([...document.querySelectorAll('#tail-home .activity .act-item .t')].map((t) => t.textContent.trim()));
-            paintOsbarBell();
-            return;
-          }
-          const row = e.target.closest('.osbar-bell-row');
-          if (!row) return;
-          markBellSeen([row.dataset.bellKey]);
-          const source = [...document.querySelectorAll('#tail-home .activity .act-item')].find((item) => item.querySelector('.t')?.textContent?.trim() === row.dataset.bellKey);
-          toggleOsbarBell(false);
-          source?.querySelector('.act-link')?.click();
-        });
-        list.addEventListener('keydown', (e) => {
-          if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.osbar-bell-row.is-link')) {
-            e.preventDefault();
-            e.target.click();
-          }
-        });
-      }
     }
     document.addEventListener('click', (e) => {
       const wrap = document.getElementById('osbarBell');
@@ -23401,12 +23312,33 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     }, true);
     document.addEventListener('keydown', (e) => {
       if (e.key !== 'Escape') return;
+      const bell = document.getElementById('osbarBell');
+      if (bell?.classList.contains('is-open')) {
+        toggleOsbarBell(false);
+        return;
+      }
       if (tokenPlan && !tokenPlan.hidden) setTokenPlan(false);
       else setTokenOpen(false);
     });
+    document.addEventListener('scroll', (e) => {
+      const bell = document.getElementById('osbarBell');
+      if (!bell?.classList.contains('is-open')) return;
+      if (e.target && bell.contains(e.target)) return;
+      toggleOsbarBell(false);
+    }, true);
 
     frame.querySelectorAll('.osbar button[data-osbar], #osbarBell button').forEach((el) => {
       el.addEventListener('click', () => {
+        const remindKind = el.closest('.osbar-bell-menu')?.contains(el) ? el.dataset.remind : '';
+        if (remindKind) {
+          toggleOsbarBell(false);
+          const home = document.getElementById('screen-home');
+          if (home && !home.classList.contains('on')) setScreen('home');
+          const win = document.querySelector('[data-remind-win="' + remindKind + '"]');
+          if (win && !win.hidden) return;
+          document.querySelector('#homeRemind [data-remind="' + remindKind + '"]')?.click();
+          return;
+        }
         if (el.closest('.osbar-bell-menu') && el.dataset.osbar !== 'bell-close') return;
         if (document.documentElement.dataset.theme === 'blue' && el.dataset.osbar === 'bell-close') {
           toggleOsbarBell(false);
@@ -32626,6 +32558,7 @@ function bindHomeRemindWins() {
   });
   document.addEventListener('keydown', (event) => {
     if (event.key !== 'Escape') return;
+    if (document.getElementById('osbarBell')?.classList.contains('is-open')) return;
     const open = [...document.querySelectorAll('.home-remind-win')].filter((win) => !win.hidden);
     if (!open.length) return;
     open.sort((a, b) => Number(b.style.zIndex || 0) - Number(a.style.zIndex || 0));
@@ -32643,11 +32576,15 @@ function bindHomeRemindWins() {
     });
   });
 }
-function openHomeRemindWin(kind, row) {
+function openHomeRemindWin(kind, row, opts) {
   const win = homeRemindWin(kind);
   if (!win || !row) return;
   bindHomeRemindWins();
   if (!win.hidden) {
+    if (opts && opts.keep) {
+      raiseHomeRemindWin(win);
+      return;
+    }
     closeHomeRemindWin(kind);
     return;
   }
