@@ -3232,7 +3232,7 @@ if (sim) {
     return people;
   };
   const paintCreateGroup = () => {
-    createGo.disabled = !createName.value.trim();
+    createGo.disabled = groupPick.size < 2;
     createNameClear.hidden = createName.value.length === 0;
     createPeople.innerHTML = groupCandidates().map((person) => {
       const face = person.img
@@ -4680,7 +4680,9 @@ if (sim) {
   friendHumanChats = HUMAN_CHATS;
   friendHumanLogs = humanLogs;
   createGo.addEventListener("click", () => {
-    const name = createName.value.trim();
+    if (groupPick.size < 2) return;
+    const picked = groupCandidates().filter((person) => groupPick.has(person.id));
+    const name = createName.value.trim() || picked.map((person) => person.name).join(", ");
     if (!name) return;
     const id = "group-" + Date.now();
     const mark = groupMark(name);
