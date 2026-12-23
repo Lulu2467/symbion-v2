@@ -3431,7 +3431,7 @@
   html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-remind-toggle {
     display: inline-flex;
     align-items: center;
-    gap: 4px;
+    gap: 8px;
     margin: 0;
     padding: 0;
     border: 0;
@@ -3449,19 +3449,20 @@
     color: #1d1d1f;
   }
   html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-remind-chev {
-    width: 20px;
-    height: 20px;
+    width: 16px;
+    height: 16px;
     display: inline-flex;
     color: #1d1d1f;
+    transform: translateY(1px);
     transition: transform 160ms ease-out;
   }
   html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-remind-chev svg {
-    width: 20px;
-    height: 20px;
+    width: 16px;
+    height: 16px;
     display: block;
   }
   html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-remind-toggle[aria-expanded="false"] .home-remind-chev {
-    transform: rotate(-90deg);
+    transform: translateY(1px) rotate(-90deg);
   }
   html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-remind-list {
     display: flex;
