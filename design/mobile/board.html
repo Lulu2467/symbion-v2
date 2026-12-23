@@ -240,7 +240,7 @@
     .lens, .tab, .tab .ico svg { transition: none; }
   }
   @media (prefers-reduced-transparency: reduce) {
-    .tabbar, .menu-btn, .model-pill, .phone.home .composer, .phone.home .ask [data-voice-beam], .phone.added .who-cosmo { background: #fff; backdrop-filter: none; -webkit-backdrop-filter: none; }
+    .tabbar, .menu-btn, .model-pill, .phone.home .composer, .phone.home .ask [data-voice-beam], .phone.added .who-cosmo, .phone.thread.is-roland .who-cosmo { background: #fff; backdrop-filter: none; -webkit-backdrop-filter: none; }
   }
   .indicator { position: absolute; left: 50%; bottom: 8px; width: 134px; height: 5px; margin-left: -67px; border-radius: 100px; background: #000; }
   .toprow { display: flex; gap: 8px; align-items: center; }
@@ -1119,6 +1119,36 @@
   }
   .phone.thread .navline .more svg { width: 22px; height: 22px; display: block; }
   .phone.thread .navline .more:active { transform: scale(0.96); }
+  .phone.thread.is-roland .navline {
+    align-items: flex-start; min-height: 78px; padding-top: 2px;
+  }
+  .phone.thread.is-roland .navline > .back { position: absolute; left: 4px; top: 0; }
+  .phone.thread.is-roland .navline .more { top: 0; margin-top: 0; }
+  .phone.thread.is-roland .added-who {
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+    width: 100%; padding-top: 10px;
+  }
+  .phone.thread.is-roland .added-who b {
+    max-width: calc(100% - 104px);
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    font-size: 16px; line-height: 22px; font-weight: 650; letter-spacing: -0.02em;
+    text-align: center;
+  }
+  .phone.thread.is-roland .who-cosmo {
+    background: rgba(255, 255, 255, 0.64);
+    backdrop-filter: blur(12px) saturate(1.5);
+    -webkit-backdrop-filter: blur(12px) saturate(1.5);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.95),
+      inset 0 0 0 1px rgba(60, 122, 148, 0.2),
+      0 1px 2px rgba(28, 74, 96, 0.06),
+      0 4px 12px rgba(28, 74, 96, 0.08);
+  }
+  .phone.thread.is-roland .who-cosmo:focus-visible {
+    box-shadow:
+      inset 0 0 0 2px #9eb8c6,
+      0 1px 2px rgba(28, 74, 96, 0.08);
+  }
   .phone.thread.hide-names .chat-msg:not(.is-mine) .chat-meta { display: none; }
   .phone.group-info { background: #FAFAFA; }
   .phone.group-info .scroll { height: 790px; padding: 2px 0 32px; overflow: auto; scrollbar-width: none; }
@@ -2067,10 +2097,10 @@
     </section>
   </div>
   <div class="col"><p class="cap">Chat</p>
-    <section class="phone thread">
+    <section class="phone thread is-roland">
       <div class="status"><span>9:41</span><span class="status-r" aria-hidden="true"><svg class="sig" width="17" height="12" viewBox="0 0 17 12"><rect x="0" y="7" width="3" height="5" rx="0.6" fill="#000"/><rect x="4.5" y="5" width="3" height="7" rx="0.6" fill="#000"/><rect x="9" y="2.5" width="3" height="9.5" rx="0.6" fill="#000"/><rect x="13.5" y="0" width="3" height="12" rx="0.6" fill="#000"/></svg><svg class="bat" width="25" height="12" viewBox="0 0 25 12"><rect x="0.5" y="0.5" width="21" height="11" rx="2.5" fill="none" stroke="#000"/><rect x="2" y="2" width="16" height="8" rx="1.2" fill="#000"/><path d="M22.6 4h1.2a.8.8 0 0 1 .8.8v2.4a.8.8 0 0 1-.8.8h-1.2V4z" fill="#000"/></svg></span></div>
       <div class="scroll">
-        <div class="navline"><button class="back" type="button" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M15 6L9 12l6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button><b>Prof. Roland's avatar</b><button class="more" type="button" aria-label="Chat info"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="6" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="18" cy="12" r="1.7"/></svg></button></div>
+        <div class="navline"><button class="back" type="button" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M15 6L9 12l6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="added-who"><b>Prof. Roland's avatar</b><button class="who-cosmo" type="button" aria-label="Prof. Roland Cosmo"><img src="cosmo-mark.png" alt=""><span>cosmo</span></button></span><button class="more" type="button" aria-label="Chat info"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="6" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="18" cy="12" r="1.7"/></svg></button></div>
         <p class="chat-day">Today</p>
         <article class="chat-msg is-mine">
           <span class="chat-face lu">LU</span>
@@ -4740,12 +4770,15 @@ if (sim) {
   const paintRolandThread = () => {
     threadPhone.dataset.back = "chats";
     threadPhone.dataset.chat = "roland";
+    threadPhone.classList.add("is-roland");
     threadPhone.classList.remove("is-group");
     threadPhone.classList.remove("hide-names");
     threadPhone.querySelector(".navline").innerHTML = rolandHead;
     threadPhone.querySelector(".back").addEventListener("click", () => show(threadPhone.dataset.back || "chats"));
     const rolandMore = threadPhone.querySelector(".more");
     if (rolandMore) rolandMore.addEventListener("click", () => openGroupInfo("roland"));
+    const rolandCosmo = threadPhone.querySelector(".who-cosmo");
+    if (rolandCosmo) rolandCosmo.addEventListener("click", () => openRoland("thread"));
     [...threadScroll.children].filter((node) => !node.classList.contains("navline")).forEach((node) => node.remove());
     if (rolandChat.cleared) threadScroll.insertAdjacentHTML("beforeend", '<p class="chat-day">Today</p>');
     else threadScroll.insertAdjacentHTML("beforeend", rolandBody);
@@ -4766,6 +4799,7 @@ if (sim) {
     threadPhone.dataset.back = "chats";
     threadPhone.dataset.chat = id;
     const grouped = Boolean(chat.group) || id === "hip" || id === "wuhan" || id === "research";
+    threadPhone.classList.remove("is-roland");
     threadPhone.classList.toggle("is-group", grouped);
     threadPhone.classList.toggle("hide-names", grouped && chat.showNames === false);
     threadPhone.querySelector(".navline").innerHTML = '<button class="back" type="button" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M15 6L9 12l6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button><b>' + escapeChat(chat.title) + "</b>" + '<button class="more" type="button" aria-label="Chat info"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="6" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="18" cy="12" r="1.7"/></svg></button>';
@@ -4894,6 +4928,7 @@ if (sim) {
     threadPhone.dataset.back = "home";
     threadPhone.dataset.chat = "citta";
     threadPhone.dataset.model = model;
+    threadPhone.classList.remove("is-roland");
     threadPhone.classList.remove("is-group");
     threadPhone.classList.remove("hide-names");
     threadPhone.querySelector(".navline").innerHTML = '<button class="back" type="button" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M15 6L9 12l6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="model-pill"><b>' + escapeChat(model) + "</b></span>";
