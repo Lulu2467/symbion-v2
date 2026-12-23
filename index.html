@@ -31248,12 +31248,11 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
       btn.addEventListener('click', () => showToastMsg('Voice input isn’t available in this browser.'));
       return;
     }
-    const rec = new SR();
-    rec.continuous = false;
-    rec.interimResults = true;
-    rec.lang = navigator.language || 'en-US';
+    let rec = null;
     let listening = false;
     let base = '';
+    let session = 0;
+    let triedLocal = false;
     const row = input.closest('.ask-row');
     const glow = $('composerVoiceGlow');
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -31262,6 +31261,14 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     let meterRaf = 0;
     let meterLevel = 0;
     let fadeTimer = 0;
+    const voiceErrorText = (error) => {
+      if (error === 'not-allowed' || error === 'service-not-allowed') return 'Allow the microphone to type by voice.';
+      if (error === 'network') return 'Voice input couldn’t reach the speech service. Try again.';
+      if (error === 'audio-capture') return 'Couldn’t use the microphone. Try again.';
+      if (error === 'language-not-supported') return 'Voice input doesn’t support this language.';
+      if (error === 'no-speech') return 'Couldn’t hear that. Try again.';
+      return 'Couldn’t hear that. Try again.';
+    };
     const setGlowLevel = (value) => {
       meterLevel = value;
       if (glow) glow.style.setProperty('--vg-level', value.toFixed(3));
@@ -31275,7 +31282,7 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
       meterCtx = null;
       setGlowLevel(0);
     };
-    const startMeter = async () => {
+    const startMeter = async (token) => {
       if (!navigator.mediaDevices?.getUserMedia || meterStream) return;
       try {
         meterStream = await navigator.mediaDevices.getUserMedia({ audio: true });
@@ -31283,13 +31290,14 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
         meterStream = null;
         return;
       }
-      if (!listening) {
+      if (token !== session) {
         stopMeter();
         return;
       }
       const Ctx = window.AudioContext || window.webkitAudioContext;
       if (!Ctx) return;
       meterCtx = new Ctx();
+      if (meterCtx.state === 'suspended') meterCtx.resume().catch(() => {});
       const source = meterCtx.createMediaStreamSource(meterStream);
       const analyser = meterCtx.createAnalyser();
       analyser.fftSize = 512;
@@ -31323,36 +31331,75 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
       clearTimeout(fadeTimer);
       fadeTimer = setTimeout(() => row.classList.remove('is-fading'), reduceMotion.matches ? 0 : 500);
     };
-    btn.addEventListener('click', () => {
-      if (listening) { rec.stop(); return; }
-      base = input.value;
-      try { rec.start(); }
-      catch (_) { showToastMsg('Voice input isn’t available in this browser.'); }
-    });
-    rec.onstart = () => {
-      listening = true;
-      btn.classList.add('is-on');
-      btn.setAttribute('aria-pressed', 'true');
-      if (row) {
-        clearTimeout(fadeTimer);
-        row.classList.remove('is-fading');
-        row.classList.add('is-listening');
+    const makeRec = (local) => {
+      const next = new SR();
+      next.continuous = true;
+      next.interimResults = true;
+      next.lang = navigator.language || 'en-US';
+      if (local && 'processLocally' in next) next.processLocally = true;
+      next.onstart = () => {
+        if (rec !== next) return;
+        listening = true;
+        btn.classList.add('is-on');
+        btn.setAttribute('aria-pressed', 'true');
+        if (row) {
+          clearTimeout(fadeTimer);
+          row.classList.remove('is-fading');
+          row.classList.add('is-listening');
+        }
+      };
+      next.onend = () => {
+        if (rec !== next) return;
+        stopLook();
+      };
+      next.onerror = (e) => {
+        if (rec !== next) return;
+        if (e.error === 'aborted') {
+          stopLook();
+          return;
+        }
+        if (e.error === 'network' && !triedLocal && 'processLocally' in next) {
+          triedLocal = true;
+          try {
+            const local = makeRec(true);
+            rec = local;
+            local.start();
+            return;
+          } catch (_) {}
+        }
+        stopLook();
+        const failedLocal = triedLocal && (e.error === 'language-not-supported' || e.error === 'service-not-allowed');
+        showToastMsg(voiceErrorText(failedLocal ? 'network' : e.error));
+      };
+      next.onresult = (e) => {
+        if (rec !== next) return;
+        let said = '';
+        for (let i = 0; i < e.results.length; i++) said += e.results[i][0].transcript;
+        const gap = base && said && !/\s$/.test(base) ? ' ' : '';
+        input.value = base + gap + said;
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+      };
+      return next;
+    };
+    btn.addEventListener('click', async () => {
+      if (listening) {
+        session += 1;
+        try { rec?.stop(); } catch (_) {}
+        return;
       }
-      startMeter();
-    };
-    rec.onend = stopLook;
-    rec.onerror = (e) => {
-      stopLook();
-      if (e.error === 'aborted') return;
-      showToastMsg(e.error === 'not-allowed' ? 'Allow the microphone to type by voice.' : 'Couldn’t hear that. Try again.');
-    };
-    rec.onresult = (e) => {
-      let said = '';
-      for (let i = 0; i < e.results.length; i++) said += e.results[i][0].transcript;
-      const gap = base && said && !/\s$/.test(base) ? ' ' : '';
-      input.value = base + gap + said;
-      input.dispatchEvent(new Event('input', { bubbles: true }));
-    };
+      const token = ++session;
+      base = input.value;
+      triedLocal = false;
+      await startMeter(token);
+      if (token !== session) return;
+      try {
+        rec = makeRec(false);
+        rec.start();
+      } catch (_) {
+        stopMeter();
+        showToastMsg('Voice input isn’t available in this browser.');
+      }
+    });
   })();
   const cittaInputEl = $('cittaInput');
   cittaInputEl?.addEventListener('input', () => {
