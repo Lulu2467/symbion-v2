@@ -553,6 +553,15 @@
   html[data-theme="blue"] .rail.is-open .osbar-bell { width: 100%; justify-content: flex-start; padding: 0 8px; }
   html[data-theme="blue"] .osbar-bell .osbar-ico { width: 18px; height: 18px; }
   html[data-theme="blue"] .osbar-bell.is-open > button { background: var(--ui-wash); color: #1f1f1f; }
+  .osbar-win { display: none; }
+  html[data-theme="blue"] .osbar-win {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    flex: none;
+    margin-left: 4px;
+  }
+  html[data-theme="blue"] .osbar-win .osbar-ico { width: 16px; height: 16px; }
   html[data-theme="blue"] .osbar-bell-menu {
     display: none;
     position: absolute;
@@ -15386,6 +15395,11 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
             <button type="button" class="home-remind-row" role="menuitem" data-remind="notes"><span class="home-remind-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M19 18V9.5C19 5.63401 15.866 2.5 12 2.5C8.13401 2.5 5 5.63401 5 9.5V18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M20.5 18H3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M13.5 20C13.5 20.8284 12.8284 21.5 12 21.5M10.5 20C10.5 20.8284 11.1716 21.5 12 21.5M12 21.5V20" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span><span class="home-remind-copy" id="osbarRemindNotes">Notifications</span></button>
           </div>
         </div>
+        <div class="osbar-win" role="group" aria-label="Window">
+          <button type="button" class="osbar-nav-btn" aria-label="Minimize" data-osbar="win-min"><svg class="osbar-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 12H4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button type="button" class="osbar-nav-btn" aria-label="Maximize" aria-pressed="false" data-osbar="win-max"><svg class="osbar-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7.5 14.5c0-3.3 0-4.95 1.025-5.975S11.2 7.5 14.5 7.5s4.95 0 5.975 1.025S21.5 11.2 21.5 14.5s0 4.95-1.025 5.975S17.8 21.5 14.5 21.5s-4.95 0-5.975-1.025S7.5 17.8 7.5 14.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.5 16.5c-1.396 0-2.095 0-2.656-.196a3.5 3.5 0 0 1-2.148-2.148C2.5 13.595 2.5 12.896 2.5 11.5v-2c0-3.3 0-4.95 1.025-5.975S6.2 2.5 9.5 2.5h2c1.396 0 2.095 0 2.656.196a3.5 3.5 0 0 1 2.148 2.148c.196.561.196 1.26.196 2.656" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button type="button" class="osbar-nav-btn" aria-label="Close" data-osbar="win-close"><svg class="osbar-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M18 6L6 18m12 0L6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
         <div class="osbar-mine-wrap">
           <button type="button" class="osbar-mine" aria-label="My Symbion" aria-haspopup="menu" aria-expanded="false" aria-controls="osbarMineMenu"><span class="osbar-mine-av" id="osbarMineAv" aria-hidden="true">LU</span>My Symbion</button>
           <div class="osbar-mine-menu" id="osbarMineMenu" role="menu" aria-label="My Symbion">
@@ -23346,6 +23360,17 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
         }
         if (document.documentElement.dataset.theme === 'blue' && el.dataset.osbar === 'bell') {
           toggleOsbarBell();
+          return;
+        }
+        if (document.documentElement.dataset.theme === 'blue' && el.dataset.osbar === 'win-max') {
+          document.getElementById('fsToggle')?.click();
+          return;
+        }
+        if (document.documentElement.dataset.theme === 'blue' && el.dataset.osbar === 'win-min') {
+          if (document.fullscreenElement || document.webkitFullscreenElement) document.getElementById('fsToggle')?.click();
+          return;
+        }
+        if (document.documentElement.dataset.theme === 'blue' && el.dataset.osbar === 'win-close') {
           return;
         }
         if (document.documentElement.dataset.theme === 'blue' && el.dataset.osbar === 'new') {
