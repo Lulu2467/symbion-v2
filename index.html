@@ -3857,6 +3857,19 @@
   html[data-theme="blue"]:not([data-palette="green"]) .hub:has(#screen-home.on) .home-remind-win[data-remind-win="list"] #homeTaskBoard .desk-week.lane {
     grid-template-columns: 112px repeat(var(--cols), minmax(0, 1fr));
   }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-remind-win[data-remind-win="list"] > .home-add {
+    position: absolute;
+    right: 16px;
+    bottom: 16px;
+    z-index: 3;
+    margin: 0;
+    background: #fff;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]) .hub:has(#screen-home.on) .home-remind-win[data-remind-win="list"] #homeTaskBoard .tk-list,
+  html[data-theme="blue"]:not([data-palette="green"]) .hub:has(#screen-home.on) .home-remind-win[data-remind-win="list"] #homeTaskBoard .home-kanban-body,
+  html[data-theme="blue"]:not([data-palette="green"]) .hub:has(#screen-home.on) .home-remind-win[data-remind-win="list"] #homeTaskBoard .kb-legend {
+    padding-bottom: 48px;
+  }
   @media (prefers-reduced-motion: reduce) {
     html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-remind-chev { transition: none; }
   }
@@ -32814,6 +32827,7 @@ function paintHomeTaskBoard() {
   const root = document.documentElement;
   const homeBoard = root.dataset.theme === 'blue' && root.dataset.palette !== 'green';
   titleRow?.querySelectorAll('.home-view, .home-canvas, .home-add').forEach((el) => el.remove());
+  document.querySelectorAll('#homeRemindWinList > .home-add').forEach((el) => el.remove());
   const boardTitle = document.getElementById('homeBoardTitle');
   if (boardTitle) boardTitle.textContent = 'Reminders';
   if (!homeBoard) {
@@ -32854,6 +32868,9 @@ function paintHomeTaskBoard() {
           </div>`;
     titleRow.insertAdjacentHTML('afterbegin', html);
     titleRow.insertAdjacentHTML('beforeend', `<button type="button" class="home-add" data-home-act="new" aria-label="Create event"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.25" fill="none" stroke="currentColor" stroke-width="1.35"/><path d="M12 8.2v7.6M8.2 12h7.6" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg></button>`);
+    const listWin = document.getElementById('homeRemindWinList');
+    const addBtn = titleRow.querySelector('.home-add');
+    if (listWin && addBtn && titleRow.closest('#homeRemindWinList')) listWin.appendChild(addBtn);
     const removeKanban = titleRow.querySelector('.home-widget-x');
     if (removeKanban) titleRow.appendChild(removeKanban);
   }
