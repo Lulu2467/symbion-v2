@@ -3422,18 +3422,55 @@
   html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .hub:has(#screen-home.on) #tail-home[data-remind-open] .home-remind { display: none; }
   html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-remind {
     width: min(1200px, 100%);
-    margin: 56px auto 0;
+    margin: 8px auto 0;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 20px;
+    gap: 16px;
   }
-  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-remind h3 {
-    margin: 0 0 12px;
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-remind-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #1d1d1f;
+    font: inherit;
     font-size: 18px;
     font-weight: 650;
     line-height: 24px;
+    cursor: pointer;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-remind-toggle:hover,
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-remind-toggle:focus-visible {
+    outline: none;
     color: #1d1d1f;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-remind-chev {
+    width: 16px;
+    height: 16px;
+    display: inline-flex;
+    color: #1d1d1f;
+    transition: transform 160ms ease-out;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-remind-chev svg {
+    width: 16px;
+    height: 16px;
+    display: block;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-remind-toggle[aria-expanded="false"] .home-remind-chev {
+    transform: rotate(-90deg);
+  }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-remind-list {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-remind[data-collapsed] .home-remind-list {
+    display: none;
   }
   html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-remind-row {
     display: flex;
@@ -3441,9 +3478,9 @@
     gap: 12px;
     width: max-content;
     max-width: 100%;
-    min-height: 44px;
+    min-height: 36px;
     margin: 0 0 0 -8px;
-    padding: 10px 12px 10px 8px;
+    padding: 6px 12px 6px 8px;
     border: 0;
     border-radius: 8px;
     background: transparent;
@@ -3473,10 +3510,13 @@
     display: block;
   }
   html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-remind-copy {
-    min-width: 0;
+    flex: none;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-remind-chev { transition: none; }
   }
   html[data-theme="blue"]:not([data-palette="green"]) .mail-browser {
     position: fixed;
@@ -15582,7 +15622,11 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
             <div class="screen on" id="tail-home" data-tail="home">
             <div class="home-dock" id="homeDock">
               <section class="home-remind" id="homeRemind" aria-label="Reminders">
-                <h3>Reminders</h3>
+                <button type="button" class="home-remind-toggle" id="homeRemindToggle" aria-expanded="true" aria-controls="homeRemindRows">
+                  <span>Reminders</span>
+                  <span class="home-remind-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M18 9.00005C18 9.00005 13.5811 15 12 15C10.4188 15 6 9 6 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                </button>
+                <div class="home-remind-list" id="homeRemindRows">
                 <button type="button" class="home-remind-row" data-remind="email">
                   <span class="home-remind-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M21.5 7.99976L14.0518 11.5596C12.747 12.1468 11.253 12.1468 9.94818 11.5596L2.5 7.99976" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 4H15C18.2998 4 19.9497 4 20.9749 5.02513C22 6.05025 22 7.70017 22 11V13C22 16.2998 22 17.9497 20.9749 18.9749C19.9497 20 18.2998 20 15 20H9C5.70017 20 4.05025 20 3.02513 18.9749C2 17.9497 2 16.2998 2 13V11C2 7.70017 2 6.05025 3.02513 5.02513C4.05025 4 5.70017 4 9 4Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
                   <span class="home-remind-copy" id="homeRemindEmail">Email · No mailbox connected</span>
@@ -15595,6 +15639,7 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
                   <span class="home-remind-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M19 18V9.5C19 5.63401 15.866 2.5 12 2.5C8.13401 2.5 5 5.63401 5 9.5V18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M20.5 18H3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M13.5 20C13.5 20.8284 12.8284 21.5 12 21.5M10.5 20C10.5 20.8284 11.1716 21.5 12 21.5M12 21.5V20" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
                   <span class="home-remind-copy" id="homeRemindNotes">Notifications · No notifications yet</span>
                 </button>
+                </div>
               </section>
               <div class="home-dock-bar">
                 <button type="button" class="home-dock-add" id="homeDockEdit" aria-pressed="false" aria-label="Edit widgets" hidden><svg class="home-dock-edit-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3Z"/><path d="m13.5 6.5 3 3"/></svg><span class="home-dock-edit-label">Edit widgets</span></button>
@@ -32082,6 +32127,15 @@ function closeHomeRemindBoard() {
   syncHomeWidgets();
 }
 function onHomeRemindClick(event) {
+  const toggle = event.target.closest('.home-remind-toggle');
+  if (toggle) {
+    event.stopPropagation();
+    const remind = document.getElementById('homeRemind');
+    const open = toggle.getAttribute('aria-expanded') !== 'false';
+    toggle.setAttribute('aria-expanded', open ? 'false' : 'true');
+    remind?.toggleAttribute('data-collapsed', open);
+    return;
+  }
   const row = event.target.closest('[data-remind]');
   if (!row) return;
   event.stopPropagation();
