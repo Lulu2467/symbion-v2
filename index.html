@@ -3414,6 +3414,69 @@
     cursor: pointer;
   }
   html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-mail-connect button:hover { background: #f6f7f8; }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .hub:has(#screen-home.on) #tail-home:not([data-remind-open]) .home-dock-bar,
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .hub:has(#screen-home.on) #tail-home:not([data-remind-open]) .home-dock-stack,
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .hub:has(#screen-home.on) #tail-home:not([data-remind-open]) .two {
+    display: none !important;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .hub:has(#screen-home.on) #tail-home[data-remind-open] .home-remind { display: none; }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-remind {
+    width: min(1200px, 100%);
+    margin: 28px auto 0;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-remind h3 {
+    margin: 0 0 12px;
+    font-size: 18px;
+    font-weight: 650;
+    line-height: 24px;
+    color: #1d1d1f;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-remind-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 44px;
+    margin: 0;
+    padding: 10px 6px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: #1d1d1f;
+    font: inherit;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 24px;
+    text-align: left;
+    cursor: pointer;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-remind-row:hover { background: #f6f7f8; }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-remind-row:focus-visible {
+    outline: none;
+    background: #f6f7f8;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-remind-row:active { background: #eef0f2; }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-remind-ico {
+    width: 20px;
+    height: 20px;
+    flex: none;
+    color: #1d1d1f;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-remind-ico svg {
+    width: 20px;
+    height: 20px;
+    display: block;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-remind-copy {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
   html[data-theme="blue"]:not([data-palette="green"]) .mail-browser {
     position: fixed;
     inset: 0;
@@ -15517,6 +15580,21 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
             <!-- Daily use: continue tools + Goal; no Try (trial ended) -->
             <div class="screen on" id="tail-home" data-tail="home">
             <div class="home-dock" id="homeDock">
+              <section class="home-remind" id="homeRemind" aria-label="Reminders">
+                <h3>Reminders</h3>
+                <button type="button" class="home-remind-row" data-remind="email">
+                  <span class="home-remind-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="6" width="17" height="12" rx="1.6" stroke="currentColor" stroke-width="1.6"/><path d="m4.4 7.3 7.6 5.5 7.6-5.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                  <span class="home-remind-copy" id="homeRemindEmail">Email · No mailbox connected</span>
+                </button>
+                <button type="button" class="home-remind-row" data-remind="list">
+                  <span class="home-remind-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M9 7h11M9 12h11M9 17h8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M4.2 7.1 5.3 8.2 7.2 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.2 12.1 5.3 13.2 7.2 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.2 17.1 5.3 18.2 7.2 16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                  <span class="home-remind-copy" id="homeRemindList">List · Nothing to do</span>
+                </button>
+                <button type="button" class="home-remind-row" data-remind="notes">
+                  <span class="home-remind-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 4.4a5.2 5.2 0 0 1 5.2 5.2c0 3.5 1.1 5 1.1 5H5.7s1.1-1.5 1.1-5A5.2 5.2 0 0 1 12 4.4Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M10.1 18.1a1.9 1.9 0 0 0 3.8 0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+                  <span class="home-remind-copy" id="homeRemindNotes">Notifications · No notifications yet</span>
+                </button>
+              </section>
               <div class="home-dock-bar">
                 <button type="button" class="home-dock-add" id="homeDockEdit" aria-pressed="false" aria-label="Edit widgets" hidden><svg class="home-dock-edit-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3Z"/><path d="m13.5 6.5 3 3"/></svg><span class="home-dock-edit-label">Edit widgets</span></button>
                 <button type="button" class="home-dock-add" id="homeDockAdd" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3.25v9.5M3.25 8h9.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg>Add widget</button>
@@ -31940,6 +32018,88 @@ function onHomeWidgetClick(event) {
   if (menu) menu.hidden = true;
   syncHomeWidgets();
 }
+function homeRemindCount(n, one, many) {
+  return n + ' ' + (n === 1 ? one : many);
+}
+function homeRemindBoardItems() {
+  const c = chats.find((row) => row.id === 'hip');
+  if (!c || typeof gVisibleItems !== 'function') return [];
+  return gVisibleItems(c).filter((item) => gStage(item) !== 'done');
+}
+function homeRemindTodayCount() {
+  const today = todoDateIso(new Date());
+  const board = homeRemindBoardItems();
+  if (board.length) return board.filter((item) => gCovers(item, today)).length;
+  return [...document.querySelectorAll('#tail-home .two-main-l .rem')].filter((rem) => {
+    if (rem.classList.contains('is-done')) return false;
+    return todoWhenParts(rem).date === today;
+  }).length;
+}
+function homeRemindTodoCount() {
+  const board = homeRemindBoardItems();
+  if (board.length) return board.length;
+  const cards = document.querySelectorAll('#homeTaskBoard .tk-col[data-g-col="todo"] .tk-card');
+  if (cards.length) return cards.length;
+  return [...document.querySelectorAll('#tail-home .two-main-l .rem')].filter((rem) => !rem.classList.contains('is-done')).length;
+}
+function homeRemindUnreadCount() {
+  let seen = [];
+  try {
+    const raw = JSON.parse(localStorage.getItem('symbion-bell-read') || '[]');
+    if (Array.isArray(raw)) seen = raw;
+  } catch (e) {}
+  return [...document.querySelectorAll('#tail-home .activity .act-item')].filter((item) => {
+    const title = item.querySelector('.t')?.textContent?.trim() || '';
+    return title && !seen.includes(title);
+  }).length;
+}
+function paintHomeRemind() {
+  const email = document.getElementById('homeRemindEmail');
+  const list = document.getElementById('homeRemindList');
+  const notes = document.getElementById('homeRemindNotes');
+  if (!email || !list || !notes) return;
+  if (!homeMailConnected()) email.textContent = 'Email · No mailbox connected';
+  else {
+    const replies = [...document.querySelectorAll('#tail-home .two-main-l .rem')].filter((rem) => rem.querySelector('.badge.email') && !rem.classList.contains('is-done')).length;
+    email.textContent = replies ? 'Email · ' + homeRemindCount(replies, 'needs a reply', 'need a reply') : 'Email · Nothing needs a reply';
+  }
+  const due = homeRemindTodayCount();
+  const todo = homeRemindTodoCount();
+  if (due) list.textContent = 'List · ' + homeRemindCount(due, 'due today', 'due today');
+  else if (todo) list.textContent = 'List · ' + homeRemindCount(todo, 'to do', 'to do');
+  else list.textContent = 'List · Nothing to do';
+  const unread = homeRemindUnreadCount();
+  const total = document.querySelectorAll('#tail-home .activity .act-item').length;
+  if (unread) notes.textContent = 'Notifications · ' + homeRemindCount(unread, 'unread', 'unread');
+  else if (total) notes.textContent = 'Notifications · You’re all caught up';
+  else notes.textContent = 'Notifications · No notifications yet';
+}
+function closeHomeRemindBoard() {
+  const tail = document.getElementById('tail-home');
+  if (!tail?.dataset.remindOpen) return;
+  delete tail.dataset.remindOpen;
+  syncHomeWidgets();
+}
+function onHomeRemindClick(event) {
+  const row = event.target.closest('[data-remind]');
+  if (!row) return;
+  event.stopPropagation();
+  const kind = row.dataset.remind;
+  if (kind === 'email') {
+    openMailBrowser();
+    return;
+  }
+  if (kind === 'notes') {
+    document.querySelector('[data-osbar="bell"]')?.click();
+    return;
+  }
+  if (kind === 'list') {
+    const tail = document.getElementById('tail-home');
+    if (!tail) return;
+    tail.dataset.remindOpen = 'list';
+    syncHomeWidgets();
+  }
+}
 function syncHomeWidgets() {
   const tail = document.getElementById('tail-home');
   const stack = document.getElementById('homeDockStack');
@@ -31947,10 +32107,31 @@ function syncHomeWidgets() {
   if (!tail || !stack || !kanban) return;
   if (!homeWidgetsOn()) {
     tail.removeAttribute('data-widgets');
+    tail.removeAttribute('data-remind-open');
     if (kanban.parentElement !== tail) tail.appendChild(kanban);
     return;
   }
-  const list = readHomeWidgets();
+  if (tail.dataset.remindOpen !== 'list') {
+    tail.dataset.widgets = '';
+    kanban.dataset.homeWidget = 'kanban';
+    if (kanban.parentElement !== tail) tail.appendChild(kanban);
+    tail.querySelectorAll('.home-widget').forEach((el) => { el.hidden = true; });
+    paintHomeRemind();
+    if (!tail.dataset.widgetBound) {
+      tail.dataset.widgetBound = '1';
+      tail.addEventListener('click', onHomeWidgetClick);
+      document.getElementById('homeRemind')?.addEventListener('click', onHomeRemindClick);
+      document.querySelector('[data-rail="home"]')?.addEventListener('click', closeHomeRemindBoard);
+      document.addEventListener('click', (event) => {
+        const openMenu = document.getElementById('homeDockMenu');
+        if (!openMenu || openMenu.hidden || event.target.closest('#homeDock')) return;
+        openMenu.hidden = true;
+        document.getElementById('homeDockAdd')?.setAttribute('aria-expanded', 'false');
+      });
+    }
+    return;
+  }
+  const list = tail.dataset.remindOpen === 'list' ? ['kanban'] : readHomeWidgets();
   tail.dataset.widgets = list.join(' ');
   kanban.dataset.homeWidget = 'kanban';
   list.forEach((id) => {
@@ -32043,6 +32224,7 @@ function paintHomeTaskBoard() {
     if (removeKanban) titleRow.appendChild(removeKanban);
   }
   syncHomeWidgets();
+  paintHomeRemind();
   homeCanvasFrom = '';
   const range = slot.querySelector('.desk-views[aria-label="Range"]');
   if (range) {

@@ -13,7 +13,7 @@ Symbion 桌面工作台。蓝色主题。
 
 中间是问候和输入框。输入框可附加文件，选择 Citta，发送。
 下面是 Doc、Deck、Numbers、SymTex、Code。选中后出现可继续的文件。
-底部可加小组件：Kanban、Email。Kanban 按 To do、In progress、In review、Done 排列任务和会议。
+下面是 Reminders：Email、List、Notifications，各一行。点 List 打开 Kanban。Kanban 按 To do、In progress、In review、Done 排列任务和会议。
 
 ## Chats
 
