@@ -328,30 +328,37 @@
     outline: 1px solid oklch(0 0 0 / 0.1); outline-offset: -1px;
   }
   .phone.home .home-card {
-    display: flex; flex-direction: column; align-items: center;
-    margin-top: 4px; padding: 4px 14px; border-radius: 14px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    box-sizing: border-box;
+    width: max-content; min-width: 60px; min-height: 34px;
+    margin-top: -6px; padding: 7px 12px; border-radius: 16px;
     background: #fff;
-    box-shadow: 0 8px 18px rgba(0,0,0,.06), 0 1px 2px rgba(0,0,0,.04);
-    transition: padding 320ms cubic-bezier(.22, 1, .36, 1);
+    box-shadow: -2px 4px 10px rgba(145, 145, 145, .05), -7px 17px 18px rgba(145, 145, 145, .04);
+    transition: padding 320ms cubic-bezier(.22, 1, .36, 1), min-height 320ms cubic-bezier(.22, 1, .36, 1);
+  }
+  .phone.home[data-model="Citta"] .home-card {
+    width: 60px; height: 34px; padding: 0;
   }
   .phone.home .home-who {
     margin: 0; padding: 0;
     background: transparent; color: #000; font-size: 15px; line-height: 20px; font-weight: 600; letter-spacing: -0.02em;
+    white-space: nowrap;
   }
   .phone.home .home-state {
     display: grid; grid-template-rows: 0fr; justify-items: center;
-    margin: 0; opacity: 0;
+    width: 0; margin: 0; opacity: 0; overflow: hidden;
     color: #656d76; font-size: 12px; line-height: 16px; font-weight: 400; text-align: center;
     transition: grid-template-rows 320ms cubic-bezier(.22, 1, .36, 1), opacity 220ms ease, margin-top 320ms cubic-bezier(.22, 1, .36, 1);
   }
   .phone.home .home-state-in {
     min-height: 0; overflow: hidden; white-space: nowrap;
   }
-  .phone.home.is-working .home-card {
-    padding: 5px 14px 6px;
+  .phone.home.is-working .home-card,
+  .phone.home.is-working[data-model="Citta"] .home-card {
+    width: max-content; height: auto; min-width: 60px; min-height: 34px; padding: 5px 14px 6px;
   }
   .phone.home.is-working .home-state {
-    grid-template-rows: 1fr; opacity: 1; margin-top: 1px;
+    grid-template-rows: 1fr; width: auto; opacity: 1; margin-top: 1px;
   }
   @media (prefers-reduced-motion: reduce) {
     .phone.home .home-card,
@@ -1818,7 +1825,7 @@
 </svg>
 <div class="board">
   <div class="col"><p class="cap">Home</p>
-    <section class="phone home">
+    <section class="phone home" data-model="Citta">
       <div class="status"><span>9:41</span><span class="status-r" aria-hidden="true"><svg class="sig" width="17" height="12" viewBox="0 0 17 12"><rect x="0" y="7" width="3" height="5" rx="0.6" fill="#000"/><rect x="4.5" y="5" width="3" height="7" rx="0.6" fill="#000"/><rect x="9" y="2.5" width="3" height="9.5" rx="0.6" fill="#000"/><rect x="13.5" y="0" width="3" height="12" rx="0.6" fill="#000"/></svg><svg class="bat" width="25" height="12" viewBox="0 0 25 12"><rect x="0.5" y="0.5" width="21" height="11" rx="2.5" fill="none" stroke="#000"/><rect x="2" y="2" width="16" height="8" rx="1.2" fill="#000"/><path d="M22.6 4h1.2a.8.8 0 0 1 .8.8v2.4a.8.8 0 0 1-.8.8h-1.2V4z" fill="#000"/></svg></span></div>
       <div class="scroll">
         <div class="stage">
