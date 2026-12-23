@@ -1316,6 +1316,22 @@
   }
   .phone.added .navline .more svg { width: 22px; height: 22px; display: block; }
   .phone.added .navline .more:active { transform: scale(0.96); }
+  .phone.added .added-more-menu {
+    position: absolute; right: 0; top: 86px; z-index: 6;
+    width: 168px; padding: 6px; background: #fff; border-radius: 14px;
+    box-shadow: 0 10px 28px rgba(0,0,0,.08), 0 1px 3px rgba(0,0,0,.04);
+  }
+  .phone.added .added-more-menu[hidden] { display: none; }
+  .phone.added .added-more-menu button {
+    display: flex; align-items: center; gap: 10px;
+    width: 100%; min-height: 44px; padding: 0 12px; border: 0; border-radius: 8px;
+    background: transparent; color: #1a1d21; font: inherit; font-size: 15px; line-height: 20px;
+    font-weight: 500; text-align: left;
+  }
+  .phone.added .added-more-menu button:active { background: #f4f5f6; }
+  .phone.added .added-more-menu svg { width: 18px; height: 18px; flex: none; color: #656d76; }
+  .phone.luo-history { background: #fff; }
+  .phone.luo-history .luo-hist-miss { margin: 18px 4px 0; color: #656d76; font-size: 14px; line-height: 20px; }
   @media (prefers-reduced-motion: reduce) {
     .phone.added .navline .more:active { transform: none; }
   }
@@ -2181,9 +2197,19 @@
     <section class="phone added">
       <div class="status"><span>9:41</span><span class="status-r" aria-hidden="true"><svg class="sig" width="17" height="12" viewBox="0 0 17 12"><rect x="0" y="7" width="3" height="5" rx="0.6" fill="#000"/><rect x="4.5" y="5" width="3" height="7" rx="0.6" fill="#000"/><rect x="9" y="2.5" width="3" height="9.5" rx="0.6" fill="#000"/><rect x="13.5" y="0" width="3" height="12" rx="0.6" fill="#000"/></svg><svg class="bat" width="25" height="12" viewBox="0 0 25 12"><rect x="0.5" y="0.5" width="21" height="11" rx="2.5" fill="none" stroke="#000"/><rect x="2" y="2" width="16" height="8" rx="1.2" fill="#000"/><path d="M22.6 4h1.2a.8.8 0 0 1 .8.8v2.4a.8.8 0 0 1-.8.8h-1.2V4z" fill="#000"/></svg></span></div>
       <div class="scroll">
-        <div class="navline"><button class="back" type="button" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M15 6L9 12l6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="added-who"><b>骆王宇</b><button class="who-cosmo" type="button" aria-label="骆王宇 Cosmo"><img src="cosmo-mark.png" alt=""><span>cosmo</span></button></span><button class="more" type="button" aria-label="More"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="6" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="18" cy="12" r="1.7"/></svg></button></div>
+        <div class="navline"><button class="back" type="button" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M15 6L9 12l6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="added-who"><b>骆王宇</b><button class="who-cosmo" type="button" aria-label="骆王宇 Cosmo"><img src="cosmo-mark.png" alt=""><span>cosmo</span></button></span><button class="more" type="button" aria-label="More" aria-haspopup="menu" aria-expanded="false" aria-controls="added-more-menu"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="6" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="18" cy="12" r="1.7"/></svg></button><div class="added-more-menu" id="added-more-menu" role="menu" hidden><button type="button" role="menuitem" data-added="new"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.25" stroke="currentColor" stroke-width="1.75"/><path d="M12 8.25v7.5M8.25 12h7.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg><span>New chat</span></button><button type="button" role="menuitem" data-added="history"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.25" stroke="currentColor" stroke-width="1.75"/><path d="M12 8v4.2l2.6 1.6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg><span>History</span></button></div></div>
       </div>
       <div class="dock"><button class="plus" type="button" aria-label="Attach"><svg viewBox="0 0 16 16" width="16" height="16" fill="none"><path d="M8 3.25v9.5M3.25 8h9.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg></button><span>Message</span><button class="voice" type="button" aria-label="Voice" aria-pressed="false"><svg class="mic" viewBox="0 0 1024 1024" aria-hidden="true"><path d="M674.80640791 77.12605038A46.00840342 46.00840342 0 0 0 608.62993701 77.12605038a46.00840342 46.00840342 0 0 0 0 63.02521056 520.58823487 520.58823487 0 0 1 0 735.50420156 47.26890791 47.26890791 0 0 0 0 66.80672227 47.26890791 47.26890791 0 0 0 66.80672226 0A614.49579844 614.49579844 0 0 0 674.80640791 77.12605038z" fill="currentColor"/><path d="M467.45346641 242.88235332a47.26890791 47.26890791 0 0 0-63.02520967 0 46.63865566 46.63865566 0 0 0 0 63.02520967 299.36974747 299.36974747 0 0 1 0 422.26890732 47.26890791 47.26890791 0 0 0 0 63.02521055 46.63865566 46.63865566 0 0 0 63.02520967 0 393.90756329 393.90756329 0 0 0 0-548.31932753zM190.14254229 457.79831914a78.15126094 78.15126094 0 0 0 0 110.92436982 78.7815123 78.7815123 0 1 0 0-110.92436982z" fill="currentColor"/></svg><svg class="keys" viewBox="128 237 768 614" aria-hidden="true"><path d="M320 400m-48 0a48 48 0 1 0 96 0 48 48 0 1 0-96 0Z" fill="currentColor"/><path d="M448 448A48 48 0 1 0 400 400a48 48 0 0 0 48 48zM576 352a48 48 0 1 0 48 48 48 48 0 0 0-48-48zM704 352a48 48 0 1 0 48 48 48 48 0 0 0-48-48z" fill="currentColor"/><path d="M320 528m-48 0a48 48 0 1 0 96 0 48 48 0 1 0-96 0Z" fill="currentColor"/><path d="M448 576a48 48 0 1 0-48-48 48 48 0 0 0 48 48zM576 640H448a48 48 0 0 0 0 96h128a48 48 0 1 0 0-96zM576 480a48 48 0 1 0 48 48 48 48 0 0 0-48-48zM704 480a48 48 0 1 0 48 48 48 48 0 0 0-48-48z" fill="currentColor"/></svg></button></div>
+      <div class="indicator" aria-hidden="true"></div>
+    </section>
+  </div>
+  <div class="col"><p class="cap">骆王宇 History</p>
+    <section class="phone luo-history">
+      <div class="status"><span>9:41</span><span class="status-r" aria-hidden="true"><svg class="sig" width="17" height="12" viewBox="0 0 17 12"><rect x="0" y="7" width="3" height="5" rx="0.6" fill="#000"/><rect x="4.5" y="5" width="3" height="7" rx="0.6" fill="#000"/><rect x="9" y="2.5" width="3" height="9.5" rx="0.6" fill="#000"/><rect x="13.5" y="0" width="3" height="12" rx="0.6" fill="#000"/></svg><svg class="bat" width="25" height="12" viewBox="0 0 25 12"><rect x="0.5" y="0.5" width="21" height="11" rx="2.5" fill="none" stroke="#000"/><rect x="2" y="2" width="16" height="8" rx="1.2" fill="#000"/><path d="M22.6 4h1.2a.8.8 0 0 1 .8.8v2.4a.8.8 0 0 1-.8.8h-1.2V4z" fill="#000"/></svg></span></div>
+      <div class="scroll">
+        <div class="navline"><button class="back" type="button" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M15 6L9 12l6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button><b>History</b></div>
+        <p class="luo-hist-miss">No chats yet.</p>
+      </div>
       <div class="indicator" aria-hidden="true"></div>
     </section>
   </div>
@@ -2409,6 +2435,7 @@ const screenOf = {
   "add-person": "add-person",
   "create-group": "create-group",
   added: "added",
+  "luo-history": "luo-history",
   cosmo: "cosmo",
   "cosmo-entry": "cosmo-entry",
   "cosmo-home": "cosmo-home",
@@ -2487,6 +2514,10 @@ function show(name) {
   const chatsPlusBtn = document.querySelector(".phone.chats .icon-btn");
   if (chatsMenu) chatsMenu.hidden = true;
   if (chatsPlusBtn) chatsPlusBtn.setAttribute("aria-expanded", "false");
+  const addedMenuNow = document.querySelector(".phone.added .added-more-menu");
+  const addedMoreNow = document.querySelector(".phone.added .more");
+  if (addedMenuNow) addedMenuNow.hidden = true;
+  if (addedMoreNow) addedMoreNow.setAttribute("aria-expanded", "false");
   const current = document.querySelector(".phone.show .tabbar");
   const startX = current ? lensX(current) : tabIndex * 80;
   document.querySelectorAll(".phone").forEach((phone) => {
@@ -3317,6 +3348,7 @@ if (sim) {
     "add-person": "chats",
     "create-group": "chats",
     added: "add-avatar",
+    "luo-history": "added",
     history: "home",
     schedule: "home",
     mail: "me",
@@ -3397,6 +3429,33 @@ if (sim) {
     show("cosmo-entry");
   };
   document.querySelector(".phone.added .who-cosmo").addEventListener("click", () => openLuoEntry("added"));
+  const addedMore = document.querySelector(".phone.added .more");
+  const addedMenu = document.querySelector(".phone.added .added-more-menu");
+  const luoChat = [];
+  const closeAddedMenu = () => {
+    addedMenu.hidden = true;
+    addedMore.setAttribute("aria-expanded", "false");
+  };
+  addedMore.addEventListener("click", (event) => {
+    event.stopPropagation();
+    const open = addedMenu.hidden;
+    addedMenu.hidden = !open;
+    addedMore.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  addedMenu.addEventListener("click", (event) => {
+    const item = event.target.closest("[data-added]");
+    if (!item) return;
+    closeAddedMenu();
+    if (item.dataset.added === "new") {
+      luoChat.length = 0;
+      return;
+    }
+    if (item.dataset.added === "history") show("luo-history");
+  });
+  document.addEventListener("click", (event) => {
+    if (event.target.closest(".phone.added .more") || event.target.closest(".phone.added .added-more-menu")) return;
+    closeAddedMenu();
+  });
   const home = document.querySelector(".phone.home");
   const homeFace = home.querySelector(".home-face");
   const homeWho = home.querySelector(".home-who");
