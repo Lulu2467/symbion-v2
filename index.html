@@ -2376,6 +2376,8 @@
   }
   html[data-theme="blue"] .hub:has(#screen-home.on) .composer-input::placeholder { color: #b0b4ba; }
   html[data-theme="blue"] .hub:has(#screen-home.on) .composer .ask-row {
+    position: relative;
+    overflow: hidden;
     background: #fff;
     border-radius: 22px;
     padding: 10px 16px 8px;
@@ -2385,6 +2387,70 @@
       0 0 0 1px rgba(20, 24, 28, 0.08);
     transform: none;
     transition: none;
+  }
+  html[data-theme="blue"] .hub:has(#screen-home.on) .composer .ask-field {
+    position: relative;
+    z-index: 1;
+  }
+  html[data-theme="blue"] .hub:has(#screen-home.on) .voice-glow {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    border-radius: inherit;
+    opacity: 0;
+    --vg-level: 0;
+    transition: opacity .5s ease;
+  }
+  html[data-theme="blue"] .hub:has(#screen-home.on) .ask-row.is-listening .voice-glow {
+    opacity: 1;
+    transition-duration: .6s;
+  }
+  html[data-theme="blue"] .hub:has(#screen-home.on) .voice-glow-wash,
+  html[data-theme="blue"] .hub:has(#screen-home.on) .voice-glow-bloom,
+  html[data-theme="blue"] .hub:has(#screen-home.on) .voice-glow-line {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+    pointer-events: none;
+  }
+  html[data-theme="blue"] .hub:has(#screen-home.on) .voice-glow-bloom {
+    width: min(560px, 62%);
+    height: calc(48% + var(--vg-level) * 30%);
+    background:
+      radial-gradient(ellipse 48% 92% at 50% 100%, rgba(74, 164, 206, .58), transparent 70%),
+      radial-gradient(ellipse 32% 84% at 30% 108%, rgba(48, 124, 180, .40), transparent 72%),
+      radial-gradient(ellipse 32% 84% at 70% 108%, rgba(118, 190, 220, .42), transparent 72%);
+    filter: blur(18px);
+    transition: height .12s linear;
+  }
+  html[data-theme="blue"] .hub:has(#screen-home.on) .voice-glow-wash {
+    width: min(380px, 46%);
+    height: calc(32% + var(--vg-level) * 34%);
+    background:
+      radial-gradient(ellipse 40% 90% at 50% 100%, rgba(186, 228, 244, .88), transparent 66%),
+      radial-gradient(ellipse 26% 80% at 34% 104%, rgba(52, 138, 190, .52), transparent 70%),
+      radial-gradient(ellipse 26% 80% at 66% 104%, rgba(104, 184, 216, .54), transparent 70%);
+    filter: blur(7px);
+    transition: height .12s linear;
+  }
+  html[data-theme="blue"] .hub:has(#screen-home.on) .voice-glow-line {
+    width: min(240px, 30%);
+    height: 2px;
+    bottom: 0;
+    background: linear-gradient(90deg, transparent, rgba(126, 196, 224, .2) 14%, rgba(255, 255, 255, 1) 50%, rgba(74, 164, 206, .7) 86%, transparent);
+    box-shadow:
+      0 0 10px 2px rgba(255, 255, 255, .85),
+      0 -1px 18px 4px rgba(74, 164, 206, calc(.38 + var(--vg-level) * .4));
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html[data-theme="blue"] .hub:has(#screen-home.on) .voice-glow,
+    html[data-theme="blue"] .hub:has(#screen-home.on) .ask-row.is-listening .voice-glow,
+    html[data-theme="blue"] .hub:has(#screen-home.on) .voice-glow-bloom,
+    html[data-theme="blue"] .hub:has(#screen-home.on) .voice-glow-wash {
+      transition: none;
+    }
   }
   html[data-theme="blue"] .hub:has(#screen-home.on) .composer .ask-row:hover {
     box-shadow:
@@ -15938,6 +16004,11 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
                 </div>
 
                 <div class="ask-row">
+                  <div class="voice-glow" id="composerVoiceGlow" aria-hidden="true">
+                    <span class="voice-glow-bloom"></span>
+                    <span class="voice-glow-wash"></span>
+                    <span class="voice-glow-line"></span>
+                  </div>
                   <div class="ask-field">
                     <div class="ask-compose">
                       <div class="composer-chips" id="composerChips" aria-live="polite">
@@ -31183,10 +31254,74 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     rec.lang = navigator.language || 'en-US';
     let listening = false;
     let base = '';
+    const row = input.closest('.ask-row');
+    const glow = $('composerVoiceGlow');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let meterStream = null;
+    let meterCtx = null;
+    let meterRaf = 0;
+    let meterLevel = 0;
+    let fadeTimer = 0;
+    const setGlowLevel = (value) => {
+      meterLevel = value;
+      if (glow) glow.style.setProperty('--vg-level', value.toFixed(3));
+    };
+    const stopMeter = () => {
+      if (meterRaf) cancelAnimationFrame(meterRaf);
+      meterRaf = 0;
+      if (meterStream) meterStream.getTracks().forEach((track) => track.stop());
+      meterStream = null;
+      if (meterCtx) meterCtx.close().catch(() => {});
+      meterCtx = null;
+      setGlowLevel(0);
+    };
+    const startMeter = async () => {
+      if (!navigator.mediaDevices?.getUserMedia || meterStream) return;
+      try {
+        meterStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      } catch (_) {
+        meterStream = null;
+        return;
+      }
+      if (!listening) {
+        stopMeter();
+        return;
+      }
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      meterCtx = new Ctx();
+      const source = meterCtx.createMediaStreamSource(meterStream);
+      const analyser = meterCtx.createAnalyser();
+      analyser.fftSize = 512;
+      source.connect(analyser);
+      const data = new Uint8Array(analyser.fftSize);
+      const tick = () => {
+        analyser.getByteTimeDomainData(data);
+        let sum = 0;
+        for (let i = 0; i < data.length; i++) {
+          const v = (data[i] - 128) / 128;
+          sum += v * v;
+        }
+        const rms = Math.sqrt(sum / data.length);
+        const target = Math.min(1, Math.max(0, (rms - 0.018) * 4.6));
+        const next = reduceMotion.matches
+          ? target
+          : meterLevel + (target - meterLevel) * (target > meterLevel ? 0.34 : 0.12);
+        setGlowLevel(next);
+        meterRaf = requestAnimationFrame(tick);
+      };
+      tick();
+    };
     const stopLook = () => {
       listening = false;
       btn.classList.remove('is-on');
       btn.setAttribute('aria-pressed', 'false');
+      stopMeter();
+      if (!row) return;
+      row.classList.remove('is-listening');
+      row.classList.add('is-fading');
+      clearTimeout(fadeTimer);
+      fadeTimer = setTimeout(() => row.classList.remove('is-fading'), reduceMotion.matches ? 0 : 500);
     };
     btn.addEventListener('click', () => {
       if (listening) { rec.stop(); return; }
@@ -31198,6 +31333,12 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
       listening = true;
       btn.classList.add('is-on');
       btn.setAttribute('aria-pressed', 'true');
+      if (row) {
+        clearTimeout(fadeTimer);
+        row.classList.remove('is-fading');
+        row.classList.add('is-listening');
+      }
+      startMeter();
     };
     rec.onend = stopLook;
     rec.onerror = (e) => {
