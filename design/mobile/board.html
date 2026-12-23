@@ -3199,12 +3199,34 @@ function ensureElenaChat() {
     show("thread");
   });
 }
+function ensureLuoChat() {
+  const chats = document.querySelector(".phone.chats .scroll");
+  if (!chats || chats.querySelector('[data-chat="luo"]')) return;
+  const row = document.createElement("div");
+  row.className = "row";
+  row.dataset.chat = "luo";
+  row.innerHTML = '<span class="av">骆</span><span class="meta"><b>骆王宇</b><small>Added.</small></span><span class="time">Now</span>';
+  chats.querySelector(".search").after(row);
+  if (typeof filterChats === "function") filterChats();
+  if (!sim) return;
+  row.classList.add("go");
+  row.addEventListener("click", () => {
+    const added = document.querySelector(".phone.added");
+    if (added) added.dataset.back = "chats";
+    show("added");
+  });
+}
 function addFriendFromCard(id) {
   if (!id || friendAdded.has(id)) return;
   friendAdded.add(id);
   document.querySelectorAll(".phone.add-avatar, .phone.add-person").forEach(paintFriendPhone);
   if (id === "luo") {
-    if (sim) show("added");
+    ensureLuoChat();
+    if (sim) {
+      const added = document.querySelector(".phone.added");
+      if (added) added.dataset.back = "add-avatar";
+      show("added");
+    }
     return;
   }
   if (id === "elena") {
