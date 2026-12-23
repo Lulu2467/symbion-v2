@@ -2415,34 +2415,45 @@
     transform: translateX(-50%);
     pointer-events: none;
   }
+  html[data-theme="blue"] .hub:has(#screen-home.on) .voice-glow::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: calc(36% + var(--vg-level) * 18%);
+    background: linear-gradient(to top, rgba(143, 208, 255, .32), rgba(232, 246, 255, .10) 48%, transparent 100%);
+    pointer-events: none;
+  }
   html[data-theme="blue"] .hub:has(#screen-home.on) .voice-glow-bloom {
-    width: min(560px, 62%);
-    height: calc(48% + var(--vg-level) * 30%);
+    width: min(680px, 74%);
+    height: calc(46% + var(--vg-level) * 28%);
     background:
-      radial-gradient(ellipse 48% 92% at 50% 100%, rgba(74, 164, 206, .58), transparent 70%),
-      radial-gradient(ellipse 32% 84% at 30% 108%, rgba(48, 124, 180, .40), transparent 72%),
-      radial-gradient(ellipse 32% 84% at 70% 108%, rgba(118, 190, 220, .42), transparent 72%);
+      radial-gradient(ellipse 50% 92% at 50% 100%, rgba(61, 141, 255, .20), transparent 72%),
+      radial-gradient(ellipse 34% 82% at 28% 108%, rgba(30, 160, 220, .14), transparent 74%),
+      radial-gradient(ellipse 34% 82% at 72% 108%, rgba(70, 170, 230, .16), transparent 74%);
     filter: blur(18px);
     transition: height .12s linear;
   }
   html[data-theme="blue"] .hub:has(#screen-home.on) .voice-glow-wash {
-    width: min(380px, 46%);
-    height: calc(32% + var(--vg-level) * 34%);
+    width: min(440px, 50%);
+    height: calc(30% + var(--vg-level) * 32%);
     background:
-      radial-gradient(ellipse 40% 90% at 50% 100%, rgba(186, 228, 244, .88), transparent 66%),
-      radial-gradient(ellipse 26% 80% at 34% 104%, rgba(52, 138, 190, .52), transparent 70%),
-      radial-gradient(ellipse 26% 80% at 66% 104%, rgba(104, 184, 216, .54), transparent 70%);
-    filter: blur(7px);
+      radial-gradient(ellipse 40% 88% at 50% 100%, rgba(232, 246, 255, .94), transparent 58%),
+      radial-gradient(ellipse 38% 86% at 50% 100%, rgba(143, 208, 255, .48), transparent 70%),
+      radial-gradient(ellipse 26% 78% at 34% 104%, rgba(60, 180, 230, .18), transparent 72%),
+      radial-gradient(ellipse 26% 78% at 66% 104%, rgba(70, 170, 230, .20), transparent 72%);
+    filter: blur(8px);
     transition: height .12s linear;
   }
   html[data-theme="blue"] .hub:has(#screen-home.on) .voice-glow-line {
     width: min(240px, 30%);
     height: 2px;
     bottom: 0;
-    background: linear-gradient(90deg, transparent, rgba(126, 196, 224, .2) 14%, rgba(255, 255, 255, 1) 50%, rgba(74, 164, 206, .7) 86%, transparent);
+    background: linear-gradient(90deg, transparent, rgba(143, 208, 255, .22) 14%, rgba(232, 246, 255, .98) 50%, rgba(61, 141, 255, .42) 86%, transparent);
     box-shadow:
-      0 0 10px 2px rgba(255, 255, 255, .85),
-      0 -1px 18px 4px rgba(74, 164, 206, calc(.38 + var(--vg-level) * .4));
+      0 0 10px 2px rgba(232, 246, 255, .9),
+      0 -1px 16px 4px rgba(143, 208, 255, calc(.34 + var(--vg-level) * .28));
   }
   @media (prefers-reduced-motion: reduce) {
     html[data-theme="blue"] .hub:has(#screen-home.on) .voice-glow,
