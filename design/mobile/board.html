@@ -1193,6 +1193,9 @@
     box-shadow: inset 0 0 0 1px #eceef1;
   }
   .phone.group-info .gi-leave:active { background: #f7f8f9; }
+  .phone.group-info.is-friend .gi-search,
+  .phone.group-info.is-friend .gi-group-only,
+  .phone.group-info.is-friend .gi-leave { display: none; }
   .phone.group-info .gi-page {
     position: absolute; inset: 0; z-index: 6; display: flex; flex-direction: column; background: #FAFAFA;
   }
@@ -2045,16 +2048,16 @@
       <div class="scroll">
         <div class="navline"><button class="back" type="button" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M15 6L9 12l6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button><b>Chat info</b><button class="gi-search" type="button" aria-label="Search chat history"><svg width="22" height="22"><use href="#i-search"/></svg></button></div>
         <div class="gi-members"></div>
-        <div class="gi-list">
+        <div class="gi-list gi-group-only">
           <button class="gi-row" type="button" data-gi="name"><span class="lab">Group name</span><span class="val gi-name-val"></span><span class="gi-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
         </div>
         <div class="gi-list">
           <button class="gi-row" type="button" data-gi="find"><span class="lab">Search chat history</span><span class="gi-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
         </div>
         <div class="gi-list">
-          <div class="gi-row"><span class="lab">Show member names</span><button class="gi-switch" type="button" role="switch" data-gi="names" aria-checked="true" aria-label="Show member names"><i></i></button></div>
+          <div class="gi-row gi-group-only"><span class="lab">Show member names</span><button class="gi-switch" type="button" role="switch" data-gi="names" aria-checked="true" aria-label="Show member names"><i></i></button></div>
           <div class="gi-row"><span class="lab">Pin chat</span><button class="gi-switch" type="button" role="switch" data-gi="pin" aria-checked="false" aria-label="Pin chat"><i></i></button></div>
-          <div class="gi-row"><span class="lab">My name</span><span class="val gi-me-val"></span></div>
+          <div class="gi-row gi-group-only"><span class="lab">My name</span><span class="val gi-me-val"></span></div>
         </div>
         <div class="gi-list">
           <button class="gi-row" type="button" data-gi="clear"><span class="lab">Clear chat history</span></button>
@@ -3239,10 +3242,12 @@ if (sim) {
       return '<button class="group-person" type="button" data-member="' + person.id + '" aria-pressed="' + (on ? "true" : "false") + '">' + face + "<b>" + scheduleText(person.name) + '</b><svg class="group-check" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button>';
     }).join("");
   };
-  const openCreateGroup = () => {
+  const openCreateGroup = (member) => {
     closeChatsPlus();
     groupPick.clear();
+    if (member) groupPick.add(member);
     createName.value = "";
+    createPhone.dataset.back = member ? "group-info" : "";
     paintCreateGroup();
     show("create-group");
     createName.focus();
@@ -4412,12 +4417,34 @@ if (sim) {
   const orderChatRows = () => {
     const scroll = document.querySelector(".phone.chats .scroll");
     const rows = [...scroll.querySelectorAll(".row")];
-    rows.sort((a, b) => Number(Boolean(HUMAN_CHATS[b.dataset.chat]?.pinned)) - Number(Boolean(HUMAN_CHATS[a.dataset.chat]?.pinned)));
+    const pinned = (id) => id === "roland" ? rolandChat.pinned : Boolean(HUMAN_CHATS[id]?.pinned);
+    rows.sort((a, b) => Number(pinned(b.dataset.chat)) - Number(pinned(a.dataset.chat)));
     rows.forEach((row) => scroll.appendChild(row));
   };
+  const rolandChat = {
+    title: "Prof. Roland's avatar",
+    pinned: false,
+    cleared: false,
+    messages: [
+      { who: "lulu", text: "但是此时" },
+      { who: "roland", text: "Got it — working on “但是此时”. I’ll keep the file open so you can edit as I go." },
+    ],
+  };
+  const infoChat = (id) => id === "roland" ? rolandChat : HUMAN_CHATS[id];
   const paintGroupInfo = () => {
-    const chat = HUMAN_CHATS[groupInfoId];
+    const chat = infoChat(groupInfoId);
     if (!chat) return;
+    const friend = groupInfoId === "roland" || !chat.group;
+    groupPhone.classList.toggle("is-friend", friend);
+    if (friend) {
+      const person = groupPerson(groupInfoId);
+      groupPhone.querySelector(".navline > b").textContent = "Chat info";
+      groupPinSwitch.setAttribute("aria-checked", chat.pinned ? "true" : "false");
+      groupMembersBox.innerHTML = '<div class="gi-member">' + groupFaceHtml(person) + "<b>" + escapeChat(person.name) + "</b></div>" + '<button class="gi-add" type="button" aria-label="Add member"><span>+</span><b>Add</b></button>';
+      const addBtn = groupMembersBox.querySelector(".gi-add");
+      if (addBtn) addBtn.addEventListener("click", () => openCreateGroup(groupInfoId));
+      return;
+    }
     const ids = groupMemberIds(chat);
     groupPhone.querySelector(".navline > b").textContent = "Chat info (" + ids.length + ")";
     groupNameVal.textContent = chat.title;
@@ -4508,7 +4535,7 @@ if (sim) {
     paintGroupInfo();
   });
   const paintGroupHits = () => {
-    const chat = HUMAN_CHATS[groupInfoId];
+    const chat = infoChat(groupInfoId);
     const raw = groupFindField.value.trim();
     const q = raw.toLowerCase();
     groupFindClear.hidden = groupFindField.value.length === 0;
@@ -4517,11 +4544,17 @@ if (sim) {
       return;
     }
     const rows = [];
-    (chat.messages || []).forEach((item) => {
+    const source = groupInfoId === "roland" && rolandChat.cleared ? [] : (chat.messages || []);
+    source.forEach((item) => {
       if ((item.text || "").toLowerCase().includes(q)) rows.push({ name: groupPerson(item.who).name, text: item.text });
     });
-    (humanLogs[groupInfoId] || []).forEach((item) => {
+    const logs = groupInfoId === "roland" ? rolandLog : (humanLogs[groupInfoId] || []);
+    logs.forEach((item) => {
       if ((item.text || "").toLowerCase().includes(q)) rows.push({ name: meState.name || "Lulu", text: item.text });
+      if (groupInfoId === "roland") {
+        const reply = aiReplyFor(item.text, item.file);
+        if (reply.toLowerCase().includes(q)) rows.push({ name: "Prof. Roland's avatar", text: reply });
+      }
     });
     groupHits.innerHTML = rows.length
       ? rows.map((item) => '<button class="gi-hit" type="button"><b>' + escapeChat(item.name) + "</b><span>" + escapeChat(item.text) + "</span></button>").join("")
@@ -4546,7 +4579,7 @@ if (sim) {
     if (threadPhone.dataset.chat === groupInfoId) threadPhone.classList.toggle("hide-names", chat.showNames === false);
   });
   groupPinSwitch.addEventListener("click", () => {
-    const chat = HUMAN_CHATS[groupInfoId];
+    const chat = infoChat(groupInfoId);
     if (!chat) return;
     chat.pinned = !chat.pinned;
     paintGroupInfo();
@@ -4557,16 +4590,22 @@ if (sim) {
   groupSheet.querySelector(".gi-sheet-scrim").addEventListener("click", closeGroupSheet);
   groupSheet.querySelector(".gi-sheet-cancel").addEventListener("click", closeGroupSheet);
   groupSheetGo.addEventListener("click", () => {
-    const chat = HUMAN_CHATS[groupInfoId];
+    const chat = infoChat(groupInfoId);
     const action = groupSheetAction;
     closeGroupSheet();
     if (!chat) return;
     if (action === "clear") {
       chat.messages = [];
-      humanLogs[groupInfoId] = [];
+      if (groupInfoId === "roland") {
+        rolandChat.cleared = true;
+        rolandLog.length = 0;
+      } else humanLogs[groupInfoId] = [];
       const row = chatRow(groupInfoId);
       if (row) row.querySelector("small").textContent = "No messages yet.";
-      if (threadPhone.dataset.chat === groupInfoId) paintHumanThread(groupInfoId);
+      if (threadPhone.dataset.chat === groupInfoId) {
+        if (groupInfoId === "roland") paintRolandThread();
+        else paintHumanThread(groupInfoId);
+      }
       return;
     }
     if (action === "leave") {
@@ -4584,8 +4623,11 @@ if (sim) {
     threadPhone.classList.remove("hide-names");
     threadPhone.querySelector(".navline").innerHTML = rolandHead;
     threadPhone.querySelector(".back").addEventListener("click", () => show(threadPhone.dataset.back || "chats"));
+    const rolandMore = threadPhone.querySelector(".more");
+    if (rolandMore) rolandMore.addEventListener("click", () => openGroupInfo("roland"));
     [...threadScroll.children].filter((node) => !node.classList.contains("navline")).forEach((node) => node.remove());
-    threadScroll.insertAdjacentHTML("beforeend", rolandBody);
+    if (rolandChat.cleared) threadScroll.insertAdjacentHTML("beforeend", '<p class="chat-day">Today</p>');
+    else threadScroll.insertAdjacentHTML("beforeend", rolandBody);
     rolandLog.forEach((item) => {
       threadScroll.appendChild(mineMessage(item.text, item.file));
       threadScroll.appendChild(aiMessage("Prof. Roland", item.text, item.file));
@@ -4608,7 +4650,7 @@ if (sim) {
     threadPhone.querySelector(".navline").innerHTML = '<button class="back" type="button" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M15 6L9 12l6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button><b>' + escapeChat(chat.title) + "</b>" + '<button class="more" type="button" aria-label="Chat info"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="6" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="18" cy="12" r="1.7"/></svg></button>';
     threadPhone.querySelector(".back").addEventListener("click", () => show(threadPhone.dataset.back || "chats"));
     const more = threadPhone.querySelector(".more");
-    if (more && grouped) more.addEventListener("click", () => openGroupInfo(id));
+    if (more) more.addEventListener("click", () => openGroupInfo(id));
     [...threadScroll.children].filter((node) => !node.classList.contains("navline")).forEach((node) => node.remove());
     if (chat.sys) {
       const sys = document.createElement("p");
