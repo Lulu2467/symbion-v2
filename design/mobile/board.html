@@ -65,11 +65,15 @@
   .phone.create-group { background: #FAFAFA; }
   .phone.create-group .scroll { overflow-y: auto; }
   .phone.create-group .navline > .group-create {
-    position: absolute; right: 0; top: 50%; margin-top: -16px;
-    height: 32px; padding: 0 4px; border: 0; background: transparent;
-    color: #3c7a94; font: inherit; font-size: 15px; line-height: 20px; font-weight: 650;
+    position: absolute; right: 0; top: 50%; margin-top: -14px;
+    min-width: 64px; height: 28px; padding: 0 11px; border: 0; border-radius: 12px;
+    background: #494949; color: #ebf5fa; font: inherit; font-size: 13px; line-height: 18px; font-weight: 600;
   }
-  .phone.create-group .navline > .group-create:disabled { color: #9ea7b3; cursor: default; }
+  .phone.create-group .navline > .group-create:disabled { background: #ecf0f0; color: #7b838d; cursor: default; }
+  .phone.create-group .navline > .group-create:not(:disabled):active { transform: scale(0.96); }
+  @media (prefers-reduced-motion: reduce) {
+    .phone.create-group .navline > .group-create:not(:disabled):active { transform: none; }
+  }
   .phone.create-group .group-name {
     display: flex; align-items: center; margin-top: 8px;
     min-height: 52px; padding: 0 16px; background: #fff; border-radius: 16px;
@@ -1193,10 +1197,14 @@
   .phone.group-info .gi-name-bar b { font-size: 16px; line-height: 22px; font-weight: 650; }
   .phone.group-info .gi-name-cancel { border: 0; background: transparent; padding: 10px 0; color: #1a1d21; font: inherit; font-size: 16px; }
   .phone.group-info .gi-name-done {
-    min-width: 56px; height: 32px; padding: 0 12px; border: 0; border-radius: 8px;
-    background: #3c7a94; color: #fff; font: inherit; font-size: 15px; font-weight: 650;
+    min-width: 64px; height: 28px; padding: 0 11px; border: 0; border-radius: 12px;
+    background: #494949; color: #ebf5fa; font: inherit; font-size: 13px; line-height: 18px; font-weight: 600;
   }
-  .phone.group-info .gi-name-done:disabled { background: #e6e8eb; color: #9ea7b3; }
+  .phone.group-info .gi-name-done:disabled { background: #ecf0f0; color: #7b838d; cursor: default; }
+  .phone.group-info .gi-name-done:not(:disabled):active { transform: scale(0.96); }
+  @media (prefers-reduced-motion: reduce) {
+    .phone.group-info .gi-name-done:not(:disabled):active { transform: none; }
+  }
   .phone.group-info .gi-name-field { display: flex; align-items: center; margin-top: 8px; min-height: 52px; padding: 0 16px; background: #fff; }
   .phone.group-info .gi-name-field input {
     width: 100%; height: 52px; margin: 0; padding: 0; border: 0; background: #fff; color: #1a1d21;
@@ -1681,10 +1689,14 @@
   }
   .phone.profile .profile-name-done {
     position: absolute; right: 16px; top: 50%; transform: translateY(-50%);
-    min-width: 56px; height: 32px; padding: 0 12px; border: 0; border-radius: 8px;
-    background: #3c7a94; color: #fff; font: inherit; font-size: 15px; line-height: 20px; font-weight: 650;
+    min-width: 64px; height: 28px; padding: 0 11px; border: 0; border-radius: 12px;
+    background: #494949; color: #ebf5fa; font: inherit; font-size: 13px; line-height: 18px; font-weight: 600;
   }
-  .phone.profile .profile-name-done:disabled { background: #e6e8eb; color: #9ea7b3; cursor: default; }
+  .phone.profile .profile-name-done:disabled { background: #ecf0f0; color: #7b838d; cursor: default; }
+  .phone.profile .profile-name-done:not(:disabled):active { transform: translateY(-50%) scale(0.96); }
+  @media (prefers-reduced-motion: reduce) {
+    .phone.profile .profile-name-done:not(:disabled):active { transform: translateY(-50%); }
+  }
   .phone.profile .profile-name-field {
     display: flex; align-items: center; gap: 8px; margin-top: 8px;
     min-height: 52px; padding: 0 12px 0 16px; background: #fff;
