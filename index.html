@@ -535,6 +535,7 @@
     position: relative;
     flex: none;
     align-items: center;
+    gap: 2px;
   }
   html[data-theme="blue"] .osbar > .osbar-bell .osbar-bell-menu {
     top: calc(100% + 8px);
@@ -569,8 +570,8 @@
     height: 16px;
   }
   html[data-theme="blue"] .rail.is-open .osbar-bell { width: 100%; justify-content: flex-start; padding: 0 8px; }
-  html[data-theme="blue"] .osbar-bell .osbar-ico { width: 18px; height: 18px; }
-  html[data-theme="blue"] .osbar-bell.is-open > button { background: var(--ui-wash); color: #1f1f1f; }
+  html[data-theme="blue"] .osbar-bell .osbar-ico { width: 16px; height: 16px; }
+  html[data-theme="blue"] .osbar-bell .osbar-nav-btn[aria-expanded="true"] { background: var(--ui-wash); color: #1f1f1f; }
   .osbar-win { display: none; }
   html[data-theme="blue"] .osbar-win {
     display: inline-flex;
@@ -841,8 +842,8 @@
     justify-content: center;
   }
   html[data-theme="blue"] .osbar > .osbar-bell .osbar-ico {
-    width: 18px;
-    height: 18px;
+    width: 16px;
+    height: 16px;
     transform: none;
   }
   html[data-theme="blue"] .osbar [data-osbar="reload"] .osbar-ico { transform: scale(0.89); }
@@ -15573,13 +15574,10 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
           </div>
         </div>
         <span class="sp"></span>
-        <div class="osbar-bell" id="osbarBell">
-          <button type="button" class="osbar-nav-btn" aria-label="Reminders" aria-haspopup="menu" aria-expanded="false" aria-controls="osbarRemindMenu" data-osbar="bell"><svg class="osbar-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="5" cy="12" r="1.25" fill="currentColor"/><circle cx="12" cy="12" r="1.25" fill="currentColor"/><circle cx="19" cy="12" r="1.25" fill="currentColor"/></svg></button>
-          <div class="osbar-bell-menu" id="osbarRemindMenu" role="menu" aria-label="Reminders">
-            <button type="button" class="home-remind-row" role="menuitem" data-remind="email"><span class="home-remind-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M21.5 7.99976L14.0518 11.5596C12.747 12.1468 11.253 12.1468 9.94818 11.5596L2.5 7.99976" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 4H15C18.2998 4 19.9497 4 20.9749 5.02513C22 6.05025 22 7.70017 22 11V13C22 16.2998 22 17.9497 20.9749 18.9749C19.9497 20 18.2998 20 15 20H9C5.70017 20 4.05025 20 3.02513 18.9749C2 17.9497 2 16.2998 2 13V11C2 7.70017 2 6.05025 3.02513 5.02513C4.05025 4 5.70017 4 9 4Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="home-remind-copy" id="osbarRemindEmail">Email</span></button>
-            <button type="button" class="home-remind-row" role="menuitem" data-remind="list"><span class="home-remind-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M11 6L21 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M11 12L21 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M11 18L21 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M3 7.39286C3 7.39286 4 8.04466 4.5 9C4.5 9 6 5.25 8 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 18.3929C3 18.3929 4 19.0447 4.5 20C4.5 20 6 16.25 8 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="home-remind-copy" id="osbarRemindList">List</span></button>
-            <button type="button" class="home-remind-row" role="menuitem" data-remind="notes"><span class="home-remind-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M19 18V9.5C19 5.63401 15.866 2.5 12 2.5C8.13401 2.5 5 5.63401 5 9.5V18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M20.5 18H3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M13.5 20C13.5 20.8284 12.8284 21.5 12 21.5M10.5 20C10.5 20.8284 11.1716 21.5 12 21.5M12 21.5V20" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span><span class="home-remind-copy" id="osbarRemindNotes">Notifications</span></button>
-          </div>
+        <div class="osbar-bell" id="osbarBell" role="group" aria-label="Reminders">
+          <button type="button" class="osbar-nav-btn" data-remind="email" aria-label="Email" title="Email" aria-haspopup="dialog" aria-expanded="false" aria-controls="homeRemindWinEmail"><svg class="osbar-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21.5 7.99976L14.0518 11.5596C12.747 12.1468 11.253 12.1468 9.94818 11.5596L2.5 7.99976" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 4H15C18.2998 4 19.9497 4 20.9749 5.02513C22 6.05025 22 7.70017 22 11V13C22 16.2998 22 17.9497 20.9749 18.9749C19.9497 20 18.2998 20 15 20H9C5.70017 20 4.05025 20 3.02513 18.9749C2 17.9497 2 16.2998 2 13V11C2 7.70017 2 6.05025 3.02513 5.02513C4.05025 4 5.70017 4 9 4Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button type="button" class="osbar-nav-btn" data-remind="list" aria-label="List" title="List" aria-haspopup="dialog" aria-expanded="false" aria-controls="homeRemindWinList"><svg class="osbar-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M11 6L21 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M11 12L21 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M11 18L21 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M3 7.39286C3 7.39286 4 8.04466 4.5 9C4.5 9 6 5.25 8 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 18.3929C3 18.3929 4 19.0447 4.5 20C4.5 20 6 16.25 8 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button type="button" class="osbar-nav-btn" data-remind="notes" aria-label="Notifications" title="Notifications" aria-haspopup="dialog" aria-expanded="false" aria-controls="homeRemindWinNotes"><svg class="osbar-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 18V9.5C19 5.63401 15.866 2.5 12 2.5C8.13401 2.5 5 5.63401 5 9.5V18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M20.5 18H3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M13.5 20C13.5 20.8284 12.8284 21.5 12 21.5M10.5 20C10.5 20.8284 11.1716 21.5 12 21.5M12 21.5V20" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
         </div>
         <div class="osbar-token" id="osbarToken">
           <button type="button" class="osbar-nav-btn" id="osbarTokenBtn" aria-label="Recharge tokens" aria-expanded="false" aria-controls="osbarTokenMenu"><svg class="osbar-ico" viewBox="0 0 1024 1024" aria-hidden="true"><path fill="currentColor" d="M512 51.2c254.49472 0 460.8 206.30528 460.8 460.8S766.49472 972.8 512 972.8 51.2 766.49472 51.2 512 257.50528 51.2 512 51.2z m0 70.89152c-215.3472 0-389.90848 174.57152-389.90848 389.90848 0 215.3472 174.57152 389.90848 389.90848 389.90848 215.3472 0 389.90848-174.57152 389.90848-389.90848 0-215.3472-174.57152-389.90848-389.90848-389.90848z"/><path fill="currentColor" d="M687.45216 436.80768c41.5232 41.5232 41.5232 108.8512 0 150.38464l-100.25984 100.2496c-41.5232 41.53344-108.8512 41.53344-150.38464 0l-100.2496-100.2496c-41.53344-41.5232-41.53344-108.8512 0-150.38464l100.2496-100.2496c41.5232-41.53344 108.8512-41.53344 150.38464 0l100.2496 100.2496z m-50.13504 50.1248l-100.2496-100.2496a35.45088 35.45088 0 0 0-47.04256-2.7648l-3.09248 2.7648-100.2496 100.2496a35.45088 35.45088 0 0 0-2.7648 47.04256l2.7648 3.09248 100.2496 100.2496a35.45088 35.45088 0 0 0 47.04256 2.7648l3.09248-2.7648 100.2496-100.2496a35.45088 35.45088 0 0 0 2.7648-47.04256l-2.7648-3.09248z"/></svg><span class="osbar-token-n">0</span></button>
@@ -23559,23 +23557,13 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
 
     frame.querySelectorAll('.osbar button[data-osbar], #osbarBell button').forEach((el) => {
       el.addEventListener('click', () => {
-        const remindKind = el.closest('.osbar-bell-menu')?.contains(el) ? el.dataset.remind : '';
+        const remindKind = el.closest('#osbarBell') ? el.dataset.remind : '';
         if (remindKind) {
-          toggleOsbarBell(false);
           const home = document.getElementById('screen-home');
           if (home && !home.classList.contains('on')) setScreen('home');
           const win = document.querySelector('[data-remind-win="' + remindKind + '"]');
           if (win && !win.hidden) return;
           document.querySelector('#homeRemind [data-remind="' + remindKind + '"]')?.click();
-          return;
-        }
-        if (el.closest('.osbar-bell-menu') && el.dataset.osbar !== 'bell-close') return;
-        if (document.documentElement.dataset.theme === 'blue' && el.dataset.osbar === 'bell-close') {
-          toggleOsbarBell(false);
-          return;
-        }
-        if (document.documentElement.dataset.theme === 'blue' && el.dataset.osbar === 'bell') {
-          toggleOsbarBell();
           return;
         }
         if (document.documentElement.dataset.theme === 'blue' && el.dataset.osbar === 'win-max') {
@@ -32902,6 +32890,7 @@ function closeHomeRemindWin(kind) {
   win.hidden = true;
   unmountHomeRemindWin(kind);
   document.querySelector('#homeRemind [data-remind="' + kind + '"]')?.setAttribute('aria-expanded', 'false');
+  document.querySelector('#osbarBell [data-remind="' + kind + '"]')?.setAttribute('aria-expanded', 'false');
 }
 function closeHomeRemindPop() {
   ['email', 'list', 'notes'].forEach((kind) => closeHomeRemindWin(kind));
@@ -33003,6 +32992,7 @@ function openHomeRemindWin(kind, row, opts) {
   sizeHomeRemindWins();
   win.hidden = false;
   row.setAttribute('aria-expanded', 'true');
+  document.querySelector('#osbarBell [data-remind="' + kind + '"]')?.setAttribute('aria-expanded', 'true');
   raiseHomeRemindWin(win);
   placeHomeRemindWin(win, row);
 }
