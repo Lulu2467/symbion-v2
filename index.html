@@ -2911,91 +2911,62 @@
   }
   @property --seg-x { syntax: "<length>"; inherits: true; initial-value: 0px; }
   @property --seg-w { syntax: "<length>"; inherits: true; initial-value: 0px; }
-  html[data-theme="blue"] .hub:has(#screen-home.on) #tail-home .home-view {
+  html[data-theme="blue"] .hub:has(#screen-home.on) #tail-home .home-canvas {
     position: relative;
-    z-index: 5;
     display: flex;
+    flex-wrap: nowrap;
     align-items: center;
     height: 32px;
+    margin-left: 0;
+    padding: 3px;
+    gap: 0;
+    border-radius: 999px;
+    background: #f2f2f4;
   }
-  html[data-theme="blue"] .hub:has(#screen-home.on) #tail-home .home-view-name {
-    display: inline-flex;
-    align-items: center;
-    gap: 2px;
-    height: 28px;
-    margin-left: -6px;
-    padding: 0 6px 0 6px;
-    border: 0;
-    border-radius: 8px;
-    background: transparent;
-    color: #1d1d1f;
-    font: inherit;
-    font-size: 13px;
-    font-weight: 650;
-    line-height: 16px;
-    cursor: pointer;
-  }
-  html[data-theme="blue"] .hub:has(#screen-home.on) #tail-home .home-view-name:hover,
-  html[data-theme="blue"] .hub:has(#screen-home.on) #tail-home .home-view-name[aria-expanded="true"] {
-    background: #f6f7f8;
-  }
-  html[data-theme="blue"] .hub:has(#screen-home.on) #tail-home .home-view-chev {
-    width: 14px;
-    height: 14px;
-    color: #8e8e93;
-    transition: transform .16s cubic-bezier(.23, 1, .32, 1);
-  }
-  html[data-theme="blue"] .hub:has(#screen-home.on) #tail-home .home-view-name[aria-expanded="true"] .home-view-chev { transform: rotate(180deg); }
-  html[data-theme="blue"] .hub:has(#screen-home.on) #tail-home .home-view-menu {
+  html[data-theme="blue"] .hub:has(#screen-home.on) #tail-home .home-canvas::before {
+    content: "";
     position: absolute;
-    top: calc(100% + 4px);
-    left: -6px;
-    z-index: 8;
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    min-width: 160px;
-    padding: 6px;
-    box-sizing: border-box;
+    top: 3px;
+    bottom: 3px;
+    left: 0;
+    width: var(--seg-w, 0px);
+    border-radius: 999px;
     background: #fff;
-    border: 1px solid #e6e6e8;
-    border-radius: 12px;
-    box-shadow: 0 10px 28px rgba(20, 24, 28, .12);
+    box-shadow: 0 1px 3px rgba(20, 24, 28, .12);
+    transform: translateX(var(--seg-x, 3px));
+    transition: --seg-x .46s cubic-bezier(.22, 1, .36, 1), --seg-w .46s cubic-bezier(.22, 1, .36, 1), transform .46s cubic-bezier(.22, 1, .36, 1), width .46s cubic-bezier(.22, 1, .36, 1);
+    pointer-events: none;
   }
-  html[data-theme="blue"] .hub:has(#screen-home.on) #tail-home .home-view-menu[hidden] { display: none; }
-  html[data-theme="blue"] .hub:has(#screen-home.on) #tail-home .home-view-menu button {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    height: 32px;
-    padding: 0 8px 0 10px;
+  html[data-theme="blue"] .hub:has(#screen-home.on) #tail-home .home-canvas.is-set::before { transition: none; }
+  html[data-theme="blue"] .hub:has(#screen-home.on) #tail-home .home-canvas:not(.is-ready)::before { visibility: hidden; }
+  html[data-theme="blue"] .hub:has(#screen-home.on) #tail-home .home-canvas button {
+    position: relative;
+    z-index: 1;
+    height: 26px;
+    padding: 0 14px;
     border: 0;
-    border-radius: 8px;
+    border-radius: 999px;
     background: transparent;
-    color: #1d1d1f;
+    color: #8e8e93;
     font: inherit;
     font-size: 13px;
-    font-weight: 500;
-    line-height: 16px;
-    text-align: left;
+    font-weight: 550;
+    box-shadow: none;
     cursor: pointer;
-    transition: background-color .12s ease;
   }
-  html[data-theme="blue"] .hub:has(#screen-home.on) #tail-home .home-view-menu button:hover,
-  html[data-theme="blue"] .hub:has(#screen-home.on) #tail-home .home-view-menu button.is-on { background: #f6f7f8; }
-  html[data-theme="blue"] .hub:has(#screen-home.on) #tail-home .home-view-menu button:active { background: #eef0f2; }
-  html[data-theme="blue"] .hub:has(#screen-home.on) #tail-home .home-view-menu button:focus { outline: none; }
-  html[data-theme="blue"] .hub:has(#screen-home.on) #tail-home .home-view-menu button:focus-visible { background: #f6f7f8; box-shadow: inset 0 0 0 1px #c5d4de; }
-  html[data-theme="blue"] .hub:has(#screen-home.on) #tail-home .home-view-check {
-    width: 16px;
-    height: 16px;
-    flex: none;
-    color: #3c7a94;
+  html[data-theme="blue"] .hub:has(#screen-home.on) #tail-home .home-canvas button:hover { color: #1d1d1f; }
+  html[data-theme="blue"] .hub:has(#screen-home.on) #tail-home .home-canvas button[aria-pressed="true"] {
+    background: #fff;
+    color: #1d1d1f;
+    font-weight: 650;
+    box-shadow: 0 1px 3px rgba(20, 24, 28, .12);
+  }
+  html[data-theme="blue"] .hub:has(#screen-home.on) #tail-home .home-canvas.is-ready button[aria-pressed="true"] {
+    background: transparent;
+    box-shadow: none;
   }
   @media (prefers-reduced-motion: reduce) {
-    html[data-theme="blue"] .hub:has(#screen-home.on) #tail-home .home-view-chev,
-    html[data-theme="blue"] .hub:has(#screen-home.on) #tail-home .home-view-menu button { transition: none; }
+    html[data-theme="blue"] .hub:has(#screen-home.on) #tail-home .home-canvas::before { transition: none; }
   }
   @media (prefers-reduced-motion: reduce) {
     html[data-theme="blue"] .osbar-bell-tabs::before { transition: none; }
@@ -32776,20 +32747,11 @@ function paintHomeTaskBoard() {
     window.paintSymbionCalendar(slot.querySelector('.ws-home-cal .tl-body'));
   }
   if (titleRow) {
-    const viewName = gCanvasTitle(homeCanvas);
-    const viewItems = [
-      ['board', 'Kanban'],
-      ['calendar', 'Calendar'],
-      ['list', 'List'],
-      ['timeline', 'Timeline']
-    ].map(([id, name]) => {
-      const on = homeCanvas === id;
-      const check = on ? '<svg class="home-view-check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.25 6.5 11.25 12.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>' : '';
-      return `<button type="button" role="menuitemradio" data-home-canvas="${id}" aria-checked="${on}"${on ? ' class="is-on"' : ''}><span>${name}</span>${check}</button>`;
-    }).join('');
-    const html = `<div class="home-view">
-            <button type="button" class="home-view-name" aria-haspopup="menu" aria-expanded="false" aria-controls="homeViewMenu" aria-label="${viewName}, switch view"><span>${viewName}</span><svg class="home-view-chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 6.5 8 10l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-            <div class="home-view-menu" id="homeViewMenu" role="menu" aria-label="Board view" hidden>${viewItems}</div>
+    const html = `<div class="desk-views home-canvas" role="group" aria-label="Canvas">
+            <button type="button" data-home-canvas="board" aria-pressed="${homeCanvas === 'board'}">Kanban</button>
+            <button type="button" data-home-canvas="calendar" aria-pressed="${homeCanvas === 'calendar'}">Calendar</button>
+            <button type="button" data-home-canvas="list" aria-pressed="${homeCanvas === 'list'}">List</button>
+            <button type="button" data-home-canvas="timeline" aria-pressed="${homeCanvas === 'timeline'}">Timeline</button>
           </div>`;
     titleRow.insertAdjacentHTML('afterbegin', html);
     titleRow.insertAdjacentHTML('beforeend', `<button type="button" class="home-add" data-home-act="new" aria-label="Create event"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.25" fill="none" stroke="currentColor" stroke-width="1.35"/><path d="M12 8.2v7.6M8.2 12h7.6" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg></button>`);
@@ -32798,6 +32760,9 @@ function paintHomeTaskBoard() {
   }
   syncHomeWidgets();
   paintHomeRemind();
+  const seg = titleRow?.querySelector('.home-canvas');
+  const prev = homeCanvasFrom && seg ? seg.querySelector('[data-home-canvas="' + homeCanvasFrom + '"]') : null;
+  gPlaceSlidingSeg(seg, prev);
   homeCanvasFrom = '';
   const range = slot.querySelector('.desk-views[aria-label="Range"]');
   if (range) {
@@ -35710,21 +35675,6 @@ if (homeBoard && !homeBoard.dataset.dragBound) {
     else paintHomeTaskBoard();
   });
 }
-document.addEventListener('click', (event) => {
-  if (event.target.closest('#tail-home .home-view')) return;
-  document.querySelectorAll('#tail-home .home-view-menu').forEach((menu) => {
-    menu.hidden = true;
-    menu.parentElement?.querySelector('.home-view-name')?.setAttribute('aria-expanded', 'false');
-  });
-});
-document.addEventListener('keydown', (event) => {
-  if (event.key !== 'Escape') return;
-  document.querySelectorAll('#tail-home .home-view-menu').forEach((menu) => {
-    if (menu.hidden) return;
-    menu.hidden = true;
-    menu.parentElement?.querySelector('.home-view-name')?.setAttribute('aria-expanded', 'false');
-  });
-});
 document.getElementById('tail-home')?.addEventListener('click', (e) => {
   if (e.target.closest('#homeTaskBoard')) {
     if (e.target.closest('.tk-faces-pop')) return;
@@ -35747,15 +35697,6 @@ document.getElementById('tail-home')?.addEventListener('click', (e) => {
       gShowItem(row);
       return;
     }
-  }
-  const viewName = e.target.closest('.home-view-name');
-  if (viewName) {
-    const menu = viewName.parentElement?.querySelector('.home-view-menu');
-    if (!menu) return;
-    const open = menu.hidden;
-    menu.hidden = !open;
-    viewName.setAttribute('aria-expanded', open ? 'true' : 'false');
-    return;
   }
   const canvasBtn = e.target.closest('[data-home-canvas]');
   if (canvasBtn) {
