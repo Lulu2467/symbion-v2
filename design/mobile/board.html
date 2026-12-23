@@ -290,7 +290,7 @@
   }
   .phone.home .home-hero::after {
     content: "";
-    position: absolute; left: -16px; right: -16px; top: calc(100% + 24px); height: 64px;
+    position: absolute; left: -16px; right: -16px; top: calc(100% + 18px); height: 40px;
     pointer-events: none;
     background: linear-gradient(to bottom, #fff 0%, rgba(255,255,255,.94) 32%, rgba(255,255,255,.55) 68%, rgba(255,255,255,0) 100%);
     backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
@@ -344,15 +344,15 @@
   }
   .phone.home .home-chat {
     display: none; flex-direction: column; gap: 20px;
-    flex: 1; min-height: 0; margin-top: 0; padding: 20px 0 56px;
+    flex: 1; min-height: 0; margin-top: 0; padding: 12px 0 56px;
     overflow-y: auto; scrollbar-width: none;
-    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 48px, #000 calc(100% - 48px), transparent 100%);
-    mask-image: linear-gradient(to bottom, transparent 0, #000 48px, #000 calc(100% - 48px), transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 32px, #000 calc(100% - 48px), transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0, #000 32px, #000 calc(100% - 48px), transparent 100%);
   }
   .phone.home.has-chat .home-chat { display: flex; }
   .phone.home .home-chat::-webkit-scrollbar { display: none; }
   .phone.home .home-time {
-    align-self: center; margin: 32px 0 0;
+    align-self: center; margin: 36px 0 0;
     color: #656d76; font-size: 12px; line-height: 16px; font-weight: 400;
     font-variant-numeric: tabular-nums;
   }
