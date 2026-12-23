@@ -291,7 +291,7 @@
   .plus svg, .send svg { width: 16px; height: 16px; }
   .citta { height: 32px; padding: 0 12px; border: 0; border-radius: 16px; background: #ebf5fa; color: #316479; font: inherit; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; }
   .citta svg { width: 14px; height: 14px; }
-  .phone.home .scroll { height: 766px; display: flex; flex-direction: column; padding: 0 16px 68px; overflow: hidden; scrollbar-width: none; }
+  .phone.home .scroll { height: 766px; display: flex; flex-direction: column; padding: 0 0 68px; overflow: hidden; scrollbar-width: none; }
   .phone.home .scroll::-webkit-scrollbar { display: none; }
   body[data-mode="sim"][data-fill="1"] .phone.home .scroll { padding-bottom: 92px; }
   .phone.home .stage { display: flex; flex-direction: column; flex: 1; min-height: 0; }
@@ -364,6 +364,105 @@
   }
   .phone.home.has-chat .home-chat { display: flex; }
   .phone.home .home-chat::-webkit-scrollbar { display: none; }
+  .phone.home .home-deck {
+    display: flex; gap: 10px; flex: 1; min-height: 0;
+    padding: 8px 0 4px; overflow-x: auto; overflow-y: hidden;
+    scroll-snap-type: x mandatory; scroll-padding-inline: 16px;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch;
+    touch-action: pan-x;
+  }
+  .phone.home .home-deck::-webkit-scrollbar { display: none; }
+  .phone.home .home-dialog {
+    flex: 0 0 calc(100% - 56px); width: calc(100% - 56px); min-width: 0; min-height: 0;
+    display: flex; flex-direction: column;
+    background: #fff; border-radius: 24px;
+    box-shadow: 0 6px 16px rgba(0,0,0,.04), 0 1px 2px rgba(0,0,0,.03);
+    scroll-snap-align: start; overflow: hidden;
+  }
+  .phone.home .home-dialog:first-child { margin-left: 16px; }
+  .phone.home .home-dialog:last-child { margin-right: 16px; }
+  .phone.home .home-dialog-head {
+    display: flex; align-items: center; gap: 10px;
+    min-height: 56px; padding: 10px 14px 8px;
+  }
+  .phone.home .home-dialog-head img {
+    width: 36px; height: 36px; border-radius: 18px; object-fit: cover; flex: none;
+    outline: 1px solid oklch(0 0 0 / 0.1); outline-offset: -1px;
+  }
+  .phone.home .home-dialog[data-peer="roland"] .home-dialog-head img { object-position: center 30%; }
+  .phone.home .home-dialog[data-peer="luo"] .home-dialog-head img { object-position: center 18%; }
+  .phone.home .home-dialog-head span { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .phone.home .home-dialog-head b {
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    color: #1a1d21; font-size: 15px; line-height: 20px; font-weight: 600; letter-spacing: -0.02em;
+  }
+  .phone.home .home-dialog-head small {
+    color: #656d76; font-size: 12px; line-height: 16px; font-weight: 500;
+  }
+  .phone.home .home-dialog-feed {
+    flex: 1; min-height: 0; overflow-y: auto; padding: 0 12px 12px;
+    scrollbar-width: none; touch-action: pan-y;
+  }
+  .phone.home .home-dialog-feed::-webkit-scrollbar { display: none; }
+  .phone.home .home-pager {
+    display: flex; justify-content: center; align-items: center; gap: 0;
+    height: 28px; flex: none;
+  }
+  .phone.home .home-pager button {
+    position: relative; width: 28px; height: 28px; padding: 0; border: 0;
+    background: transparent;
+  }
+  .phone.home .home-pager button::after {
+    content: ""; display: block; width: 6px; height: 6px; margin: 11px auto;
+    border-radius: 3px; background: #d5d8dc;
+  }
+  .phone.home .home-pager button.on::after { width: 16px; background: #1a1d21; }
+  .phone.home .home-dialog .chat-day {
+    margin: 10px 0 2px; text-align: center;
+    color: #8f959e; font-size: 13px; font-weight: 500; line-height: 20px;
+  }
+  .phone.home .home-dialog .chat-msg {
+    display: grid; grid-template-columns: 32px minmax(0, 1fr);
+    column-gap: 8px; padding: 10px 0 2px;
+  }
+  .phone.home .home-dialog .chat-msg.is-mine { grid-template-columns: minmax(0, 1fr) 32px; padding: 8px 0; }
+  .phone.home .home-dialog .chat-face {
+    width: 32px; height: 32px; border-radius: 16px;
+    display: grid; place-items: center;
+    font-size: 12px; font-weight: 600; line-height: 1; flex: none;
+  }
+  .phone.home .home-dialog .chat-face.lu { background: #ebf5fa; color: #316479; }
+  .phone.home .home-dialog .chat-face.gr { background: #3c7a94; color: #fff; }
+  .phone.home .home-dialog .chat-face.lw { background: #f3f4f6; color: #1a1d21; }
+  .phone.home .home-dialog .chat-face img { width: 32px; height: 32px; border-radius: 16px; object-fit: cover; }
+  .phone.home .home-dialog .chat-col { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; }
+  .phone.home .home-dialog .chat-msg.is-mine .chat-face { grid-column: 2; grid-row: 1; }
+  .phone.home .home-dialog .chat-msg.is-mine .chat-col { grid-column: 1; grid-row: 1; align-items: flex-end; }
+  .phone.home .home-dialog .chat-meta { display: none; }
+  .phone.home .home-dialog .chat-bubble {
+    max-width: 100%; padding: 2px 0 0;
+    background: transparent; color: #171718;
+    font-size: 16px; line-height: 24px; white-space: pre-wrap;
+  }
+  .phone.home .home-dialog .chat-msg.is-mine .chat-bubble {
+    width: fit-content; max-width: 78%; padding: 12px;
+    background: #ebf5fa; color: #171718;
+    border-radius: 20px 5px 20px 20px;
+    font-size: 16px; line-height: 23px;
+  }
+  .phone.home .home-dialog .chat-msg.is-ai .chat-bubble,
+  .phone.home .home-dialog .chat-msg:not(.is-mine):not(.is-ai) .chat-bubble {
+    width: fit-content; max-width: calc(100% - 33px); padding: 12px;
+    background: #f9fafc; color: #171718;
+    border-radius: 5px 20px 20px 20px;
+    font-size: 16px; line-height: 23px;
+  }
+  .phone.home .home-dialog .chat-msg.is-mine .chat-bubble img {
+    display: block; width: 160px; max-width: 100%; border-radius: 10px;
+    outline: 1px solid oklch(0 0 0 / 0.1);
+  }
+  .phone.home .home-dialog .ai-tools { display: flex; flex-direction: column; gap: 8px; }
+  .phone.home .ask { padding-left: 16px; padding-right: 16px; }
   .phone.home .home-time {
     align-self: center; margin: 36px 0 0;
     color: #656d76; font-size: 12px; line-height: 16px; font-weight: 400;
@@ -1910,16 +2009,29 @@
 </svg>
 <div class="board">
   <div class="col"><p class="cap">Home</p>
-    <section class="phone home" data-model="Citta">
+    <section class="phone home" data-model="Citta" data-peer="roland">
       <div class="status"><span>9:41</span><span class="status-r" aria-hidden="true"><svg class="sig" width="17" height="12" viewBox="0 0 17 12"><rect x="0" y="7" width="3" height="5" rx="0.6" fill="#000"/><rect x="4.5" y="5" width="3" height="7" rx="0.6" fill="#000"/><rect x="9" y="2.5" width="3" height="9.5" rx="0.6" fill="#000"/><rect x="13.5" y="0" width="3" height="12" rx="0.6" fill="#000"/></svg><svg class="bat" width="25" height="12" viewBox="0 0 25 12"><rect x="0.5" y="0.5" width="21" height="11" rx="2.5" fill="none" stroke="#000"/><rect x="2" y="2" width="16" height="8" rx="1.2" fill="#000"/><path d="M22.6 4h1.2a.8.8 0 0 1 .8.8v2.4a.8.8 0 0 1-.8.8h-1.2V4z" fill="#000"/></svg></span></div>
       <div class="scroll">
         <div class="stage">
-        <div class="home-hero">
-          <img class="home-face" src="../../assets/citta-avatar.png" alt="" width="66" height="66">
-          <div class="home-card">
-            <b class="home-who">Citta</b>
-            <p class="home-state" aria-hidden="true"><span class="home-state-in">is working</span></p>
-          </div>
+        <div class="home-deck" aria-label="Conversations">
+          <article class="home-dialog" data-peer="roland">
+            <header class="home-dialog-head">
+              <img src="../../luo/assets/cosmo-roland.jpg" alt="">
+              <span><b>Prof. Roland's avatar</b><small>Heavy-ion physics</small></span>
+            </header>
+            <div class="home-dialog-feed"></div>
+          </article>
+          <article class="home-dialog" data-peer="luo">
+            <header class="home-dialog-head">
+              <img src="../../assets/luo-wangyu.png" alt="">
+              <span><b>骆王宇</b><small>Skincare</small></span>
+            </header>
+            <div class="home-dialog-feed"></div>
+          </article>
+        </div>
+        <div class="home-pager" role="tablist" aria-label="Switch conversation">
+          <button type="button" class="on" data-peer="roland" role="tab" aria-selected="true" aria-label="Prof. Roland's avatar"></button>
+          <button type="button" data-peer="luo" role="tab" aria-selected="false" aria-label="骆王宇"></button>
         </div>
         <div class="home-chat" hidden></div>
       <div class="ask">
@@ -1929,7 +2041,7 @@
         <div class="composer">
           <div class="composer-main">
           <button class="plus" type="button" aria-label="Attach"><svg viewBox="0 0 16 16" fill="none"><path d="M8 3.25v9.5M3.25 8h9.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg></button>
-          <textarea class="ask-ph" rows="1" placeholder="Ask Citta" aria-label="Ask Citta" autocomplete="off" enterkeyhint="send" readonly></textarea>
+          <textarea class="ask-ph" rows="1" placeholder="Message" aria-label="Message" autocomplete="off" enterkeyhint="send" readonly></textarea>
           <div class="composer-swap">
           <button class="voice" type="button" aria-label="Voice" aria-pressed="false"><svg class="mic" viewBox="0 0 1024 1024" aria-hidden="true"><path d="M674.80640791 77.12605038A46.00840342 46.00840342 0 0 0 608.62993701 77.12605038a46.00840342 46.00840342 0 0 0 0 63.02521056 520.58823487 520.58823487 0 0 1 0 735.50420156 47.26890791 47.26890791 0 0 0 0 66.80672227 47.26890791 47.26890791 0 0 0 66.80672226 0A614.49579844 614.49579844 0 0 0 674.80640791 77.12605038z" fill="currentColor"/><path d="M467.45346641 242.88235332a47.26890791 47.26890791 0 0 0-63.02520967 0 46.63865566 46.63865566 0 0 0 0 63.02520967 299.36974747 299.36974747 0 0 1 0 422.26890732 47.26890791 47.26890791 0 0 0 0 63.02521055 46.63865566 46.63865566 0 0 0 63.02520967 0 393.90756329 393.90756329 0 0 0 0-548.31932753zM190.14254229 457.79831914a78.15126094 78.15126094 0 0 0 0 110.92436982 78.7815123 78.7815123 0 1 0 0-110.92436982z" fill="currentColor"/></svg><svg class="keys" viewBox="128 237 768 614" aria-hidden="true"><path d="M320 400m-48 0a48 48 0 1 0 96 0 48 48 0 1 0-96 0Z" fill="currentColor"/><path d="M448 448A48 48 0 1 0 400 400a48 48 0 0 0 48 48zM576 352a48 48 0 1 0 48 48 48 48 0 0 0-48-48zM704 352a48 48 0 1 0 48 48 48 48 0 0 0-48-48z" fill="currentColor"/><path d="M320 528m-48 0a48 48 0 1 0 96 0 48 48 0 1 0-96 0Z" fill="currentColor"/><path d="M448 576a48 48 0 1 0-48-48 48 48 0 0 0 48 48zM576 640H448a48 48 0 0 0 0 96h128a48 48 0 1 0 0-96zM576 480a48 48 0 1 0 48 48 48 48 0 0 0-48-48zM704 480a48 48 0 1 0 48 48 48 48 0 0 0-48-48z" fill="currentColor"/></svg></button>
           <button class="send" type="button" aria-label="Send" aria-hidden="true" disabled><svg viewBox="0 0 24 24" width="16" height="16" fill="none"><path d="M12 19V5M6 11l6-6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -2520,6 +2632,7 @@ function slideBar(bar, to, startX) {
     lens.style.transform = "";
   });
 }
+let paintHomeDialogs = () => {};
 function show(name) {
   const chatsMenu = document.querySelector(".phone.chats .chats-plus-menu");
   const chatsPlusBtn = document.querySelector(".phone.chats .icon-btn");
@@ -2551,9 +2664,10 @@ function show(name) {
     if (field) {
       field.readOnly = true;
       field.blur();
-      field.placeholder = "Ask " + (homePhone.dataset.model || "Citta");
+      field.placeholder = "Message";
       resizeField(field);
     }
+    if (name === "home" && typeof paintHomeDialogs === "function") paintHomeDialogs(false);
   }
   const profilePhoneNow = document.querySelector(".phone.profile");
   if (profilePhoneNow) {
@@ -3271,9 +3385,8 @@ function ensureLuoChat() {
   if (!sim) return;
   row.classList.add("go");
   row.addEventListener("click", () => {
-    const added = document.querySelector(".phone.added");
-    if (added) added.dataset.back = "chats";
-    show("added");
+    if (typeof openFriendChat === "function") openFriendChat("luo");
+    show("thread");
   });
 }
 function addFriendFromCard(id) {
@@ -3412,12 +3525,6 @@ if (sim) {
   document.querySelectorAll(".phone.chats .row").forEach((row) => {
     row.classList.add("go");
     row.addEventListener("click", () => {
-      if (row.dataset.chat === "luo") {
-        const added = document.querySelector(".phone.added");
-        if (added) added.dataset.back = "chats";
-        show("added");
-        return;
-      }
       openListedChat(row.dataset.chat);
       show("thread");
     });
@@ -3486,12 +3593,15 @@ if (sim) {
   const home = document.querySelector(".phone.home");
   const homeFace = home.querySelector(".home-face");
   const homeWho = home.querySelector(".home-who");
+  const homeDeck = home.querySelector(".home-deck");
+  const homePager = home.querySelector(".home-pager");
   const ask = home.querySelector(".composer");
   const placeholder = home.querySelector(".ask-ph");
   const modelName = () => home.dataset.model || "Citta";
+  const homePeer = () => home.dataset.peer === "luo" ? "luo" : "roland";
   const writePlaceholder = () => {
     const voiceOn = ask.classList.contains("is-voice");
-    placeholder.placeholder = voiceOn ? "Hold to talk" : "Ask " + modelName();
+    placeholder.placeholder = voiceOn ? "Hold to talk" : "Message";
   };
   let askDraft = "";
   const paintVoice = (on) => {
@@ -3670,13 +3780,27 @@ if (sim) {
   const sendAsk = () => {
     const text = placeholder.value.trim();
     if (!text && !photoFile) return;
-    const model = modelName();
-    (aiLogs[model] || (aiLogs[model] = [])).push({ text, file: photoFile, at: Date.now() });
+    const item = { text, file: photoFile, at: Date.now() };
+    const preview = text || (photoFile && photoFile.name) || "Photo";
+    if (homePeer() === "luo") {
+      (humanLogs.luo || (humanLogs.luo = [])).push(item);
+      if (typeof ensureLuoChat === "function") ensureLuoChat();
+      const luoPreview = document.querySelector('.phone.chats .row[data-chat="luo"] small');
+      const luoTime = document.querySelector('.phone.chats .row[data-chat="luo"] .time');
+      if (luoPreview) luoPreview.textContent = preview;
+      if (luoTime) luoTime.textContent = "Now";
+    } else {
+      rolandLog.push(item);
+      const rolandPreview = document.querySelector('.phone.chats .row[data-chat="roland"] small');
+      const rolandTime = document.querySelector('.phone.chats .row[data-chat="roland"] .time');
+      if (rolandPreview) rolandPreview.textContent = preview;
+      if (rolandTime) rolandTime.textContent = "Now";
+    }
     placeholder.value = "";
     askDraft = "";
     clearPhoto();
     paintAskDraft();
-    paintHomeChat(true);
+    paintHomeDialogs(true);
     placeholder.readOnly = false;
     placeholder.focus();
   };
@@ -3705,7 +3829,7 @@ if (sim) {
       closeAttach();
       return;
     }
-    if (!cittaSwitch.hidden) {
+    if (cittaSwitch && !cittaSwitch.hidden) {
       closeCitta();
       return;
     }
@@ -3751,8 +3875,8 @@ if (sim) {
     cittaPanel.style.maxHeight = Math.max(160, room) + "px";
   };
   const closeCitta = () => {
-    cittaSwitch.hidden = true;
-    cittaPill.setAttribute("aria-expanded", "false");
+    if (cittaSwitch) cittaSwitch.hidden = true;
+    if (cittaPill) cittaPill.setAttribute("aria-expanded", "false");
     home.classList.remove("is-switch");
   };
   const openCitta = () => {
@@ -3773,9 +3897,11 @@ if (sim) {
     home.dataset.model = name;
     badge.textContent = name;
     const face = homeFaces[name] || homeFaces.Citta;
-    homeFace.src = face.src;
-    homeFace.dataset.who = face.who;
-    homeWho.textContent = name;
+    if (homeFace) {
+      homeFace.src = face.src;
+      homeFace.dataset.who = face.who;
+    }
+    if (homeWho) homeWho.textContent = name;
     page.querySelectorAll(".models button").forEach((item) => item.classList.toggle("on", item.dataset.model === name));
     cittaPanel.querySelectorAll("[data-model]").forEach((item) => {
       const on = item.dataset.model === name;
@@ -3788,17 +3914,17 @@ if (sim) {
   cittaPanel.querySelectorAll("[data-model]").forEach((btn) => {
     btn.addEventListener("click", () => {
       paintCitta(btn.dataset.model);
-      paintHomeChat(false);
+      paintHomeDialogs(false);
       closeCitta();
     });
   });
   document.addEventListener("pointerdown", (event) => {
-    if (cittaSwitch.hidden) return;
+    if (!cittaSwitch || cittaSwitch.hidden) return;
     if (event.target.closest(".citta-panel") || event.target.closest(".home-hero")) return;
     closeCitta();
   });
   window.addEventListener("resize", () => {
-    if (!cittaSwitch.hidden) placeCitta();
+    if (cittaSwitch && !cittaSwitch.hidden) placeCitta();
   });
   const openRoland = (from) => {
     document.querySelector(".phone.roland").dataset.back = from;
@@ -3825,9 +3951,10 @@ if (sim) {
         return;
       }
       if (who === "luo") {
-        const added = document.querySelector(".phone.added");
-        if (added) added.dataset.back = "me";
-        show("added");
+        if (typeof ensureLuoChat === "function") ensureLuoChat();
+        openListedChat("luo");
+        threadPhone.dataset.back = "me";
+        show("thread");
       }
     });
   });
@@ -4126,6 +4253,20 @@ if (sim) {
     const svg = step.querySelector("svg") ? step.querySelector("svg").outerHTML : "";
     return { verb, lines: (TOOL_LINES[verb] || [step.querySelector("span") ? step.querySelector("span").textContent : ""]).slice(), svg };
   });
+  const LUO_TOOL_LINES = {
+    Searching: ["the collection brief", "cover notes", "product files"],
+    Reading: ["the skincare notes", "the collection brief", "the cover draft"],
+    Creating: ["cover copy", "a shot list", "caption lines"],
+    Browsing: ["the collection page", "product files", "the lookbook"],
+    Designing: ["the cover layout", "the title card", "the product still"],
+    Running: ["the cover check", "sample looks", "the crop pass"],
+    Processing: ["the cover notes", "the brief", "the shot list"]
+  };
+  const LUO_TOOLS = AI_TOOLS.map((item) => ({
+    verb: item.verb,
+    svg: item.svg,
+    lines: (LUO_TOOL_LINES[item.verb] || item.lines).slice()
+  }));
   const aiToolsHTML = (m) => {
     const rows = (m.tools || AI_TOOLS).map((item) => {
       const svg = typeof item.svg === "string" && item.svg.trim().startsWith("<svg") ? item.svg : "";
@@ -4173,7 +4314,7 @@ if (sim) {
   const AI_SOFT = { edge: 18, tint: 85, speed: 110 };
   const streamAiSoft = (host, text, onDone) => {
     const source = String(text || "");
-    const feed = host.closest(".home-chat") || threadScroll;
+    const feed = host.closest(".home-dialog-feed") || host.closest(".home-chat") || threadScroll;
     let raf = 0;
     let feedTimer = 0;
     let dead = false;
@@ -4396,7 +4537,7 @@ if (sim) {
     bubble.className = "chat-bubble";
     bubble.innerHTML = aiToolsHTML({
       pending: Boolean(pending),
-      tools: AI_TOOLS,
+      tools: model === "骆王宇" ? LUO_TOOLS : AI_TOOLS,
       text: pending ? "" : aiReplyFor(text, file)
     });
     col.appendChild(meta);
@@ -4442,6 +4583,7 @@ if (sim) {
     alex: { name: "Alex Okonkwo", mark: "AO", face: "ao" },
     priya: { name: "Priya Shah", mark: "PS", face: "ps" },
     roland: { name: "Prof. Roland's avatar", mark: "GR", face: "gr", twin: true },
+    luo: { name: "骆王宇", mark: "骆", face: "lw" },
     hao: { name: "Hao Zou", mark: "HZ", face: "hz" },
   };
   const HUMAN_CHATS = {
@@ -4783,6 +4925,7 @@ if (sim) {
         if (groupInfoId === "roland") paintRolandThread();
         else paintHumanThread(groupInfoId);
       }
+      paintHomeDialogs(false);
       return;
     }
     if (action === "leave") {
@@ -4846,7 +4989,10 @@ if (sim) {
       threadScroll.appendChild(day);
     }
     chat.messages.forEach((item) => threadScroll.appendChild(humanMessage(item)));
-    (humanLogs[id] || []).forEach((item) => threadScroll.appendChild(mineMessage(item.text, item.file)));
+    (humanLogs[id] || []).forEach((item) => {
+      threadScroll.appendChild(mineMessage(item.text, item.file));
+      if (id === "luo") threadScroll.appendChild(aiMessage("骆王宇", item.text, item.file));
+    });
     threadDraft = "";
     threadDock.classList.remove("is-voice");
     threadField.value = "";
@@ -4924,22 +5070,22 @@ if (sim) {
     home.classList.toggle("is-working", on);
     if (homeState) homeState.setAttribute("aria-hidden", on ? "false" : "true");
   };
-  const paintHomeChat = (liveLast) => {
-    const rows = aiLogs[modelName()] || [];
+  const paintHomeChat = (liveLast) => paintHomeDialogs(liveLast);
+  paintHomeDialogs = (liveLast) => {
     const workId = ++homeWorkId;
     setHomeWorking(false);
-    homeChat.replaceChildren();
-    homeChat.hidden = rows.length === 0;
-    home.classList.toggle("has-chat", rows.length > 0);
-    if (rows.length) {
-      if (!rows[0].at) rows[0].at = Date.now();
-      homeChat.appendChild(homeTime(rows[0].at));
-    }
-    rows.forEach((item, index) => {
-      const live = Boolean(liveLast) && index === rows.length - 1;
-      homeChat.appendChild(homeMine(item.text, item.file));
-      const ai = homeAi(item.text, item.file, live);
-      homeChat.appendChild(ai);
+    const rolandFeed = home.querySelector('.home-dialog[data-peer="roland"] .home-dialog-feed');
+    const luoFeed = home.querySelector('.home-dialog[data-peer="luo"] .home-dialog-feed');
+    if (!rolandFeed || !luoFeed) return;
+    rolandFeed.replaceChildren();
+    luoFeed.replaceChildren();
+    if (!rolandChat.cleared) rolandFeed.insertAdjacentHTML("beforeend", rolandBody);
+    else rolandFeed.insertAdjacentHTML("beforeend", '<p class="chat-day">Today</p>');
+    rolandLog.forEach((item, index) => {
+      const live = Boolean(liveLast) && homePeer() === "roland" && index === rolandLog.length - 1;
+      rolandFeed.appendChild(mineMessage(item.text, item.file));
+      const ai = aiMessage("Prof. Roland", item.text, item.file, live);
+      rolandFeed.appendChild(ai);
       if (live) {
         setHomeWorking(true);
         playAiReply(ai, item.text, item.file, () => {
@@ -4947,8 +5093,89 @@ if (sim) {
         });
       }
     });
-    homeChat.scrollTop = homeChat.scrollHeight;
+    luoFeed.insertAdjacentHTML("beforeend", '<p class="chat-day">Today</p>');
+    (humanLogs.luo || []).forEach((item, index, rows) => {
+      const live = Boolean(liveLast) && homePeer() === "luo" && index === rows.length - 1;
+      luoFeed.appendChild(mineMessage(item.text, item.file));
+      const ai = aiMessage("骆王宇", item.text, item.file, live);
+      luoFeed.appendChild(ai);
+      if (live) {
+        setHomeWorking(true);
+        playAiReply(ai, item.text, item.file, () => {
+          if (workId === homeWorkId) setHomeWorking(false);
+        });
+      }
+    });
+    startAiTools();
+    rolandFeed.scrollTop = rolandFeed.scrollHeight;
+    luoFeed.scrollTop = luoFeed.scrollHeight;
   };
+  const setHomePeer = (peer, smooth) => {
+    const next = peer === "luo" ? "luo" : "roland";
+    home.dataset.peer = next;
+    const card = home.querySelector('.home-dialog[data-peer="' + next + '"]');
+    if (homeDeck && card) {
+      const max = Math.max(0, homeDeck.scrollWidth - homeDeck.clientWidth);
+      const left = Math.min(max, Math.max(0, card.offsetLeft - 16));
+      homeDeck.scrollTo({ left, behavior: smooth && !window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "smooth" : "auto" });
+    }
+    if (homePager) {
+      homePager.querySelectorAll("button").forEach((btn) => {
+        const on = btn.dataset.peer === next;
+        btn.classList.toggle("on", on);
+        btn.setAttribute("aria-selected", on ? "true" : "false");
+      });
+    }
+    writePlaceholder();
+  };
+  if (homePager) {
+    homePager.querySelectorAll("button").forEach((btn) => {
+      btn.addEventListener("click", () => setHomePeer(btn.dataset.peer, true));
+    });
+  }
+  if (homeDeck) {
+    let deckTick = 0;
+    const syncPeerFromDeck = () => {
+      const cards = [...homeDeck.querySelectorAll(".home-dialog")];
+      const mid = homeDeck.scrollLeft + homeDeck.clientWidth / 2;
+      let best = cards[0];
+      cards.forEach((card) => {
+        if (Math.abs(card.offsetLeft + card.offsetWidth / 2 - mid) < Math.abs(best.offsetLeft + best.offsetWidth / 2 - mid)) best = card;
+      });
+      if (best) setHomePeer(best.dataset.peer, false);
+    };
+    homeDeck.addEventListener("scroll", () => {
+      window.clearTimeout(deckTick);
+      deckTick = window.setTimeout(syncPeerFromDeck, 80);
+    }, { passive: true });
+    let drag = null;
+    homeDeck.addEventListener("pointerdown", (event) => {
+      if (event.pointerType === "touch") return;
+      drag = { x: event.clientX, left: homeDeck.scrollLeft, moved: false };
+      homeDeck.setPointerCapture(event.pointerId);
+    });
+    homeDeck.addEventListener("pointermove", (event) => {
+      if (!drag) return;
+      const dx = event.clientX - drag.x;
+      if (Math.abs(dx) > 4) drag.moved = true;
+      if (!drag.moved) return;
+      homeDeck.scrollLeft = drag.left - dx;
+    });
+    const endDrag = () => {
+      if (!drag) return;
+      const moved = drag.moved;
+      drag = null;
+      if (!moved) return;
+      syncPeerFromDeck();
+      const card = home.querySelector('.home-dialog[data-peer="' + homePeer() + '"]');
+      if (card) {
+        const max = Math.max(0, homeDeck.scrollWidth - homeDeck.clientWidth);
+        homeDeck.scrollTo({ left: Math.min(max, Math.max(0, card.offsetLeft - 16)), behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      }
+    };
+    homeDeck.addEventListener("pointerup", endDrag);
+    homeDeck.addEventListener("pointercancel", endDrag);
+  }
   const paintCittaThread = (liveLast) => {
     const model = modelName();
     threadPhone.dataset.back = "home";
@@ -5000,6 +5227,10 @@ if (sim) {
       const preview = document.querySelector('.phone.chats .row[data-chat="' + id + '"] small');
       if (preview) preview.textContent = text;
       threadScroll.appendChild(mineMessage(text, null));
+      if (id === "luo") {
+        ai = aiMessage("骆王宇", text, null, true);
+        threadScroll.appendChild(ai);
+      }
     }
     if (ai) {
       startAiTools();
@@ -5170,7 +5401,8 @@ if (sim) {
   threadPhone.dataset.chat = "roland";
   threadPhone.dataset.back = "chats";
   startAiTools();
-  paintHomeChat(false);
+  paintHomeDialogs(false);
+  setHomePeer(home.dataset.peer || "roland", false);
   paintAskDraft();
   paintThreadSend();
   document.querySelector(".phone.cosmo-entry .back").addEventListener("click", () => {
