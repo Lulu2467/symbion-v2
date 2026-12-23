@@ -4480,9 +4480,7 @@ if (sim) {
       const person = groupPerson(groupInfoId);
       groupPhone.querySelector(".navline > b").textContent = "Chat info";
       groupPinSwitch.setAttribute("aria-checked", chat.pinned ? "true" : "false");
-      groupMembersBox.innerHTML = '<div class="gi-member">' + groupFaceHtml(person) + "<b>" + escapeChat(person.name) + "</b></div>" + '<button class="gi-add" type="button" aria-label="Add member"><span>+</span><b>Add</b></button>';
-      const addBtn = groupMembersBox.querySelector(".gi-add");
-      if (addBtn) addBtn.addEventListener("click", () => openCreateGroup(groupInfoId));
+      groupMembersBox.innerHTML = '<div class="gi-member">' + groupFaceHtml(person) + "<b>" + escapeChat(person.name) + "</b></div>";
       return;
     }
     const ids = groupMemberIds(chat);
