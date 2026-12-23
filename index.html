@@ -32593,6 +32593,8 @@ function paintHomeRemindNotes() {
     list.append(row);
   });
   paintHomeRemind();
+  const tabs = win.querySelector('.osbar-bell-tabs');
+  if (tabs && typeof gPlaceSlidingSeg === 'function') gPlaceSlidingSeg(tabs);
 }
 function mountHomeRemindWin(kind) {
   const win = homeRemindWin(kind);
@@ -32650,8 +32652,11 @@ function bindHomeRemindWins() {
     }
     const tab = event.target.closest('[data-remind-bell-tab]');
     if (tab) {
+      const tabs = tab.closest('.osbar-bell-tabs');
+      const prev = tabs?.querySelector('[aria-selected="true"]');
       homeRemindNotesTab = tab.dataset.remindBellTab;
       paintHomeRemindNotes();
+      if (tabs && typeof gPlaceSlidingSeg === 'function') gPlaceSlidingSeg(tabs, prev);
       return;
     }
     if (event.target.closest('[data-remind-bell-mark]')) {
