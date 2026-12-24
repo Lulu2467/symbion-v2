@@ -244,8 +244,10 @@
     transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), color 460ms cubic-bezier(0.22, 1, 0.36, 1);
   }
   .tab:active { transform: scale(0.96); }
-  .tab .ico { width: 22px; height: 22px; display: grid; }
+  .tab .ico { width: 22px; height: 22px; display: grid; place-items: center; overflow: visible; }
   .tab .ico svg { width: 22px; height: 22px; display: block; }
+  .tab .ico svg.cosmo-off,
+  .tab .ico svg.cosmo-on { width: 30px; height: 30px; margin: -4px; }
   .tab.on { color: #000; }
   .tab.on .ico svg path,
   .tab.on .ico svg circle { fill: currentColor; stroke: currentColor; stroke-width: 1.5; }
