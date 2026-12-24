@@ -481,6 +481,7 @@
   }
   .who-card:active { transform: scale(0.96); }
   .who-card:has(.who-cosmo:active),
+  .who-card:has(.who-follow:active),
   .who-card:has(.who-chat:active) { transform: none; }
   .who-card .who-open img {
     width: 40px; height: 40px; border-radius: 20px; object-fit: cover; flex: none;
@@ -517,6 +518,17 @@
   }
   .who-cosmo:active { transform: scale(0.96); }
   .who-cosmo:focus-visible { outline: none; box-shadow: inset 0 0 0 2px #9eb8c6; }
+  .who-follow {
+    position: relative; flex: none;
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 80px; height: 26px; padding: 5px 12px;
+    border: 0; border-radius: 21px; background: #EBF5FA; color: #3c7a94;
+    font: inherit; font-size: 13px; line-height: 16px; font-weight: 500;
+  }
+  .who-follow::before { content: ""; position: absolute; inset: -9px -4px; }
+  .who-follow.is-on { background: #f2f3f5; color: #656d76; }
+  .who-follow:active { transform: scale(0.96); }
+  .who-follow:focus-visible { outline: none; box-shadow: inset 0 0 0 2px #9eb8c6; }
   .who-chat {
     position: relative; flex: none;
     width: 34px; height: 26px; padding: 0; border: 0; background: transparent;
@@ -527,7 +539,7 @@
   .who-chat:active { transform: scale(0.96); }
   .who-chat:focus-visible { outline: none; box-shadow: inset 0 0 0 2px #9eb8c6; border-radius: 12px; }
   @media (prefers-reduced-motion: reduce) {
-    .who-card:active, .who-card:has(.who-cosmo:active), .who-card:has(.who-chat:active), .who-cosmo:active, .who-chat:active { transform: none; }
+    .who-card:active, .who-card:has(.who-cosmo:active), .who-card:has(.who-follow:active), .who-card:has(.who-chat:active), .who-cosmo:active, .who-follow:active, .who-chat:active { transform: none; }
   }
   .phone.schedule { background: #f3f4f6; }
   .phone.history { background: #fff; }
@@ -2313,14 +2325,14 @@
               <img src="../../luo/assets/cosmo-roland.jpg" alt="">
               <span class="txt"><b>Gunther Roland</b><small>Heavy-ion physics</small></span>
             </button>
-            <button class="who-cosmo" type="button" aria-label="Gunther Roland Cosmo"><img src="cosmo-mark.png" alt=""><span>cosmo</span></button>
+            <button class="who-follow" type="button" aria-label="Follow Gunther Roland" aria-pressed="false">Follow</button>
           </div>
           <div class="who-card" data-who="luo" data-find="骆王宇 luo wangyu skincare avatar">
             <button class="who-open" type="button" aria-label="骆王宇, Skincare">
               <img src="../../assets/luo-wangyu.png" alt="">
               <span class="txt"><b>骆王宇</b><small>Skincare</small></span>
             </button>
-            <button class="who-cosmo" type="button" aria-label="骆王宇 Cosmo"><img src="cosmo-mark.png" alt=""><span>cosmo</span></button>
+            <button class="who-follow" type="button" aria-label="Follow 骆王宇" aria-pressed="false">Follow</button>
           </div>
         </div>
         <p class="cosmo-miss" hidden>No avatars match.</p>
@@ -3940,12 +3952,25 @@ if (sim) {
   const cosmoPeople = document.querySelector(".phone.cosmo-home");
   cosmoPeople.querySelector('[data-who="roland"]').addEventListener("click", () => openRoland("cosmo-home"));
   cosmoPeople.querySelector('[data-who="luo"]').addEventListener("click", () => openLuoEntry("cosmo-home"));
-  cosmoPeople.querySelectorAll(".who-cosmo").forEach((btn) => {
+  const followedCosmo = new Set();
+  const followName = { roland: "Gunther Roland", luo: "骆王宇" };
+  const paintFollow = (btn) => {
+    const who = btn.closest(".who-card")?.dataset.who;
+    const on = followedCosmo.has(who);
+    btn.textContent = on ? "Following" : "Follow";
+    btn.classList.toggle("is-on", on);
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
+    btn.setAttribute("aria-label", (on ? "Following " : "Follow ") + (followName[who] || ""));
+  };
+  cosmoPeople.querySelectorAll(".who-follow").forEach((btn) => {
+    paintFollow(btn);
     btn.addEventListener("click", (event) => {
       event.stopPropagation();
       const who = btn.closest(".who-card")?.dataset.who;
-      if (who === "roland") openRoland("cosmo-home");
-      else if (who === "luo") openLuoEntry("cosmo-home");
+      if (!who) return;
+      if (followedCosmo.has(who)) followedCosmo.delete(who);
+      else followedCosmo.add(who);
+      paintFollow(btn);
     });
   });
   (function paintWhoCardSmoothCorners() {
