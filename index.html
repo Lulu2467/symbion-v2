@@ -1516,6 +1516,37 @@
   html[data-theme="blue"] #symbionHost .me-look b { display: block; font-size: 16px; font-weight: 650; }
   html[data-theme="blue"] #symbionHost .me-look p { margin: 4px 0 0; color: #656d76; font-size: 13px; }
   html[data-theme="blue"] #symbionHost.is-portal .me-tabs { display: none; }
+  html[data-theme="blue"] #symbionHost .studio-switch,
+  html[data-theme="blue"] #symbionHost .studio-page {
+    height: 32px; margin-left: 8px; padding: 0 10px; border: 1px solid #e6e8ec; border-radius: 8px;
+    background: #fff; color: #1a1d21; font: inherit; font-size: 13px; font-weight: 600;
+  }
+  html[data-theme="blue"] #symbionHost .studio-page { margin-left: auto; color: #3c7a94; border-color: #c5d4de; }
+  html[data-theme="blue"] #symbionHost .studio-switch:focus,
+  html[data-theme="blue"] #symbionHost .studio-page:focus { outline: none; }
+  html[data-theme="blue"] #symbionHost .studio-dash { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 0 0 8px; }
+  html[data-theme="blue"] #symbionHost .studio-dash h3 { margin: 0 0 8px; font-size: 15px; font-weight: 650; }
+  html[data-theme="blue"] #symbionHost .studio-dash p { margin: 0 0 10px; color: #656d76; font-size: 13px; line-height: 1.45; }
+  html[data-theme="blue"] #symbionHost .studio-line {
+    display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 0;
+    border: 0; border-bottom: 1px solid #e6e8ec; background: transparent; text-align: left; color: inherit;
+  }
+  html[data-theme="blue"] #symbionHost .studio-line .grow { min-width: 0; flex: 1; }
+  html[data-theme="blue"] #symbionHost .studio-line b { display: block; font-size: 14px; font-weight: 650; }
+  html[data-theme="blue"] #symbionHost .studio-line small { display: block; margin-top: 2px; color: #8b919a; font-size: 12px; }
+  html[data-theme="blue"] #symbionHost .studio-field { display: flex; flex-direction: column; gap: 6px; padding: 12px 0; border-bottom: 1px solid #e6e8ec; }
+  html[data-theme="blue"] #symbionHost .studio-field span { color: #8b919a; font-size: 12px; }
+  html[data-theme="blue"] #symbionHost .studio-field input,
+  html[data-theme="blue"] #symbionHost .studio-field textarea,
+  html[data-theme="blue"] #symbionHost .studio-field select {
+    width: 100%; box-sizing: border-box; border: 1px solid #e6e8ec; border-radius: 8px; background: #fff;
+    padding: 8px 10px; font: inherit; font-size: 14px; color: #1a1d21;
+  }
+  html[data-theme="blue"] #symbionHost .studio-field textarea { min-height: 72px; resize: vertical; }
+  html[data-theme="blue"] #symbionHost .studio-field input:focus,
+  html[data-theme="blue"] #symbionHost .studio-field textarea:focus,
+  html[data-theme="blue"] #symbionHost .studio-field select:focus { outline: none; }
+  html[data-theme="blue"] #symbionHost .studio-note { margin: 8px 0 0; color: #656d76; font-size: 13px; }
   html[data-theme="blue"] #symbionHost .me-thread,
   html[data-theme="blue"] #symbionHost .me-label-card {
     padding: 14px 0;
@@ -12252,6 +12283,36 @@
   html[data-theme="blue"] #dirHost .dir-person-hd { display: flex; align-items: center; gap: 12px; min-width: 0; }
   html[data-theme="blue"] #dirHost .dir-person-hd .dir-av { width: 44px; height: 44px; }
   html[data-theme="blue"] #dirHost .dir-person-hd .dir-summon { display: inline-flex; position: static; margin-left: auto; }
+  html[data-theme="blue"] #dirHost .dir-chan-bar,
+  html[data-theme="blue"] #dirHost .dir-chan-av,
+  html[data-theme="blue"] #dirHost .dir-chan-svc { display: flex; align-items: center; gap: 10px; min-width: 0; flex-wrap: wrap; }
+  html[data-theme="blue"] #dirHost .dir-chan-bar { justify-content: space-between; }
+  html[data-theme="blue"] #dirHost .dir-act {
+    height: 32px; padding: 0 12px; border: 1px solid #e6e8ec; border-radius: 8px;
+    background: #fff; color: #1a1d21; font-size: 13px; font-weight: 600; cursor: pointer;
+  }
+  html[data-theme="blue"] #dirHost .dir-act:hover { background: #f6f7f8; }
+  html[data-theme="blue"] #dirHost .dir-act.is-main { border-color: #c5d4de; color: #3c7a94; }
+  html[data-theme="blue"] #dirHost .dir-chan-tabs { display: flex; gap: 18px; border-bottom: 1px solid #e6e8ec; }
+  html[data-theme="blue"] #dirHost .dir-chan-tabs button {
+    border: 0; background: none; padding: 0 0 10px; color: #9aa0a6; font-size: 15px; font-weight: 500; cursor: pointer;
+  }
+  html[data-theme="blue"] #dirHost .dir-chan-tabs button.on { color: #000; font-weight: 650; border-bottom: 2px solid #3c7a94; }
+  html[data-theme="blue"] #dirHost .dir-chan-find {
+    height: 32px; padding: 0 10px; border: 1px solid #e6e8ec; border-radius: 8px; background: #fff; font: inherit; font-size: 13px;
+  }
+  html[data-theme="blue"] #dirHost .dir-chan-find:focus { outline: none; }
+  html[data-theme="blue"] #dirHost .dir-group-row {
+    display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 0; border: 0; border-bottom: 1px solid #e6e8ec;
+    background: transparent; text-align: left; color: #1a1d21; cursor: pointer;
+  }
+  html[data-theme="blue"] #dirHost .dir-group-row b { display: block; font-size: 14px; font-weight: 650; }
+  html[data-theme="blue"] #dirHost .dir-group-row small { display: block; margin-top: 2px; color: #8b919a; font-size: 12px; }
+  html[data-theme="blue"] #dirHost .dir-ask { display: flex; gap: 8px; }
+  html[data-theme="blue"] #dirHost .dir-ask input {
+    flex: 1; min-width: 0; height: 32px; padding: 0 10px; border: 1px solid #e6e8ec; border-radius: 8px; font: inherit; font-size: 13px;
+  }
+  html[data-theme="blue"] #dirHost .dir-ask input:focus { outline: none; }
   html[data-theme="blue"] #dirHost .dir-person-mods { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
   html[data-theme="blue"] #dirHost .dir-person-mod {
     display: flex;
@@ -16923,15 +16984,26 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
           <section id="editHost" aria-label="Editor" hidden><div class="edit-body"><h2 id="editTitle">Doc</h2><button type="button" class="edit-new" id="editNew"><i aria-hidden="true">+</i><span id="editNewLabel">New Doc</span></button><p class="edit-k">Recent</p><div id="editRecent"></div><div class="edit-sheet" id="editSheet" hidden><h3 id="editSheetName"></h3><div class="edit-page"></div></div></div></section>
           <section id="symbionHost" aria-label="My Symbion" hidden>
             <header class="set-bar">
-              <h2>My Cosmo</h2>
+              <h2 id="symbionTitle">My Cosmo</h2>
+              <select class="studio-switch" id="studioAvatar" hidden aria-label="Switch Avatar">
+                <option value="citta">Citta</option>
+              </select>
+              <button type="button" class="studio-page" id="studioCosmoPage" hidden>Cosmo Page</button>
               <button type="button" class="set-close" id="symbionClose" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.25 3.25 12.75 12.75M12.75 3.25 3.25 12.75" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
             </header>
             <div class="me-tabs" role="tablist" aria-label="My Symbion">
               <button type="button" class="me-tab on" data-me-tab="memory" role="tab" aria-selected="true">Memory</button>
               <button type="button" class="me-tab" data-me-tab="training" role="tab" aria-selected="false" hidden>Training</button>
               <button type="button" class="me-tab" data-me-tab="look" role="tab" aria-selected="false" hidden>Appearance</button>
+              <button type="button" class="me-tab" data-me-tab="profile" role="tab" aria-selected="false" hidden>Profile</button>
+              <button type="button" class="me-tab" data-me-tab="capabilities" role="tab" aria-selected="false" hidden>Capabilities</button>
+              <button type="button" class="me-tab" data-me-tab="post" role="tab" aria-selected="false" hidden>Post-Training</button>
             </div>
             <div class="me-scroll">
+              <div class="me-panel" data-me-panel="studio-dash" id="studioDash" hidden></div>
+              <div class="me-panel" data-me-panel="profile" id="studioProfile" hidden></div>
+              <div class="me-panel" data-me-panel="capabilities" id="studioCaps" hidden></div>
+              <div class="me-panel" data-me-panel="post" id="studioPost" hidden></div>
               <div class="me-panel" data-me-panel="portal">
                 <section class="me-account" id="meAccount">
                   <div class="me-h"><h2>Account</h2><span>lulu · 2849182439@qq.com</span></div>
@@ -21643,6 +21715,14 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
   }));
 
   let screen = 'home', tutorialStep = 1, tutorialDocPhase = null, cittaExpanded = false, newTipSeen = false, postTutorialTipPending = false, teamOpen = false, dirOpen = false, dirTab = 'cosmo', dirPersonName = '', dirQuery = '', dirGroup = 'All', dirSort = 'all', deskOpen = false, settingsOpen = false, settingsSection = 'profile', symbionOpen = false, meTab = 'portal';
+  let dirChanTab = 'threads', dirThreadQ = '', dirAsk = '';
+  const dirFriends = new Set(['roland', 'luo']);
+  const dirApplied = new Set();
+  const dirAsked = {};
+  let studioLabel = '';
+  let studioTrainOpen = false;
+  const studioDone = {};
+  const studioMode = {};
   let cosmoAdminOpen = false, cosmoAdminId = '';
   /** H0 free-browse: coach/spotlight off, stay on tutorial tail so Reminders → Goals remain scrollable. */
   let tutorialExploring = false;
@@ -26413,6 +26493,43 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
   function dirLatestPost(name) {
     return followPostsOf(name)[0] || null;
   }
+  function cosmoRailOf(name) {
+    const row = COSMO_MANAGE.find((item) => item.dir === name || item.rail === name);
+    return row ? row.rail : '';
+  }
+  function cosmoAvatarOf(name) {
+    if (name === 'Gunther Roland') return { id: 'roland', name: "Prof. Roland's twin" };
+    if (name === 'Wangyu Luo') return { id: 'luo', name: '骆王宇' };
+    return null;
+  }
+  function cosmoGroupsOf(name) {
+    if (name !== 'Gunther Roland') return [];
+    return [
+      { id: 'hip', name: 'Heavy-ion Physics', members: 8, joined: true, locked: false },
+      { id: 'notes', name: 'Section notes', members: 5, joined: true, locked: false, subs: ['Quiz desk'] },
+      { id: 'qgp', name: 'QGP reading group', members: 3, joined: true, locked: false },
+      { id: 'lab', name: 'sPHENIX lab', members: 4, joined: true, locked: false },
+      { id: 'office', name: 'Office hours', members: 2, joined: false, locked: true },
+      { id: 'board', name: 'Open QGP board', members: 1, joined: false, locked: false },
+      { id: 'seminar', name: 'Heavy seminar', members: 1, joined: false, locked: false }
+    ];
+  }
+  function dirAct(label, key, main) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'dir-act' + (main ? ' is-main' : '');
+    btn.dataset[key] = '1';
+    btn.textContent = label;
+    return btn;
+  }
+  function openChatsConvo(payload) {
+    openTeam();
+    const embed = document.querySelector('#teamHost > .slack-embed');
+    if (!embed) return;
+    const send = () => embed.contentWindow.postMessage(Object.assign({ type: 'symbion-open-convo' }, payload), window.location.origin);
+    if (embed.contentDocument && embed.contentDocument.readyState === 'complete') send();
+    else embed.addEventListener('load', send, { once: true });
+  }
   function renderFollowPerson(host) {
     if (!host) return;
     const person = dirPeople().find((p) => p.name === dirPersonName);
@@ -26423,6 +26540,7 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
       return;
     }
     const face = followFace(person);
+    const blue = document.documentElement.dataset.theme === 'blue';
     host.hidden = false;
     const back = document.createElement('button');
     back.type = 'button';
@@ -26438,50 +26556,199 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     const small = document.createElement('small');
     small.textContent = face.blurb;
     copy.append(nm, small);
-    hd.append(dirAvatar(person), copy, dirSummonBtn(person.name));
+    hd.append(dirAvatar(person), copy);
+    if (!blue) hd.append(dirSummonBtn(person.name));
     const posts = followPostsOf(person.name).slice(0, 6);
     const msgs = followMessages(person.name);
-    if (!posts.length && !msgs.length) {
-      const empty = document.createElement('p');
-      empty.className = 'dir-empty';
-      empty.hidden = false;
-      empty.textContent = 'No public posts yet.';
-      host.replaceChildren(back, hd, empty);
+    if (!blue) {
+      if (!posts.length && !msgs.length) {
+        const empty = document.createElement('p');
+        empty.className = 'dir-empty';
+        empty.hidden = false;
+        empty.textContent = 'No public posts yet.';
+        host.replaceChildren(back, hd, empty);
+        return;
+      }
+      const mods = document.createElement('div');
+      mods.className = 'dir-person-mods';
+      posts.forEach((post) => {
+        const mod = document.createElement('button');
+        mod.type = 'button';
+        mod.className = 'dir-person-mod';
+        mod.dataset.postIndex = String(DIR_POSTS.indexOf(post));
+        if (post.img) {
+          const shot = document.createElement('img');
+          shot.alt = '';
+          shot.src = post.img;
+          mod.appendChild(shot);
+        } else if (post.quote) {
+          const quote = document.createElement('p');
+          quote.className = 'dir-quote';
+          quote.textContent = post.quote;
+          mod.appendChild(quote);
+        }
+        const title = document.createElement('b');
+        title.textContent = post.title;
+        mod.appendChild(title);
+        mods.appendChild(mod);
+      });
+      const parts = [back, hd];
+      if (posts.length) parts.push(mods);
+      if (msgs.length) {
+        const sec = document.createElement('section');
+        sec.className = 'dir-person-msgs';
+        const label = document.createElement('p');
+        label.className = 'dir-k';
+        label.textContent = 'Message';
+        sec.append(label, ...msgs.map(followMsgEl));
+        parts.push(sec);
+      }
+      host.replaceChildren(...parts);
       return;
     }
-    const mods = document.createElement('div');
-    mods.className = 'dir-person-mods';
-    posts.forEach((post) => {
-      const mod = document.createElement('button');
-      mod.type = 'button';
-      mod.className = 'dir-person-mod';
-      mod.dataset.postIndex = String(DIR_POSTS.indexOf(post));
-      if (post.img) {
-        const shot = document.createElement('img');
-        shot.alt = '';
-        shot.src = post.img;
-        mod.appendChild(shot);
-      } else if (post.quote) {
-        const quote = document.createElement('p');
-        quote.className = 'dir-quote';
-        quote.textContent = post.quote;
-        mod.appendChild(quote);
-      }
-      const title = document.createElement('b');
-      title.textContent = post.title;
-      mod.appendChild(title);
-      mods.appendChild(mod);
+    const rail = cosmoRailOf(person.name);
+    const following = rail && cosmoOn.has(rail);
+    const followBtn = dirAct(following ? 'Following' : 'Follow', 'dirFollow', !following);
+    followBtn.dataset.dirFollow = rail || person.name;
+    hd.append(followBtn);
+    const avatar = cosmoAvatarOf(person.name);
+    const avRow = document.createElement('div');
+    avRow.className = 'dir-chan-av';
+    if (avatar) {
+      const avName = document.createElement('b');
+      avName.textContent = avatar.name;
+      const friends = dirAct(dirFriends.has(avatar.id) ? 'Friends' : 'Friends', 'dirFriends');
+      friends.dataset.dirFriends = avatar.id;
+      friends.textContent = dirFriends.has(avatar.id) ? 'Friends' : 'Add friend';
+      const sub = dirAct('Subscribe', 'dirSubscribe', true);
+      sub.dataset.dirSubscribe = avatar.id;
+      avRow.append(avName, friends, sub);
+    } else {
+      const none = document.createElement('small');
+      none.textContent = 'No public Avatar yet.';
+      avRow.append(none);
+    }
+    const svc = document.createElement('div');
+    svc.className = 'dir-chan-svc';
+    if (person.name === 'Gunther Roland') {
+      const course = dirAct('Heavy-ion Physics', 'dirCourse');
+      course.dataset.dirCourse = '1';
+      svc.append(course);
+    } else {
+      const none = document.createElement('small');
+      none.textContent = 'No Course Block yet.';
+      svc.append(none);
+    }
+    const groups = cosmoGroupsOf(person.name);
+    const groupBtn = dirAct('Groups · ' + groups.length, 'dirChanTab');
+    groupBtn.dataset.dirChanTab = 'groups';
+    svc.append(groupBtn);
+    const tabs = document.createElement('div');
+    tabs.className = 'dir-chan-tabs';
+    [['threads', 'Threads'], ['groups', 'Groups']].forEach(([id, label]) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.dataset.dirChanTab = id;
+      btn.className = dirChanTab === id ? 'on' : '';
+      btn.textContent = label;
+      tabs.append(btn);
     });
-    const parts = [back, hd];
-    if (posts.length) parts.push(mods);
-    if (msgs.length) {
-      const sec = document.createElement('section');
-      sec.className = 'dir-person-msgs';
-      const label = document.createElement('p');
-      label.className = 'dir-k';
-      label.textContent = 'Message';
-      sec.append(label, ...msgs.map(followMsgEl));
-      parts.push(sec);
+    const parts = [back, hd, avRow, svc, tabs];
+    if (dirChanTab === 'groups') {
+      if (!groups.length) {
+        const empty = document.createElement('p');
+        empty.className = 'dir-empty';
+        empty.textContent = 'No groups yet.';
+        parts.push(empty);
+      } else {
+        groups.forEach((group) => {
+          const row = document.createElement('button');
+          row.type = 'button';
+          row.className = 'dir-group-row';
+          row.dataset.cosmoGroup = group.id;
+          const copyG = document.createElement('span');
+          const title = document.createElement('b');
+          title.textContent = group.name;
+          const meta = document.createElement('small');
+          const full = group.members >= 500;
+          meta.textContent = (group.locked ? 'Protected · ' : '') + group.members + ' of 500' + (full ? ' · Full' : '') + (group.joined ? ' · Joined' : dirApplied.has(group.id) ? ' · Request sent' : ' · Apply') + (group.subs && group.subs.length ? ' · ' + group.subs.join(', ') : '');
+          copyG.append(title, meta);
+          row.append(copyG);
+          parts.push(row);
+        });
+      }
+    } else {
+      const find = document.createElement('input');
+      find.className = 'dir-chan-find';
+      find.type = 'search';
+      find.placeholder = 'Search threads';
+      find.setAttribute('aria-label', 'Search threads');
+      find.value = dirThreadQ;
+      find.dataset.dirThreadQ = '1';
+      parts.push(find);
+      const ask = document.createElement('form');
+      ask.className = 'dir-ask';
+      ask.dataset.dirAsk = '1';
+      const askIn = document.createElement('input');
+      askIn.type = 'text';
+      askIn.placeholder = 'Ask a question';
+      askIn.setAttribute('aria-label', 'Ask a question');
+      askIn.value = dirAsk;
+      const askGo = document.createElement('button');
+      askGo.type = 'submit';
+      askGo.className = 'dir-act is-main';
+      askGo.textContent = 'Post';
+      ask.append(askIn, askGo);
+      parts.push(ask);
+      const q = dirThreadQ.trim().toLowerCase();
+      const asked = dirAsked[person.name] || [];
+      const shown = posts.filter((post) => !q || post.title.toLowerCase().includes(q));
+      asked.filter((text) => !q || text.toLowerCase().includes(q)).forEach((text) => {
+        const row = document.createElement('p');
+        row.className = 'dir-empty';
+        row.textContent = text;
+        parts.push(row);
+      });
+      if (shown.length) {
+        const mods = document.createElement('div');
+        mods.className = 'dir-person-mods';
+        shown.forEach((post) => {
+          const mod = document.createElement('button');
+          mod.type = 'button';
+          mod.className = 'dir-person-mod';
+          mod.dataset.postIndex = String(DIR_POSTS.indexOf(post));
+          if (post.img) {
+            const shot = document.createElement('img');
+            shot.alt = '';
+            shot.src = post.img;
+            mod.appendChild(shot);
+          } else if (post.quote) {
+            const quote = document.createElement('p');
+            quote.className = 'dir-quote';
+            quote.textContent = post.quote;
+            mod.appendChild(quote);
+          }
+          const title = document.createElement('b');
+          title.textContent = post.title;
+          mod.appendChild(title);
+          mods.appendChild(mod);
+        });
+        parts.push(mods);
+      } else if (!asked.length) {
+        const empty = document.createElement('p');
+        empty.className = 'dir-empty';
+        empty.textContent = q ? 'No threads match.' : 'No public posts yet.';
+        parts.push(empty);
+      }
+      if (msgs.length && !q) {
+        const sec = document.createElement('section');
+        sec.className = 'dir-person-msgs';
+        const label = document.createElement('p');
+        label.className = 'dir-k';
+        label.textContent = 'Message';
+        sec.append(label, ...msgs.map(followMsgEl));
+        parts.push(sec);
+      }
     }
     host.replaceChildren(...parts);
   }
@@ -27053,6 +27320,65 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     const enter = e.target.closest('.dir-enter');
     if (enter) {
       dirPersonName = enter.closest('.dir-card')?.dataset.dirName || '';
+      dirChanTab = 'threads';
+      dirThreadQ = '';
+      dirAsk = '';
+      renderDir();
+      return;
+    }
+    const chanTab = e.target.closest('[data-dir-chan-tab]');
+    if (chanTab) {
+      dirChanTab = chanTab.dataset.dirChanTab;
+      renderDir();
+      return;
+    }
+    const followBtn = e.target.closest('[data-dir-follow]');
+    if (followBtn) {
+      const name = followBtn.dataset.dirFollow;
+      if (cosmoOn.has(name)) cosmoOn.delete(name);
+      else cosmoOn.add(name);
+      paintCosmoRail();
+      paintCosmoManage();
+      renderDir();
+      return;
+    }
+    const friendsBtn = e.target.closest('[data-dir-friends]');
+    if (friendsBtn) {
+      const id = friendsBtn.dataset.dirFriends;
+      dirFriends.add(id);
+      openChatsConvo({ person: id });
+      return;
+    }
+    const subBtn = e.target.closest('[data-dir-subscribe]');
+    if (subBtn) {
+      showToastMsg('Subscription payment waits for the Token wallet.');
+      return;
+    }
+    if (e.target.closest('[data-dir-course]')) {
+      deskDriveTab = 'courses';
+      openDesk('drive');
+      paintDeskDrive();
+      return;
+    }
+    const groupRow = e.target.closest('[data-cosmo-group]');
+    if (groupRow) {
+      const id = groupRow.dataset.cosmoGroup;
+      const group = cosmoGroupsOf(dirPersonName).find((row) => row.id === id);
+      if (!group) return;
+      if (group.joined) {
+        openChatsConvo({ id });
+        return;
+      }
+      if (group.locked) {
+        showToastMsg('This group joins only with an invite.');
+        return;
+      }
+      if (group.members >= 500) {
+        showToastMsg('This group is full.');
+        return;
+      }
+      dirApplied.add(id);
+      showToastMsg('Request sent. Joining waits for approval.');
       renderDir();
       return;
     }
@@ -27079,7 +27405,32 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     const card = e.target.closest('.dir-card');
     if (card && !card.classList.contains('is-follow')) showToastMsg('Cosmo · ' + card.dataset.dirName);
   });
+  document.getElementById('dirHost')?.addEventListener('input', (e) => {
+    if (e.target.matches('[data-dir-thread-q]')) {
+      dirThreadQ = e.target.value;
+      const host = document.getElementById('dirPerson');
+      const keep = e.target.selectionStart;
+      renderFollowPerson(host);
+      const next = host && host.querySelector('[data-dir-thread-q]');
+      if (next) {
+        next.focus();
+        next.setSelectionRange(keep, keep);
+      }
+    }
+    if (e.target.closest('[data-dir-ask]')) dirAsk = e.target.value;
+  });
   document.getElementById('dirHost')?.addEventListener('submit', (e) => {
+    const ask = e.target.closest('[data-dir-ask]');
+    if (ask) {
+      e.preventDefault();
+      const text = (ask.querySelector('input')?.value || '').trim();
+      if (!text || !dirPersonName) return;
+      dirAsked[dirPersonName] = dirAsked[dirPersonName] || [];
+      dirAsked[dirPersonName].unshift(text);
+      dirAsk = '';
+      renderDir();
+      return;
+    }
     const form = e.target.closest('[data-chao-form]');
     if (!form) return;
     e.preventDefault();
@@ -27111,6 +27462,7 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     if (deskOpen) closeDesk();
     if (settingsOpen) closeSettings();
     if (symbionOpen) closeSymbion();
+    if (cosmoAdminOpen) closeCosmoAdmin();
     teamOpen = true;
     screen = 'team';
     applyTheme();
@@ -27270,6 +27622,10 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     }
     if (event.data.type === 'symbion-open-cosmo') {
       openDir('cosmo');
+      return;
+    }
+    if (event.data.type === 'symbion-open-chat') {
+      openChatsConvo({ id: event.data.id, person: event.data.person });
       return;
     }
     if (event.data.type === 'symbion-ai-sync') {
@@ -30156,7 +30512,49 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     { id: 'bright', name: 'Bright' }
   ];
   let siVoice = 'warm';
-  function symbionCan(id) { return id === 'memory' || (meHasSI && (id === 'training' || id === 'look')); }
+  function studioBlue() {
+    return document.documentElement.dataset.theme === 'blue' && document.documentElement.dataset.palette !== 'green' && document.documentElement.dataset.home !== 'v2';
+  }
+  function symbionCan(id) {
+    if (studioBlue()) return id === 'profile' || id === 'capabilities' || id === 'post';
+    return id === 'memory' || (meHasSI && (id === 'training' || id === 'look'));
+  }
+  function paintStudio() {
+    const title = document.getElementById('symbionTitle');
+    const sw = document.getElementById('studioAvatar');
+    const page = document.getElementById('studioCosmoPage');
+    const dash = document.getElementById('studioDash');
+    const profile = document.getElementById('studioProfile');
+    const caps = document.getElementById('studioCaps');
+    const post = document.getElementById('studioPost');
+    if (title) title.textContent = 'Your Avatar';
+    if (sw) sw.hidden = false;
+    if (page) page.hidden = false;
+    if (dash) {
+      dash.hidden = false;
+      dash.innerHTML = '<div class="studio-dash"><section><h3>Earnings</h3><p>Lectures 0 · Subscriptions 0 · Token calls 0</p><button type="button" class="me-btn" data-studio-price>Set Price</button></section><section><h3>Activities</h3><p>Lectures today 0 · Questions answered 0 · Skill calls 0</p><button type="button" class="me-btn" data-studio-audience>Audience Chats</button></section></div><p class="studio-note" id="studioAudience" hidden>No audience chats yet.</p>';
+    }
+    if (profile) {
+      profile.innerHTML = '<label class="studio-field"><span>Name</span><input id="studioName" value="Citta"></label><label class="studio-field"><span>Guardian</span><input id="studioGuardian" value="Lulu"></label><label class="studio-field"><span>Bio</span><textarea id="studioBio" rows="3">Personal assistant for Lulu. Lecture notes, reading reports, and section notes stay with the course.</textarea></label><label class="studio-field"><span>Writing style</span><input id="studioStyle" value="Chapters open with the claim, then the figure, then the caveat."></label><label class="studio-field"><span>Base model</span><select id="studioModel"><option>Citta</option></select></label><div class="studio-line"><div class="grow"><b>Appearance</b><small>Static photo. Live appearance waits for Token payment.</small></div><button type="button" class="me-btn" data-studio-live>Set Live</button></div><div class="studio-line"><div class="grow"><b>Voice</b><small>Standard. Custom voice waits for Token payment.</small></div><button type="button" class="me-btn" data-studio-voice>Customize</button></div><p class="studio-note">Citta is the private assistant. Cosmo can name one public Avatar. The two keep separate memory.</p>';
+    }
+    if (caps) {
+      caps.innerHTML = '<div class="studio-line"><div class="grow"><b>Knowledge</b><small>Lecture 5, Reading report, Phase diagram, Notes and slides.</small></div><button type="button" class="me-btn" data-studio-unlock="Knowledge">Unlock</button></div><div class="studio-line"><div class="grow"><b>Skills</b><small>No skills enabled yet.</small></div><button type="button" class="me-btn" data-studio-unlock="Skills">Add skill</button></div><div class="studio-line"><div class="grow"><b>Storage</b><small>0 of the current space used.</small></div><button type="button" class="me-btn" data-studio-unlock="Storage">Buy space</button></div>';
+    }
+    if (post) {
+      if (studioTrainOpen) {
+        const rows = SI_LABELS.filter((row) => studioDone[row.id]).map((row) => `<div class="studio-line"><div class="grow"><b>${row.title}</b><small>${studioDone[row.id]}</small></div></div>`).join('') || '<p class="studio-note">No submitted labels yet.</p>';
+        post.innerHTML = `<div class="studio-line"><div class="grow"><b>Train List</b><small>0 Token until a label is confirmed for training.</small></div><button type="button" class="me-btn" data-studio-train-back>Back</button><button type="button" class="me-btn" data-studio-train-send>Send to train</button></div>${rows}`;
+      } else if (studioLabel) {
+        const row = SI_LABELS.find((item) => item.id === studioLabel);
+        const mode = studioMode[studioLabel] || 'correction';
+        post.innerHTML = row ? `<div class="studio-line"><div class="grow"><b>${row.title}</b><small>${row.answer}</small></div><button type="button" class="me-btn" data-studio-mode="correction">Correction</button><button type="button" class="me-btn" data-studio-mode="guidance">Guidance</button></div>${mode === 'guidance' ? '<p class="studio-note">Say how you want this answered. New answers wait for the model service.</p><label class="studio-field"><span>Guidance</span><textarea id="studioGuide" rows="3"></textarea></label>' : `<label class="studio-field"><span>Correction</span><textarea id="studioFix" rows="3">${row.answer}</textarea></label>`}<button type="button" class="me-btn" data-studio-submit>Submit</button>` : '';
+      } else {
+        const open = SI_LABELS.filter((row) => !studioDone[row.id]);
+        const rows = open.map((row) => `<button type="button" class="studio-line" data-studio-label="${row.id}"><div class="grow"><b>${row.title}</b><small>${row.answer}</small></div></button>`).join('') || '<p class="studio-note">No questions to label.</p>';
+        post.innerHTML = `<div class="studio-line"><div class="grow"><b>To label</b><small>${open.length} questions</small></div><button type="button" class="me-btn" data-studio-train>Train List</button></div>${rows}`;
+      }
+    }
+  }
   const MY_KNOWLEDGE = [
     { title: 'Lecture 5', body: '2:30 in 6-120. Slides are in Files. Three quiz questions at the end.' },
     { title: 'Reading report', body: '820 of 1,500 words. Due tomorrow. The phase diagram is not part of the word count until she confirms it.' },
@@ -30512,6 +30910,32 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
   function paintMe() {
     const host = document.getElementById('symbionHost');
     if (!host) return;
+    if (studioBlue()) {
+      if (!symbionCan(meTab)) meTab = 'profile';
+      paintStudio();
+      host.classList.remove('is-portal');
+      document.querySelectorAll('#symbionHost [data-me-tab], .osbar-mine-menu [data-symbion]').forEach((btn) => {
+        const id = btn.dataset.meTab || btn.dataset.symbion;
+        const allowed = symbionCan(id);
+        btn.hidden = !allowed;
+        const on = allowed && symbionOpen && id === meTab;
+        if (btn.dataset.meTab) {
+          btn.classList.toggle('on', on);
+          btn.setAttribute('aria-selected', String(on));
+        }
+        if (on) btn.setAttribute('aria-current', 'page');
+        else btn.removeAttribute('aria-current');
+      });
+      host.querySelectorAll('[data-me-panel]').forEach((panel) => {
+        const id = panel.dataset.mePanel;
+        panel.hidden = id === 'studio-dash' ? false : id !== meTab;
+      });
+      return;
+    }
+    const title = document.getElementById('symbionTitle');
+    if (title) title.textContent = 'My Cosmo';
+    document.getElementById('studioAvatar')?.setAttribute('hidden', '');
+    document.getElementById('studioCosmoPage')?.setAttribute('hidden', '');
     if (!symbionCan(meTab) && meTab !== 'portal') meTab = 'memory';
     paintMyCosmo();
     paintMemory();
@@ -30595,9 +31019,12 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     if (settingsOpen) closeSettings();
     if (cosmoAdminOpen) closeCosmoAdmin();
     if (!v2 && window.closePaneFloat) window.closePaneFloat();
-    const meTabs = { know: 'portal', portal: 'portal', memory: 'memory', skill: 'training', training: 'training', loop: 'look', look: 'look' };
+    const meTabs = studioBlue()
+      ? { know: 'profile', portal: 'profile', memory: 'profile', skill: 'capabilities', training: 'post', loop: 'profile', look: 'profile', profile: 'profile', capabilities: 'capabilities', post: 'post' }
+      : { know: 'portal', portal: 'portal', memory: 'memory', skill: 'training', training: 'training', loop: 'look', look: 'look' };
     if (meTabs[tab]) meTab = meTabs[tab];
-    if (!symbionCan(meTab) && meTab !== 'portal') meTab = 'memory';
+    if (studioBlue()) { if (!symbionCan(meTab)) meTab = 'profile'; }
+    else if (!symbionCan(meTab) && meTab !== 'portal') meTab = 'memory';
     symbionOpen = true;
     screen = 'home';
     applyTheme();
@@ -30639,6 +31066,8 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     if (tab) {
       if (!symbionCan(tab.dataset.meTab)) return;
       meTab = tab.dataset.meTab;
+      studioLabel = '';
+      studioTrainOpen = false;
       paintMe();
       const scroll = document.querySelector('#symbionHost .me-scroll');
       if (scroll) scroll.scrollTop = 0;
@@ -30685,6 +31114,39 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     if (mine && meCanManageCosmo) { showCosmoAdmin(mine.dataset.myCosmo); return; }
     const act = e.target.closest('[data-me-act]');
     if (act) showToastMsg('My Symbion · ' + act.dataset.meAct);
+    if (e.target.closest('#studioCosmoPage')) { showCosmoAdmin('lulu'); return; }
+    if (e.target.closest('[data-studio-price]')) { showToastMsg('Setting a price waits for the Token wallet.'); return; }
+    if (e.target.closest('[data-studio-audience]')) {
+      const box = document.getElementById('studioAudience');
+      if (box) box.hidden = false;
+      return;
+    }
+    if (e.target.closest('[data-studio-live]') || e.target.closest('[data-studio-voice]')) {
+      showToastMsg('This waits for Token payment.');
+      return;
+    }
+    const unlock = e.target.closest('[data-studio-unlock]');
+    if (unlock) { showToastMsg(unlock.dataset.studioUnlock + ' waits for Token payment.'); return; }
+    const labelBtn = e.target.closest('[data-studio-label]');
+    if (labelBtn) { studioLabel = labelBtn.dataset.studioLabel; studioTrainOpen = false; paintStudio(); return; }
+    const modeBtn = e.target.closest('[data-studio-mode]');
+    if (modeBtn) { studioMode[studioLabel] = modeBtn.dataset.studioMode; paintStudio(); return; }
+    if (e.target.closest('[data-studio-submit]')) {
+      const mode = studioMode[studioLabel] || 'correction';
+      if (mode === 'guidance') {
+        showToastMsg('New answers wait for the model service.');
+        return;
+      }
+      const text = document.getElementById('studioFix')?.value.trim();
+      if (!text) return;
+      studioDone[studioLabel] = text;
+      studioLabel = '';
+      paintStudio();
+      return;
+    }
+    if (e.target.closest('[data-studio-train]')) { studioTrainOpen = true; studioLabel = ''; paintStudio(); return; }
+    if (e.target.closest('[data-studio-train-back]')) { studioTrainOpen = false; paintStudio(); return; }
+    if (e.target.closest('[data-studio-train-send]')) { showToastMsg('Training waits for the admin service.'); return; }
   });
   const symbionMenu = document.querySelector('.osbar-mine-wrap');
   const symbionMenuBtn = symbionMenu && symbionMenu.querySelector('.osbar-mine');

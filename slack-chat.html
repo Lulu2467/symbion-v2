@@ -509,13 +509,37 @@
   #chatClose { border: 0; background: transparent; box-shadow: none; }
   #chatClose:hover { background: var(--hover); }
   #chatClose:focus-visible { box-shadow: none; }
-  .tabs { height: 38px; flex: none; display: flex; gap: 4px; padding: 0 12px; border-bottom: 1px solid var(--line); }
+  .tabs { height: 38px; flex: none; display: flex; gap: 4px; padding: 0 12px; border-bottom: 1px solid var(--line); overflow-x: auto; }
   .tabs button {
     height: 100%; padding: 0 8px; font-size: 13px; font-weight: 700; color: var(--ink-2);
-    border-bottom: 2px solid transparent;
+    border-bottom: 2px solid transparent; flex: none;
   }
   .tabs button.on { color: var(--ink); border-bottom-color: var(--accent); }
   .tabs button:hover { color: var(--ink); }
+  .collab { padding: 16px 20px 24px; display: flex; flex-direction: column; gap: 12px; }
+  .collab h3 { margin: 0; font-size: 15px; font-weight: 650; color: var(--ink); }
+  .collab p { margin: 0; font-size: 13px; line-height: 1.45; color: var(--ink-2); }
+  .collab-row { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .collab-row:last-child { border-bottom: 0; }
+  .collab-row .grow { min-width: 0; flex: 1; }
+  .collab-row b, .collab-row small { display: block; }
+  .collab-row small { color: var(--ink-2); font-size: 12px; }
+  .collab-tools { display: flex; flex-wrap: wrap; gap: 8px; }
+  .collab-form { display: flex; gap: 8px; align-items: center; }
+  .collab-form input, .collab-form select, .group-name {
+    flex: 1; min-width: 0; height: 32px; padding: 0 10px; border: 1px solid var(--line); border-radius: 8px;
+    background: #fff; color: var(--ink); font: inherit; font-size: 13px;
+  }
+  .collab-form input:focus, .collab-form select:focus, .group-name:focus { outline: none; }
+  .sub-ask { padding: 8px 20px; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 10px; }
+  .sub-ask p { margin: 0; flex: 1; font-size: 13px; color: var(--ink-2); }
+  html[data-embed] #subscribeBtn {
+    flex: none; height: 32px; margin-right: 2px; padding: 0 10px;
+    border: 0; border-radius: 8px; background: transparent;
+    color: #1d1d1f; font-size: 13px; font-weight: 500;
+  }
+  html[data-embed] #subscribeBtn:hover { background: #f2f3f5; }
+  html[data-embed] #subscribeBtn:focus, html[data-embed] #subscribeBtn:focus-visible { outline: none; }
   .topic {
     flex: none; padding: 8px 20px; border-bottom: 1px solid var(--line);
     font-size: 13px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
@@ -1289,6 +1313,8 @@
         <button type="button" class="side-plus" id="wsBtn" aria-label="Add a friend or group" aria-haspopup="menu" aria-expanded="false" aria-controls="wsMenu"><svg viewBox="0 0 1024 1024" aria-hidden="true"><path fill="currentColor" d="M668.734694 532.897959H355.265306c-11.493878 0-20.897959-9.404082-20.897959-20.897959s9.404082-20.897959 20.897959-20.897959h313.469388c11.493878 0 20.897959 9.404082 20.897959 20.897959s-9.404082 20.897959-20.897959 20.897959z"/><path fill="currentColor" d="M512 689.632653c-11.493878 0-20.897959-9.404082-20.897959-20.897959V355.265306c0-11.493878 9.404082-20.897959 20.897959-20.897959s20.897959 9.404082 20.897959 20.897959v313.469388c0 11.493878-9.404082 20.897959-20.897959 20.897959z"/><path fill="currentColor" d="M512 929.959184c-230.4 0-417.959184-187.559184-417.959184-417.959184s187.559184-417.959184 417.959184-417.959184 417.959184 187.559184 417.959184 417.959184-187.559184 417.959184-417.959184 417.959184z m0-794.122449c-207.412245 0-376.163265 168.75102-376.163265 376.163265s168.75102 376.163265 376.163265 376.163265 376.163265-168.75102 376.163265-376.163265-168.75102-376.163265-376.163265-376.163265z"/></svg></button>
         <div class="pop-menu ws-menu" id="wsMenu" hidden role="menu">
           <button type="button" class="mi" role="menuitem" data-menu="people">Add a friend</button>
+          <button type="button" class="mi" role="menuitem" data-menu="requests">Friend requests</button>
+          <button type="button" class="mi" role="menuitem" data-menu="group">Create a group</button>
           <button type="button" class="mi" role="menuitem" data-menu="browse">Join a channel</button>
         </div>
       </div>
@@ -1356,6 +1382,23 @@ const convos = [
       { who: 'alex', time: 'Yesterday', text: "I'm stopping at jet quenching so I don't go over the cap." }
     ] }
 ];
+convos.forEach((c) => {
+  if (c.kind !== 'channel') return;
+  c.announcements = c.topic ? [{ who: c.owner, time: 'Today', text: c.topic, pinned: true }] : [];
+  c.tasks = [];
+  c.docs = [];
+  c.subgroups = [];
+});
+const hipChat = convos.find((c) => c.id === 'hip');
+if (hipChat) {
+  hipChat.tasks = [{ id: 'read', title: 'Reading report', who: 'lulu', due: 'Tomorrow', status: 'todo' }];
+  hipChat.docs = [{ id: 'deck', title: 'Lecture 5 deck', who: 'lulu' }];
+}
+const notesChat = convos.find((c) => c.id === 'notes');
+if (notesChat) notesChat.subgroups = [{ id: 'quiz', name: 'Quiz desk', members: ['chris', 'maya', 'lulu'] }];
+const friendIncoming = [{ id: 'priya' }];
+const friendSent = new Set();
+const avatarPaid = new Set(['citta']);
 const directory = [
   { id: 'office', name: 'Office hours', topic: 'TA hours for Heavy-ion Physics.', members: ['chris', 'maya'],
     messages: [{ who: 'chris', time: 'Monday', text: 'Office hours are Tuesday 4–5 in 6-120. Bring the lecture 5 questions.' }] },
@@ -1364,7 +1407,7 @@ const directory = [
   { id: 'seminar', name: 'Heavy seminar', topic: 'Weekly seminar for Heavy-ion Physics.', members: ['chris'],
     messages: [{ who: 'chris', time: 'Yesterday', text: "This week's seminar is the jet quenching paper." }] }
 ];
-const state = { rail: 'home', id: 'hip', tab: 'messages', thread: null, reply: null, q: '', shut: new Set(), drafts: {}, view: null, pick: '', details: null, detailQ: '', detailWho: 'all', editing: null, editVal: '', adder: null, notifyOpen: false, setView: '', setQ: '', setPos: null, chanFind: false, findQ: '', findOn: {}, fileQ: '', aiMenu: false, aiQ: '' };
+const state = { rail: 'home', id: 'hip', tab: 'messages', thread: null, reply: null, q: '', shut: new Set(), drafts: {}, view: null, pick: '', details: null, detailQ: '', detailWho: 'all', editing: null, editVal: '', adder: null, notifyOpen: false, setView: '', setQ: '', setPos: null, chanFind: false, findQ: '', findOn: {}, fileQ: '', aiMenu: false, aiQ: '', groupName: '', groupPick: [], taskFilter: 'all', subscribeAsk: false, commonsOn: false };
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const convo = () => convos.find((c) => c.id === state.id);
@@ -1745,7 +1788,9 @@ function peopleResults() {
     const dm = convos.find((c) => c.kind === 'dm' && c.person === id);
     const btn = dm
       ? `<button type="button" class="act" data-open="${dm.id}">Message</button>`
-      : `<button type="button" class="act go" data-add="${id}">Add</button>`;
+      : friendSent.has(id)
+        ? `<button type="button" class="act" disabled>Request sent</button>`
+        : `<button type="button" class="act go" data-add="${id}">Send request</button>`;
     return `<article class="finder-card">${face(id, 'md')}<div class="grow"><b>${esc(p.name)}</b><small>${esc(p.email || '')}</small></div>${btn}</article>`;
   }).join('');
 }
@@ -1770,14 +1815,132 @@ function channelResults() {
 function addPerson(id) {
   const p = people[id];
   if (!p || id === 'lulu' || p.twin) return;
+  const dm = convos.find((c) => c.kind === 'dm' && c.person === id);
+  if (dm) {
+    open(dm.id);
+    showToast(`Opened ${p.name}.`);
+    return;
+  }
+  if (friendSent.has(id)) {
+    showToast(`Request to ${p.name} is waiting.`);
+    return;
+  }
+  friendSent.add(id);
+  showToast(`Request sent to ${p.name}.`);
+  if (state.view === 'people') renderView();
+}
+function acceptFriend(id) {
+  const p = people[id];
+  if (!p) return;
+  const ix = friendIncoming.findIndex((row) => row.id === id);
+  if (ix >= 0) friendIncoming.splice(ix, 1);
   let dm = convos.find((c) => c.kind === 'dm' && c.person === id);
-  const existed = !!dm;
   if (!dm) {
     dm = { id: 'dm-' + id, kind: 'dm', person: id, messages: [], openedAt: Date.now() };
     convos.push(dm);
   }
   open(dm.id);
-  showToast(existed ? `Opened ${p.name}.` : `Added ${p.name}. The conversation is in your list.`);
+  showToast(`${p.name} is now a friend.`);
+}
+function declineFriend(id) {
+  const ix = friendIncoming.findIndex((row) => row.id === id);
+  if (ix >= 0) friendIncoming.splice(ix, 1);
+  renderView();
+}
+function friendIds() {
+  return convos.filter((c) => c.kind === 'dm' && c.person !== 'lulu').map((c) => c.person);
+}
+function requestsHTML() {
+  const incoming = friendIncoming.map((row) => {
+    const p = people[row.id];
+    if (!p) return '';
+    return `<article class="finder-card">${face(row.id, 'md')}<div class="grow"><b>${esc(p.name)}</b><small>Wants to be friends</small></div><button type="button" class="act" data-decline="${row.id}">Decline</button><button type="button" class="act go" data-accept="${row.id}">Accept</button></article>`;
+  }).join('');
+  const sent = [...friendSent].map((id) => {
+    const p = people[id];
+    if (!p) return '';
+    return `<article class="finder-card">${face(id, 'md')}<div class="grow"><b>${esc(p.name)}</b><small>Request sent</small></div></article>`;
+  }).join('');
+  if (!incoming && !sent) return '<p class="finder-empty"><b>No friend requests</b>Send a request from Add a friend.</p>';
+  return `${incoming ? `<p class="finder-empty"><b>Incoming</b></p>${incoming}` : ''}${sent ? `<p class="finder-empty"><b>Sent</b></p>${sent}` : ''}`;
+}
+function groupHTML() {
+  const ids = friendIds();
+  const rows = ids.map((id) => {
+    const on = state.groupPick.includes(id);
+    return `<article class="finder-card">${face(id, 'md')}<div class="grow"><b>${esc(people[id].name)}</b><small>${people[id].twin ? 'Avatar' : 'Friend'}</small></div><button type="button" class="act${on ? ' go' : ''}" data-group-pick="${id}">${on ? 'Selected' : 'Select'}</button></article>`;
+  }).join('');
+  return `<div class="collab"><label class="collab-form"><input class="group-name" id="groupName" type="text" placeholder="Group name" aria-label="Group name" value="${esc(state.groupName)}"></label><div class="collab-tools"><button type="button" class="act go" id="groupGo"${state.groupPick.length && state.groupName.trim() ? '' : ' disabled'}>Create group</button></div></div>${rows || '<p class="finder-empty"><b>No friends yet</b>Add a friend before creating a group.</p>'}`;
+}
+function createGroup() {
+  const name = state.groupName.trim();
+  if (!name || !state.groupPick.length) return;
+  const id = 'grp-' + Date.now();
+  const members = ['lulu', ...state.groupPick];
+  convos.push({
+    id, kind: 'channel', name, topic: '', owner: 'lulu', members, messages: [],
+    announcements: [], tasks: [], docs: [], subgroups: [], sys: 'You created this group'
+  });
+  state.groupName = '';
+  state.groupPick = [];
+  open(id);
+  showToast(`Created ${name}.`);
+}
+function needsAvatarPay(c) {
+  return !!(c && c.kind === 'dm' && people[c.person] && people[c.person].twin && !avatarPaid.has(c.person));
+}
+function subscribeBar(c) {
+  if (!needsAvatarPay(c) && !state.subscribeAsk) return '';
+  const name = people[c.person].name;
+  return `<div class="sub-ask"><p>${esc(name)} needs a subscription before this chat can use the Avatar service. Subscription fee and Token call fee are charged separately.</p><button type="button" class="act" data-sub-cancel>Cancel</button><button type="button" class="act go" data-sub-pay>Pay with Token</button></div>`;
+}
+function channelTabs(c) {
+  const tabs = c.kind === 'channel'
+    ? [['messages', 'Messages'], ['files', 'Files'], ['commons', 'Commons'], ['announcements', 'Announcements'], ['tasks', 'Tasks'], ['docs', 'Docs'], ['members', 'Members']]
+    : [['messages', 'Messages'], ['files', 'Files']];
+  return `<div class="tabs" role="tablist">${tabs.map(([id, label]) => `<button type="button" class="${state.tab === id ? 'on' : ''}" data-tab="${id}">${label}</button>`).join('')}</div>`;
+}
+function commonsHTML(c) {
+  const live = state.commonsOn ? 'You are in Commons. Microphone and camera stay off until you turn them on.' : 'Join the group video. You can leave at any time.';
+  return `<div class="collab"><h3>Commons</h3><p>${live}</p><div class="collab-tools">${state.commonsOn
+    ? '<button type="button" class="act" data-commons="mic">Microphone</button><button type="button" class="act" data-commons="cam">Camera</button><button type="button" class="act" data-commons="share">Share screen</button><button type="button" class="act" data-commons="leave">Leave</button>'
+    : '<button type="button" class="act go" data-commons="join">Join Commons</button>'}</div><p>Starting Commons waits for the Token wallet. The person who starts it pays the Token fee.</p></div>`;
+}
+function announcementsHTML(c) {
+  const canPost = c.owner === 'lulu';
+  const rows = (c.announcements || []).map((row) => `<div class="collab-row"><div class="grow"><b>${esc(row.text)}</b><small>${esc(people[row.who] ? people[row.who].name : 'Member')} · ${esc(row.time)}${row.pinned ? ' · Pinned' : ''}</small></div></div>`).join('');
+  const form = canPost ? `<div class="collab-form"><input id="announceQ" type="text" placeholder="Write an announcement" aria-label="Write an announcement"><button type="button" class="act go" data-announce>Post</button></div>` : '<p>Only the group owner can post an announcement.</p>';
+  return `<div class="collab"><h3>Announcements</h3>${form}${rows || '<p>No announcements yet.</p>'}</div>`;
+}
+function tasksHTML(c) {
+  const filter = state.taskFilter || 'all';
+  const chips = [['all', 'All'], ['todo', 'To do'], ['doing', 'In progress'], ['done', 'Done']].map(([id, label]) => `<button type="button" class="act${filter === id ? ' go' : ''}" data-task-filter="${id}">${label}</button>`).join('');
+  const rows = (c.tasks || []).filter((task) => filter === 'all' || task.status === filter).map((task) => {
+    const who = people[task.who] ? people[task.who].name : 'Member';
+    return `<div class="collab-row"><div class="grow"><b>${esc(task.title)}</b><small>${esc(who)} · ${esc(task.due)} · ${task.status === 'doing' ? 'In progress' : task.status === 'done' ? 'Done' : 'To do'}</small></div><button type="button" class="act" data-task-next="${task.id}">${task.status === 'done' ? 'Reopen' : 'Next'}</button></div>`;
+  }).join('');
+  return `<div class="collab"><h3>Tasks</h3><div class="collab-form"><input id="taskQ" type="text" placeholder="Task title" aria-label="Task title"><select id="taskWho" aria-label="Assign to">${c.members.map((id) => `<option value="${id}">${esc(people[id].name)}</option>`).join('')}</select><button type="button" class="act go" data-task-add>Add task</button></div><div class="collab-tools">${chips}</div>${rows || '<p>No tasks in this view.</p>'}</div>`;
+}
+function docsHTMLTab(c) {
+  const rows = (c.docs || []).map((doc) => `<div class="collab-row"><div class="grow"><b>${esc(doc.title)}</b><small>${esc(people[doc.who] ? people[doc.who].name : 'Member')}</small></div></div>`).join('');
+  return `<div class="collab"><h3>Symbion Docs</h3><div class="collab-form"><input id="docQ" type="text" placeholder="Doc title" aria-label="Doc title"><button type="button" class="act go" data-doc-add>New doc</button></div><p>Shared editing waits for the document service. A new doc stays in this group list.</p>${rows || '<p>No shared docs yet.</p>'}</div>`;
+}
+function membersTabHTML(c) {
+  const subs = (c.subgroups || []).map((sub) => `<div class="collab-row"><div class="grow"><b>${esc(sub.name)}</b><small>${sub.members.length} members</small></div><button type="button" class="act" data-open-sub="${sub.id}">Open</button></div>`).join('');
+  return `<div class="collab"><h3>Members</h3><p>${c.members.length} of 500</p><div class="collab-tools"><button type="button" class="act" data-open-members>View members</button><button type="button" class="act" data-sub-create>Create a subgroup</button></div>${subs || '<p>No subgroups yet.</p>'}<div class="member-list">${memberRows(c)}</div></div>`;
+}
+function collabBody(c, files) {
+  if (state.tab === 'files') {
+    return document.documentElement.dataset.embed === '1' ? docsHTML(files) : (files.length
+      ? `<div class="files">${files.map((m) => `<div class="frow">${fileCard(m.file).replace('class="file"', 'class="file" style="border:0;padding:0;margin:0;max-width:none"')}<small style="margin-left:auto;color:#616061">Shared by ${esc(people[m.who].name)}</small></div>`).join('')}</div>`
+      : '<p class="none">No files in this conversation.</p>');
+  }
+  if (c.kind === 'channel' && state.tab === 'commons') return commonsHTML(c);
+  if (c.kind === 'channel' && state.tab === 'announcements') return announcementsHTML(c);
+  if (c.kind === 'channel' && state.tab === 'tasks') return tasksHTML(c);
+  if (c.kind === 'channel' && state.tab === 'docs') return docsHTMLTab(c);
+  if (c.kind === 'channel' && state.tab === 'members') return membersTabHTML(c);
+  return '';
 }
 function joinChannel(id) {
   let c = convos.find((x) => x.id === id);
@@ -1860,6 +2023,14 @@ function renderView() {
   Composer.park();
   ThreadComposer.park();
   if (state.view === 'ai-history') { renderAiHistory(); return; }
+  if (state.view === 'requests') {
+    $('pane').innerHTML = `<section class="channel"><header class="head"><div class="title"><span class="who-name">Friend requests</span></div>${embedCloseTools()}</header><div class="feed view-feed" id="pickList">${requestsHTML()}</div></section>`;
+    return;
+  }
+  if (state.view === 'group') {
+    $('pane').innerHTML = `<section class="channel"><header class="head"><div class="title"><span class="who-name">Create a group</span></div>${embedCloseTools()}</header><div class="feed view-feed" id="pickList">${groupHTML()}</div></section>`;
+    return;
+  }
   const title = state.view === 'people' ? 'Add a friend' : 'Join a channel';
   const ph = state.view === 'people' ? 'Search name or email' : 'Search channels';
   const list = state.view === 'people' ? peopleResults() : channelResults();
@@ -2026,6 +2197,7 @@ function memberAction(id) {
   const dm = convos.find((c) => c.kind === 'dm' && c.person === id);
   if (dm) return `<button type="button" class="act" data-open="${dm.id}">Message</button>`;
   if (people[id].twin) return '';
+  if (friendSent.has(id)) return `<button type="button" class="act" disabled>Request sent</button>`;
   return `<button type="button" class="act go" data-add="${id}">Add friend</button>`;
 }
 function memberRows(c) {
@@ -2049,7 +2221,8 @@ function memberRows(c) {
 }
 function membersBody(c) {
   const who = (id, label) => `<button type="button" class="${state.detailWho === id ? 'on' : ''}" data-who="${id}">${label}</button>`;
-  return `<div class="member-tools"><label class="finder-q"><input id="detailQ" type="search" placeholder="Find members" aria-label="Find members" value="${esc(state.detailQ)}"></label><div class="chips">${who('all', 'All')}${who('managers', 'Managers')}<button type="button" class="add-person" data-open-add aria-label="Add people">${plusMini}</button></div></div><div class="member-list" id="memberList">${memberRows(c)}</div>`;
+  const subs = (c.subgroups || []).map((sub) => `<div class="collab-row"><div class="grow"><b>${esc(sub.name)}</b><small>${sub.members.length} members</small></div></div>`).join('');
+  return `<div class="member-tools"><label class="finder-q"><input id="detailQ" type="search" placeholder="Find members" aria-label="Find members" value="${esc(state.detailQ)}"></label><div class="chips">${who('all', 'All')}${who('managers', 'Managers')}<button type="button" class="add-person" data-open-add aria-label="Add people">${plusMini}</button></div></div><p class="none">${c.members.length} of 500</p>${subs ? `<div class="collab">${subs}</div>` : ''}<div class="member-list" id="memberList">${memberRows(c)}</div>`;
 }
 function addRows(c) {
   const q = (state.adder.q || '').trim().toLowerCase();
@@ -2201,15 +2374,16 @@ function renderPane() {
   const cosmoEnter = !isCh && p.twin && document.documentElement.dataset.embed === '1'
     ? '<button type="button" id="enterCosmo" aria-label="Cosmo">Cosmo</button>'
     : '';
-  const tools = isCh ? channelTools(c) : `<span class="sp"></span><div class="head-tools">${cosmoEnter}${embedCloseBtn()}</div>`;
-  const topic = isCh && c.topic ? `<div class="topic">${esc(c.topic)}</div>` : '';
+  const subscribeBtn = !isCh && needsAvatarPay(c)
+    ? '<button type="button" id="subscribeBtn">Subscribe</button>'
+    : '';
+  const tools = isCh ? channelTools(c) : `<span class="sp"></span><div class="head-tools">${subscribeBtn}${cosmoEnter}${embedCloseBtn()}</div>`;
+  const topic = isCh && c.topic && state.tab === 'messages' ? `<div class="topic">${esc(c.topic)}</div>` : '';
   const findBar = isCh && state.chanFind ? channelFindBar() : '';
   const files = c.messages.filter((m) => m.file && !m.system);
   let body = '';
-  if (state.tab === 'files') {
-    body = document.documentElement.dataset.embed === '1' ? docsHTML(files) : (files.length
-      ? `<div class="files">${files.map((m) => `<div class="frow">${fileCard(m.file).replace('class="file"', 'class="file" style="border:0;padding:0;margin:0;max-width:none"')}<small style="margin-left:auto;color:#616061">Shared by ${esc(people[m.who].name)}</small></div>`).join('')}</div>`
-      : '<p class="none">No files in this conversation.</p>');
+  if (state.tab !== 'messages') {
+    body = collabBody(c, files);
   } else {
     const shown = shownFeed(c);
     const sys = c.sys ? `<div class="sys">${esc(c.sys)}</div>` : '';
@@ -2227,14 +2401,16 @@ function renderPane() {
   const sheets = isCh ? settingsHTML(c) : '';
   $('pane').innerHTML = `<section class="channel">
       <header class="head">${title}${tools}${findBar}</header>
-      <div class="tabs" role="tablist"><button type="button" class="${state.tab === 'messages' ? 'on' : ''}" data-tab="messages">Messages</button><button type="button" class="${state.tab === 'files' ? 'on' : ''}" data-tab="files">Files</button></div>
+      ${channelTabs(c)}
+      ${!isCh ? subscribeBar(c) : ''}
       ${topic}
       <div class="feed" id="feed">${body}</div>
-      <div class="cmp-dim" data-cmp="collapse"></div>
-      <div id="cmpSlot"></div>
+      <div class="cmp-dim" data-cmp="collapse"${state.tab === 'messages' ? '' : ' hidden'}></div>
+      <div id="cmpSlot"${state.tab === 'messages' ? '' : ' hidden'}></div>
       ${sheets}
     </section>${threadHTML}`;
-  Composer.mount($('cmpSlot'), c);
+  if (state.tab === 'messages') Composer.mount($('cmpSlot'), c);
+  else Composer.park();
   if (parent) {
     ThreadComposer.mount($('threadSlot'), c, `${c.id}#${state.thread}`);
     const tf = $('threadFeed');
@@ -2267,6 +2443,8 @@ function open(id) {
   state.tab = 'messages';
   state.thread = null;
   state.reply = null;
+  state.subscribeAsk = false;
+  state.commonsOn = false;
   closeChannelChrome();
   const c = convo();
   if (c.unread) c.unread = false;
@@ -2395,6 +2573,12 @@ $('pane').addEventListener('input', (e) => {
     if (list) list.innerHTML = state.view === 'people' ? peopleResults() : channelResults();
     return;
   }
+  if (e.target.id === 'groupName') {
+    state.groupName = e.target.value;
+    const go = $('groupGo');
+    if (go) go.disabled = !(state.groupPick.length && state.groupName.trim());
+    return;
+  }
   if (e.target.id === 'detailQ') {
     state.detailQ = e.target.value;
     const list = $('memberList');
@@ -2428,6 +2612,116 @@ $('pane').addEventListener('keydown', (e) => {
   if (e.target.id === 'editField') { e.preventDefault(); saveEdit(); }
 });
 $('pane').addEventListener('click', (e) => {
+  const accept = e.target.closest('[data-accept]');
+  if (accept) { acceptFriend(accept.dataset.accept); return; }
+  const decline = e.target.closest('[data-decline]');
+  if (decline) { declineFriend(decline.dataset.decline); return; }
+  const groupPick = e.target.closest('[data-group-pick]');
+  if (groupPick) {
+    const id = groupPick.dataset.groupPick;
+    state.groupPick = state.groupPick.includes(id) ? state.groupPick.filter((row) => row !== id) : state.groupPick.concat(id);
+    renderView();
+    return;
+  }
+  if (e.target.closest('#groupGo')) { createGroup(); return; }
+  if (e.target.closest('#subscribeBtn') || e.target.closest('[data-sub-pay]')) {
+    state.subscribeAsk = true;
+    if (e.target.closest('[data-sub-pay]')) showToast('Subscription payment waits for the Token wallet.');
+    render();
+    return;
+  }
+  if (e.target.closest('[data-sub-cancel]')) { state.subscribeAsk = false; render(); return; }
+  const commons = e.target.closest('[data-commons]');
+  if (commons) {
+    const act = commons.dataset.commons;
+    if (act === 'join') { state.commonsOn = true; render(); return; }
+    if (act === 'leave') { state.commonsOn = false; render(); return; }
+    if (act === 'mic' || act === 'cam') {
+      const want = act === 'mic' ? { audio: true } : { video: true };
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        showToast(act === 'mic' ? 'Microphone is not available.' : 'Camera is not available.');
+        return;
+      }
+      navigator.mediaDevices.getUserMedia(want).then((stream) => {
+        stream.getTracks().forEach((track) => track.stop());
+        showToast(act === 'mic' ? 'Microphone is on for this device only.' : 'Camera preview stays on this device.');
+      }).catch(() => showToast(act === 'mic' ? 'Microphone is off.' : 'Camera is off.'));
+      return;
+    }
+    if (act === 'share') {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia) { showToast('Screen share is not available.'); return; }
+      navigator.mediaDevices.getDisplayMedia({ video: true }).then((stream) => {
+        stream.getTracks().forEach((track) => track.stop());
+        showToast('Screen share stopped.');
+      }).catch(() => showToast('Screen share is off.'));
+      return;
+    }
+  }
+  if (e.target.closest('[data-announce]')) {
+    const input = $('announceQ');
+    const text = input && input.value.trim();
+    const c = convo();
+    if (!text || !c || c.owner !== 'lulu') return;
+    c.announcements = c.announcements || [];
+    c.announcements.unshift({ who: 'lulu', time: 'Now', text, pinned: false });
+    render();
+    return;
+  }
+  const taskFilter = e.target.closest('[data-task-filter]');
+  if (taskFilter) { state.taskFilter = taskFilter.dataset.taskFilter; render(); return; }
+  if (e.target.closest('[data-task-add]')) {
+    const input = $('taskQ');
+    const who = $('taskWho');
+    const title = input && input.value.trim();
+    const c = convo();
+    if (!title || !c) return;
+    c.tasks = c.tasks || [];
+    c.tasks.push({ id: 't' + Date.now(), title, who: who ? who.value : 'lulu', due: 'No date', status: 'todo' });
+    render();
+    return;
+  }
+  const taskNext = e.target.closest('[data-task-next]');
+  if (taskNext) {
+    const c = convo();
+    const task = c && (c.tasks || []).find((row) => row.id === taskNext.dataset.taskNext);
+    if (task) task.status = task.status === 'todo' ? 'doing' : task.status === 'doing' ? 'done' : 'todo';
+    render();
+    return;
+  }
+  if (e.target.closest('[data-doc-add]')) {
+    const input = $('docQ');
+    const title = input && input.value.trim();
+    const c = convo();
+    if (!title || !c) return;
+    c.docs = c.docs || [];
+    c.docs.push({ id: 'd' + Date.now(), title, who: 'lulu' });
+    showToast('Shared editing waits for the document service.');
+    render();
+    return;
+  }
+  if (e.target.closest('[data-open-members]')) { openSettingsView('members'); return; }
+  if (e.target.closest('[data-sub-create]')) {
+    const c = convo();
+    if (!c || c.kind !== 'channel') return;
+    c.subgroups = c.subgroups || [];
+    const id = c.id + '-sub-' + Date.now();
+    const name = 'Subgroup';
+    c.subgroups.push({ id, name, members: c.members.slice() });
+    convos.push({ id, kind: 'channel', name: c.name + ' · ' + name, topic: '', owner: 'lulu', members: c.members.slice(), messages: [], announcements: [], tasks: [], docs: [], subgroups: [], parent: c.id, sys: 'You created this subgroup' });
+    open(id);
+    return;
+  }
+  const openSub = e.target.closest('[data-open-sub]');
+  if (openSub) {
+    const id = openSub.dataset.openSub;
+    if (!convos.some((row) => row.id === id)) {
+      const c = convo();
+      const sub = c && (c.subgroups || []).find((row) => row.id === id);
+      if (sub) convos.push({ id, kind: 'channel', name: c.name + ' · ' + sub.name, topic: '', owner: c.owner, members: sub.members.slice(), messages: [], announcements: [], tasks: [], docs: [], subgroups: [], parent: c.id });
+    }
+    open(id);
+    return;
+  }
   const docMore = e.target.closest('[data-doc-more]');
   if (!docMore && !e.target.closest('.doc-menu')) {
     document.querySelectorAll('.doc-menu').forEach((menu) => { menu.hidden = true; });
@@ -2897,6 +3191,11 @@ function createComposer(opts = {}) {
   const sendGrp = q('.cmp-sendgrp'), sendBtn = q('[data-cmp="send"]'), schedBtn = q('[data-cmp="schedule"]'), alsoBox = q('[data-also]');
   const deliver = opts.deliver || ((m) => {
     const c = convo();
+    if (needsAvatarPay(c)) {
+      state.subscribeAsk = true;
+      render();
+      return [];
+    }
     const ai = c && c.kind === 'dm' && people[c.person] && people[c.person].ai;
     c.unread = false;
     c.openedAt = Date.now();
@@ -3793,6 +4092,11 @@ function createComposer(opts = {}) {
   function send() {
     const m = collect();
     if (!m) return;
+    if (needsAvatarPay(convo())) {
+      state.subscribeAsk = true;
+      render();
+      return;
+    }
     closeAll();
     deliver(m);
     const wasExpanded = expanded;
@@ -4116,6 +4420,20 @@ const ThreadComposer = createComposer({
 
 window.addEventListener('message', (event) => {
   if (event.origin !== window.location.origin || !event.data) return;
+  if (event.data.type === 'symbion-open-convo') {
+    const id = String(event.data.id || '');
+    const person = String(event.data.person || '');
+    if (id && convos.some((row) => row.id === id)) { open(id); return; }
+    if (person) {
+      let dm = convos.find((row) => row.kind === 'dm' && row.person === person);
+      if (!dm && people[person]) {
+        dm = { id: 'dm-' + person, kind: 'dm', person, messages: [], openedAt: Date.now() };
+        convos.push(dm);
+      }
+      if (dm) open(dm.id);
+    }
+    return;
+  }
   if (event.data.type !== 'symbion-ai-thread') return;
   const ai = event.data.ai;
   const c = convos.find((row) => row.kind === 'dm' && people[row.person] && people[row.person].ai === ai);
