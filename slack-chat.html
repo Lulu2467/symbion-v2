@@ -120,8 +120,15 @@
   }
   .side-plus svg { width: 22px; height: 22px; display: block; }
   .side-plus:hover, .side-plus[aria-expanded="true"] { color: #1a1d21; }
-  .ws-menu { position: absolute; top: calc(100% + 8px); right: 8px; min-width: 168px; z-index: 6; }
-  html[data-embed] .top, html[data-embed] .rail { display: none; }
+  .ws-menu.pop-menu {
+    position: absolute; top: calc(100% + 8px); right: 8px; left: auto;
+    width: 220px; min-width: 220px; padding: 6px; z-index: 8;
+    border: 1px solid #e6e8ec; border-radius: 8px; background: #fff;
+    box-shadow: 0 8px 28px rgba(20, 24, 28, .12);
+  }
+  .ws-menu .mi { height: 40px; gap: 12px; padding: 0 12px; font-weight: 400; }
+  .ws-menu .mi svg { width: 16px; height: 16px; color: #1a1d21; }
+  html[data-embed] .app > .top, html[data-embed] .rail { display: none; }
   html[data-embed] .app { min-width: 0; height: 100%; }
   html[data-embed] .side { width: 240px; background: #fff; border-right: 1px solid #eceef1; }
   html[data-embed] .side-top { height: auto; padding: 10px 12px 4px; }
@@ -129,6 +136,11 @@
   html[data-embed] .side-scroll .sec:first-child { margin-top: 2px; }
   html[data-embed] .row.on, html[data-embed] .dm.on,
   html[data-embed] .row.on:hover, html[data-embed] .dm.on:hover { background: #f2f3f5; }
+  html[data-embed] .dm { height: 56px; align-items: center; gap: 10px; padding: 8px; }
+  html[data-embed] .dm .face { width: 36px; height: 36px; font-size: 12px; margin-top: 0; }
+  html[data-embed] .dm .nm { font-size: 14px; font-weight: 500; }
+  html[data-embed] .who-count { flex: none; color: #8f959e; font-size: 13px; font-weight: 500; }
+  html[data-embed] .chat-back { margin-right: 2px; }
   html[data-embed] .face { border-radius: 50%; }
   html[data-embed] .pane { background: #fff; border-left: 0; }
   html[data-embed] .channel { background: #fff; }
@@ -1150,6 +1162,7 @@
   }
   .set-id-txt b { font-size: 15px; font-weight: 600; }
   .set-id-txt small { font-size: 12px; font-weight: 400; color: #8f959e; }
+  .set-id .face { width: 40px; height: 40px; font-size: 13px; }
   .set-id svg, .set-line svg { flex: none; color: #8f959e; }
   .set-line { height: 48px; padding-top: 0; padding-bottom: 0; font-size: 15px; }
   .set-line > span:first-child { flex: 1; text-align: left; }
@@ -1306,10 +1319,10 @@
         </label>
         <button type="button" class="side-plus" id="wsBtn" aria-label="Add a friend or group" aria-haspopup="menu" aria-expanded="false" aria-controls="wsMenu"><svg viewBox="0 0 1024 1024" aria-hidden="true"><path fill="currentColor" d="M668.734694 532.897959H355.265306c-11.493878 0-20.897959-9.404082-20.897959-20.897959s9.404082-20.897959 20.897959-20.897959h313.469388c11.493878 0 20.897959 9.404082 20.897959 20.897959s-9.404082 20.897959-20.897959 20.897959z"/><path fill="currentColor" d="M512 689.632653c-11.493878 0-20.897959-9.404082-20.897959-20.897959V355.265306c0-11.493878 9.404082-20.897959 20.897959-20.897959s20.897959 9.404082 20.897959 20.897959v313.469388c0 11.493878-9.404082 20.897959-20.897959 20.897959z"/><path fill="currentColor" d="M512 929.959184c-230.4 0-417.959184-187.559184-417.959184-417.959184s187.559184-417.959184 417.959184-417.959184 417.959184 187.559184 417.959184 417.959184-187.559184 417.959184-417.959184 417.959184z m0-794.122449c-207.412245 0-376.163265 168.75102-376.163265 376.163265s168.75102 376.163265 376.163265 376.163265 376.163265-168.75102 376.163265-376.163265-168.75102-376.163265-376.163265-376.163265z"/></svg></button>
         <div class="pop-menu ws-menu" id="wsMenu" hidden role="menu">
-          <button type="button" class="mi" role="menuitem" data-menu="people">Add a friend</button>
-          <button type="button" class="mi" role="menuitem" data-menu="requests">Friend requests</button>
-          <button type="button" class="mi" role="menuitem" data-menu="group">Create a group</button>
-          <button type="button" class="mi" role="menuitem" data-menu="browse">Join a channel</button>
+          <button type="button" class="mi" role="menuitem" data-menu="group"><svg viewBox="0 0 1173.3 1024" aria-hidden="true"><path fill="currentColor" d="M1016.897311 480.468476A508.83549 508.83549 0 1 0 63.678827 755.299154a76.236054 76.236054 0 0 1 8.926939 47.015209c-3.570775 26.185686-8.926938 52.966501-23.805169 112.479424a50.764523 50.764523 0 0 0 48.800596 64.869086h178.538769a207.343023 207.343023 0 0 1 69.03499 11.307455 515.203372 515.203372 0 0 0 307.741324 6.30837 47.015209 47.015209 0 0 0 33.743827-45.051283v-1.547336a47.015209 47.015209 0 0 0-60.703181-44.753718 419.982696 419.982696 0 0 1-249.954276-4.999085 301.849544 301.849544 0 0 0-99.862684-16.48508H154.019444c6.30837-27.733022 9.998171-48.026929 12.854791-68.796939a172.170886 172.170886 0 0 0-19.460725-105.69495v-0.714155a414.269455 414.269455 0 0 1 68.856451-493.183591A413.674326 413.674326 0 0 1 921.974199 488.086131l0.476104 5.951292a47.610338 47.610338 0 0 0 92.304543 11.902584 45.348847 45.348847 0 0 0 2.499543-17.853876z"/><path fill="currentColor" d="M1125.746447 763.333398h-117.8951v-117.8951a47.610338 47.610338 0 1 0-95.220676 0v117.8951h-117.835588a47.610338 47.610338 0 0 0 0 95.220677h117.835588v117.835587a47.610338 47.610338 0 0 0 95.220676 0v-117.835587h117.8951a47.610338 47.610338 0 0 0 0-95.220677z"/></svg>Create a group</button>
+          <button type="button" class="mi" role="menuitem" data-menu="people"><svg viewBox="110.4 92 813.5 806" aria-hidden="true"><path fill="currentColor" d="M472.6272 531.456h13.9264c1.4848 0 2.9184-0.1024 4.352-0.3072 115.9168-5.888 208.4352-102.0928 208.4352-219.4432 0-121.1392-98.56-219.7504-219.7504-219.7504S259.8912 190.5664 259.8912 311.7056c0 69.632 32.6144 131.7888 83.3024 172.0832-135.9872 52.224-232.8064 184.1152-232.8064 338.2272 0 41.8816 34.048 75.9296 75.9296 75.9296h260.5568c19.8144 0 35.84-16.0256 35.84-35.84s-16.0256-35.84-35.84-35.84H186.3168c-2.3552 0-4.2496-1.8944-4.2496-4.2496 0-160.2048 130.3552-290.56 290.56-290.56z m6.9632-367.7696c81.664 0 148.0704 66.4064 148.0704 148.0704S561.2544 459.776 479.5904 459.776 331.5712 393.3696 331.5712 311.7056s66.4064-148.0192 148.0192-148.0192z"/><path fill="currentColor" d="M888.0128 639.1808h-109.7216v-109.7216c0-19.8144-16.0256-35.84-35.84-35.84s-35.84 16.0256-35.84 35.84v109.7216h-109.7216c-19.8144 0-35.84 16.0256-35.84 35.84s16.0256 35.84 35.84 35.84h109.7216v109.7216c0 19.8144 16.0256 35.84 35.84 35.84s35.84-16.0256 35.84-35.84v-109.7216h109.7216c19.8144 0 35.84-16.0256 35.84-35.84s-16.0256-35.84-35.84-35.84z"/></svg>Add a friend</button>
+          <button type="button" class="mi" role="menuitem" data-menu="requests"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="6" cy="5" r="2.1" stroke="currentColor" stroke-width="1.4"/><path d="M2.4 12.4c.4-1.8 1.8-2.8 3.6-2.8s3.2 1 3.6 2.8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="M11.2 5.6v3.4M9.5 7.3h3.4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>Friend requests</button>
+          <button type="button" class="mi" role="menuitem" data-menu="browse"><svg viewBox="10.9 56.1 1003.2 896.4" aria-hidden="true"><path fill="currentColor" d="M874.130433 323.922975a266.423637 266.423637 0 1 0-420.808859 215.747954 403.749718 403.749718 0 0 0-250.869715 372.692048 40.139154 40.139154 0 0 0 80.278309 0c0-178.368367 145.956-323.47141 325.327846-323.47141a265.921897 265.921897 0 0 0 266.072419-264.968592z m-266.423637 185.292371a185.292371 185.292371 0 1 1 186.346024-185.292371 186.04498 186.04498 0 0 1-186.346024 185.292371z"/><path fill="currentColor" d="M318.905581 577.652604a39.787937 39.787937 0 0 0 5.017394-78.672742 175.6088 175.6088 0 0 1-18.514185-339.426724 39.838111 39.838111 0 1 0-24.785928-75.712479 254.733108 254.733108 0 0 0-79.475525 443.487481 326.53202 326.53202 0 0 0-189.205939 322.367582 40.139154 40.139154 0 0 0 40.139155 36.626979h3.31148a40.139154 40.139154 0 0 0 36.677152-42.898721 247.25719 247.25719 0 0 1 226.836396-265.771376zM974.277623 742.574354h-90.313098v-89.961879a40.139154 40.139154 0 0 0-80.278308 0V742.574354h-90.313097a39.838111 39.838111 0 1 0 0 79.676222h90.313097v90.012053a40.139154 40.139154 0 0 0 80.278308 0v-89.961879h90.313098a39.838111 39.838111 0 1 0 0-79.676222z"/></svg>Join a channel</button>
         </div>
       </div>
       <div class="side-scroll" id="side"></div>
@@ -1699,12 +1712,29 @@ function feedHTML(list, inThread, indices) {
   }).join('');
 }
 
+function groupFace(c) {
+  const parts = c.name.trim().split(/\s+/).filter(Boolean);
+  const short = (parts.length > 1 ? parts[0][0] + parts[1][0] : c.name.slice(0, 2)).toUpperCase();
+  return `<span class="face sm hue-slate">${esc(short)}</span>`;
+}
+function rowPreview(c) {
+  const last = lastOf(c);
+  if (!last || last.deleted) return 'No messages yet';
+  const text = previewOf(c) || 'No messages yet';
+  if (c.kind === 'channel' && last.who && people[last.who]) {
+    const who = last.who === 'lulu' ? 'You' : people[last.who].name;
+    return who + ' · ' + text;
+  }
+  if (last.who === 'lulu') return 'You · ' + text;
+  return text;
+}
 function rowChannel(c) {
   const on = (!state.view || state.view === 'ai-history') && c.id === state.id ? ' on' : '';
   const unread = c.unread && c.id !== state.id && c.notify !== 'mute' ? ' unread' : '';
   const mute = c.notify === 'mute' ? ' is-muted' : '';
   const pin = c.starred ? '<svg class="pin" width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 1.8 9.7 5.7l4.2.4-3.2 2.8.9 4.1L8 11.1 4.4 13l.9-4.1L2.1 6.1l4.2-.4L8 1.8Z"/></svg>' : '';
-  return `<button type="button" class="row${on}${unread}${mute}" data-id="${c.id}">${pin}<span class="hash">#</span><span class="nm">${esc(c.name)}</span></button>`;
+  const last = lastOf(c);
+  return `<button type="button" class="dm${on}${unread}${mute}" data-id="${c.id}">${groupFace(c)}<span class="col"><span class="top"><span class="nm">${esc(c.name)}</span>${pin}<span class="when">${last ? esc(last.time) : ''}</span></span><span class="prev">${esc(rowPreview(c))}</span></span></button>`;
 }
 function rowPerson(c, rich) {
   const p = people[c.person];
@@ -1712,7 +1742,7 @@ function rowPerson(c, rich) {
   const tag = p.twin ? '<span class="tag">Twin</span>' : '';
   if (!rich) return `<button type="button" class="row${on}" data-id="${c.id}">${face(c.person, 'sm')}<span class="nm">${esc(p.name)}</span>${tag}</button>`;
   const last = lastOf(c);
-  return `<button type="button" class="dm${on}" data-id="${c.id}">${face(c.person, 'sm')}<span class="col"><span class="top"><span class="nm">${esc(p.name)}</span><span class="when">${last ? esc(last.time) : ''}</span></span><span class="prev">${esc(last ? previewOf(c) : 'No messages yet')}</span></span></button>`;
+  return `<button type="button" class="dm${on}" data-id="${c.id}">${face(c.person, 'sm')}<span class="col"><span class="top"><span class="nm">${esc(p.name)}</span><span class="when">${last ? esc(last.time) : ''}</span></span><span class="prev">${esc(last ? rowPreview(c) : 'No messages yet')}</span></span></button>`;
 }
 function section(id, title, html) {
   const shut = state.shut.has(id);
@@ -1740,7 +1770,7 @@ function renderSide() {
   let html = '';
   if (!q && state.rail === 'home') {
     const messages = [...twins, ...friends.sort(byRecent)];
-    html += section('messages', 'Direct messages', messages.map((c) => rowPerson(c, false)).join(''));
+    html += section('messages', 'Direct messages', messages.map((c) => rowPerson(c, true)).join(''));
     html += section('channels', 'Channels', channels.map(rowChannel).join(''));
   } else if (state.rail === 'dms' || q) {
     const peopleRows = [...twins, ...friends.sort(byRecent)];
@@ -1802,7 +1832,7 @@ function channelResults() {
     const btn = c.joined
       ? `<button type="button" class="act" data-open="${c.id}">Open</button>`
       : `<button type="button" class="act go" data-join="${c.id}">Join</button>`;
-    return `<article class="finder-card"><span class="hash">#</span><div class="grow"><b>${esc(c.name)}</b><small>${esc(meta)}</small></div>${btn}</article>`;
+    return `<article class="finder-card">${groupFace(c)}<div class="grow"><b>${esc(c.name)}</b><small>${esc(meta)}</small></div>${btn}</article>`;
   }).join('');
 }
 function addPerson(id) {
@@ -1879,11 +1909,9 @@ function createGroup() {
   open(id);
   showToast(`Created ${name}.`);
 }
-function channelTabs(c) {
-  const tabs = c.kind === 'channel'
-    ? [['messages', 'Messages'], ['files', 'Files'], ['commons', 'Commons'], ['announcements', 'Announcements'], ['tasks', 'Tasks'], ['docs', 'Docs']]
-    : [['messages', 'Messages'], ['files', 'Files']];
-  return `<div class="tabs" role="tablist">${tabs.map(([id, label]) => `<button type="button" class="${state.tab === id ? 'on' : ''}" data-tab="${id}">${label}</button>`).join('')}</div>`;
+const TAB_LABEL = { files: 'Files', commons: 'Commons', announcements: 'Announcements', tasks: 'Tasks', docs: 'Docs' };
+function channelTabs() {
+  return '';
 }
 function commonsHTML(c) {
   const live = state.commonsOn ? 'You are in Commons. Microphone and camera stay off until you turn them on.' : 'Join the group video. You can leave at any time.';
@@ -2123,7 +2151,13 @@ function settingsMenu(c) {
   const radio = (id, label, on) => `<button type="button" class="set-check" role="radio" aria-checked="${on}" data-notify="${id}"><i class="set-box" aria-hidden="true"></i><span>${label}</span></button>`;
   const chev = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const topic = c.topic ? `<small>${esc(c.topic)}</small>` : '';
-  return `${setHead('设置', false)}<div class="set-body"><button type="button" class="set-id" data-open-about><span class="set-hash">#</span><span class="set-id-txt"><b>${esc(c.name)}</b>${topic}</span>${chev}</button><button type="button" class="set-line" id="memberBtn"><span>成员</span><span class="set-meta">${c.members.length}</span>${chev}</button><div class="set-split"></div><div class="set-group" role="radiogroup" aria-label="消息通知"><p class="set-k">消息通知</p>${radio('all', '全部新消息', notify === 'all')}${radio('mentions', '仅提醒提及', notify === 'mentions')}${radio('mute', '消息免打扰', notify === 'mute')}</div><div class="set-split"></div><button type="button" class="set-check" role="checkbox" aria-checked="${c.starred ? 'true' : 'false'}" data-star-set>${box(!!c.starred)}<span>置顶会话</span></button></div>`;
+  if (c.kind !== 'channel') {
+    const p = people[c.person];
+    return `${setHead('设置', false)}<div class="set-body"><div class="set-id">${face(c.person, 'md')}<span class="set-id-txt"><b>${esc(p.name)}</b></span></div><button type="button" class="set-line" data-tab="files"><span>Files</span>${chev}</button></div>`;
+  }
+  const extras = [['files', 'Files'], ['commons', 'Commons'], ['announcements', 'Announcements'], ['tasks', 'Tasks'], ['docs', 'Docs']]
+    .map(([id, label]) => `<button type="button" class="set-line" data-tab="${id}"><span>${label}</span>${chev}</button>`).join('');
+  return `${setHead('设置', false)}<div class="set-body"><button type="button" class="set-id" data-open-about>${groupFace(c)}<span class="set-id-txt"><b>${esc(c.name)}</b>${topic}</span>${chev}</button><button type="button" class="set-line" id="memberBtn"><span>成员</span><span class="set-meta">${c.members.length}</span>${chev}</button>${extras}<div class="set-split"></div><div class="set-group" role="radiogroup" aria-label="消息通知"><p class="set-k">消息通知</p>${radio('all', '全部新消息', notify === 'all')}${radio('mentions', '仅提醒提及', notify === 'mentions')}${radio('mute', '消息免打扰', notify === 'mute')}</div><div class="set-split"></div><button type="button" class="set-check" role="checkbox" aria-checked="${c.starred ? 'true' : 'false'}" data-star-set>${box(!!c.starred)}<span>置顶会话</span></button></div>`;
 }
 function settingsAbout(c) {
   const body = `<div class="about-list">${aboutField('name', 'Channel name', c.name, 'Add a name', false)}${aboutField('topic', 'Topic', c.topic || '', 'Add a topic', false)}${aboutField('about', 'Description', c.about || '', 'Add a description', true)}<div class="about-row"><div><b>Channel manager</b><p>${esc(managerName(c))}</p></div></div></div>`;
@@ -2349,16 +2383,24 @@ function renderPane() {
   const c = convo();
   const isCh = c.kind === 'channel';
   const p = isCh ? null : people[c.person];
-  const titleInner = isCh
-    ? `<span class="hash">#</span><span class="who-name">${esc(c.name)}</span>`
-    : `${aiMenuTools(c)}${face(c.person, 'md')}<span class="who-name">${esc(p.name)}</span>${p.twin ? '<span class="twin-h">Twin</span>' : ''}`;
-  const title = isCh
-    ? `<button type="button" class="title title-btn" id="aboutBtn">${titleInner}</button>`
-    : `<div class="title">${titleInner}</div>`;
+  const tabName = TAB_LABEL[state.tab] || '';
+  const backBtn = tabName ? `<button type="button" class="iconbtn chat-back" data-tab="messages" aria-label="Back"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 3.5 5.5 8 10 12.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>` : '';
+  const titleInner = tabName
+    ? `<span class="who-name">${tabName}</span>`
+    : isCh
+      ? `<span class="who-name">${esc(c.name)}</span><span class="who-count">${c.members.length}</span>`
+      : `${aiMenuTools(c)}${face(c.person, 'md')}<span class="who-name">${esc(p.name)}</span>${p.twin ? '<span class="twin-h">Twin</span>' : ''}`;
+  const title = tabName
+    ? `<div class="title">${titleInner}</div>`
+    : isCh
+      ? `<button type="button" class="title title-btn" id="aboutBtn">${titleInner}</button>`
+      : `<div class="title">${titleInner}</div>`;
   const cosmoEnter = !isCh && p.twin && document.documentElement.dataset.embed === '1'
     ? '<button type="button" id="enterCosmo" aria-label="Cosmo">Cosmo</button>'
     : '';
-  const tools = isCh ? channelTools(c) : `<span class="sp"></span><div class="head-tools">${cosmoEnter}${embedCloseBtn()}</div>`;
+  const tools = isCh
+    ? channelTools(c)
+    : `<span class="sp"></span><div class="head-tools">${cosmoEnter}<button type="button" class="iconbtn" id="headMoreBtn" aria-haspopup="dialog" aria-expanded="${state.notifyOpen}" aria-label="Settings"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="3.5" cy="8" r="1.2" fill="currentColor"/><circle cx="8" cy="8" r="1.2" fill="currentColor"/><circle cx="12.5" cy="8" r="1.2" fill="currentColor"/></svg></button>${embedCloseBtn()}</div>`;
   const topic = isCh && c.topic && state.tab === 'messages' ? `<div class="topic">${esc(c.topic)}</div>` : '';
   const findBar = isCh && state.chanFind ? channelFindBar() : '';
   const files = c.messages.filter((m) => m.file && !m.system);
@@ -2377,13 +2419,12 @@ function renderPane() {
   const n = parent && parent.replies ? parent.replies.length : 0;
   const threadTitle = document.documentElement.dataset.embed === '1' ? '回复' : 'Thread';
   const threadHTML = parent ? `<aside class="thread" aria-label="${threadTitle}">
-      <div class="thread-h"><b>${threadTitle}</b><span class="where">${isCh ? `# ${esc(c.name)}` : esc(p.name)}</span><button type="button" class="x" data-close-thread aria-label="Close thread" data-tip="关闭">${closeIcon}</button></div>
+      <div class="thread-h"><b>${threadTitle}</b><span class="where">${isCh ? esc(c.name) : esc(p.name)}</span><button type="button" class="x" data-close-thread aria-label="Close thread" data-tip="关闭">${closeIcon}</button></div>
       <div class="feed" id="threadFeed">${messageHTML(parent, false, true)}${n ? `<div class="countline"><span>${document.documentElement.dataset.embed === '1' ? (n === 1 ? '1 条回复' : n + ' 条回复') : (n === 1 ? '1 reply' : n + ' replies')}</span><i></i></div>${feedHTML(parent.replies, true)}` : ''}<div id="threadSlot"></div></div>
     </aside>` : '';
-  const sheets = isCh ? settingsHTML(c) : '';
+  const sheets = settingsHTML(c);
   $('pane').innerHTML = `<section class="channel">
-      <header class="head">${title}${tools}${findBar}</header>
-      ${channelTabs(c)}
+      <header class="head">${backBtn}${title}${tools}${findBar}</header>
       ${topic}
       <div class="feed" id="feed">${body}</div>
       <div class="cmp-dim" data-cmp="collapse"${state.tab === 'messages' ? '' : ' hidden'}></div>
@@ -2861,7 +2902,7 @@ $('pane').addEventListener('click', (e) => {
   const th = e.target.closest('[data-thread]');
   if (th) { openThread(+th.dataset.thread); return; }
   const tab = e.target.closest('[data-tab]');
-  if (tab) { state.tab = tab.dataset.tab; state.thread = null; render(); return; }
+  if (tab) { state.tab = tab.dataset.tab; state.thread = null; state.notifyOpen = false; state.setView = ''; render(); return; }
 });
 if (document.documentElement.dataset.embed === '1' && window.parent !== window) {
   let chatsPull = null;
@@ -4349,7 +4390,7 @@ function createComposer(opts = {}) {
       load(key);
       convoId = key;
     }
-    const label = `${c.kind === 'channel' ? '#' : ''}${labelOf(c)}`;
+    const label = labelOf(c);
     const ph = opts.thread ? '回复…' : `发送给 ${label}`;
     edit.dataset.ph = ph;
     edit.setAttribute('aria-label', ph);
