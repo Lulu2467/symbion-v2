@@ -1516,14 +1516,37 @@
   html[data-theme="blue"] #symbionHost .me-look b { display: block; font-size: 16px; font-weight: 650; }
   html[data-theme="blue"] #symbionHost .me-look p { margin: 4px 0 0; color: #656d76; font-size: 13px; }
   html[data-theme="blue"] #symbionHost.is-portal .me-tabs { display: none; }
+  html[data-theme="blue"] #symbionHost .set-bar { position: relative; z-index: 6; }
+  html[data-theme="blue"] #symbionHost .studio-switch-wrap { position: relative; margin-left: 8px; }
   html[data-theme="blue"] #symbionHost .studio-switch,
   html[data-theme="blue"] #symbionHost .studio-page {
     height: 32px; margin-left: 8px; padding: 0 10px; border: 1px solid #e6e8ec; border-radius: 8px;
     background: #fff; color: #1a1d21; font: inherit; font-size: 13px; font-weight: 600;
   }
+  html[data-theme="blue"] #symbionHost .studio-switch {
+    display: inline-flex; align-items: center; gap: 6px; margin-left: 0; cursor: pointer;
+  }
+  html[data-theme="blue"] #symbionHost .studio-switch svg { width: 10px; height: 10px; color: #6e6e73; }
+  html[data-theme="blue"] #symbionHost .studio-switch:hover,
+  html[data-theme="blue"] #symbionHost .studio-switch[aria-expanded="true"] { background: #f6f7f8; }
   html[data-theme="blue"] #symbionHost .studio-page { margin-left: auto; color: #3c7a94; border-color: #c5d4de; }
   html[data-theme="blue"] #symbionHost .studio-switch:focus,
   html[data-theme="blue"] #symbionHost .studio-page:focus { outline: none; }
+  html[data-theme="blue"] #symbionHost .studio-switch-menu {
+    position: absolute; top: calc(100% + 8px); left: 0; z-index: 8;
+    min-width: 120px; padding: 6px; background: #fff; border: 1px solid #e6e8ec;
+    border-radius: 12px; box-shadow: 0 10px 28px rgba(20, 24, 28, .12);
+    display: flex; flex-direction: column;
+  }
+  html[data-theme="blue"] #symbionHost .studio-switch-menu button {
+    display: flex; width: 100%; margin: 0; padding: 8px 10px; border: 0; border-radius: 8px;
+    background: transparent; color: #1a1d21; font: inherit; font-size: 13px; font-weight: 500;
+    line-height: 18px; text-align: left; cursor: pointer;
+  }
+  html[data-theme="blue"] #symbionHost .studio-switch-menu button:hover { background: #ebf5fa; color: #3c7a94; }
+  html[data-theme="blue"] #symbionHost .studio-switch-menu button[aria-checked="true"] {
+    background: #ebf5fa; color: #3c7a94; font-weight: 650;
+  }
   html[data-theme="blue"] #symbionHost .studio-dash { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 0 0 8px; }
   html[data-theme="blue"] #symbionHost .studio-dash h3 { margin: 0 0 8px; font-size: 15px; font-weight: 650; }
   html[data-theme="blue"] #symbionHost .studio-dash p { margin: 0 0 10px; color: #656d76; font-size: 13px; line-height: 1.45; }
@@ -16985,9 +17008,15 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
           <section id="symbionHost" aria-label="My Symbion" hidden>
             <header class="set-bar">
               <h2 id="symbionTitle">My Cosmo</h2>
-              <select class="studio-switch" id="studioAvatar" hidden aria-label="Switch Avatar">
-                <option value="citta">Citta</option>
-              </select>
+              <div class="studio-switch-wrap" id="studioAvatarWrap" hidden>
+                <button type="button" class="studio-switch" id="studioAvatar" aria-label="Switch Avatar" aria-haspopup="menu" aria-expanded="false" aria-controls="studioAvatarMenu">
+                  <span id="studioAvatarName">Citta</span>
+                  <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 6.2 8 9.7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <div class="studio-switch-menu" id="studioAvatarMenu" role="menu" hidden>
+                  <button type="button" role="menuitemradio" aria-checked="true" data-studio-avatar="citta">Citta</button>
+                </div>
+              </div>
               <button type="button" class="studio-page" id="studioCosmoPage" hidden>Cosmo Page</button>
               <button type="button" class="set-close" id="symbionClose" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.25 3.25 12.75 12.75M12.75 3.25 3.25 12.75" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
             </header>
@@ -30521,7 +30550,7 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
   }
   function paintStudio() {
     const title = document.getElementById('symbionTitle');
-    const sw = document.getElementById('studioAvatar');
+    const sw = document.getElementById('studioAvatarWrap');
     const page = document.getElementById('studioCosmoPage');
     const dash = document.getElementById('studioDash');
     const profile = document.getElementById('studioProfile');
@@ -30934,7 +30963,8 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     }
     const title = document.getElementById('symbionTitle');
     if (title) title.textContent = 'My Cosmo';
-    document.getElementById('studioAvatar')?.setAttribute('hidden', '');
+    setStudioAvatarMenu(false);
+    document.getElementById('studioAvatarWrap')?.setAttribute('hidden', '');
     document.getElementById('studioCosmoPage')?.setAttribute('hidden', '');
     if (!symbionCan(meTab) && meTab !== 'portal') meTab = 'memory';
     paintMyCosmo();
@@ -31054,7 +31084,15 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     frame.classList.remove('symbion-on');
     const host = document.getElementById('symbionHost');
     if (host) host.hidden = true;
+    setStudioAvatarMenu(false);
     if (!settingsOpen && !dirOpen && !cosmoAdminOpen) frame.classList.remove('pane-float');
+  }
+  function setStudioAvatarMenu(open) {
+    const btn = document.getElementById('studioAvatar');
+    const menu = document.getElementById('studioAvatarMenu');
+    if (!btn || !menu) return;
+    menu.hidden = !open;
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
   }
     document.getElementById('meTrainPeriod')?.addEventListener('change', (e) => {
       trainPeriod = e.target.value;
@@ -31064,6 +31102,7 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     document.getElementById('symbionHost')?.addEventListener('click', (e) => {
     const tab = e.target.closest('[data-me-tab]');
     if (tab) {
+      setStudioAvatarMenu(false);
       if (!symbionCan(tab.dataset.meTab)) return;
       meTab = tab.dataset.meTab;
       studioLabel = '';
@@ -31114,7 +31153,16 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     if (mine && meCanManageCosmo) { showCosmoAdmin(mine.dataset.myCosmo); return; }
     const act = e.target.closest('[data-me-act]');
     if (act) showToastMsg('My Symbion · ' + act.dataset.meAct);
-    if (e.target.closest('#studioCosmoPage')) { showCosmoAdmin('lulu'); return; }
+    if (e.target.closest('#studioAvatar')) {
+      const open = document.getElementById('studioAvatar')?.getAttribute('aria-expanded') !== 'true';
+      setStudioAvatarMenu(open);
+      return;
+    }
+    if (e.target.closest('[data-studio-avatar]')) {
+      setStudioAvatarMenu(false);
+      return;
+    }
+    if (e.target.closest('#studioCosmoPage')) { setStudioAvatarMenu(false); showCosmoAdmin('lulu'); return; }
     if (e.target.closest('[data-studio-price]')) { showToastMsg('Setting a price waits for the Token wallet.'); return; }
     if (e.target.closest('[data-studio-audience]')) {
       const box = document.getElementById('studioAudience');
@@ -31147,6 +31195,13 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     if (e.target.closest('[data-studio-train]')) { studioTrainOpen = true; studioLabel = ''; paintStudio(); return; }
     if (e.target.closest('[data-studio-train-back]')) { studioTrainOpen = false; paintStudio(); return; }
     if (e.target.closest('[data-studio-train-send]')) { showToastMsg('Training waits for the admin service.'); return; }
+    if (!e.target.closest('#studioAvatarWrap')) setStudioAvatarMenu(false);
+  });
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('#studioAvatarWrap')) setStudioAvatarMenu(false);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') setStudioAvatarMenu(false);
   });
   const symbionMenu = document.querySelector('.osbar-mine-wrap');
   const symbionMenuBtn = symbionMenu && symbionMenu.querySelector('.osbar-mine');
