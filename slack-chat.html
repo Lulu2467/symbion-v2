@@ -534,15 +534,6 @@
     background: #fff; color: var(--ink); font: inherit; font-size: 13px;
   }
   .collab-form input:focus, .collab-form select:focus, .group-name:focus { outline: none; }
-  .sub-ask { padding: 8px 20px; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 10px; }
-  .sub-ask p { margin: 0; flex: 1; font-size: 13px; color: var(--ink-2); }
-  html[data-embed] #subscribeBtn {
-    flex: none; height: 32px; margin-right: 2px; padding: 0 10px;
-    border: 0; border-radius: 8px; background: transparent;
-    color: #1d1d1f; font-size: 13px; font-weight: 500;
-  }
-  html[data-embed] #subscribeBtn:hover { background: #f2f3f5; }
-  html[data-embed] #subscribeBtn:focus, html[data-embed] #subscribeBtn:focus-visible { outline: none; }
   .topic {
     flex: none; padding: 8px 20px; border-bottom: 1px solid var(--line);
     font-size: 13px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
@@ -1401,7 +1392,6 @@ const notesChat = convos.find((c) => c.id === 'notes');
 if (notesChat) notesChat.subgroups = [{ id: 'quiz', name: 'Quiz desk', members: ['chris', 'maya', 'lulu'] }];
 const friendIncoming = [{ id: 'priya' }];
 const friendSent = new Set();
-const avatarPaid = new Set(['citta']);
 const directory = [
   { id: 'office', name: 'Office hours', topic: 'TA hours for Heavy-ion Physics.', members: ['chris', 'maya'],
     messages: [{ who: 'chris', time: 'Monday', text: 'Office hours are Tuesday 4–5 in 6-120. Bring the lecture 5 questions.' }] },
@@ -1410,7 +1400,7 @@ const directory = [
   { id: 'seminar', name: 'Heavy seminar', topic: 'Weekly seminar for Heavy-ion Physics.', members: ['chris'],
     messages: [{ who: 'chris', time: 'Yesterday', text: "This week's seminar is the jet quenching paper." }] }
 ];
-const state = { rail: 'home', id: 'hip', tab: 'messages', thread: null, reply: null, q: '', shut: new Set(), drafts: {}, view: null, pick: '', details: null, detailQ: '', detailWho: 'all', editing: null, editVal: '', adder: null, notifyOpen: false, setView: '', setQ: '', setPos: null, chanFind: false, findQ: '', findOn: {}, fileQ: '', aiMenu: false, aiQ: '', groupName: '', groupPick: [], taskFilter: 'all', subscribeAsk: false, commonsOn: false };
+const state = { rail: 'home', id: 'hip', tab: 'messages', thread: null, reply: null, q: '', shut: new Set(), drafts: {}, view: null, pick: '', details: null, detailQ: '', detailWho: 'all', editing: null, editVal: '', adder: null, notifyOpen: false, setView: '', setQ: '', setPos: null, chanFind: false, findQ: '', findOn: {}, fileQ: '', aiMenu: false, aiQ: '', groupName: '', groupPick: [], taskFilter: 'all', commonsOn: false };
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const convo = () => convos.find((c) => c.id === state.id);
@@ -1888,14 +1878,6 @@ function createGroup() {
   state.groupPick = [];
   open(id);
   showToast(`Created ${name}.`);
-}
-function needsAvatarPay(c) {
-  return !!(c && c.kind === 'dm' && people[c.person] && people[c.person].twin && !avatarPaid.has(c.person));
-}
-function subscribeBar(c) {
-  if (!needsAvatarPay(c) && !state.subscribeAsk) return '';
-  const name = people[c.person].name;
-  return `<div class="sub-ask"><p>${esc(name)} needs a subscription before this chat can use the Avatar service. Subscription fee and Token call fee are charged separately.</p><button type="button" class="act" data-sub-cancel>Cancel</button><button type="button" class="act go" data-sub-pay>Pay with Token</button></div>`;
 }
 function channelTabs(c) {
   const tabs = c.kind === 'channel'
@@ -2376,10 +2358,7 @@ function renderPane() {
   const cosmoEnter = !isCh && p.twin && document.documentElement.dataset.embed === '1'
     ? '<button type="button" id="enterCosmo" aria-label="Cosmo">Cosmo</button>'
     : '';
-  const subscribeBtn = !isCh && needsAvatarPay(c)
-    ? '<button type="button" id="subscribeBtn">Subscribe</button>'
-    : '';
-  const tools = isCh ? channelTools(c) : `<span class="sp"></span><div class="head-tools">${subscribeBtn}${cosmoEnter}${embedCloseBtn()}</div>`;
+  const tools = isCh ? channelTools(c) : `<span class="sp"></span><div class="head-tools">${cosmoEnter}${embedCloseBtn()}</div>`;
   const topic = isCh && c.topic && state.tab === 'messages' ? `<div class="topic">${esc(c.topic)}</div>` : '';
   const findBar = isCh && state.chanFind ? channelFindBar() : '';
   const files = c.messages.filter((m) => m.file && !m.system);
@@ -2405,7 +2384,6 @@ function renderPane() {
   $('pane').innerHTML = `<section class="channel">
       <header class="head">${title}${tools}${findBar}</header>
       ${channelTabs(c)}
-      ${!isCh ? subscribeBar(c) : ''}
       ${topic}
       <div class="feed" id="feed">${body}</div>
       <div class="cmp-dim" data-cmp="collapse"${state.tab === 'messages' ? '' : ' hidden'}></div>
@@ -2446,7 +2424,6 @@ function open(id) {
   state.tab = 'messages';
   state.thread = null;
   state.reply = null;
-  state.subscribeAsk = false;
   state.commonsOn = false;
   closeChannelChrome();
   const c = convo();
@@ -2627,13 +2604,6 @@ $('pane').addEventListener('click', (e) => {
     return;
   }
   if (e.target.closest('#groupGo')) { createGroup(); return; }
-  if (e.target.closest('#subscribeBtn') || e.target.closest('[data-sub-pay]')) {
-    state.subscribeAsk = true;
-    if (e.target.closest('[data-sub-pay]')) showToast('Subscription payment waits for the Token wallet.');
-    render();
-    return;
-  }
-  if (e.target.closest('[data-sub-cancel]')) { state.subscribeAsk = false; render(); return; }
   const commons = e.target.closest('[data-commons]');
   if (commons) {
     const act = commons.dataset.commons;
@@ -3193,11 +3163,6 @@ function createComposer(opts = {}) {
   const sendGrp = q('.cmp-sendgrp'), sendBtn = q('[data-cmp="send"]'), schedBtn = q('[data-cmp="schedule"]'), alsoBox = q('[data-also]');
   const deliver = opts.deliver || ((m) => {
     const c = convo();
-    if (needsAvatarPay(c)) {
-      state.subscribeAsk = true;
-      render();
-      return [];
-    }
     const ai = c && c.kind === 'dm' && people[c.person] && people[c.person].ai;
     c.unread = false;
     c.openedAt = Date.now();
@@ -4094,11 +4059,6 @@ function createComposer(opts = {}) {
   function send() {
     const m = collect();
     if (!m) return;
-    if (needsAvatarPay(convo())) {
-      state.subscribeAsk = true;
-      render();
-      return;
-    }
     closeAll();
     deliver(m);
     const wasExpanded = expanded;
