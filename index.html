@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>V2.0 蓝色版</title>
+<title>V2.0 Blue</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -15287,7 +15287,7 @@
 <body>
 
 <div class="presenter">
-  <h1>V2.0 蓝色版</h1>
+  <h1>V2.0 Blue</h1>
   <div class="seg scenario" role="group" aria-label="Home scenario">
     <button type="button" data-screen="tutorial" aria-pressed="false">First visit</button>
     <button type="button" data-screen="welcome" aria-pressed="false">A few days later</button>
@@ -17332,7 +17332,7 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
           </section>
           <section id="teamHost" aria-label="Community">
     <button type="button" class="list-x" id="teamListClose" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 4.5 11.5 11.5M11.5 4.5 4.5 11.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
-    <iframe class="slack-embed" title="Chats" src="slack-chat.html?embed=1&amp;v=chats-rail8"></iframe>
+    <iframe class="slack-embed" title="Chats" src="slack-chat.html?embed=1&amp;v=chats-en1"></iframe>
     <div class="team">
       <aside class="list" aria-label="Groups">
         <div class="list-brand">SYMBION</div>
@@ -20517,16 +20517,14 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     const selected = todoParseIso(date.value) || new Date();
     if (!todoCalMonth) todoCalMonth = new Date(selected.getFullYear(), selected.getMonth(), 1);
     const title = document.getElementById('todoCalTitle');
-    if (title) title.textContent = document.documentElement.dataset.theme === 'blue'
-      ? `${todoCalMonth.getFullYear()}年${todoCalMonth.getMonth() + 1}月`
-      : `${TODO_MONTHS_LONG[todoCalMonth.getMonth()]} ${todoCalMonth.getFullYear()}`;
+    if (title) title.textContent = `${TODO_MONTHS_LONG[todoCalMonth.getMonth()]} ${todoCalMonth.getFullYear()}`;
     if (label) {
       label.hidden = false;
       label.textContent = formatTodoWhen(date.value).split('\n')[0];
     }
     const week = document.getElementById('todoCalWeek');
     if (week && !week.childElementCount) {
-      const names = document.documentElement.dataset.theme === 'blue' ? ['日', '一', '二', '三', '四', '五', '六'] : TODO_WEEKDAYS;
+      const names = TODO_WEEKDAYS;
       names.forEach((name) => {
         const cell = document.createElement('span');
         cell.textContent = name;
@@ -29338,16 +29336,14 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     const selected = todoParseIso(date.value) || new Date();
     if (!kanbanCalMonth) kanbanCalMonth = new Date(selected.getFullYear(), selected.getMonth(), 1);
     const title = document.getElementById('kanbanCalTitle');
-    if (title) title.textContent = document.documentElement.dataset.theme === 'blue'
-      ? `${kanbanCalMonth.getFullYear()}年${kanbanCalMonth.getMonth() + 1}月`
-      : `${TODO_MONTHS_LONG[kanbanCalMonth.getMonth()]} ${kanbanCalMonth.getFullYear()}`;
+    if (title) title.textContent = `${TODO_MONTHS_LONG[kanbanCalMonth.getMonth()]} ${kanbanCalMonth.getFullYear()}`;
     if (label) {
       label.hidden = false;
       label.textContent = formatTodoWhen(date.value).split('\n')[0];
     }
     const week = document.getElementById('kanbanCalWeek');
     if (week && !week.childElementCount) {
-      const names = document.documentElement.dataset.theme === 'blue' ? ['日', '一', '二', '三', '四', '五', '六'] : TODO_WEEKDAYS;
+      const names = TODO_WEEKDAYS;
       names.forEach((name) => {
         const cell = document.createElement('span');
         cell.textContent = name;
@@ -37249,7 +37245,7 @@ document.getElementById('tail-home')?.addEventListener('click', (e) => {
   pop.className = 'date-pop';
   pop.hidden = true;
   pop.setAttribute('role', 'dialog');
-  pop.setAttribute('aria-label', '选择日期');
+  pop.setAttribute('aria-label', 'Choose date');
   const scaler = document.getElementById('scaler') || document.body;
   scaler.appendChild(pop);
   let field = null;
@@ -37299,8 +37295,8 @@ document.getElementById('tail-home')?.addEventListener('click', (e) => {
     const t0 = today();
     const nav = (dir, label) => `<button type="button" class="nav" data-cal="${dir}" aria-label="${label}">${dir === 'prev' ? chevL : chevR}</button>`;
     if (monthView) {
-      pop.innerHTML = `<div class="cal-h"><button type="button" class="ttl" data-cal="days">${viewY}年${chevD}</button><span class="sp"></span>${nav('prev', '上一年')}${nav('next', '下一年')}</div>
-        <div class="cal-m">${Array.from({ length: 12 }, (_, i) => `<button type="button" data-month="${i}" class="${chosen && viewY === chosen.getFullYear() && i === chosen.getMonth() ? 'sel' : ''}">${i + 1}月</button>`).join('')}</div>`;
+      pop.innerHTML = `<div class="cal-h"><button type="button" class="ttl" data-cal="days">${viewY}${chevD}</button><span class="sp"></span>${nav('prev', 'Previous year')}${nav('next', 'Next year')}</div>
+        <div class="cal-m">${Array.from({ length: 12 }, (_, i) => `<button type="button" data-month="${i}" class="${chosen && viewY === chosen.getFullYear() && i === chosen.getMonth() ? 'sel' : ''}">${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][i]}</button>`).join('')}</div>`;
       return;
     }
     const first = new Date(viewY, viewM, 1);
@@ -37314,8 +37310,8 @@ document.getElementById('tail-home')?.addEventListener('click', (e) => {
       const cls = [out ? 'out' : '', sel ? 'sel' : '', isToday && !sel ? 'today' : ''].filter(Boolean).join(' ');
       return `<button type="button" class="${cls}" data-day="${isoOf(d)}" ${off ? 'disabled' : ''}><span>${d.getDate()}</span></button>`;
     }).join('');
-    pop.innerHTML = `<div class="cal-h"><button type="button" class="ttl" data-cal="months">${viewY}年${viewM + 1}月${chevD}</button><span class="sp"></span>${nav('prev', '上个月')}${nav('next', '下个月')}</div>
-      <div class="cal-w">${'日一二三四五六'.split('').map((w) => `<span>${w}</span>`).join('')}</div><div class="cal-d">${days}</div>`;
+    pop.innerHTML = `<div class="cal-h"><button type="button" class="ttl" data-cal="months">${['January','February','March','April','May','June','July','August','September','October','November','December'][viewM]} ${viewY}${chevD}</button><span class="sp"></span>${nav('prev', 'Previous month')}${nav('next', 'Next month')}</div>
+      <div class="cal-w">${['Su','Mo','Tu','We','Th','Fr','Sa'].map((w) => `<span>${w}</span>`).join('')}</div><div class="cal-d">${days}</div>`;
   }
   function open(input) {
     field = input;

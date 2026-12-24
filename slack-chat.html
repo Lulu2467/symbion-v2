@@ -1506,7 +1506,7 @@ const previewOf = (c) => {
   if (!m || m.deleted) return '';
   if (m.file) return m.file.name;
   if (m.plain || m.text) return m.plain || m.text;
-  return m.attach && m.attach.length ? (m.attach[0].kind === 'image' ? '[图片]' : m.attach[0].kind === 'video' ? '[视频]' : m.attach[0].name) : '';
+  return m.attach && m.attach.length ? (m.attach[0].kind === 'image' ? '[Image]' : m.attach[0].kind === 'video' ? '[Video]' : m.attach[0].name) : '';
 };
 
 function face(id, size) {
@@ -1535,7 +1535,7 @@ function replyLine(who, text) {
   const person = people[who];
   const full = String(text || '').replace(/\s+/g, ' ').trim();
   const name = person ? person.name : '';
-  return `<div class="reply-line"><span class="reply-k">回复</span>${person ? face(who, 'xs') : ''}<span class="reply-name">${esc(name)}</span><span class="reply-txt">${esc(full)}</span></div>`;
+  return `<div class="reply-line"><span class="reply-k">Reply</span>${person ? face(who, 'xs') : ''}<span class="reply-name">${esc(name)}</span><span class="reply-txt">${esc(full)}</span></div>`;
 }
 function repliesHTML(m) {
   return m.replies.map((row) => replyLine(row.who, quoteText(row))).join('');
@@ -1725,7 +1725,7 @@ function messageHTML(m, grouped, inThread, idx) {
     ? `<div class="gutter">${esc(m.time)}</div>`
     : `<div class="gutter">${face(m.who, 'lg')}</div>`;
   const when = m.scheduled
-    ? `<span class="sched"><svg viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="4.6" stroke="currentColor" stroke-width="1.1"/><path d="M6 3.6V6l1.6 1" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>定时发送 · ${esc(m.scheduled)}</span>`
+    ? `<span class="sched"><svg viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="4.6" stroke="currentColor" stroke-width="1.1"/><path d="M6 3.6V6l1.6 1" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>Scheduled · ${esc(m.scheduled)}</span>`
     : `<span class="time">${esc(m.time)}</span>`;
   const meta = grouped ? '' : `<div class="meta"><span class="who">${esc(p.name)}</span>${p.twin ? '<span class="twin-h">Twin</span>' : ''}${when}</div>`;
   let body = '';
@@ -1751,9 +1751,9 @@ function messageHTML(m, grouped, inThread, idx) {
   const ix = inThread ? (idx === undefined ? state.thread : null) : idx;
   const reacts = m.deleted ? '' : reactsHTML(m, ix);
   const bar = inThread || m.deleted ? '' : `<div class="bar">
-      <button type="button" data-react="${idx}" aria-label="添加表情回应" data-tip="添加表情回应"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.4"/><path d="M5.5 9.2s.8 1.4 2.5 1.4 2.5-1.4 2.5-1.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="6" cy="6.6" r=".6" fill="currentColor"/><circle cx="10" cy="6.6" r=".6" fill="currentColor"/></svg></button>
-      <button type="button" data-reply="${idx}" data-thread="${m.inThreadOf !== undefined ? m.inThreadOf : idx}" aria-label="在话题中回复" data-tip="在话题中回复"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 4.2h10v6.2H7.2L4.2 12.6V10.4H3V4.2Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></button>
-      <button type="button" data-more="${idx}" aria-label="更多操作" data-tip="更多操作"><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="3.5" cy="8" r="1.1" fill="currentColor"/><circle cx="8" cy="8" r="1.1" fill="currentColor"/><circle cx="12.5" cy="8" r="1.1" fill="currentColor"/></svg></button>
+      <button type="button" data-react="${idx}" aria-label="Add reaction" data-tip="Add reaction"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.4"/><path d="M5.5 9.2s.8 1.4 2.5 1.4 2.5-1.4 2.5-1.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="6" cy="6.6" r=".6" fill="currentColor"/><circle cx="10" cy="6.6" r=".6" fill="currentColor"/></svg></button>
+      <button type="button" data-reply="${idx}" data-thread="${m.inThreadOf !== undefined ? m.inThreadOf : idx}" aria-label="Reply in thread" data-tip="Reply in thread"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 4.2h10v6.2H7.2L4.2 12.6V10.4H3V4.2Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></button>
+      <button type="button" data-more="${idx}" aria-label="More actions" data-tip="More actions"><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="3.5" cy="8" r="1.1" fill="currentColor"/><circle cx="8" cy="8" r="1.1" fill="currentColor"/><circle cx="12.5" cy="8" r="1.1" fill="currentColor"/></svg></button>
     </div>`;
   const open = !inThread && state.thread !== null && state.thread === idx;
   const mine = m.who === 'lulu' ? ' is-mine' : '';
@@ -1775,7 +1775,7 @@ function reactsHTML(m, ix) {
       ? `<button type="button" class="rx${mine ? ' is-mine' : ''}" data-rx="${r.e}" data-ix="${ix}" data-tip="${esc(tip)}" aria-pressed="${mine}">${inner}</button>`
       : `<span class="rx${mine ? ' is-mine' : ''}" data-tip="${esc(tip)}">${inner}</span>`;
   }).join('');
-  const add = live ? `<button type="button" class="rx rx-add" data-react="${ix}" aria-label="添加表情回应" data-tip="添加表情回应">${ICON.emoji}</button>` : '';
+  const add = live ? `<button type="button" class="rx rx-add" data-react="${ix}" aria-label="Add reaction" data-tip="Add reaction">${ICON.emoji}</button>` : '';
   return `<div class="reacts">${pills}${add}</div>`;
 }
 function feedHTML(list, inThread, indices) {
@@ -2209,7 +2209,7 @@ function channelTools(c) {
     </div>`;
 }
 function setHead(title, back) {
-  const backBtn = back ? `<button type="button" class="set-back" data-set-back aria-label="返回"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 3.5 5.5 8 10 12.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>` : '';
+  const backBtn = back ? `<button type="button" class="set-back" data-set-back aria-label="Back"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 3.5 5.5 8 10 12.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>` : '';
   return `<div class="set-top">${backBtn}<h2>${title}</h2><button type="button" class="x" data-close-settings aria-label="Close">${closeIcon}</button></div>`;
 }
 function memberGridHTML(c) {
@@ -2220,7 +2220,7 @@ function memberGridHTML(c) {
     if (!q) return true;
     return person.name.toLowerCase().includes(q) || (person.email || '').toLowerCase().includes(q);
   });
-  if (!ids.length) return '<p class="set-empty">没有匹配的成员</p>';
+  if (!ids.length) return '<p class="set-empty">No members match.</p>';
   const cells = ids.map((id) => {
     const name = people[id].name;
     return `<button type="button" class="set-cell" data-open-members title="${esc(name)}">${face(id, 'lg')}<small>${esc(name)}</small></button>`;
@@ -2234,8 +2234,8 @@ function settingsMenu(c) {
   const chev = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const stack = (label, value, attrs) => `<button type="button" class="set-stack" ${attrs}><span class="set-stack-txt"><b>${label}</b><small>${esc(value)}</small></span>${chev}</button>`;
   const line = (label, attrs) => `<button type="button" class="set-line" ${attrs}><span>${label}</span>${chev}</button>`;
-  const pin = `<button type="button" class="set-switch" role="switch" aria-checked="${c.starred ? 'true' : 'false'}" data-star-set><span>置顶会话</span><i class="set-toggle" aria-hidden="true"><i></i></i></button>`;
-  const notes = `<div class="set-group" role="radiogroup" aria-label="消息通知">${radio('all', '全部新消息', notify === 'all')}${radio('mentions', '仅提醒提及', notify === 'mentions')}${radio('mute', '消息免打扰', notify === 'mute')}</div>`;
+  const pin = `<button type="button" class="set-switch" role="switch" aria-checked="${c.starred ? 'true' : 'false'}" data-star-set><span>Pin chat</span><i class="set-toggle" aria-hidden="true"><i></i></i></button>`;
+  const notes = `<div class="set-group" role="radiogroup" aria-label="Notifications">${radio('all', 'All new messages', notify === 'all')}${radio('mentions', 'Mentions only', notify === 'mentions')}${radio('mute', 'Mute notifications', notify === 'mute')}</div>`;
   if (c.kind !== 'channel') {
     const p = people[c.person];
     return `<div class="set-body"><div class="set-id">${face(c.person, 'md')}<span class="set-id-txt"><b>${esc(p.name)}</b></span></div>${line('Search this chat', 'data-chat-find')}${line('Files', 'data-tab="files"')}<div class="set-gap"></div>${notes}${pin}</div>`;
@@ -2247,24 +2247,24 @@ function settingsMenu(c) {
 }
 function settingsAbout(c) {
   const body = `<div class="about-list">${aboutField('name', 'Channel name', c.name, 'Add a name', false)}${aboutField('topic', 'Topic', c.topic || '', 'Add a topic', false)}${aboutField('about', 'Description', c.about || '', 'Add a description', true)}<div class="about-row"><div><b>Channel manager</b><p>${esc(managerName(c))}</p></div></div></div>`;
-  return `${setHead('关于', true)}<div class="set-body">${body}</div>`;
+  return `${setHead('About', true)}<div class="set-body">${body}</div>`;
 }
 function settingsAdd(c) {
   if (state.adder && state.adder.confirm) {
-    return `${setHead('添加成员', true)}<div class="set-body"><p class="skip-copy">You can add people later. This channel is more useful once the people who need it are here.</p><div class="sheet-foot"><button type="button" class="act" data-add-back>Back</button><button type="button" class="act go" data-add-skip>Skip for now</button></div></div>`;
+    return `${setHead('Add members', true)}<div class="set-body"><p class="skip-copy">You can add people later. This channel is more useful once the people who need it are here.</p><div class="sheet-foot"><button type="button" class="act" data-add-back>Back</button><button type="button" class="act go" data-add-skip>Skip for now</button></div></div>`;
   }
-  return `${setHead('添加成员', true)}<div class="set-body set-view"><p class="add-note">You can add people who are already in Symbion.</p><label class="finder-q add-q"><input id="addQ" type="search" placeholder="Name or email" aria-label="Name or email" value="${esc(state.adder ? state.adder.q : '')}"></label>${pickRowHTML()}<div class="member-list" id="addList">${addRows(c)}</div><div class="sheet-foot"><button type="button" class="act go" id="addGo"${state.adder && state.adder.picked.length ? '' : ' disabled'}>Add</button></div></div>`;
+  return `${setHead('Add members', true)}<div class="set-body set-view"><p class="add-note">You can add people who are already in Symbion.</p><label class="finder-q add-q"><input id="addQ" type="search" placeholder="Name or email" aria-label="Name or email" value="${esc(state.adder ? state.adder.q : '')}"></label>${pickRowHTML()}<div class="member-list" id="addList">${addRows(c)}</div><div class="sheet-foot"><button type="button" class="act go" id="addGo"${state.adder && state.adder.picked.length ? '' : ' disabled'}>Add</button></div></div>`;
 }
 function settingsHTML(c) {
   if (!state.notifyOpen) { state.setPos = null; state.setView = ''; return ''; }
   const view = state.setView === 'about'
     ? settingsAbout(c)
     : state.setView === 'members'
-      ? `${setHead('成员', true)}<div class="set-body set-view">${membersBody(c)}</div>`
+      ? `${setHead('Members', true)}<div class="set-body set-view">${membersBody(c)}</div>`
       : state.setView === 'add'
         ? settingsAdd(c)
         : settingsMenu(c);
-  return `<aside class="chat-info" id="notifyMenu" aria-label="设置">${view}</aside>`;
+  return `<aside class="chat-info" id="notifyMenu" aria-label="Settings">${view}</aside>`;
 }
 function setMemberHits(c) {
   const q = (state.setQ || '').trim().toLowerCase();
@@ -2274,7 +2274,7 @@ function setMemberHits(c) {
     if (!person) return false;
     return person.name.toLowerCase().includes(q) || (person.email || '').toLowerCase().includes(q);
   });
-  if (!ids.length) return '<p class="set-empty">没有匹配的成员</p>';
+  if (!ids.length) return '<p class="set-empty">No members match.</p>';
   return ids.map((id) => `<div class="set-hit">${face(id, 'sm')}<span>${esc(people[id].name)}</span></div>`).join('');
 }
 function channelFindBar() {
@@ -2460,9 +2460,9 @@ function docsHTML(files) {
     const person = people[m.who];
     const kind = m.file.kind === 'PDF' ? 'is-pdf' : m.file.kind === 'CSV' ? 'is-csv' : 'is-doc';
     const size = fileBytes(m.file.meta);
-    return `<div class="doc-row" data-name="${esc(m.file.name.toLowerCase())}"><div class="doc-title"><span class="doc-ico ${kind}">${ICON.file}</span><span class="doc-name"><b>${esc(m.file.name)}</b>${size ? `<small>${esc(size)}</small>` : ''}</span></div><span class="doc-who">${face(m.who, 'sm')}<b>${esc(person.name)}</b></span><span class="doc-time">${esc(m.time)}</span><button type="button" class="doc-more" data-doc-more aria-label="更多" aria-expanded="false">${more}</button><div class="doc-menu" hidden><button type="button">转发副本</button><button type="button">下载</button></div></div>`;
+    return `<div class="doc-row" data-name="${esc(m.file.name.toLowerCase())}"><div class="doc-title"><span class="doc-ico ${kind}">${ICON.file}</span><span class="doc-name"><b>${esc(m.file.name)}</b>${size ? `<small>${esc(size)}</small>` : ''}</span></div><span class="doc-who">${face(m.who, 'sm')}<b>${esc(person.name)}</b></span><span class="doc-time">${esc(m.time)}</span><button type="button" class="doc-more" data-doc-more aria-label="More" aria-expanded="false">${more}</button><div class="doc-menu" hidden><button type="button">Forward a copy</button><button type="button">Download</button></div></div>`;
   };
-  return `<div class="doc-list"><label class="doc-search">${searchIcon}<input id="fileQ" type="search" placeholder="搜索会话内的文件" aria-label="搜索会话内的文件" value="${esc(state.fileQ)}"></label><div class="doc-scroll"><div class="doc-head"><span>标题</span><span>发送人</span><span>发送时间</span><span></span></div>${rows.map(row).join('') || ''}<p class="doc-empty"${rows.length ? ' hidden' : ''}>没有匹配的文件</p></div></div>`;
+  return `<div class="doc-list"><label class="doc-search">${searchIcon}<input id="fileQ" type="search" placeholder="Search files in this chat" aria-label="Search files in this chat" value="${esc(state.fileQ)}"></label><div class="doc-scroll"><div class="doc-head"><span>Title</span><span>From</span><span>Sent</span><span></span></div>${rows.map(row).join('') || ''}<p class="doc-empty"${rows.length ? ' hidden' : ''}>No files match.</p></div></div>`;
 }
 function renderPane() {
   if (state.view) { renderView(); return; }
@@ -2503,10 +2503,10 @@ function renderPane() {
   }
   const parent = state.thread !== null && state.tab === 'messages' && c.messages[state.thread] && !c.messages[state.thread].system ? c.messages[state.thread] : null;
   const n = parent && parent.replies ? parent.replies.length : 0;
-  const threadTitle = document.documentElement.dataset.embed === '1' ? '回复' : 'Thread';
+  const threadTitle = 'Thread';
   const threadHTML = parent ? `<aside class="thread" aria-label="${threadTitle}">
-      <div class="thread-h"><b>${threadTitle}</b><span class="where">${isCh ? esc(c.name) : esc(p.name)}</span><button type="button" class="x" data-close-thread aria-label="Close thread" data-tip="关闭">${closeIcon}</button></div>
-      <div class="feed" id="threadFeed">${messageHTML(parent, false, true)}${n ? `<div class="countline"><span>${document.documentElement.dataset.embed === '1' ? (n === 1 ? '1 条回复' : n + ' 条回复') : (n === 1 ? '1 reply' : n + ' replies')}</span><i></i></div>${feedHTML(parent.replies, true)}` : ''}<div id="threadSlot"></div></div>
+      <div class="thread-h"><b>${threadTitle}</b><span class="where">${isCh ? esc(c.name) : esc(p.name)}</span><button type="button" class="x" data-close-thread aria-label="Close thread" data-tip="Close">${closeIcon}</button></div>
+      <div class="feed" id="threadFeed">${messageHTML(parent, false, true)}${n ? `<div class="countline"><span>${n === 1 ? '1 reply' : n + ' replies'}</span><i></i></div>${feedHTML(parent.replies, true)}` : ''}<div id="threadSlot"></div></div>
     </aside>` : '';
   const sheets = settingsHTML(c);
   $('pane').innerHTML = `<header class="head">${backBtn}${title}${tools}${findBar}</header>
@@ -3019,18 +3019,18 @@ const ICON = {
   play: '<svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor"><path d="M5 3.5v9l7.5-4.5z"/></svg>'
 };
 const TIPS = {
-  fmtOff: '显示格式工具栏', fmtOn: '隐藏格式工具栏',
-  bold: '粗体（Ctrl+B）\nMarkdown：**文字** 空格',
-  strike: '删除线（Ctrl+Shift+X）\nMarkdown：~~文字~~ 空格',
-  italic: '斜体（Ctrl+I）\nMarkdown：*文字* 空格',
-  underline: '下划线（Ctrl+U）\nMarkdown：~文字~ 空格',
-  ol: '有序列表（Ctrl+Shift+7）\nMarkdown：1. 空格',
-  ul: '无序列表（Ctrl+Shift+8）\nMarkdown：- 空格',
-  quote: '引用（Ctrl+Shift+>）\nMarkdown：> 空格',
-  link: '链接（Ctrl+Shift+U）\nMarkdown：[文本](链接) 空格',
-  code: '代码块（Ctrl+Alt+C）\nMarkdown：``` 空格 或 ``` 代码语言 空格',
-  emoji: '表情', at: '选择成员\n试试直接输入 @', more: '更多', expand: '展开', collapse: '收起', image: '图片',
-  send: '发送(Enter)', sendLong: '发送(Ctrl+Enter)', schedule: '定时消息'
+  fmtOff: 'Show formatting', fmtOn: 'Hide formatting',
+  bold: 'Bold (Ctrl+B)\nMarkdown: **text** then space',
+  strike: 'Strikethrough (Ctrl+Shift+X)\nMarkdown: ~~text~~ then space',
+  italic: 'Italic (Ctrl+I)\nMarkdown: *text* then space',
+  underline: 'Underline (Ctrl+U)\nMarkdown: ~text~ then space',
+  ol: 'Numbered list (Ctrl+Shift+7)\nMarkdown: 1. then space',
+  ul: 'Bulleted list (Ctrl+Shift+8)\nMarkdown: - then space',
+  quote: 'Quote (Ctrl+Shift+>)\nMarkdown: > then space',
+  link: 'Link (Ctrl+Shift+U)\nMarkdown: [text](url) then space',
+  code: 'Code block (Ctrl+Alt+C)\nMarkdown: ``` then space, or ```language then space',
+  emoji: 'Emoji', at: 'Mention someone\nOr type @', more: 'More', expand: 'Expand', collapse: 'Collapse', image: 'Image',
+  send: 'Send (Enter)', sendLong: 'Send (Ctrl+Enter)', schedule: 'Schedule message'
 };
 const EMO_RECENT = ['👌', '😭', '😂', '👍', '🙏', '🤝', '👏', '💪', '❤️', '✅', '🎉', '😄', '🤔', '😅', '🔥', '💯', '👀', '😊'];
 const EMO_ALL = ['😀', '😃', '😄', '😁', '😆', '😅', '🤣', '😂', '🙂', '🙃', '😉', '😊', '😇', '🥰', '😍', '🤩', '😘', '😚', '😋', '😛', '😜', '🤪', '😝', '🤗', '🤭', '🤫', '🤔', '🤐', '🤨', '😐', '😑', '😶', '😏', '😒', '🙄', '😬', '😌', '😔', '😪', '🤤', '😴', '😷', '🤒', '🤕', '🤢', '🥵', '🥶', '🥴', '😵', '🤯', '🤠', '🥳', '😎', '🤓', '🧐', '😕', '😟', '🙁', '😮', '😯', '😲', '😳', '🥺', '😦', '😨', '😰', '😥', '😢', '😭', '😱', '😖', '😣', '😞', '😓', '😩', '😫', '🥱', '😤', '😡', '😠', '👍', '👎', '👌', '✌️', '🤞', '🤟', '🤘', '👏', '🙌', '🙏', '🤝', '💪', '👀', '❤️', '💔', '🔥', '✨', '🎉', '🎂', '🎁', '☕', '🍵', '🍺', '🌹', '🌈', '⭐', '✅', '❌', '💯', '➕', '📌', '⏰', '📣', '🏆', '🎯', '💡', '📚', '📎', '🚀'];
@@ -3117,7 +3117,7 @@ function removeMessage(i) {
   m.deleted = true;
   if (state.thread === i && !(m.replies && m.replies.length)) state.thread = null;
   renderKeep();
-  showToast('消息已删除', { label: '撤销', run: () => { m.deleted = false; renderKeep(); } });
+  showToast('Message deleted', { label: 'Undo', run: () => { m.deleted = false; renderKeep(); } });
 }
 const MsgActions = (() => {
   const pick = document.createElement('div');
@@ -3158,7 +3158,7 @@ const MsgActions = (() => {
     close();
     if (again) return;
     hold(a, i);
-    pick.querySelector('.emo-body').innerHTML = `<div class="emo-k">最常使用</div><div class="emo-grid">${cells(recentRx)}</div><div class="emo-k">默认表情</div><div class="emo-grid">${cells(EMO_ALL)}</div>`;
+    pick.querySelector('.emo-body').innerHTML = `<div class="emo-k">Frequently used</div><div class="emo-grid">${cells(recentRx)}</div><div class="emo-k">Default</div><div class="emo-grid">${cells(EMO_ALL)}</div>`;
     pick.querySelector('.emo-body').scrollTop = 0;
     place(pick, a);
   }
@@ -3169,7 +3169,7 @@ const MsgActions = (() => {
     const m = convo().messages[i];
     if (!m) return;
     hold(a, i);
-    menu.innerHTML = `<button type="button" class="mi" role="menuitem" data-act="copy">复制文本</button>${m.who === 'lulu' ? '<button type="button" class="mi is-danger" role="menuitem" data-act="delete">删除消息</button>' : ''}`;
+    menu.innerHTML = `<button type="button" class="mi" role="menuitem" data-act="copy">Copy text</button>${m.who === 'lulu' ? '<button type="button" class="mi is-danger" role="menuitem" data-act="delete">Delete message</button>' : ''}`;
     place(menu, a);
   }
   pick.addEventListener('mousedown', (e) => e.preventDefault());
@@ -3196,9 +3196,9 @@ const MsgActions = (() => {
         document.body.appendChild(ta); ta.select();
         const ok = document.execCommand('copy');
         ta.remove();
-        showToast(ok ? '已复制' : '复制失败，请手动选择文字复制');
+        showToast(ok ? 'Copied' : "Couldn't copy. Select the text and copy it yourself.");
       };
-      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(() => showToast('已复制'), fallback);
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(() => showToast('Copied'), fallback);
       else fallback();
     }
     if (b.dataset.act === 'delete') removeMessage(i);
@@ -3222,26 +3222,26 @@ function createComposer(opts = {}) {
   wrap.className = opts.thread ? 'cmp-wrap is-thread' : 'cmp-wrap';
   wrap.innerHTML = `
     <div class="cmp">
-      <div class="cmp-quote"><button type="button" class="cmp-quote-x" data-cmp="unquote" aria-label="取消回复">${ICON.x}</button><div class="cmp-quote-main"><p class="cmp-quote-line"><b>回复</b><span data-quote="name"></span><span data-quote="text"></span></p><p class="cmp-quote-who" data-quote="who"></p></div></div>
-      <div class="cmp-rec" aria-live="polite"><i class="dot-rec"></i><span>录屏中</span><time>00:00</time><button type="button" data-cmp="rec-stop">结束录屏</button></div>
+      <div class="cmp-quote"><button type="button" class="cmp-quote-x" data-cmp="unquote" aria-label="Cancel reply">${ICON.x}</button><div class="cmp-quote-main"><p class="cmp-quote-line"><b>Reply</b><span data-quote="name"></span><span data-quote="text"></span></p><p class="cmp-quote-who" data-quote="who"></p></div></div>
+      <div class="cmp-rec" aria-live="polite"><i class="dot-rec"></i><span>Recording</span><time>00:00</time><button type="button" data-cmp="rec-stop">Stop recording</button></div>
       <div class="cmp-attach"></div>
-      <div class="cmp-fmt" role="toolbar" aria-label="格式">${FMT.map(([k, ico]) => `<button type="button" class="ib" data-fmt="${k}" aria-label="${TIPS[k].split('（')[0]}">${ICON[ico]}</button>`).join('')}</div>
-      <button type="button" class="ib cmp-close" data-cmp="collapse" aria-label="收起">${ICON.collapse}</button>
-      <input class="cmp-title" type="text" placeholder="无标题" maxlength="80" aria-label="标题">
+      <div class="cmp-fmt" role="toolbar" aria-label="Formatting">${FMT.map(([k, ico]) => `<button type="button" class="ib" data-fmt="${k}" aria-label="${TIPS[k].split(' (')[0]}">${ICON[ico]}</button>`).join('')}</div>
+      <button type="button" class="ib cmp-close" data-cmp="collapse" aria-label="Collapse">${ICON.collapse}</button>
+      <input class="cmp-title" type="text" placeholder="Untitled" maxlength="80" aria-label="Title">
       <div class="cmp-edit is-empty" contenteditable="true" role="textbox" aria-multiline="true" spellcheck="false"></div>
       <label class="cmp-also"><input type="checkbox" data-also><span></span></label>
       <div class="cmp-tools">
-        <button type="button" class="ib" data-cmp="fmt" aria-label="格式工具栏" aria-pressed="false">${ICON.aa}</button>
-        <button type="button" class="ib" data-cmp="emoji" aria-label="表情" aria-expanded="false">${ICON.emoji}</button>
-        <button type="button" class="ib" data-cmp="at" aria-label="选择成员">${ICON.at}</button>
-        <span class="cmp-shot"><button type="button" class="ib" data-cmp="shot" aria-label="截图">${ICON.shot}</button><button type="button" class="ib caret" data-cmp="shot-menu" aria-label="截图选项" aria-expanded="false">${ICON.caret}</button></span>
-        <button type="button" class="ib" data-cmp="more" aria-label="更多" aria-expanded="false">${ICON.plus}</button>
-        <button type="button" class="ib" data-cmp="expand" aria-label="展开">${ICON.expand}</button>
-        <button type="button" class="ib cmp-img" data-cmp="image" aria-label="图片">${ICON.image}</button>
-        <span class="cmp-sendgrp"><button type="button" class="cmp-send" data-cmp="send" aria-label="发送" aria-disabled="true">${ICON.send}</button><i></i><button type="button" class="cmp-more" data-cmp="schedule" aria-label="定时消息" aria-disabled="true">${ICON.caret}</button></span>
+        <button type="button" class="ib" data-cmp="fmt" aria-label="Formatting" aria-pressed="false">${ICON.aa}</button>
+        <button type="button" class="ib" data-cmp="emoji" aria-label="Emoji" aria-expanded="false">${ICON.emoji}</button>
+        <button type="button" class="ib" data-cmp="at" aria-label="Mention someone">${ICON.at}</button>
+        <span class="cmp-shot"><button type="button" class="ib" data-cmp="shot" aria-label="Screenshot">${ICON.shot}</button><button type="button" class="ib caret" data-cmp="shot-menu" aria-label="Screenshot options" aria-expanded="false">${ICON.caret}</button></span>
+        <button type="button" class="ib" data-cmp="more" aria-label="More" aria-expanded="false">${ICON.plus}</button>
+        <button type="button" class="ib" data-cmp="expand" aria-label="Expand">${ICON.expand}</button>
+        <button type="button" class="ib cmp-img" data-cmp="image" aria-label="Image">${ICON.image}</button>
+        <span class="cmp-sendgrp"><button type="button" class="cmp-send" data-cmp="send" aria-label="Send" aria-disabled="true">${ICON.send}</button><i></i><button type="button" class="cmp-more" data-cmp="schedule" aria-label="Schedule message" aria-disabled="true">${ICON.caret}</button></span>
       </div>
     </div>
-    <span class="cmp-hint">Shift + Enter 换行</span>
+    <span class="cmp-hint">Shift + Enter for a new line</span>
     <input type="file" hidden multiple accept="image/*,video/*" data-pick="media">
     <input type="file" hidden multiple data-pick="file">
     <input type="file" hidden webkitdirectory data-pick="dir">
@@ -3277,20 +3277,20 @@ function createComposer(opts = {}) {
   emo.className = 'emo'; emo.hidden = true;
   emo.innerHTML = `<div class="emo-body"></div><div class="emo-foot">
       <button type="button" class="tab is-on" data-emo="emoji" data-tip="Emoji"><span>😀</span></button>
-      <button type="button" class="tab" data-emo="custom" data-tip="添加的单个表情"><span>❤️</span></button>
+      <button type="button" class="tab" data-emo="custom" data-tip="Custom emoji"><span>❤️</span></button>
     </div>`;
   const moreMenu = document.createElement('div');
   moreMenu.className = 'pop-menu'; moreMenu.hidden = true; moreMenu.setAttribute('role', 'menu');
-  const MORE = [['media', 'image', '图片/视频'], ['file', 'file', '本地文件'], ['dir', 'folder', '本地文件夹']];
+  const MORE = [['media', 'image', 'Photos and videos'], ['file', 'file', 'File'], ['dir', 'folder', 'Folder']];
   moreMenu.innerHTML = MORE.map(([k, ico, label]) => `<button type="button" class="mi" role="menuitem" data-more="${k}">${ICON[ico]}<span>${label}</span></button>`).join('');
   const shotMenu = document.createElement('div');
   shotMenu.className = 'pop-menu'; shotMenu.hidden = true; shotMenu.setAttribute('role', 'menu');
-  shotMenu.innerHTML = [['rec', 'rec', '录屏'], ['shot', 'shot', '截图']].map(([k, ico, label]) => `<button type="button" class="mi" role="menuitem" data-shot="${k}">${ICON[ico]}<span>${label}</span></button>`).join('');
+  shotMenu.innerHTML = [['rec', 'rec', 'Record screen'], ['shot', 'shot', 'Screenshot']].map(([k, ico, label]) => `<button type="button" class="mi" role="menuitem" data-shot="${k}">${ICON[ico]}<span>${label}</span></button>`).join('');
   const ment = document.createElement('div');
   ment.className = 'ment'; ment.hidden = true; ment.setAttribute('role', 'listbox');
   const linkPop = document.createElement('div');
   linkPop.className = 'linkpop'; linkPop.hidden = true;
-  linkPop.innerHTML = `<label>文本<input class="field" data-link="text" placeholder="显示的文字"></label><label>链接<input class="field" data-link="url" placeholder="粘贴或输入链接"></label><div class="btns"><button type="button" class="btn" data-link="cancel">取消</button><button type="button" class="btn primary" data-link="ok">确定</button></div>`;
+  linkPop.innerHTML = `<label>Text<input class="field" data-link="text" placeholder="Text to show"></label><label>Link<input class="field" data-link="url" placeholder="Paste or enter a link"></label><div class="btns"><button type="button" class="btn" data-link="cancel">Cancel</button><button type="button" class="btn primary" data-link="ok">Save</button></div>`;
   document.body.append(emo, moreMenu, shotMenu, ment, linkPop);
 
   function placeAbove(pop, anchor, gap) {
@@ -3434,7 +3434,7 @@ function createComposer(opts = {}) {
     };
     FMT.forEach(([k]) => q(`[data-fmt="${k}"]`).classList.toggle('is-on', !!on[k]));
     inBlock = !!(ancestor('LI') || on.quote || on.code);
-    q('.cmp-hint').textContent = inBlock ? 'Ctrl + Enter 发送' : 'Shift + Enter 换行';
+    q('.cmp-hint').textContent = inBlock ? 'Ctrl + Enter to send' : 'Shift + Enter for a new line';
     if (hasContent()) sendBtn.dataset.tip = (expanded || inBlock) ? TIPS.sendLong : TIPS.send;
   }
   function exec(cmd, val) {
@@ -3680,12 +3680,12 @@ function createComposer(opts = {}) {
     emo.querySelectorAll('.emo-foot .tab').forEach((t) => t.classList.toggle('is-on', t.dataset.emo === emoTab));
     if (emoTab === 'custom') {
       body.innerHTML = custom.length
-        ? `<div class="emo-k">添加的单个表情</div><div class="emo-grid"><button type="button" data-emo-add aria-label="添加自定义表情">${ICON.plusThin.replace('<svg', '<svg width="20" height="20"')}</button>${custom.map((c, i) => `<button type="button" data-sticker="${i}" aria-label="${esc(c.name)}"><img src="${c.url}" alt=""></button>`).join('')}</div>`
-        : `<div class="emo-empty"><button type="button" class="emo-add" data-emo-add aria-label="添加自定义表情">${ICON.plusThin.replace('<svg', '<svg width="22" height="22"')}</button>点击添加自定义表情</div>`;
+        ? `<div class="emo-k">Custom emoji</div><div class="emo-grid"><button type="button" data-emo-add aria-label="Add custom emoji">${ICON.plusThin.replace('<svg', '<svg width="20" height="20"')}</button>${custom.map((c, i) => `<button type="button" data-sticker="${i}" aria-label="${esc(c.name)}"><img src="${c.url}" alt=""></button>`).join('')}</div>`
+        : `<div class="emo-empty"><button type="button" class="emo-add" data-emo-add aria-label="Add custom emoji">${ICON.plusThin.replace('<svg', '<svg width="22" height="22"')}</button>Add custom emoji</div>`;
       return;
     }
     const cells = (list) => list.map((ch) => `<button type="button" data-e="${ch}" aria-label="${ch}">${ch}</button>`).join('');
-    body.innerHTML = `<div class="emo-k">最常使用</div><div class="emo-grid">${cells(recent.slice(0, 18))}</div><div class="emo-k">默认表情</div><div class="emo-grid">${cells(EMO_ALL)}</div>`;
+    body.innerHTML = `<div class="emo-k">Frequently used</div><div class="emo-grid">${cells(recent.slice(0, 18))}</div><div class="emo-k">Default</div><div class="emo-grid">${cells(EMO_ALL)}</div>`;
   }
   function openEmoji() {
     if (!emo.hidden) { closeEmoji(); return; }
@@ -3743,15 +3743,15 @@ function createComposer(opts = {}) {
   function openMention(ctx, query) {
     mentCtx = ctx;
     const ql = query.toLowerCase();
-    const showAll = convo().kind === 'channel' && (!ql || '所有人'.includes(query) || 'all'.startsWith(ql));
+    const showAll = convo().kind === 'channel' && (!ql || 'everyone'.includes(ql) || 'all'.startsWith(ql));
     const list = members().filter((p) => !ql || p.name.toLowerCase().includes(ql));
-    mentItems = [...(showAll ? [{ id: 'all', name: '所有人' }] : []), ...list];
+    mentItems = [...(showAll ? [{ id: 'all', name: 'Everyone' }] : []), ...list];
     mentIdx = 0;
     closeEmoji(); closeMore(); closeShot();
     let html = '';
-    if (showAll) html += `<button type="button" class="ment-row" role="option" data-i="0"><span class="all">${ICON.at}</span><span>所有人</span><small>提示所有成员</small></button>`;
-    if (list.length) html += `<div class="ment-k">会话内成员</div>` + list.map((p, i) => `<button type="button" class="ment-row" role="option" data-i="${i + (showAll ? 1 : 0)}">${face(p.id, 'md')}<span>${esc(p.name)}</span>${people[p.id].twin ? '<small>Twin</small>' : ''}</button>`).join('');
-    if (!mentItems.length) html = '<div class="ment-none">没有匹配的成员</div>';
+    if (showAll) html += `<button type="button" class="ment-row" role="option" data-i="0"><span class="all">${ICON.at}</span><span>Everyone</span><small>Notify everyone in this chat</small></button>`;
+    if (list.length) html += `<div class="ment-k">Members</div>` + list.map((p, i) => `<button type="button" class="ment-row" role="option" data-i="${i + (showAll ? 1 : 0)}">${face(p.id, 'md')}<span>${esc(p.name)}</span>${people[p.id].twin ? '<small>Twin</small>' : ''}</button>`).join('');
+    if (!mentItems.length) html = '<div class="ment-none">No members match.</div>';
     ment.innerHTML = html;
     ment.hidden = false;
     paintMentActive();
@@ -3913,8 +3913,8 @@ function createComposer(opts = {}) {
   function renderAttach() {
     attachBox.classList.toggle('has-items', attachments.length > 0);
     attachBox.innerHTML = attachments.map((a, i) => {
-      const rm = `<button type="button" class="x" data-rm="${i}" aria-label="移除">${ICON.xs}</button>`;
-      const info = `<span class="info"><b>${esc(a.name)}</b><small>${esc(a.meta || (a.kind === 'video' ? '录屏' : '截图'))}</small></span>`;
+      const rm = `<button type="button" class="x" data-rm="${i}" aria-label="Remove">${ICON.xs}</button>`;
+      const info = `<span class="info"><b>${esc(a.name)}</b><small>${esc(a.meta || (a.kind === 'video' ? 'Recording' : 'Screenshot'))}</small></span>`;
       if (a.kind === 'image') return `<span class="att" title="${esc(a.name)}"><span class="mark"><img src="${a.url}" alt=""></span>${info}${rm}</span>`;
       if (a.kind === 'video') return `<span class="att" title="${esc(a.name)}"><span class="mark"><video src="${a.url}" muted preload="metadata"></video><span class="play">${ICON.play}</span></span>${info}${rm}</span>`;
       return `<span class="att" title="${esc(a.name)}"><span class="mark">${esc(a.label)}</span>${info}${rm}</span>`;
@@ -3932,7 +3932,7 @@ function createComposer(opts = {}) {
     if (asFolder) {
       const name = (files[0].webkitRelativePath || files[0].name).split('/')[0];
       const total = files.reduce((s, f) => s + f.size, 0);
-      attachments.push({ kind: 'file', name, label: 'DIR', meta: `${files.length} 个文件 · ${sizeLabel(total)}` });
+      attachments.push({ kind: 'file', name, label: 'DIR', meta: `${files.length} ${files.length === 1 ? 'file' : 'files'} · ${sizeLabel(total)}` });
     } else files.forEach((f) => attachments.push(fileEntry(f)));
     refresh();
     edit.focus({ preventScroll: true });
@@ -3947,7 +3947,7 @@ function createComposer(opts = {}) {
     const k = input.dataset.pick;
     if (k === 'sticker') {
       const f = input.files[0];
-      if (f) { custom.push({ url: URL.createObjectURL(f), name: f.name }); emoTab = 'custom'; if (!emo.hidden) paintEmoji(); showToast('已添加到自定义表情'); }
+      if (f) { custom.push({ url: URL.createObjectURL(f), name: f.name }); emoTab = 'custom'; if (!emo.hidden) paintEmoji(); showToast('Added to custom emoji'); }
     } else addFiles(input.files, k === 'dir');
     input.value = '';
   }));
@@ -3955,7 +3955,7 @@ function createComposer(opts = {}) {
   /* ---------- screen capture ---------- */
   async function takeShot() {
     closeShot();
-    if (!navigator.mediaDevices?.getDisplayMedia) { showToast('这个浏览器不能截图'); return; }
+    if (!navigator.mediaDevices?.getDisplayMedia) { showToast('This browser cannot take a screenshot'); return; }
     let stream;
     try {
       stream = await navigator.mediaDevices.getDisplayMedia({ video: true, audio: false });
@@ -3968,11 +3968,11 @@ function createComposer(opts = {}) {
       canvas.getContext('2d').drawImage(video, 0, 0);
       const blob = await new Promise((r) => canvas.toBlob(r, 'image/png'));
       const d = new Date();
-      attachments.push({ kind: 'image', url: URL.createObjectURL(blob), name: `截图 ${pad2(d.getHours())}-${pad2(d.getMinutes())}.png` });
+      attachments.push({ kind: 'image', url: URL.createObjectURL(blob), name: `Screenshot ${pad2(d.getHours())}-${pad2(d.getMinutes())}.png` });
       refresh();
       edit.focus({ preventScroll: true });
     } catch (err) {
-      showToast(err && err.name === 'NotAllowedError' ? '没有拿到屏幕权限，截图已取消' : '截图没成功，再试一次');
+      showToast(err && err.name === 'NotAllowedError' ? 'Screenshot cancelled. Screen permission was not granted.' : 'Screenshot failed. Try again.');
     } finally {
       stream?.getTracks().forEach((t) => t.stop());
     }
@@ -3980,11 +3980,11 @@ function createComposer(opts = {}) {
   async function toggleRecord() {
     closeShot();
     if (recorder) { recorder.stop(); return; }
-    if (!navigator.mediaDevices?.getDisplayMedia || typeof MediaRecorder === 'undefined') { showToast('这个浏览器不能录屏'); return; }
+    if (!navigator.mediaDevices?.getDisplayMedia || typeof MediaRecorder === 'undefined') { showToast('This browser cannot record the screen'); return; }
     try {
       recStream = await navigator.mediaDevices.getDisplayMedia({ video: true, audio: true });
     } catch (err) {
-      showToast(err && err.name === 'NotAllowedError' ? '没有拿到屏幕权限，录屏已取消' : '录屏没开始，再试一次');
+      showToast(err && err.name === 'NotAllowedError' ? 'Recording cancelled. Screen permission was not granted.' : 'Recording did not start. Try again.');
       return;
     }
     const chunks = [];
@@ -3997,7 +3997,7 @@ function createComposer(opts = {}) {
       recBar.classList.remove('is-on');
       if (chunks.length) {
         const d = new Date();
-        attachments.push({ kind: 'video', url: URL.createObjectURL(new Blob(chunks, { type: chunks[0].type || 'video/webm' })), name: `录屏 ${pad2(d.getHours())}-${pad2(d.getMinutes())}.webm` });
+        attachments.push({ kind: 'video', url: URL.createObjectURL(new Blob(chunks, { type: chunks[0].type || 'video/webm' })), name: `Recording ${pad2(d.getHours())}-${pad2(d.getMinutes())}.webm` });
       }
       refresh();
     };
@@ -4014,7 +4014,7 @@ function createComposer(opts = {}) {
   function openShotMenu() {
     if (!shotMenu.hidden) return;
     closeEmoji(); closeMore(); closeMention(); closeLink();
-    shotMenu.querySelector('[data-shot="rec"] span').textContent = recorder ? '结束录屏' : '录屏';
+    shotMenu.querySelector('[data-shot="rec"] span').textContent = recorder ? 'Stop recording' : 'Record screen';
     placeAbove(shotMenu, shotGrp, 15);
     shotGrp.classList.add('is-open');
     shotCaret.setAttribute('aria-expanded', 'true');
@@ -4160,14 +4160,14 @@ function createComposer(opts = {}) {
   const mask = document.createElement('div');
   mask.className = 'modal-mask'; mask.hidden = true;
   mask.innerHTML = `<div class="modal" role="dialog" aria-modal="true" aria-labelledby="schTitle${uid}" tabindex="-1">
-      <h3 id="schTitle${uid}">定时消息</h3>
-      <button type="button" class="x" data-sch="close" aria-label="关闭">${ICON.x.replace('<svg', '<svg width="18" height="18"')}</button>
+      <h3 id="schTitle${uid}">Schedule message</h3>
+      <button type="button" class="x" data-sch="close" aria-label="Close">${ICON.x.replace('<svg', '<svg width="18" height="18"')}</button>
       <div class="sch-row">
-        <div class="sch-f date"><input class="field" data-sch="date" aria-label="日期" autocomplete="off"><button type="button" class="ico" data-sch="cal" aria-label="选择日期">${ICON.calSm}</button><div class="cal" hidden></div></div>
-        <div class="sch-f time"><input class="field" data-sch="time" aria-label="时间" autocomplete="off"><button type="button" class="ico" data-sch="clock" aria-label="选择时间">${ICON.clock}</button><div class="times" hidden></div></div>
+        <div class="sch-f date"><input class="field" data-sch="date" aria-label="Date" autocomplete="off"><button type="button" class="ico" data-sch="cal" aria-label="Choose date">${ICON.calSm}</button><div class="cal" hidden></div></div>
+        <div class="sch-f time"><input class="field" data-sch="time" aria-label="Time" autocomplete="off"><button type="button" class="ico" data-sch="clock" aria-label="Choose time">${ICON.clock}</button><div class="times" hidden></div></div>
       </div>
       <p class="sch-err" hidden></p>
-      <div class="btns"><button type="button" class="btn" data-sch="cancel">取消</button><button type="button" class="btn primary" data-sch="ok">定时发送</button></div>
+      <div class="btns"><button type="button" class="btn" data-sch="cancel">Cancel</button><button type="button" class="btn primary" data-sch="ok">Schedule</button></div>
     </div>`;
   document.body.appendChild(mask);
   const mq = (s) => mask.querySelector(s);
@@ -4208,9 +4208,9 @@ function createComposer(opts = {}) {
     dateIn.classList.toggle('is-bad', !dateOk);
     timeIn.classList.toggle('is-bad', !timeOk);
     let msg = '';
-    if (!dateOk) msg = '日期格式是 2026/12/14';
-    else if (!timeOk) msg = '时间格式是 11:30';
-    else if (new Date(sch.y, sch.m, sch.d, sch.hh, sch.mm) <= new Date()) msg = '请选一个晚于现在的时间';
+    if (!dateOk) msg = 'Use a date like 2026/12/14';
+    else if (!timeOk) msg = 'Use a time like 11:30';
+    else if (new Date(sch.y, sch.m, sch.d, sch.hh, sch.mm) <= new Date()) msg = 'Choose a time later than now';
     errP.textContent = msg;
     errP.hidden = !msg;
     okBtn.disabled = !!msg;
@@ -4219,10 +4219,10 @@ function createComposer(opts = {}) {
     const t0 = today0();
     const nav = (dir, label) => `<button type="button" class="nav" data-cal="${dir}" aria-label="${label}">${dir === 'prev' ? ICON.chevL : ICON.chevR}</button>`;
     if (sch.monthView) {
-      calBox.innerHTML = `<div class="cal-h"><button type="button" class="ttl" data-cal="days">${sch.viewY}年${ICON.chevD}</button><span class="sp"></span>${nav('prev', '上一年')}${nav('next', '下一年')}</div>
+      calBox.innerHTML = `<div class="cal-h"><button type="button" class="ttl" data-cal="days">${sch.viewY}${ICON.chevD}</button><span class="sp"></span>${nav('prev', 'Previous year')}${nav('next', 'Next year')}</div>
         <div class="cal-m">${Array.from({ length: 12 }, (_, i) => {
           const past = new Date(sch.viewY, i + 1, 0) < t0;
-          return `<button type="button" data-month="${i}" ${past ? 'disabled' : ''} class="${sch.viewY === sch.y && i === sch.m ? 'sel' : ''}">${i + 1}月</button>`;
+          return `<button type="button" data-month="${i}" ${past ? 'disabled' : ''} class="${sch.viewY === sch.y && i === sch.m ? 'sel' : ''}">${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][i]}</button>`;
         }).join('')}</div>`;
       return;
     }
@@ -4239,8 +4239,8 @@ function createComposer(opts = {}) {
       if (dis[i]) { cls.push('band'); if (col === 0 || !dis[i - 1]) cls.push('band-l'); if (col === 6 || !dis[i + 1]) cls.push('band-r'); }
       return `<button type="button" class="${cls.filter(Boolean).join(' ')}" data-day="${d.getFullYear()}-${d.getMonth()}-${d.getDate()}" ${dis[i] ? 'disabled' : ''}><span>${d.getDate()}</span></button>`;
     }).join('');
-    calBox.innerHTML = `<div class="cal-h"><button type="button" class="ttl" data-cal="months">${sch.viewY}年${sch.viewM + 1}月${ICON.chevD}</button><span class="sp"></span>${nav('prev', '上个月')}${nav('next', '下个月')}</div>
-      <div class="cal-w">${'日一二三四五六'.split('').map((w) => `<span>${w}</span>`).join('')}</div><div class="cal-d">${days}</div>`;
+    calBox.innerHTML = `<div class="cal-h"><button type="button" class="ttl" data-cal="months">${['January','February','March','April','May','June','July','August','September','October','November','December'][sch.viewM]} ${sch.viewY}${ICON.chevD}</button><span class="sp"></span>${nav('prev', 'Previous month')}${nav('next', 'Next month')}</div>
+      <div class="cal-w">${['Su','Mo','Tu','We','Th','Fr','Sa'].map((w) => `<span>${w}</span>`).join('')}</div><div class="cal-d">${days}</div>`;
   }
   function paintTimes() {
     const t0 = today0();
@@ -4252,7 +4252,7 @@ function createComposer(opts = {}) {
       slots.push(`${pad2(h)}:${pad2(mi)}`);
     }
     const cur = `${pad2(sch.hh)}:${pad2(sch.mm)}`;
-    timesBox.innerHTML = slots.length ? slots.map((s) => `<button type="button" data-time="${s}" class="${s === cur ? 'sel' : ''}">${s}</button>`).join('') : '<div class="none">今天没有可选的时间了</div>';
+    timesBox.innerHTML = slots.length ? slots.map((s) => `<button type="button" data-time="${s}" class="${s === cur ? 'sel' : ''}">${s}</button>`).join('') : '<div class="none">No times left today</div>';
     const selT = timesBox.querySelector('.sel');
     if (selT) timesBox.scrollTop = Math.max(0, selT.offsetTop - 4);
   }
@@ -4290,7 +4290,7 @@ function createComposer(opts = {}) {
       clearAll();
       if (wasExpanded) { expanded = false; wrap.classList.remove('is-expanded'); }
       (opts.thread ? renderKeep : render)();
-      showToast(`已定时，${label} 发送`);
+      showToast(`Scheduled for ${label}`);
       return;
     }
     const nav = b.dataset.cal;
@@ -4438,10 +4438,10 @@ function createComposer(opts = {}) {
       convoId = key;
     }
     const label = labelOf(c);
-    const ph = opts.thread ? '回复…' : `发送给 ${label}`;
+    const ph = opts.thread ? 'Reply…' : `Message ${label}`;
     edit.dataset.ph = ph;
     edit.setAttribute('aria-label', ph);
-    q('.cmp-also span').textContent = c.kind === 'channel' ? `同时发送到 ${label}` : `同时发送给 ${label}`;
+    q('.cmp-also span').textContent = c.kind === 'channel' ? `Also send to ${label}` : `Also send to ${label}`;
     const dim = channelEl()?.querySelector('.cmp-dim');
     if (dim) dim.onclick = collapse;
     if (expanded) applyExpandVars();
