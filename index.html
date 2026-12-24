@@ -12322,7 +12322,7 @@
   html[data-theme="blue"] #dirHost .dir-person-msgs { display: flex; flex-direction: column; gap: 8px; }
   html[data-theme="blue"] #dirHost .dir-person-msgs .dir-k { margin: 8px 0 0; }
   html[data-theme="blue"] #dirHost .dir-person[hidden] { display: none; }
-  html[data-theme="blue"] #dirHost .dir-person { display: flex; flex-direction: column; align-items: stretch; gap: 16px; }
+  html[data-theme="blue"] #dirHost .dir-person { display: flex; flex-direction: column; align-items: stretch; gap: 20px; width: min(920px, 100%); margin: 0 auto; }
   html[data-theme="blue"] #dirHost .dir-back {
     align-self: flex-start;
     height: 32px;
@@ -12334,12 +12334,26 @@
     font-weight: 500;
     cursor: pointer;
   }
-  html[data-theme="blue"] #dirHost .dir-person-hd { display: flex; align-items: center; gap: 12px; min-width: 0; }
-  html[data-theme="blue"] #dirHost .dir-person-hd .dir-av { width: 44px; height: 44px; }
+  html[data-theme="blue"] #dirHost .dir-person-hd { display: flex; align-items: flex-start; gap: 16px; min-width: 0; }
+  html[data-theme="blue"] #dirHost .dir-person-hd .dir-av { width: 72px; height: 72px; font-size: 22px; }
+  html[data-theme="blue"] #dirHost .dir-person-hd .dir-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+  html[data-theme="blue"] #dirHost .dir-person-hd .dir-copy > b { font-size: 22px; line-height: 1.2; }
+  html[data-theme="blue"] #dirHost .dir-person-hd .dir-copy small { margin-top: 0; color: #656d76; font-size: 13px; }
+  html[data-theme="blue"] #dirHost .dir-person-hd > .dir-act { margin-left: auto; flex: none; }
   html[data-theme="blue"] #dirHost .dir-person-hd .dir-summon { display: inline-flex; position: static; margin-left: auto; }
   html[data-theme="blue"] #dirHost .dir-chan-bar,
   html[data-theme="blue"] #dirHost .dir-chan-av,
-  html[data-theme="blue"] #dirHost .dir-chan-svc { display: flex; align-items: center; gap: 10px; min-width: 0; flex-wrap: wrap; }
+  html[data-theme="blue"] #dirHost .dir-chan-svc { display: flex; align-items: center; gap: 8px; min-width: 0; flex-wrap: wrap; }
+  html[data-theme="blue"] #dirHost .dir-chan-av { margin-top: 8px; }
+  html[data-theme="blue"] #dirHost .dir-person-hd .dir-chan-av > b { font-size: 13px; font-weight: 600; line-height: 1.3; color: #1a1d21; }
+  html[data-theme="blue"] #dirHost .dir-chan-svc { margin-top: 2px; }
+  html[data-theme="blue"] #dirHost .dir-chan-svc .dir-act {
+    height: auto; padding: 0; border: 0; background: transparent; color: #3c7a94; font-weight: 500;
+  }
+  html[data-theme="blue"] #dirHost .dir-chan-svc .dir-act:hover { background: transparent; color: #316479; }
+  html[data-theme="blue"] #dirHost .dir-chan-tools { display: flex; align-items: center; gap: 8px; }
+  html[data-theme="blue"] #dirHost .dir-chan-tools .dir-chan-find { width: 220px; flex: none; }
+  html[data-theme="blue"] #dirHost .dir-chan-tools .dir-ask { flex: 1; min-width: 0; }
   html[data-theme="blue"] #dirHost .dir-chan-bar { justify-content: space-between; }
   html[data-theme="blue"] #dirHost .dir-act {
     height: 32px; padding: 0 12px; border: 1px solid #e6e8ec; border-radius: 8px;
@@ -26707,6 +26721,7 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     const groupBtn = dirAct('Groups · ' + groups.length, 'dirChanTab');
     groupBtn.dataset.dirChanTab = 'groups';
     svc.append(groupBtn);
+    copy.append(avRow, svc);
     const tabs = document.createElement('div');
     tabs.className = 'dir-chan-tabs';
     [['threads', 'Threads'], ['groups', 'Groups']].forEach(([id, label]) => {
@@ -26717,7 +26732,7 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
       btn.textContent = label;
       tabs.append(btn);
     });
-    const parts = [back, hd, avRow, svc, tabs];
+    const parts = [back, hd, tabs];
     if (dirChanTab === 'groups') {
       if (!groups.length) {
         const empty = document.createElement('p');
@@ -26749,7 +26764,6 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
       find.setAttribute('aria-label', 'Search threads');
       find.value = dirThreadQ;
       find.dataset.dirThreadQ = '1';
-      parts.push(find);
       const ask = document.createElement('form');
       ask.className = 'dir-ask';
       ask.dataset.dirAsk = '1';
@@ -26763,7 +26777,10 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
       askGo.className = 'dir-act is-main';
       askGo.textContent = 'Post';
       ask.append(askIn, askGo);
-      parts.push(ask);
+      const tools = document.createElement('div');
+      tools.className = 'dir-chan-tools';
+      tools.append(find, ask);
+      parts.push(tools);
       const q = dirThreadQ.trim().toLowerCase();
       const asked = dirAsked[person.name] || [];
       const shown = posts.filter((post) => !q || post.title.toLowerCase().includes(q));
