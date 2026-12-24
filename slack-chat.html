@@ -1121,6 +1121,27 @@
   .sheet-set.is-moved { position: absolute; margin: 0; }
   .sheet-set.is-dragging { cursor: grabbing; user-select: none; }
   .sheet-set :is(button, input, label, a) { cursor: pointer; }
+  .chat-info {
+    width: 300px; flex: none; align-self: stretch; height: auto; max-height: 100%;
+    min-height: 0; overflow: hidden;
+    display: flex; flex-direction: column;
+    border-left: 1px solid #eceef1; background: #fff;
+  }
+  .chat-info .set-body { flex: 1; min-height: 0; overflow: auto; }
+  .chat-info .set-faces { flex-wrap: wrap; padding-top: 4px; }
+  .chat-info .finder-card { margin: 0 8px; }
+  .chat-info .set-view { display: flex; flex-direction: column; height: 100%; min-height: 0; }
+  .chat-info .member-tools .finder-q { flex: 1 1 100%; }
+  .chat-info .set-top { height: 49px; }
+  .chat-info .member-list .finder-card { flex-wrap: wrap; gap: 6px 8px; padding: 8px 6px; }
+  .chat-info .member-list .finder-card .grow { flex: 1 1 0; min-width: 72px; }
+  .chat-info .finder-card .role { order: 4; width: 100%; margin: 0 0 0 32px; }
+  .chat-info .member-list .finder-card > .act { width: auto; min-width: 0; padding: 0 10px; }
+  .chat-info .about-row { flex-wrap: wrap; }
+  .chat-info .about-row .act { margin-left: auto; }
+  .chat-info .finder-q.add-q { flex: none; height: 36px; margin: 0 16px 8px; }
+  .chat-info .lead { margin: 4px 16px; font-size: 12px; font-weight: 600; color: #8f959e; }
+  .chat-info .sheet-foot { flex: none; }
   .set-top { display: flex; align-items: center; height: 52px; padding: 0 8px 0 16px; }
   .set-top h2 {
     margin: 0; min-width: 0; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
@@ -2122,7 +2143,7 @@ function channelTools(c) {
   const notify = c.notify || 'all';
   const dots = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="3.5" cy="8" r="1.2" fill="currentColor"/><circle cx="8" cy="8" r="1.2" fill="currentColor"/><circle cx="12.5" cy="8" r="1.2" fill="currentColor"/></svg>';
   return `<span class="sp"></span><div class="head-tools">
-      <button type="button" class="iconbtn${notify !== 'all' ? ' is-on' : ''}" id="headMoreBtn" aria-haspopup="dialog" aria-expanded="${state.notifyOpen}" aria-label="Settings">${dots}</button>
+      <button type="button" class="iconbtn${notify !== 'all' ? ' is-on' : ''}" id="headMoreBtn" aria-haspopup="true" aria-expanded="${state.notifyOpen}" aria-label="Settings">${dots}</button>
       ${embedCloseBtn()}
     </div>`;
 }
@@ -2142,7 +2163,8 @@ function settingsMenu(c) {
   }
   const extras = [['files', 'Files'], ['commons', 'Commons'], ['announcements', 'Announcements'], ['tasks', 'Tasks'], ['docs', 'Docs']]
     .map(([id, label]) => `<button type="button" class="set-line" data-tab="${id}"><span>${label}</span>${chev}</button>`).join('');
-  return `${setHead('设置', false)}<div class="set-body"><button type="button" class="set-id" data-open-about>${groupFace(c)}<span class="set-id-txt"><b>${esc(c.name)}</b>${topic}</span>${chev}</button><button type="button" class="set-line" id="memberBtn"><span>成员</span><span class="set-meta">${c.members.length}</span>${chev}</button>${extras}<div class="set-split"></div><div class="set-group" role="radiogroup" aria-label="消息通知"><p class="set-k">消息通知</p>${radio('all', '全部新消息', notify === 'all')}${radio('mentions', '仅提醒提及', notify === 'mentions')}${radio('mute', '消息免打扰', notify === 'mute')}</div><div class="set-split"></div><button type="button" class="set-check" role="checkbox" aria-checked="${c.starred ? 'true' : 'false'}" data-star-set>${box(!!c.starred)}<span>置顶会话</span></button></div>`;
+  const faces = c.members.map((id) => face(id, 'lg')).join('');
+  return `${setHead('设置', false)}<div class="set-body"><div class="set-faces">${faces}</div><button type="button" class="set-id" data-open-about>${groupFace(c)}<span class="set-id-txt"><b>${esc(c.name)}</b>${topic}</span>${chev}</button><button type="button" class="set-line" id="memberBtn"><span>成员</span><span class="set-meta">${c.members.length}</span>${chev}</button>${extras}<div class="set-split"></div><div class="set-group" role="radiogroup" aria-label="消息通知"><p class="set-k">消息通知</p>${radio('all', '全部新消息', notify === 'all')}${radio('mentions', '仅提醒提及', notify === 'mentions')}${radio('mute', '消息免打扰', notify === 'mute')}</div><div class="set-split"></div><button type="button" class="set-check" role="checkbox" aria-checked="${c.starred ? 'true' : 'false'}" data-star-set>${box(!!c.starred)}<span>置顶会话</span></button></div>`;
 }
 function settingsAbout(c) {
   const body = `<div class="about-list">${aboutField('name', 'Channel name', c.name, 'Add a name', false)}${aboutField('topic', 'Topic', c.topic || '', 'Add a topic', false)}${aboutField('about', 'Description', c.about || '', 'Add a description', true)}<div class="about-row"><div><b>Channel manager</b><p>${esc(managerName(c))}</p></div></div></div>`;
@@ -2156,7 +2178,6 @@ function settingsAdd(c) {
 }
 function settingsHTML(c) {
   if (!state.notifyOpen) { state.setPos = null; state.setView = ''; return ''; }
-  const placed = state.setPos ? ` is-moved" style="left:${state.setPos.x}px;top:${state.setPos.y}px` : '';
   const view = state.setView === 'about'
     ? settingsAbout(c)
     : state.setView === 'members'
@@ -2164,7 +2185,7 @@ function settingsHTML(c) {
       : state.setView === 'add'
         ? settingsAdd(c)
         : settingsMenu(c);
-  return `<div class="sheet-back" id="settingsBack"><div class="sheet sheet-set${placed}" id="notifyMenu" role="dialog" aria-label="设置">${view}</div></div>`;
+  return `<aside class="chat-info" id="notifyMenu" aria-label="设置">${view}</aside>`;
 }
 function setMemberHits(c) {
   const q = (state.setQ || '').trim().toLowerCase();
@@ -2385,7 +2406,7 @@ function renderPane() {
     : '';
   const tools = isCh
     ? channelTools(c)
-    : `<span class="sp"></span><div class="head-tools">${cosmoEnter}<button type="button" class="iconbtn" id="headMoreBtn" aria-haspopup="dialog" aria-expanded="${state.notifyOpen}" aria-label="Settings"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="3.5" cy="8" r="1.2" fill="currentColor"/><circle cx="8" cy="8" r="1.2" fill="currentColor"/><circle cx="12.5" cy="8" r="1.2" fill="currentColor"/></svg></button>${embedCloseBtn()}</div>`;
+    : `<span class="sp"></span><div class="head-tools">${cosmoEnter}<button type="button" class="iconbtn" id="headMoreBtn" aria-haspopup="true" aria-expanded="${state.notifyOpen}" aria-label="Settings"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="3.5" cy="8" r="1.2" fill="currentColor"/><circle cx="8" cy="8" r="1.2" fill="currentColor"/><circle cx="12.5" cy="8" r="1.2" fill="currentColor"/></svg></button>${embedCloseBtn()}</div>`;
   const topic = isCh && c.topic && state.tab === 'messages' ? `<div class="topic">${esc(c.topic)}</div>` : '';
   const findBar = isCh && state.chanFind ? channelFindBar() : '';
   const files = c.messages.filter((m) => m.file && !m.system);
@@ -2414,8 +2435,7 @@ function renderPane() {
       <div class="feed" id="feed">${body}</div>
       <div class="cmp-dim" data-cmp="collapse"${state.tab === 'messages' ? '' : ' hidden'}></div>
       <div id="cmpSlot"${state.tab === 'messages' ? '' : ' hidden'}></div>
-      ${sheets}
-    </section>${threadHTML}`;
+    </section>${threadHTML}${sheets}`;
   if (state.tab === 'messages') Composer.mount($('cmpSlot'), c);
   else Composer.park();
   if (parent) {
@@ -2495,48 +2515,6 @@ document.addEventListener('mousedown', (e) => {
     $('wsBtn').setAttribute('aria-expanded', 'false');
   }
   if (state.aiMenu && !e.target.closest('#aiMenuBtn') && !e.target.closest('#aiMenu')) setAiMenu(false);
-  if (state.notifyOpen && !e.target.closest('#headMoreBtn') && !e.target.closest('#notifyMenu')) {
-    state.notifyOpen = false;
-    state.setView = '';
-    state.setQ = '';
-    state.setPos = null;
-    state.adder = null;
-    const back = $('settingsBack');
-    if (back) back.remove();
-    const btn = $('headMoreBtn');
-    if (btn) btn.setAttribute('aria-expanded', 'false');
-  }
-});
-document.addEventListener('pointerdown', (e) => {
-  const sheet = e.target.closest('#notifyMenu');
-  if (!sheet || e.button !== 0) return;
-  if (e.target.closest('button, input, label, a, textarea')) return;
-  const rect = sheet.getBoundingClientRect();
-  const drag = { id: e.pointerId, ox: e.clientX - rect.left, oy: e.clientY - rect.top };
-  const move = (ev) => {
-    if (ev.pointerId !== drag.id) return;
-    const box = sheet.parentElement.getBoundingClientRect();
-    const pad = 16;
-    const x = Math.min(Math.max(pad, ev.clientX - box.left - drag.ox), Math.max(pad, box.width - sheet.offsetWidth - pad));
-    const y = Math.min(Math.max(pad, ev.clientY - box.top - drag.oy), Math.max(pad, box.height - sheet.offsetHeight - pad));
-    sheet.classList.add('is-moved', 'is-dragging');
-    sheet.style.left = x + 'px';
-    sheet.style.top = y + 'px';
-    state.setPos = { x: Math.round(x), y: Math.round(y) };
-  };
-  const end = (ev) => {
-    if (ev.pointerId !== drag.id) return;
-    sheet.classList.remove('is-dragging');
-    document.removeEventListener('pointermove', move);
-    document.removeEventListener('pointerup', end);
-    document.removeEventListener('pointercancel', end);
-  };
-  try { sheet.setPointerCapture(e.pointerId); } catch (err) {}
-  sheet.classList.add('is-dragging');
-  e.preventDefault();
-  document.addEventListener('pointermove', move);
-  document.addEventListener('pointerup', end);
-  document.addEventListener('pointercancel', end);
 });
 document.addEventListener('keydown', (e) => {
   if (e.key !== 'Escape') return;
@@ -2783,7 +2761,7 @@ $('pane').addEventListener('click', (e) => {
     render();
     return;
   }
-  if (e.target.closest('[data-close-settings]') || e.target.id === 'settingsBack') {
+  if (e.target.closest('[data-close-settings]')) {
     state.notifyOpen = false;
     state.setView = '';
     state.setQ = '';
@@ -2887,7 +2865,7 @@ $('pane').addEventListener('click', (e) => {
   const th = e.target.closest('[data-thread]');
   if (th) { openThread(+th.dataset.thread); return; }
   const tab = e.target.closest('[data-tab]');
-  if (tab) { state.tab = tab.dataset.tab; state.thread = null; state.notifyOpen = false; state.setView = ''; render(); return; }
+  if (tab) { state.tab = tab.dataset.tab; state.thread = null; render(); return; }
 });
 if (document.documentElement.dataset.embed === '1' && window.parent !== window) {
   let chatsPull = null;
