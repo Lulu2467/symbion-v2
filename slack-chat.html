@@ -136,9 +136,6 @@
   html[data-embed] .side-scroll .sec:first-child { margin-top: 2px; }
   html[data-embed] .row.on, html[data-embed] .dm.on,
   html[data-embed] .row.on:hover, html[data-embed] .dm.on:hover { background: #f2f3f5; }
-  html[data-embed] .dm { height: 56px; align-items: center; gap: 10px; padding: 8px; }
-  html[data-embed] .dm .face { width: 36px; height: 36px; font-size: 12px; margin-top: 0; }
-  html[data-embed] .dm .nm { font-size: 14px; font-weight: 500; }
   html[data-embed] .who-count { flex: none; color: #8f959e; font-size: 13px; font-weight: 500; }
   html[data-embed] .chat-back { margin-right: 2px; }
   html[data-embed] .face { border-radius: 50%; }
@@ -1717,24 +1714,12 @@ function groupFace(c) {
   const short = (parts.length > 1 ? parts[0][0] + parts[1][0] : c.name.slice(0, 2)).toUpperCase();
   return `<span class="face sm hue-slate">${esc(short)}</span>`;
 }
-function rowPreview(c) {
-  const last = lastOf(c);
-  if (!last || last.deleted) return 'No messages yet';
-  const text = previewOf(c) || 'No messages yet';
-  if (c.kind === 'channel' && last.who && people[last.who]) {
-    const who = last.who === 'lulu' ? 'You' : people[last.who].name;
-    return who + ' · ' + text;
-  }
-  if (last.who === 'lulu') return 'You · ' + text;
-  return text;
-}
 function rowChannel(c) {
   const on = (!state.view || state.view === 'ai-history') && c.id === state.id ? ' on' : '';
   const unread = c.unread && c.id !== state.id && c.notify !== 'mute' ? ' unread' : '';
   const mute = c.notify === 'mute' ? ' is-muted' : '';
   const pin = c.starred ? '<svg class="pin" width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 1.8 9.7 5.7l4.2.4-3.2 2.8.9 4.1L8 11.1 4.4 13l.9-4.1L2.1 6.1l4.2-.4L8 1.8Z"/></svg>' : '';
-  const last = lastOf(c);
-  return `<button type="button" class="dm${on}${unread}${mute}" data-id="${c.id}">${groupFace(c)}<span class="col"><span class="top"><span class="nm">${esc(c.name)}</span>${pin}<span class="when">${last ? esc(last.time) : ''}</span></span><span class="prev">${esc(rowPreview(c))}</span></span></button>`;
+  return `<button type="button" class="row${on}${unread}${mute}" data-id="${c.id}">${pin}<span class="hash">#</span><span class="nm">${esc(c.name)}</span></button>`;
 }
 function rowPerson(c, rich) {
   const p = people[c.person];
@@ -1742,7 +1727,7 @@ function rowPerson(c, rich) {
   const tag = p.twin ? '<span class="tag">Twin</span>' : '';
   if (!rich) return `<button type="button" class="row${on}" data-id="${c.id}">${face(c.person, 'sm')}<span class="nm">${esc(p.name)}</span>${tag}</button>`;
   const last = lastOf(c);
-  return `<button type="button" class="dm${on}" data-id="${c.id}">${face(c.person, 'sm')}<span class="col"><span class="top"><span class="nm">${esc(p.name)}</span><span class="when">${last ? esc(last.time) : ''}</span></span><span class="prev">${esc(last ? rowPreview(c) : 'No messages yet')}</span></span></button>`;
+  return `<button type="button" class="dm${on}" data-id="${c.id}">${face(c.person, 'sm')}<span class="col"><span class="top"><span class="nm">${esc(p.name)}</span><span class="when">${last ? esc(last.time) : ''}</span></span><span class="prev">${esc(last ? previewOf(c) : 'No messages yet')}</span></span></button>`;
 }
 function section(id, title, html) {
   const shut = state.shut.has(id);
@@ -1770,7 +1755,7 @@ function renderSide() {
   let html = '';
   if (!q && state.rail === 'home') {
     const messages = [...twins, ...friends.sort(byRecent)];
-    html += section('messages', 'Direct messages', messages.map((c) => rowPerson(c, true)).join(''));
+    html += section('messages', 'Direct messages', messages.map((c) => rowPerson(c, false)).join(''));
     html += section('channels', 'Channels', channels.map(rowChannel).join(''));
   } else if (state.rail === 'dms' || q) {
     const peopleRows = [...twins, ...friends.sort(byRecent)];
