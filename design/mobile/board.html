@@ -3417,6 +3417,7 @@ const readAddedFriends = () => {
 const writeAddedFriends = () => {
   try { sessionStorage.setItem(ADDED_FRIENDS_KEY, JSON.stringify([...friendAdded])); } catch (_) {}
 };
+const avatarFollowSync = { mark: null, clear: null };
 const restoreAddedFriends = () => {
   readAddedFriends().forEach((id) => friendAdded.add(id));
   if (friendAdded.has("luo")) ensureLuoChat();
@@ -3448,7 +3449,9 @@ function paintFriendPhone(phone) {
     const face = person.img ? '<img src="' + person.img + '" alt="">' : '<span class="av">' + person.initials + "</span>";
     const added = friendAdded.has(person.id);
     const kind = person.kind === "person" ? "" : '<span class="kind ' + person.kind + '">' + person.kindLabel + "</span>";
-    return '<div class="hit-card"><div class="hit">' + face + '<span class="meta"><b>' + scheduleText(person.name) + kind + "</b><small>" + scheduleText(person.meta) + '</small></span><button class="add" type="button" data-friend="' + person.id + '"' + (added ? " disabled" : "") + ">" + (added ? "Added" : "Add") + "</button></div></div>";
+    const idle = person.kind === "avatar" ? "Follow" : "Add";
+    const done = person.kind === "avatar" ? "Following" : "Added";
+    return '<div class="hit-card"><div class="hit">' + face + '<span class="meta"><b>' + scheduleText(person.name) + kind + "</b><small>" + scheduleText(person.meta) + '</small></span><button class="add" type="button" data-friend="' + person.id + '"' + (added ? " disabled" : "") + ">" + (added ? done : idle) + "</button></div></div>";
   }).join("");
 }
 function resetFriendPhone(phone) {
@@ -3499,6 +3502,7 @@ function addFriendFromCard(id) {
   if (!id || friendAdded.has(id)) return;
   friendAdded.add(id);
   writeAddedFriends();
+  if (id === "luo" && avatarFollowSync.mark) avatarFollowSync.mark(id);
   document.querySelectorAll(".phone.add-avatar, .phone.add-person").forEach(paintFriendPhone);
   if (id === "luo") {
     ensureLuoChat();
@@ -4057,6 +4061,18 @@ if (sim) {
   cosmoPeople.querySelector('[data-who="luo"]').addEventListener("click", () => openLuoEntry("cosmo-home"));
   const followedCosmo = new Set();
   const followName = { roland: "Gunther Roland", luo: "骆王宇" };
+  const markAvatarFollowed = (id) => {
+    followedCosmo.add(id);
+    const followBtn = document.querySelector('.phone.cosmo-home .who-card[data-who="' + id + '"] .who-follow');
+    if (followBtn) paintFollow(followBtn);
+  };
+  avatarFollowSync.mark = markAvatarFollowed;
+  avatarFollowSync.clear = (id) => {
+    followedCosmo.delete(id);
+    const followBtn = document.querySelector('.phone.cosmo-home .who-card[data-who="' + id + '"] .who-follow');
+    if (followBtn) paintFollow(followBtn);
+  };
+  if (friendAdded.has("luo")) followedCosmo.add("luo");
   const paintFollow = (btn) => {
     const who = btn.closest(".who-card")?.dataset.who;
     const on = followedCosmo.has(who);
@@ -5090,6 +5106,7 @@ if (sim) {
       if (!friendAdded.has(id)) return;
       friendAdded.delete(id);
       writeAddedFriends();
+      if (id === "luo" && avatarFollowSync.clear) avatarFollowSync.clear(id);
       const row = chatRow(id);
       if (row) row.remove();
       if (id === "elena") {
@@ -5515,6 +5532,7 @@ if (sim) {
     show(document.querySelector(".phone.cosmo").dataset.back || "cosmo-entry");
   });
   restoreAddedFriends();
+  if (friendAdded.has("luo")) markAvatarFollowed("luo");
   page.querySelectorAll(".hist").forEach((btn) => {
     btn.addEventListener("click", () => {
       page.querySelectorAll(".hist").forEach((item) => item.classList.toggle("on", item === btn));
