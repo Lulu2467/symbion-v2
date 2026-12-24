@@ -157,7 +157,9 @@
   body[data-shot="mail-detail"] .phone.mail-detail,
   body[data-shot="me"] .phone.me,
   body[data-shot="profile"] .phone.profile,
-  body[data-shot="settings"] .phone.settings {
+  body[data-shot="settings"] .phone.settings,
+  body[data-shot="login"] .phone.login,
+  body[data-shot="onboarding"] .phone.onboard {
     display: block;
     position: fixed;
     left: 0;
@@ -208,7 +210,9 @@
   body[data-mode="sim"][data-fill="1"] .phone.settings .scroll,
   body[data-mode="sim"][data-fill="1"] .phone.cosmo-home .scroll,
   body[data-mode="sim"][data-fill="1"] .phone.create-group .scroll,
-  body[data-mode="sim"][data-fill="1"] .phone.group-info .scroll {
+  body[data-mode="sim"][data-fill="1"] .phone.group-info .scroll,
+  body[data-mode="sim"][data-fill="1"] .phone.login .scroll,
+  body[data-mode="sim"][data-fill="1"] .phone.onboard .scroll {
     flex: 1;
     height: auto;
     min-height: 0;
@@ -2085,6 +2089,91 @@
   button:focus-visible { outline: 2px solid #9eb8c6; outline-offset: 2px; }
   ::selection { background: #e6e8ec; color: #000; }
   svg.glyph path { fill: currentColor; }
+  .phone.login, .phone.onboard { background: linear-gradient(180deg, #d9eef6 0%, #eef6f9 130px, #f7fbfc 230px, #fff 340px); }
+  .phone.login .scroll, .phone.onboard .scroll { padding: 8px 20px 36px; overflow-y: auto; }
+  .phone.login .login-brand, .phone.onboard .login-brand {
+    display: flex; align-items: center; gap: 8px; margin: 8px 0 28px;
+    color: #1a1d21; font-size: 15px; font-weight: 600; letter-spacing: -0.01em;
+  }
+  .phone.login .login-brand svg, .phone.onboard .login-brand svg { width: 28px; height: 20px; display: block; }
+  .phone.login h1, .phone.onboard h1 {
+    margin: 0; color: #1a1d21; font-size: 26px; line-height: 32px; font-weight: 650; letter-spacing: -0.03em;
+  }
+  .phone.login .login-lead, .phone.onboard .login-lead {
+    margin: 8px 0 24px; color: #656d76; font-size: 15px; line-height: 22px;
+  }
+  .phone.login .login-field { margin: 0 0 14px; }
+  .phone.login .login-label-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .phone.login label { display: block; margin: 0 0 6px; color: #656d76; font-size: 13px; line-height: 18px; font-weight: 500; }
+  .phone.login .login-box {
+    display: flex; align-items: center; min-height: 52px; padding: 0 14px;
+    background: #fff; border-radius: 16px;
+    box-shadow: 0 0 0 1px rgba(0,0,0,.04), 0 8px 20px rgba(0,0,0,.04), 0 1px 2px rgba(0,0,0,.03);
+  }
+  .phone.login .login-box input {
+    flex: 1; min-width: 0; height: 52px; margin: 0; padding: 0; border: 0;
+    background: transparent; color: #1a1d21; font: inherit; font-size: 16px;
+    outline: none; box-shadow: none;
+  }
+  .phone.login .login-box input:focus,
+  .phone.login .login-box input:focus-visible { outline: none; background: transparent; box-shadow: none; }
+  .phone.login .login-box input::placeholder { color: #656d76; }
+  .phone.login .login-box input:disabled { color: #656d76; }
+  .phone.login .login-eye, .phone.login .login-text, .phone.login .login-side {
+    border: 0; background: transparent; padding: 0; color: #3c7a94;
+    font: inherit; font-size: 13px; line-height: 18px; font-weight: 500;
+  }
+  .phone.login .login-side { min-height: 44px; padding: 0 2px 0 8px; flex: none; }
+  .phone.login .login-eye { width: 36px; height: 36px; display: grid; place-items: center; color: #1a1d21; flex: none; }
+  .phone.login .login-eye svg { width: 20px; height: 14px; display: block; }
+  .phone.login .login-eye[hidden] { display: none; }
+  .phone.login .login-hint, .phone.login .login-error { margin: 6px 0 0; font-size: 13px; line-height: 18px; }
+  .phone.login .login-hint { color: #656d76; }
+  .phone.login .login-error { color: #b42318; }
+  .phone.login .login-error:empty { display: none; }
+  .phone.login .login-go, .phone.onboard .login-go, .onboard-guide .login-go {
+    display: block; width: 100%; height: 50px; margin-top: 8px; border: 0; border-radius: 16px;
+    background: #1a2744; color: #fff; font: inherit; font-size: 16px; font-weight: 650;
+  }
+  .phone.login .login-go:active, .phone.onboard .login-go:active, .onboard-guide .login-go:active { transform: scale(0.96); }
+  .phone.login .login-alt { margin: 16px 0 0; color: #656d76; font-size: 14px; line-height: 20px; text-align: center; }
+  .phone.login .login-code { display: flex; align-items: center; gap: 10px; }
+  .phone.login .login-code .login-box { flex: 1; }
+  .phone.onboard .onboard-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 8px 0 28px; }
+  .phone.onboard .onboard-bar .login-brand { margin: 0; }
+  .phone.onboard .onboard-skip {
+    border: 0; background: transparent; padding: 8px 0;
+    color: #656d76; font: inherit; font-size: 15px; line-height: 20px; font-weight: 500;
+  }
+  body[data-onboard="chat"] .phone.thread .scroll { padding-bottom: 220px; }
+  body[data-onboard="chat"] .phone.added .scroll { padding-bottom: 180px; }
+  body[data-onboard="cosmo"] .phone.cosmo .scroll,
+  body[data-onboard="cosmo"] .phone.roland .scroll {
+    overflow-y: auto; scrollbar-width: none; padding-bottom: 180px;
+  }
+  body[data-onboard="cosmo"] .phone.cosmo .scroll::-webkit-scrollbar,
+  body[data-onboard="cosmo"] .phone.roland .scroll::-webkit-scrollbar { display: none; }
+  body[data-onboard="cosmo"] .phone.cosmo .scroll .navline,
+  body[data-onboard="cosmo"] .phone.roland .scroll .navline {
+    position: sticky; top: 0; z-index: 4;
+    margin: 0 -20px; padding: 2px 20px 8px; background: #eef6f9;
+  }
+  .phone.onboard .people { display: flex; flex-direction: column; gap: 12px; margin-top: 8px; }
+  .phone.onboard .who-card { width: 100%; }
+  .onboard-guide {
+    position: absolute; left: 16px; right: 16px; bottom: 28px; z-index: 6;
+    padding: 12px 14px 14px; border-radius: 18px; background: #fff;
+    box-shadow: 0 0 0 1px rgba(0,0,0,.04), 0 8px 20px rgba(0,0,0,.04), 0 1px 2px rgba(0,0,0,.03);
+  }
+  .onboard-guide[hidden] { display: none; }
+  .onboard-guide p { margin: 0 0 10px; color: #1a1d21; font-size: 14px; line-height: 20px; }
+  .onboard-guide .login-go { margin-top: 0; height: 44px; font-size: 15px; }
+  .onboard-guide .onboard-skip { display: block; width: 100%; margin-top: 8px; border: 0; background: transparent; color: #656d76; font: inherit; font-size: 14px; }
+  .phone.thread .onboard-guide, .phone.added .onboard-guide { bottom: 92px; }
+  .phone.cosmo-entry .onboard-guide { bottom: 86px; }
+  @media (prefers-reduced-motion: reduce) {
+    .phone.login .login-go:active, .phone.onboard .login-go:active, .onboard-guide .login-go:active { transform: none; }
+  }
 </style>
 </head>
 <body>
@@ -2652,6 +2741,80 @@
       <div class="indicator" aria-hidden="true"></div>
     </section>
   </div>
+  <div class="col"><p class="cap">Sign in</p>
+    <section class="phone login">
+      <div class="status"><span>9:41</span><span class="status-r" aria-hidden="true"><svg class="sig" width="17" height="12" viewBox="0 0 17 12"><rect x="0" y="7" width="3" height="5" rx="0.6" fill="#000"/><rect x="4.5" y="5" width="3" height="7" rx="0.6" fill="#000"/><rect x="9" y="2.5" width="3" height="9.5" rx="0.6" fill="#000"/><rect x="13.5" y="0" width="3" height="12" rx="0.6" fill="#000"/></svg><svg class="bat" width="25" height="12" viewBox="0 0 25 12"><rect x="0.5" y="0.5" width="21" height="11" rx="2.5" fill="none" stroke="#000"/><rect x="2" y="2" width="16" height="8" rx="1.2" fill="#000"/><path d="M22.6 4h1.2a.8.8 0 0 1 .8.8v2.4a.8.8 0 0 1-.8.8h-1.2V4z" fill="#000"/></svg></span></div>
+      <div class="scroll">
+        <div class="login-brand"><svg viewBox="0 0 588 403" fill="none" aria-hidden="true"><path fill="currentColor" d="M185.04 0C187.182 3.06253e-05 189.308 0.132502 191.416 0.392578H286.586V0.400391C341.645 1.26989 386.18 90.4861 386.501 200.658H386.502C386.502 256.016 397.767 306.114 415.962 342.356C434.169 378.623 459.247 400.902 486.827 400.902C507.519 400.902 526.803 388.362 542.833 366.783C529.371 380.528 514.049 388.306 497.791 388.307C479.154 388.306 461.745 378.087 446.961 360.373C471.082 323.732 486.693 217.758 486.821 152.566C527.76 167.042 549.726 138.984 587.553 124.762L587.551 124.766H587.965C587.965 180.223 576.681 306.343 558.418 342.722C540.167 379.076 514.879 401.715 486.827 401.715C484.625 401.715 482.44 401.576 480.273 401.301H385.281V401.293C330.226 400.423 285.693 311.22 285.366 201.058H285.365C285.365 145.699 274.1 95.6005 255.905 59.3574C237.699 23.0909 212.62 0.812901 185.04 0.8125C164.357 0.812501 145.082 13.3405 129.056 34.9014C142.512 21.1704 157.827 13.3994 174.076 13.3994C192.713 13.3996 210.122 23.6195 224.906 41.333C201.594 76.7453 186.233 132.003 185.112 194.521C188.22 199.377 191.517 203.495 195.087 207.117C207.406 219.616 226.5 229.76 263.77 239.379L267.474 299.194C231.961 313.226 210.157 325.952 194.709 340.73C179.655 355.132 168.548 373.497 158.114 402.569L98.7021 402.298C88.1495 372.03 79.0104 353.078 65.9092 338.014C52.9951 323.165 34.0985 309.707 0 294.966L4.2041 235.645C38.3376 226.325 56.6173 216.907 69.2891 204.628C74.6055 199.476 79.4868 193.287 84.2051 185.356C86.115 136.155 96.9255 91.9056 113.448 58.9932C131.699 22.6387 156.988 1.2262e-06 185.04 0ZM131.692 227.95C126.189 235.865 120.071 243.174 113.145 249.887C104.752 258.019 95.5671 264.895 85.5312 270.848C96.0057 278.698 105.241 287.203 113.463 296.656C119.726 303.858 125.214 311.402 130.13 319.292C136.342 310.725 143.28 302.715 151.144 295.191C159.464 287.232 168.565 280.065 178.521 273.458C168.069 267.181 158.645 259.921 150.202 251.355C143.112 244.161 137.019 236.352 131.692 227.95Z"/></svg><span>Symbion</span></div>
+        <form data-pane="sign" novalidate>
+          <h1>Sign in</h1>
+          <p class="login-lead">Enter the workspace as yourself.</p>
+          <div class="login-field"><label for="login-id">Phone or email</label><div class="login-box"><input id="login-id" name="username" autocomplete="username" placeholder="Phone or email"></div><p class="login-error" id="login-id-err" role="alert"></p></div>
+          <div class="login-field"><div class="login-label-row"><label for="login-pw">Password</label><button class="login-text" type="button" data-login-go="forgot">Forgot password?</button></div><div class="login-box"><input id="login-pw" name="password" type="password" autocomplete="current-password" placeholder="Password"><button class="login-eye" type="button" data-eye="login-pw" aria-label="Show password" hidden><svg viewBox="0 0 27 19" fill="none" aria-hidden="true"><path d="M1.2 11.4a12.3 10.2 0 0 1 24.6 0" stroke="currentColor" stroke-width="1.55" stroke-linecap="round"/><circle cx="13.5" cy="11.4" r="4.15" stroke="currentColor" stroke-width="1.55"/></svg></button></div><p class="login-error" id="login-pw-err" role="alert"></p></div>
+          <button class="login-go" type="submit">Continue</button>
+          <p class="login-alt">Don't have an account? <button class="login-text" type="button" data-login-go="register">Sign up</button></p>
+        </form>
+        <form data-pane="forgot" hidden novalidate>
+          <h1>Forgot password</h1>
+          <p class="login-lead">Verify your phone or email, then set a new password.</p>
+          <div class="login-field"><label for="forgot-id">Phone or email</label><div class="login-box"><input id="forgot-id" autocomplete="username" placeholder="Phone or email"></div><p class="login-error" id="forgot-id-err" role="alert"></p></div>
+          <div class="login-field"><label for="forgot-code">Code</label><div class="login-code"><div class="login-box"><input id="forgot-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6-digit code" disabled></div><button class="login-side" type="button" data-code="forgot">Get code</button></div><p class="login-hint">Get a code, then enter the 6 digits. You can set a new password after it matches.</p><p class="login-error" id="forgot-code-err" role="alert"></p></div>
+          <div data-forgot-next hidden>
+            <div class="login-field"><label for="forgot-pw">New password</label><div class="login-box"><input id="forgot-pw" type="password" autocomplete="new-password" placeholder="Letters and digits, 6 or more"><button class="login-eye" type="button" data-eye="forgot-pw" aria-label="Show password" hidden><svg viewBox="0 0 27 19" fill="none" aria-hidden="true"><path d="M1.2 11.4a12.3 10.2 0 0 1 24.6 0" stroke="currentColor" stroke-width="1.55" stroke-linecap="round"/><circle cx="13.5" cy="11.4" r="4.15" stroke="currentColor" stroke-width="1.55"/></svg></button></div><p class="login-hint">At least 6 characters, letters and digits only.</p><p class="login-error" id="forgot-pw-err" role="alert"></p></div>
+            <div class="login-field"><label for="forgot-pw2">Confirm password</label><div class="login-box"><input id="forgot-pw2" type="password" autocomplete="new-password" placeholder="Enter it again"><button class="login-eye" type="button" data-eye="forgot-pw2" aria-label="Show password" hidden><svg viewBox="0 0 27 19" fill="none" aria-hidden="true"><path d="M1.2 11.4a12.3 10.2 0 0 1 24.6 0" stroke="currentColor" stroke-width="1.55" stroke-linecap="round"/><circle cx="13.5" cy="11.4" r="4.15" stroke="currentColor" stroke-width="1.55"/></svg></button></div><p class="login-error" id="forgot-pw2-err" role="alert"></p></div>
+          </div>
+          <button class="login-go" type="submit">Reset password</button>
+          <p class="login-alt">Remembered it? <button class="login-text" type="button" data-login-go="sign">Sign in</button></p>
+        </form>
+        <form data-pane="register" hidden novalidate>
+          <h1>Sign up</h1>
+          <p class="login-lead">Create an account and set a password.</p>
+          <div class="login-field"><label for="reg-id">Phone or email</label><div class="login-box"><input id="reg-id" autocomplete="username" placeholder="Phone or email"></div><p class="login-error" id="reg-id-err" role="alert"></p></div>
+          <div class="login-field"><label for="reg-code">Code</label><div class="login-code"><div class="login-box"><input id="reg-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6-digit code" disabled></div><button class="login-side" type="button" data-code="register">Get code</button></div><p class="login-hint">Get a code, then enter the 6 digits.</p><p class="login-error" id="reg-code-err" role="alert"></p></div>
+          <div class="login-field"><label for="reg-pw">Password</label><div class="login-box"><input id="reg-pw" type="password" autocomplete="new-password" placeholder="Letters and digits, 6 or more"><button class="login-eye" type="button" data-eye="reg-pw" aria-label="Show password" hidden><svg viewBox="0 0 27 19" fill="none" aria-hidden="true"><path d="M1.2 11.4a12.3 10.2 0 0 1 24.6 0" stroke="currentColor" stroke-width="1.55" stroke-linecap="round"/><circle cx="13.5" cy="11.4" r="4.15" stroke="currentColor" stroke-width="1.55"/></svg></button></div><p class="login-hint">At least 6 characters, letters and digits only.</p><p class="login-error" id="reg-pw-err" role="alert"></p></div>
+          <div class="login-field"><label for="reg-pw2">Confirm password</label><div class="login-box"><input id="reg-pw2" type="password" autocomplete="new-password" placeholder="Enter it again"><button class="login-eye" type="button" data-eye="reg-pw2" aria-label="Show password" hidden><svg viewBox="0 0 27 19" fill="none" aria-hidden="true"><path d="M1.2 11.4a12.3 10.2 0 0 1 24.6 0" stroke="currentColor" stroke-width="1.55" stroke-linecap="round"/><circle cx="13.5" cy="11.4" r="4.15" stroke="currentColor" stroke-width="1.55"/></svg></button></div><p class="login-error" id="reg-pw2-err" role="alert"></p></div>
+          <button class="login-go" type="submit">Sign up</button>
+          <p class="login-alt">Already have an account? <button class="login-text" type="button" data-login-go="sign">Sign in</button></p>
+        </form>
+        <form data-pane="name" hidden novalidate>
+          <h1>Your name</h1>
+          <p class="login-lead">This is the name people see.</p>
+          <div class="login-field"><label for="login-name">Name</label><div class="login-box"><input id="login-name" autocomplete="name" placeholder="Name"></div><p class="login-error" id="login-name-err" role="alert"></p></div>
+          <button class="login-go" type="submit">Continue</button>
+        </form>
+      </div>
+      <div class="indicator" aria-hidden="true"></div>
+    </section>
+  </div>
+  <div class="col"><p class="cap">Onboarding</p>
+    <section class="phone onboard">
+      <div class="status"><span>9:41</span><span class="status-r" aria-hidden="true"><svg class="sig" width="17" height="12" viewBox="0 0 17 12"><rect x="0" y="7" width="3" height="5" rx="0.6" fill="#000"/><rect x="4.5" y="5" width="3" height="7" rx="0.6" fill="#000"/><rect x="9" y="2.5" width="3" height="9.5" rx="0.6" fill="#000"/><rect x="13.5" y="0" width="3" height="12" rx="0.6" fill="#000"/></svg><svg class="bat" width="25" height="12" viewBox="0 0 25 12"><rect x="0.5" y="0.5" width="21" height="11" rx="2.5" fill="none" stroke="#000"/><rect x="2" y="2" width="16" height="8" rx="1.2" fill="#000"/><path d="M22.6 4h1.2a.8.8 0 0 1 .8.8v2.4a.8.8 0 0 1-.8.8h-1.2V4z" fill="#000"/></svg></span></div>
+      <div class="scroll">
+        <div class="onboard-bar">
+          <div class="login-brand"><svg viewBox="0 0 588 403" fill="none" aria-hidden="true"><path fill="currentColor" d="M185.04 0C187.182 3.06253e-05 189.308 0.132502 191.416 0.392578H286.586V0.400391C341.645 1.26989 386.18 90.4861 386.501 200.658H386.502C386.502 256.016 397.767 306.114 415.962 342.356C434.169 378.623 459.247 400.902 486.827 400.902C507.519 400.902 526.803 388.362 542.833 366.783C529.371 380.528 514.049 388.306 497.791 388.307C479.154 388.306 461.745 378.087 446.961 360.373C471.082 323.732 486.693 217.758 486.821 152.566C527.76 167.042 549.726 138.984 587.553 124.762L587.551 124.766H587.965C587.965 180.223 576.681 306.343 558.418 342.722C540.167 379.076 514.879 401.715 486.827 401.715C484.625 401.715 482.44 401.576 480.273 401.301H385.281V401.293C330.226 400.423 285.693 311.22 285.366 201.058H285.365C285.365 145.699 274.1 95.6005 255.905 59.3574C237.699 23.0909 212.62 0.812901 185.04 0.8125C164.357 0.812501 145.082 13.3405 129.056 34.9014C142.512 21.1704 157.827 13.3994 174.076 13.3994C192.713 13.3996 210.122 23.6195 224.906 41.333C201.594 76.7453 186.233 132.003 185.112 194.521C188.22 199.377 191.517 203.495 195.087 207.117C207.406 219.616 226.5 229.76 263.77 239.379L267.474 299.194C231.961 313.226 210.157 325.952 194.709 340.73C179.655 355.132 168.548 373.497 158.114 402.569L98.7021 402.298C88.1495 372.03 79.0104 353.078 65.9092 338.014C52.9951 323.165 34.0985 309.707 0 294.966L4.2041 235.645C38.3376 226.325 56.6173 216.907 69.2891 204.628C74.6055 199.476 79.4868 193.287 84.2051 185.356C86.115 136.155 96.9255 91.9056 113.448 58.9932C131.699 22.6387 156.988 1.2262e-06 185.04 0ZM131.692 227.95C126.189 235.865 120.071 243.174 113.145 249.887C104.752 258.019 95.5671 264.895 85.5312 270.848C96.0057 278.698 105.241 287.203 113.463 296.656C119.726 303.858 125.214 311.402 130.13 319.292C136.342 310.725 143.28 302.715 151.144 295.191C159.464 287.232 168.565 280.065 178.521 273.458C168.069 267.181 158.645 259.921 150.202 251.355C143.112 244.161 137.019 236.352 131.692 227.95Z"/></svg><span>Symbion</span></div>
+          <button class="onboard-skip" type="button">Skip</button>
+        </div>
+        <div data-onboard="intro">
+          <h1>Talk with an expert avatar</h1>
+          <p class="login-lead">Cosmo is their space. Chat is where you talk. Citta is your own assistant.</p>
+          <button class="login-go" type="button" data-onboard-next>Continue</button>
+        </div>
+        <div data-onboard="pick" hidden>
+          <h1>Choose someone</h1>
+          <p class="login-lead">Start with one of the experts here now.</p>
+          <div class="people">
+            <button class="who-card" type="button" data-who="roland">
+              <span class="who-open"><img src="../../luo/assets/cosmo-roland.jpg" alt=""><span class="txt"><b>Gunther Roland</b><small>Heavy-ion physics</small></span></span>
+            </button>
+            <button class="who-card" type="button" data-who="luo">
+              <span class="who-open"><img src="../../assets/luo-wangyu.png" alt=""><span class="txt"><b>骆王宇</b><small>Skincare</small></span></span>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="indicator" aria-hidden="true"></div>
+    </section>
+  </div>
 </div>
 <script>
 const params = new URLSearchParams(location.search);
@@ -2688,6 +2851,8 @@ const screenOf = {
   schedule: "schedule",
   mail: "mail",
   "mail-detail": "mail-detail",
+  login: "login",
+  onboarding: "onboard",
 };
 const tabFor = { home: 0, chats: 1, "cosmo-home": 2, me: 3 };
 let tabIndex = 0;
@@ -5448,6 +5613,10 @@ if (sim) {
     paintThreadSend();
     threadScroll.scrollTop = threadScroll.scrollHeight;
     threadField.focus();
+    if (document.body.dataset.onboard === "chat" && threadPhone.dataset.chat === "roland") {
+      document.body.dataset.onboardSent = "1";
+      syncOnboardGuide();
+    }
   };
   threadField.addEventListener("input", paintThreadSend);
   threadField.addEventListener("keydown", (event) => {
@@ -5622,6 +5791,242 @@ if (sim) {
     event.stopPropagation();
     show(document.querySelector(".phone.cosmo").dataset.back || "cosmo-entry");
   });
+  const loginPhone = document.querySelector(".phone.login");
+  const onboardPhone = document.querySelector(".phone.onboard");
+  const ONBOARD_KEY = "symbion-mobile-onboarded";
+  let onboardWho = "";
+  const loginError = (id, text) => {
+    const input = loginPhone.querySelector("#" + id);
+    const err = loginPhone.querySelector("#" + id + "-err");
+    if (err) err.textContent = text || "";
+    if (input) input.setAttribute("aria-invalid", text ? "true" : "false");
+  };
+  const accountKind = (value) => {
+    const raw = (value || "").trim();
+    const phone = raw.replace(/[\s-]/g, "").replace(/^\+?86/, "");
+    if (/^1\d{10}$/.test(phone)) return "phone";
+    if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(raw)) return "email";
+    return "";
+  };
+  const accountMessage = (value) => {
+    const raw = (value || "").trim();
+    if (!raw) return "Enter a phone number or email.";
+    if (!accountKind(raw)) return "Enter a valid phone number or email.";
+    return "";
+  };
+  const passwordMessage = (value, signIn) => {
+    if (!value) return "Enter a password.";
+    if (value.length < 6 || !/^[A-Za-z0-9]+$/.test(value)) return signIn ? "Incorrect password." : "At least 6 characters, letters and digits only.";
+    return "";
+  };
+  const showLoginPane = (name) => {
+    loginPhone.querySelectorAll("[data-pane]").forEach((pane) => {
+      pane.hidden = pane.dataset.pane !== name;
+    });
+  };
+  const enterAfterLogin = () => {
+    let done = false;
+    try { done = sessionStorage.getItem(ONBOARD_KEY) === "1"; } catch (_) {}
+    if (done) show("home");
+    else startOnboarding();
+  };
+  const hideOnboardGuides = () => {
+    document.querySelectorAll(".onboard-guide").forEach((guide) => { guide.hidden = true; });
+  };
+  const finishOnboarding = () => {
+    try { sessionStorage.setItem(ONBOARD_KEY, "1"); } catch (_) {}
+    document.body.dataset.onboard = "";
+    hideOnboardGuides();
+    show("home");
+  };
+  function syncOnboardGuide() {
+    hideOnboardGuides();
+    const step = document.body.dataset.onboard;
+    if (step !== "cosmo" && step !== "chat") return;
+    const phone = document.querySelector(".phone.show");
+    if (!phone) return;
+    if (step === "cosmo" && !phone.classList.contains("cosmo") && !phone.classList.contains("roland")) return;
+    if (step === "chat" && !phone.classList.contains("thread") && !phone.classList.contains("added")) return;
+    let guide = phone.querySelector(".onboard-guide");
+    if (!guide) {
+      guide = document.createElement("div");
+      guide.className = "onboard-guide";
+      phone.appendChild(guide);
+    }
+    const sent = step === "chat" && onboardWho === "roland" && threadScroll.querySelector(".chat-msg.is-mine:last-of-type");
+    const luoChat = step === "chat" && onboardWho === "luo";
+    let copy = "This is his space. Conversation happens in Chat.";
+    let action = "Open chat";
+    if (step === "chat" && onboardWho === "roland" && !document.body.dataset.onboardSent) {
+      copy = "Send a message to finish.";
+      action = "";
+    } else if (step === "chat" && document.body.dataset.onboardSent) {
+      copy = "Sent.";
+      action = "Continue";
+    } else if (luoChat) {
+      copy = "This is where you talk with him.";
+      action = "Continue";
+    }
+    guide.innerHTML = "<p>" + copy + "</p>" + (action ? '<button class="login-go" type="button" data-onboard-go>' + action + "</button>" : "") + '<button class="onboard-skip" type="button">Skip</button>';
+    guide.hidden = false;
+    const go = guide.querySelector("[data-onboard-go]");
+    if (go) go.addEventListener("click", () => {
+      if (step === "cosmo") openOnboardChat();
+      else finishOnboarding();
+    });
+    guide.querySelector(".onboard-skip").addEventListener("click", finishOnboarding);
+    if (step === "chat") {
+      const scroll = phone.querySelector(".scroll");
+      if (scroll) scroll.scrollTop = scroll.scrollHeight;
+    }
+  }
+  const startOnboarding = () => {
+    document.body.dataset.onboard = "intro";
+    document.body.dataset.onboardSent = "";
+    onboardWho = "";
+    hideOnboardGuides();
+    onboardPhone.querySelector('[data-onboard="intro"]').hidden = false;
+    onboardPhone.querySelector('[data-onboard="pick"]').hidden = true;
+    show("onboard");
+  };
+  const openOnboardCosmo = (who) => {
+    onboardWho = who;
+    document.body.dataset.onboard = "cosmo";
+    if (who === "luo") openLuoEntry("onboard");
+    else {
+      document.querySelector(".phone.roland").dataset.back = "onboard";
+      show("roland");
+    }
+    syncOnboardGuide();
+  };
+  const openOnboardChat = () => {
+    document.body.dataset.onboard = "chat";
+    document.body.dataset.onboardSent = "";
+    if (onboardWho === "luo") {
+      if (!friendAdded.has("luo")) addFriendFromCard("luo");
+      const added = document.querySelector(".phone.added");
+      if (added) added.dataset.back = "cosmo";
+      show("added");
+    } else {
+      paintRolandThread();
+      threadPhone.dataset.back = "roland";
+      show("thread");
+    }
+    syncOnboardGuide();
+  };
+  loginPhone.querySelectorAll("[data-login-go]").forEach((btn) => {
+    btn.addEventListener("click", () => showLoginPane(btn.dataset.loginGo));
+  });
+  loginPhone.querySelectorAll("[data-eye]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const input = loginPhone.querySelector("#" + btn.dataset.eye);
+      const showPw = input.type === "password";
+      input.type = showPw ? "text" : "password";
+      btn.setAttribute("aria-label", showPw ? "Hide password" : "Show password");
+      btn.hidden = false;
+    });
+  });
+  loginPhone.querySelectorAll("input").forEach((input) => {
+    const eye = loginPhone.querySelector('[data-eye="' + input.id + '"]');
+    input.addEventListener("input", () => {
+      if (eye) eye.hidden = input.value.length === 0;
+      if (input.getAttribute("aria-invalid") === "true") loginError(input.id, "");
+    });
+  });
+  loginPhone.querySelectorAll("[data-code]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const register = btn.dataset.code === "register";
+      const id = register ? "reg-id" : "forgot-id";
+      const codeId = register ? "reg-code" : "forgot-code";
+      const msg = accountMessage(loginPhone.querySelector("#" + id).value);
+      loginError(id, msg);
+      if (msg) return;
+      const code = loginPhone.querySelector("#" + codeId);
+      code.disabled = false;
+      code.focus();
+      btn.textContent = "Resend code";
+      code.closest(".login-field").querySelector(".login-hint").textContent = register ? "Code sent. Enter the 6 digits." : "Code sent. Enter the 6 digits, then set a new password.";
+    });
+  });
+  loginPhone.querySelector("#forgot-code").addEventListener("input", () => {
+    loginPhone.querySelector("[data-forgot-next]").hidden = !/^\d{6}$/.test(loginPhone.querySelector("#forgot-code").value.trim());
+  });
+  loginPhone.querySelector('[data-pane="sign"]').addEventListener("submit", (event) => {
+    event.preventDefault();
+    const account = accountMessage(loginPhone.querySelector("#login-id").value);
+    const password = passwordMessage(loginPhone.querySelector("#login-pw").value, true);
+    loginError("login-id", account);
+    loginError("login-pw", password);
+    if (account || password) return;
+    enterAfterLogin();
+  });
+  loginPhone.querySelector('[data-pane="forgot"]').addEventListener("submit", (event) => {
+    event.preventDefault();
+    const account = accountMessage(loginPhone.querySelector("#forgot-id").value);
+    const code = loginPhone.querySelector("#forgot-code");
+    const codeMsg = code.disabled ? "Get a code first." : (/^\d{6}$/.test(code.value.trim()) ? "" : "Enter the 6-digit code.");
+    loginError("forgot-id", account);
+    loginError("forgot-code", codeMsg);
+    if (account || codeMsg) return;
+    const rule = passwordMessage(loginPhone.querySelector("#forgot-pw").value, false);
+    const again = loginPhone.querySelector("#forgot-pw2").value;
+    const confirm = !again ? "Enter the password again." : (again !== loginPhone.querySelector("#forgot-pw").value ? "Passwords don't match." : "");
+    loginError("forgot-pw", rule);
+    loginError("forgot-pw2", confirm);
+    if (rule || confirm) return;
+    showLoginPane("sign");
+    loginPhone.querySelector('[data-pane="sign"] .login-lead').textContent = "Password updated. Sign in with the new one.";
+  });
+  loginPhone.querySelector('[data-pane="register"]').addEventListener("submit", (event) => {
+    event.preventDefault();
+    const account = accountMessage(loginPhone.querySelector("#reg-id").value);
+    const code = loginPhone.querySelector("#reg-code");
+    const codeMsg = code.disabled ? "Get a code first." : (/^\d{6}$/.test(code.value.trim()) ? "" : "Enter the 6-digit code.");
+    const rule = passwordMessage(loginPhone.querySelector("#reg-pw").value, false);
+    const again = loginPhone.querySelector("#reg-pw2").value;
+    const confirm = !again ? "Enter the password again." : (again !== loginPhone.querySelector("#reg-pw").value ? "Passwords don't match." : "");
+    loginError("reg-id", account);
+    loginError("reg-code", codeMsg);
+    loginError("reg-pw", rule);
+    loginError("reg-pw2", confirm);
+    if (account || codeMsg || rule || confirm) return;
+    showLoginPane("name");
+  });
+  loginPhone.querySelector('[data-pane="name"]').addEventListener("submit", (event) => {
+    event.preventDefault();
+    const name = loginPhone.querySelector("#login-name").value.trim();
+    loginError("login-name", name ? "" : "Enter a name.");
+    if (!name) return;
+    meState.name = name;
+    paintMe();
+    enterAfterLogin();
+  });
+  onboardPhone.querySelector("[data-onboard-next]").addEventListener("click", () => {
+    onboardPhone.querySelector('[data-onboard="intro"]').hidden = true;
+    onboardPhone.querySelector('[data-onboard="pick"]').hidden = false;
+    document.body.dataset.onboard = "pick";
+  });
+  onboardPhone.querySelectorAll(".who-card").forEach((card) => {
+    card.addEventListener("click", () => openOnboardCosmo(card.dataset.who));
+  });
+  onboardPhone.querySelector(".onboard-skip").addEventListener("click", finishOnboarding);
+  document.querySelector(".phone.cosmo-entry .luo-enter").addEventListener("click", () => {
+    if (document.body.dataset.onboard === "cosmo") syncOnboardGuide();
+  });
+  const onboardShow = show;
+  show = (name) => {
+    onboardShow(name);
+    if (name === "onboard" && document.body.dataset.onboard === "cosmo") {
+      onboardPhone.querySelector('[data-onboard="intro"]').hidden = true;
+      onboardPhone.querySelector('[data-onboard="pick"]').hidden = false;
+    }
+    if (document.body.dataset.onboard === "cosmo" || document.body.dataset.onboard === "chat") syncOnboardGuide();
+    else hideOnboardGuides();
+  };
+  if (params.has("login")) {
+    showLoginPane("sign");
+    show("login");
+  } else if (params.has("onboarding")) startOnboarding();
   restoreAddedFriends();
   if (friendAdded.has("luo")) markAvatarFollowed("luo");
   page.querySelectorAll(".hist").forEach((btn) => {
