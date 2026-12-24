@@ -3793,21 +3793,40 @@ if (sim) {
     home.classList.add("is-picking");
     attach.hidden = false;
   };
+  const recentPhotos = [
+    { src: "../../luo/assets/luo-hero.png", name: "luo-hero.png" },
+    { src: "../../luo/assets/product-sunscreen.jpg", name: "product-sunscreen.jpg" },
+    { src: "../../luo/assets/cosmo-roland.jpg", name: "cosmo-roland.jpg" },
+    { src: "../../luo/assets/product-drwu.jpg", name: "product-drwu.jpg" },
+    { src: "../../luo/assets/product-cetaphil.png", name: "product-cetaphil.png" },
+  ];
+  const addThumb = (src, name, onPick) => {
+    const btn = document.createElement("button");
+    btn.className = "attach-thumb";
+    btn.type = "button";
+    btn.setAttribute("aria-label", name || "Photo");
+    const img = document.createElement("img");
+    img.src = src;
+    img.alt = "";
+    btn.appendChild(img);
+    btn.addEventListener("click", onPick);
+    thumbRow.appendChild(btn);
+  };
   const renderThumbs = () => {
     thumbRow.querySelectorAll(".attach-thumb").forEach((node) => node.remove());
     sessionPhotos.forEach((item) => {
-      const btn = document.createElement("button");
-      btn.className = "attach-thumb";
-      btn.type = "button";
-      btn.setAttribute("aria-label", item.name || "Photo");
-      const img = document.createElement("img");
-      img.src = item.url;
-      img.alt = "";
-      btn.appendChild(img);
-      btn.addEventListener("click", () => takePhoto(item.file, false));
-      thumbRow.appendChild(btn);
+      addThumb(item.url, item.name, () => takePhoto(item.file, false));
+    });
+    recentPhotos.forEach((item) => {
+      addThumb(item.src, item.name, async () => {
+        const res = await fetch(item.src);
+        if (!res.ok) return;
+        const blob = await res.blob();
+        takePhoto(new File([blob], item.name, { type: blob.type || "image/jpeg" }), false);
+      });
     });
   };
+  renderThumbs();
   const rememberPhoto = (file) => {
     if (!file || !file.type.startsWith("image/")) return;
     sessionPhotos.push({
