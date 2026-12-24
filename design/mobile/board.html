@@ -1363,8 +1363,17 @@
   .phone.group-info .gi-name-bar b { font-size: 16px; line-height: 22px; font-weight: 650; }
   .phone.group-info .gi-name-cancel { border: 0; background: transparent; padding: 10px 0; color: #1a1d21; font: inherit; font-size: 16px; }
   .phone.group-info .gi-name-done {
-    min-width: 64px; height: 28px; padding: 0 11px; border: 0; border-radius: 12px;
-    background: #494949; color: #ebf5fa; font: inherit; font-size: 13px; line-height: 18px; font-weight: 600;
+    min-width: 64px; height: 28px; padding: 0 11px; border: 0; border-radius: 8px;
+    background: #494949; color: #ebf5fa; font: inherit; font-size: 13px; line-height: 18px; font-weight: 400;
+  }
+  @supports (corner-shape: superellipse(1.7863)) {
+    .phone.group-info .gi-name-done {
+      border-radius: 12.8px;
+      corner-shape: superellipse(1.7863);
+    }
+  }
+  .phone.group-info .gi-name-done.is-smooth-clip {
+    clip-path: var(--create-clip);
   }
   .phone.group-info .gi-name-done:disabled { background: #ecf0f0; color: #7b838d; cursor: default; }
   .phone.group-info .gi-name-done:not(:disabled):active { transform: scale(0.96); }
@@ -1399,8 +1408,17 @@
   .phone.group-info .gi-pick[aria-pressed="true"] .gi-pick-check { opacity: 1; }
   .phone.group-info .gi-add-page .navline > .gi-add-go {
     position: absolute; right: 16px; top: 50%; margin-top: -14px;
-    min-width: 64px; height: 28px; padding: 0 11px; border: 0; border-radius: 12px;
-    background: #494949; color: #ebf5fa; font: inherit; font-size: 13px; line-height: 18px; font-weight: 600;
+    min-width: 64px; height: 28px; padding: 0 11px; border: 0; border-radius: 8px;
+    background: #494949; color: #ebf5fa; font: inherit; font-size: 13px; line-height: 18px; font-weight: 400;
+  }
+  @supports (corner-shape: superellipse(1.7863)) {
+    .phone.group-info .gi-add-page .navline > .gi-add-go {
+      border-radius: 12.8px;
+      corner-shape: superellipse(1.7863);
+    }
+  }
+  .phone.group-info .gi-add-page .navline > .gi-add-go.is-smooth-clip {
+    clip-path: var(--create-clip);
   }
   .phone.group-info .gi-add-page .navline > .gi-add-go:disabled { background: #ecf0f0; color: #7b838d; cursor: default; }
   .phone.group-info .gi-add-page .navline > .gi-add-go:not(:disabled):active { transform: scale(0.96); }
@@ -1958,8 +1976,17 @@
   }
   .phone.profile .profile-name-done {
     position: absolute; right: 16px; top: 50%; transform: translateY(-50%);
-    min-width: 64px; height: 28px; padding: 0 11px; border: 0; border-radius: 12px;
-    background: #494949; color: #ebf5fa; font: inherit; font-size: 13px; line-height: 18px; font-weight: 600;
+    min-width: 64px; height: 28px; padding: 0 11px; border: 0; border-radius: 8px;
+    background: #494949; color: #ebf5fa; font: inherit; font-size: 13px; line-height: 18px; font-weight: 400;
+  }
+  @supports (corner-shape: superellipse(1.7863)) {
+    .phone.profile .profile-name-done {
+      border-radius: 12.8px;
+      corner-shape: superellipse(1.7863);
+    }
+  }
+  .phone.profile .profile-name-done.is-smooth-clip {
+    clip-path: var(--create-clip);
   }
   .phone.profile .profile-name-done:disabled { background: #ecf0f0; color: #7b838d; cursor: default; }
   .phone.profile .profile-name-done:not(:disabled):active { transform: translateY(-50%) scale(0.96); }
@@ -4333,17 +4360,19 @@ if (sim) {
         "Z",
       ].join("");
     };
-    const btn = document.querySelector(".phone.create-group .group-create");
-    if (!btn) return;
-    const paint = () => {
-      const w = btn.offsetWidth;
-      const h = btn.offsetHeight;
-      if (w < 2 || h < 2) return;
-      btn.style.setProperty("--create-clip", `path("${squirclePath(w, h)}")`);
-      btn.classList.add("is-smooth-clip");
-    };
-    paint();
-    new ResizeObserver(paint).observe(btn);
+    const buttons = document.querySelectorAll(".phone.create-group .group-create, .phone.group-info .gi-name-done, .phone.group-info .gi-add-go, .phone.profile .profile-name-done");
+    if (!buttons.length) return;
+    buttons.forEach((btn) => {
+      const paint = () => {
+        const w = btn.offsetWidth;
+        const h = btn.offsetHeight;
+        if (w < 2 || h < 2) return;
+        btn.style.setProperty("--create-clip", `path("${squirclePath(w, h)}")`);
+        btn.classList.add("is-smooth-clip");
+      };
+      paint();
+      new ResizeObserver(paint).observe(btn);
+    });
   })();
   document.querySelector(".phone.roland .back").addEventListener("click", () => {
     show(document.querySelector(".phone.roland").dataset.back || "home");
