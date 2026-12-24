@@ -1896,7 +1896,7 @@ function subscribeBar(c) {
 }
 function channelTabs(c) {
   const tabs = c.kind === 'channel'
-    ? [['messages', 'Messages'], ['files', 'Files'], ['commons', 'Commons'], ['announcements', 'Announcements'], ['tasks', 'Tasks'], ['docs', 'Docs'], ['members', 'Members']]
+    ? [['messages', 'Messages'], ['files', 'Files'], ['commons', 'Commons'], ['announcements', 'Announcements'], ['tasks', 'Tasks'], ['docs', 'Docs']]
     : [['messages', 'Messages'], ['files', 'Files']];
   return `<div class="tabs" role="tablist">${tabs.map(([id, label]) => `<button type="button" class="${state.tab === id ? 'on' : ''}" data-tab="${id}">${label}</button>`).join('')}</div>`;
 }
@@ -1925,10 +1925,6 @@ function docsHTMLTab(c) {
   const rows = (c.docs || []).map((doc) => `<div class="collab-row"><div class="grow"><b>${esc(doc.title)}</b><small>${esc(people[doc.who] ? people[doc.who].name : 'Member')}</small></div></div>`).join('');
   return `<div class="collab"><h3>Symbion Docs</h3><div class="collab-form"><input id="docQ" type="text" placeholder="Doc title" aria-label="Doc title"><button type="button" class="act go" data-doc-add>New doc</button></div><p>Shared editing waits for the document service. A new doc stays in this group list.</p>${rows || '<p>No shared docs yet.</p>'}</div>`;
 }
-function membersTabHTML(c) {
-  const subs = (c.subgroups || []).map((sub) => `<div class="collab-row"><div class="grow"><b>${esc(sub.name)}</b><small>${sub.members.length} members</small></div><button type="button" class="act" data-open-sub="${sub.id}">Open</button></div>`).join('');
-  return `<div class="collab"><h3>Members</h3><p>${c.members.length} of 500</p><div class="collab-tools"><button type="button" class="act" data-open-members>View members</button><button type="button" class="act" data-sub-create>Create a subgroup</button></div>${subs || '<p>No subgroups yet.</p>'}<div class="member-list">${memberRows(c)}</div></div>`;
-}
 function collabBody(c, files) {
   if (state.tab === 'files') {
     return document.documentElement.dataset.embed === '1' ? docsHTML(files) : (files.length
@@ -1939,7 +1935,6 @@ function collabBody(c, files) {
   if (c.kind === 'channel' && state.tab === 'announcements') return announcementsHTML(c);
   if (c.kind === 'channel' && state.tab === 'tasks') return tasksHTML(c);
   if (c.kind === 'channel' && state.tab === 'docs') return docsHTMLTab(c);
-  if (c.kind === 'channel' && state.tab === 'members') return membersTabHTML(c);
   return '';
 }
 function joinChannel(id) {
@@ -2219,10 +2214,14 @@ function memberRows(c) {
     return `<article class="finder-card">${face(id, 'sm')}<div class="grow"><b>${esc(person.name)}${you}</b><small>${esc(meta)}</small></div>${role}${memberAction(id)}</article>`;
   }).join('');
 }
+function memberSubTools(c) {
+  if (!c || c.kind !== 'channel') return '';
+  const subs = (c.subgroups || []).map((sub) => `<div class="collab-row"><div class="grow"><b>${esc(sub.name)}</b><small>${sub.members.length} members</small></div><button type="button" class="act" data-open-sub="${sub.id}">Open</button></div>`).join('');
+  return `<div class="collab-tools"><button type="button" class="act" data-sub-create>Create a subgroup</button></div>${subs || '<p class="none">No subgroups yet.</p>'}`;
+}
 function membersBody(c) {
   const who = (id, label) => `<button type="button" class="${state.detailWho === id ? 'on' : ''}" data-who="${id}">${label}</button>`;
-  const subs = (c.subgroups || []).map((sub) => `<div class="collab-row"><div class="grow"><b>${esc(sub.name)}</b><small>${sub.members.length} members</small></div></div>`).join('');
-  return `<div class="member-tools"><label class="finder-q"><input id="detailQ" type="search" placeholder="Find members" aria-label="Find members" value="${esc(state.detailQ)}"></label><div class="chips">${who('all', 'All')}${who('managers', 'Managers')}<button type="button" class="add-person" data-open-add aria-label="Add people">${plusMini}</button></div></div><p class="none">${c.members.length} of 500</p>${subs ? `<div class="collab">${subs}</div>` : ''}<div class="member-list" id="memberList">${memberRows(c)}</div>`;
+  return `<div class="member-tools"><label class="finder-q"><input id="detailQ" type="search" placeholder="Find members" aria-label="Find members" value="${esc(state.detailQ)}"></label><div class="chips">${who('all', 'All')}${who('managers', 'Managers')}<button type="button" class="add-person" data-open-add aria-label="Add people">${plusMini}</button></div></div><p class="none">${c.members.length} of 500</p><div class="member-list" id="memberList">${memberRows(c)}${memberSubTools(c)}</div>`;
 }
 function addRows(c) {
   const q = (state.adder.q || '').trim().toLowerCase();
@@ -2381,6 +2380,7 @@ function renderPane() {
   const topic = isCh && c.topic && state.tab === 'messages' ? `<div class="topic">${esc(c.topic)}</div>` : '';
   const findBar = isCh && state.chanFind ? channelFindBar() : '';
   const files = c.messages.filter((m) => m.file && !m.system);
+  if (state.tab === 'members') state.tab = 'messages';
   let body = '';
   if (state.tab !== 'messages') {
     body = collabBody(c, files);
@@ -2582,7 +2582,7 @@ $('pane').addEventListener('input', (e) => {
   if (e.target.id === 'detailQ') {
     state.detailQ = e.target.value;
     const list = $('memberList');
-    if (list) list.innerHTML = memberRows(convo());
+    if (list) list.innerHTML = memberRows(convo()) + memberSubTools(convo());
     return;
   }
   if (e.target.id === 'addQ' && state.adder) {
@@ -2699,7 +2699,6 @@ $('pane').addEventListener('click', (e) => {
     render();
     return;
   }
-  if (e.target.closest('[data-open-members]')) { openSettingsView('members'); return; }
   if (e.target.closest('[data-sub-create]')) {
     const c = convo();
     if (!c || c.kind !== 'channel') return;
@@ -2842,7 +2841,7 @@ $('pane').addEventListener('click', (e) => {
   if (who) {
     state.detailWho = who.dataset.who;
     const list = $('memberList');
-    if (list) list.innerHTML = memberRows(convo());
+    if (list) list.innerHTML = memberRows(convo()) + memberSubTools(convo());
     document.querySelectorAll('#notifyMenu [data-who]').forEach((b) => b.classList.toggle('on', b.dataset.who === state.detailWho));
     return;
   }
