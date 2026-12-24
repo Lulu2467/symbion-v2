@@ -2133,9 +2133,18 @@
   .phone.login .login-error:empty { display: none; }
   .phone.login .login-go, .phone.onboard .login-go, .onboard-guide .login-go {
     display: block; width: 100%; height: 50px; margin-top: 8px; border: 0; border-radius: 16px;
-    background: #1a2744; color: #fff; font: inherit; font-size: 16px; font-weight: 650;
+    background: #494949; color: #ebf5fa; font: inherit; font-size: 16px; font-weight: 400;
   }
-  .phone.login .login-go:active, .phone.onboard .login-go:active, .onboard-guide .login-go:active { transform: scale(0.96); }
+  @supports (corner-shape: superellipse(1.7863)) {
+    .phone.login .login-go, .phone.onboard .login-go, .onboard-guide .login-go {
+      border-radius: 25.6px;
+      corner-shape: superellipse(1.7863);
+    }
+  }
+  .phone.login .login-go:disabled, .phone.onboard .login-go:disabled, .onboard-guide .login-go:disabled {
+    background: #ecf0f0; color: #7b838d; cursor: default;
+  }
+  .phone.login .login-go:not(:disabled):active, .phone.onboard .login-go:not(:disabled):active, .onboard-guide .login-go:not(:disabled):active { transform: scale(0.96); }
   .phone.login .login-alt { margin: 16px 0 0; color: #656d76; font-size: 14px; line-height: 20px; text-align: center; }
   .phone.login .login-code { display: flex; align-items: center; gap: 10px; }
   .phone.login .login-code .login-box { flex: 1; }
@@ -2172,7 +2181,7 @@
   .phone.thread .onboard-guide, .phone.added .onboard-guide { bottom: 92px; }
   .phone.cosmo-entry .onboard-guide { bottom: 86px; }
   @media (prefers-reduced-motion: reduce) {
-    .phone.login .login-go:active, .phone.onboard .login-go:active, .onboard-guide .login-go:active { transform: none; }
+    .phone.login .login-go:not(:disabled):active, .phone.onboard .login-go:not(:disabled):active, .onboard-guide .login-go:not(:disabled):active { transform: none; }
   }
 </style>
 </head>
@@ -2751,7 +2760,7 @@
           <p class="login-lead">Enter the workspace as yourself.</p>
           <div class="login-field"><label for="login-id">Phone or email</label><div class="login-box"><input id="login-id" name="username" autocomplete="username" placeholder="Phone or email"></div><p class="login-error" id="login-id-err" role="alert"></p></div>
           <div class="login-field"><div class="login-label-row"><label for="login-pw">Password</label><button class="login-text" type="button" data-login-go="forgot">Forgot password?</button></div><div class="login-box"><input id="login-pw" name="password" type="password" autocomplete="current-password" placeholder="Password"><button class="login-eye" type="button" data-eye="login-pw" aria-label="Show password" hidden><svg viewBox="0 0 27 19" fill="none" aria-hidden="true"><path d="M1.2 11.4a12.3 10.2 0 0 1 24.6 0" stroke="currentColor" stroke-width="1.55" stroke-linecap="round"/><circle cx="13.5" cy="11.4" r="4.15" stroke="currentColor" stroke-width="1.55"/></svg></button></div><p class="login-error" id="login-pw-err" role="alert"></p></div>
-          <button class="login-go" type="submit">Continue</button>
+          <button class="login-go" type="submit" disabled>Continue</button>
           <p class="login-alt">Don't have an account? <button class="login-text" type="button" data-login-go="register">Sign up</button></p>
         </form>
         <form data-pane="forgot" hidden novalidate>
@@ -2763,7 +2772,7 @@
             <div class="login-field"><label for="forgot-pw">New password</label><div class="login-box"><input id="forgot-pw" type="password" autocomplete="new-password" placeholder="Letters and digits, 6 or more"><button class="login-eye" type="button" data-eye="forgot-pw" aria-label="Show password" hidden><svg viewBox="0 0 27 19" fill="none" aria-hidden="true"><path d="M1.2 11.4a12.3 10.2 0 0 1 24.6 0" stroke="currentColor" stroke-width="1.55" stroke-linecap="round"/><circle cx="13.5" cy="11.4" r="4.15" stroke="currentColor" stroke-width="1.55"/></svg></button></div><p class="login-hint">At least 6 characters, letters and digits only.</p><p class="login-error" id="forgot-pw-err" role="alert"></p></div>
             <div class="login-field"><label for="forgot-pw2">Confirm password</label><div class="login-box"><input id="forgot-pw2" type="password" autocomplete="new-password" placeholder="Enter it again"><button class="login-eye" type="button" data-eye="forgot-pw2" aria-label="Show password" hidden><svg viewBox="0 0 27 19" fill="none" aria-hidden="true"><path d="M1.2 11.4a12.3 10.2 0 0 1 24.6 0" stroke="currentColor" stroke-width="1.55" stroke-linecap="round"/><circle cx="13.5" cy="11.4" r="4.15" stroke="currentColor" stroke-width="1.55"/></svg></button></div><p class="login-error" id="forgot-pw2-err" role="alert"></p></div>
           </div>
-          <button class="login-go" type="submit">Reset password</button>
+          <button class="login-go" type="submit" disabled>Reset password</button>
           <p class="login-alt">Remembered it? <button class="login-text" type="button" data-login-go="sign">Sign in</button></p>
         </form>
         <form data-pane="register" hidden novalidate>
@@ -2773,14 +2782,14 @@
           <div class="login-field"><label for="reg-code">Code</label><div class="login-code"><div class="login-box"><input id="reg-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6-digit code" disabled></div><button class="login-side" type="button" data-code="register">Get code</button></div><p class="login-hint">Get a code, then enter the 6 digits.</p><p class="login-error" id="reg-code-err" role="alert"></p></div>
           <div class="login-field"><label for="reg-pw">Password</label><div class="login-box"><input id="reg-pw" type="password" autocomplete="new-password" placeholder="Letters and digits, 6 or more"><button class="login-eye" type="button" data-eye="reg-pw" aria-label="Show password" hidden><svg viewBox="0 0 27 19" fill="none" aria-hidden="true"><path d="M1.2 11.4a12.3 10.2 0 0 1 24.6 0" stroke="currentColor" stroke-width="1.55" stroke-linecap="round"/><circle cx="13.5" cy="11.4" r="4.15" stroke="currentColor" stroke-width="1.55"/></svg></button></div><p class="login-hint">At least 6 characters, letters and digits only.</p><p class="login-error" id="reg-pw-err" role="alert"></p></div>
           <div class="login-field"><label for="reg-pw2">Confirm password</label><div class="login-box"><input id="reg-pw2" type="password" autocomplete="new-password" placeholder="Enter it again"><button class="login-eye" type="button" data-eye="reg-pw2" aria-label="Show password" hidden><svg viewBox="0 0 27 19" fill="none" aria-hidden="true"><path d="M1.2 11.4a12.3 10.2 0 0 1 24.6 0" stroke="currentColor" stroke-width="1.55" stroke-linecap="round"/><circle cx="13.5" cy="11.4" r="4.15" stroke="currentColor" stroke-width="1.55"/></svg></button></div><p class="login-error" id="reg-pw2-err" role="alert"></p></div>
-          <button class="login-go" type="submit">Sign up</button>
+          <button class="login-go" type="submit" disabled>Sign up</button>
           <p class="login-alt">Already have an account? <button class="login-text" type="button" data-login-go="sign">Sign in</button></p>
         </form>
         <form data-pane="name" hidden novalidate>
           <h1>Your name</h1>
           <p class="login-lead">This is the name people see.</p>
           <div class="login-field"><label for="login-name">Name</label><div class="login-box"><input id="login-name" autocomplete="name" placeholder="Name"></div><p class="login-error" id="login-name-err" role="alert"></p></div>
-          <button class="login-go" type="submit">Continue</button>
+          <button class="login-go" type="submit" disabled>Continue</button>
         </form>
       </div>
       <div class="indicator" aria-hidden="true"></div>
@@ -5823,6 +5832,18 @@ if (sim) {
     loginPhone.querySelectorAll("[data-pane]").forEach((pane) => {
       pane.hidden = pane.dataset.pane !== name;
     });
+    paintLoginReady();
+  };
+  const paintLoginReady = () => {
+    const sign = loginPhone.querySelector('[data-pane="sign"]');
+    sign.querySelector(".login-go").disabled = Boolean(accountMessage(loginPhone.querySelector("#login-id").value) || passwordMessage(loginPhone.querySelector("#login-pw").value, true));
+    const forgotCode = loginPhone.querySelector("#forgot-code");
+    const forgotReady = !accountMessage(loginPhone.querySelector("#forgot-id").value) && !forgotCode.disabled && /^\d{6}$/.test(forgotCode.value.trim()) && !passwordMessage(loginPhone.querySelector("#forgot-pw").value, false) && loginPhone.querySelector("#forgot-pw2").value === loginPhone.querySelector("#forgot-pw").value;
+    loginPhone.querySelector('[data-pane="forgot"] .login-go').disabled = !forgotReady;
+    const regCode = loginPhone.querySelector("#reg-code");
+    const regReady = !accountMessage(loginPhone.querySelector("#reg-id").value) && !regCode.disabled && /^\d{6}$/.test(regCode.value.trim()) && !passwordMessage(loginPhone.querySelector("#reg-pw").value, false) && loginPhone.querySelector("#reg-pw2").value === loginPhone.querySelector("#reg-pw").value;
+    loginPhone.querySelector('[data-pane="register"] .login-go').disabled = !regReady;
+    loginPhone.querySelector('[data-pane="name"] .login-go').disabled = !loginPhone.querySelector("#login-name").value.trim();
   };
   const enterAfterLogin = () => {
     let done = false;
@@ -5931,6 +5952,7 @@ if (sim) {
     input.addEventListener("input", () => {
       if (eye) eye.hidden = input.value.length === 0;
       if (input.getAttribute("aria-invalid") === "true") loginError(input.id, "");
+      paintLoginReady();
     });
   });
   loginPhone.querySelectorAll("[data-code]").forEach((btn) => {
@@ -5946,6 +5968,7 @@ if (sim) {
       code.focus();
       btn.textContent = "Resend code";
       code.closest(".login-field").querySelector(".login-hint").textContent = register ? "Code sent. Enter the 6 digits." : "Code sent. Enter the 6 digits, then set a new password.";
+      paintLoginReady();
     });
   });
   loginPhone.querySelector("#forgot-code").addEventListener("input", () => {
@@ -6023,6 +6046,7 @@ if (sim) {
     if (document.body.dataset.onboard === "cosmo" || document.body.dataset.onboard === "chat") syncOnboardGuide();
     else hideOnboardGuides();
   };
+  paintLoginReady();
   if (params.has("login")) {
     showLoginPane("sign");
     show("login");
