@@ -681,7 +681,8 @@
   .phone.home .ask, .phone.home .ask > div, .phone.home .voice-beam-host { width: 100%; }
   .phone.home .voice-beam-host { position: relative; z-index: 5; }
   .phone.home .ask [data-voice-beam] { width: 100%; border-radius: 28px; background: rgba(255,255,255,.85); backdrop-filter: blur(3px) saturate(1.5); -webkit-backdrop-filter: blur(3px) saturate(1.5); box-shadow: 0 10px 28px rgba(20,24,28,.08), 0 2px 6px rgba(20,24,28,.04), 0 0 0 1px rgba(20,24,28,.08); }
-  .phone.home .composer { display: flex; align-items: flex-end; min-height: 50px; margin: 0; padding: 9px 10px; border-radius: 25px; background: #fff; box-shadow: 0 8px 24px rgba(0,0,0,.06), 0 1px 2px rgba(0,0,0,.04); }
+  .phone.home .composer { display: flex; flex-direction: column; align-items: stretch; min-height: 50px; margin: 0; padding: 9px 10px; border-radius: 25px; background: #fff; box-shadow: 0 8px 24px rgba(0,0,0,.06), 0 1px 2px rgba(0,0,0,.04); }
+  .phone.home .composer:has(.ask-photo:not([hidden])) { padding-top: 12px; }
   .phone.home .ask [data-voice-beam] .composer { background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: none; }
   .phone.home .composer.is-voice { touch-action: none; user-select: none; }
   @media (prefers-reduced-motion: reduce) {
@@ -725,18 +726,63 @@
     .phone.home .ask::before { transition: none; }
   }
   .phone.home .ask-photo {
-    display: flex; align-items: center; gap: 8px; margin: 0 0 8px;
+    display: flex; align-items: flex-start; gap: 8px; margin: 0 2px 10px; padding-top: 6px;
   }
   .phone.home .ask-photo[hidden] { display: none; }
+  .phone.home .ask-photo-pic,
+  .phone.home .ask-file { position: relative; flex: none; }
+  .phone.home .ask-photo-pic[hidden],
+  .phone.home .ask-file[hidden] { display: none; }
   .phone.home .ask-photo img {
-    width: 44px; height: 44px; border-radius: 12px; object-fit: cover;
+    display: block; width: 56px; height: 56px; border-radius: 12px; object-fit: cover;
     outline: 1px solid oklch(0 0 0 / 0.1); background: #f3f4f6;
   }
-  .phone.home .ask-photo-clear {
-    width: 28px; height: 28px; border: 0; border-radius: 14px; padding: 0;
-    background: #f3f4f6; color: #1a1d21; display: grid; place-items: center;
+  .phone.home .ask-file {
+    display: flex; align-items: center; gap: 8px;
+    width: 196px; max-width: 100%; height: 56px; padding: 8px 16px 8px 8px;
+    border-radius: 12px; background: #f3f4f6;
   }
-  .phone.home .ask-photo-clear svg { width: 12px; height: 12px; }
+  .phone.home .ask-file-icon {
+    width: 36px; height: 36px; flex: none; border-radius: 8px;
+    background: #fff; color: #656d76; display: grid; place-items: center;
+  }
+  .phone.home .ask-file-icon svg { width: 20px; height: 20px; }
+  .phone.home .ask-file-copy { min-width: 0; flex: 1; }
+  .phone.home .ask-file-name {
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
+    overflow: hidden; color: #1a1d21; font-size: 13px; line-height: 16px; font-weight: 400;
+  }
+  .phone.home .ask-file-size {
+    display: block; margin-top: 2px; color: #656d76; font-size: 11px; line-height: 14px;
+    font-variant-numeric: tabular-nums;
+  }
+  .phone.home .ask-photo-clear,
+  .phone.home .ask-file-clear {
+    position: absolute; top: -6px; right: -6px;
+    width: 18px; height: 18px; border: 0; border-radius: 9px; padding: 0;
+    background: #c5c9ce; color: #fff; display: grid; place-items: center;
+  }
+  .phone.home .ask-photo-clear::before,
+  .phone.home .ask-file-clear::before { content: ""; position: absolute; inset: -8px; }
+  .phone.home .ask-photo-clear svg,
+  .phone.home .ask-file-clear svg { width: 10px; height: 10px; }
+  .phone.home .ask-photo-clear:active,
+  .phone.home .ask-file-clear:active { transform: scale(0.96); }
+  @media (prefers-reduced-motion: reduce) {
+    .phone.home .ask-photo-clear:active,
+    .phone.home .ask-file-clear:active { transform: none; }
+  }
+  .phone.home .home-msg.is-mine .home-file {
+    display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-width: 0;
+  }
+  .phone.home .home-msg.is-mine .home-file + span { display: block; margin-top: 8px; }
+  .phone.home .home-msg.is-mine .home-file b {
+    display: block; font-size: 14px; line-height: 18px; font-weight: 400;
+  }
+  .phone.home .home-msg.is-mine .home-file small {
+    display: block; margin-top: 2px; color: #656d76; font-size: 12px; line-height: 16px;
+    font-variant-numeric: tabular-nums;
+  }
   .phone.home .attach {
     position: absolute; inset: 0; z-index: 8;
   }
@@ -783,17 +829,20 @@
   }
   .phone.home .attach-row::-webkit-scrollbar { display: none; }
   .phone.home .attach-cam,
+  .phone.home .attach-docs,
   .phone.home .attach-thumb {
     width: 84px; height: 84px; flex: none; border: 0; border-radius: 18px; padding: 0;
     background: #f2f3f5; color: #1a1d21; display: grid; place-items: center;
     overflow: hidden;
   }
-  .phone.home .attach-cam svg { width: 26px; height: 26px; }
+  .phone.home .attach-cam svg,
+  .phone.home .attach-docs svg { width: 26px; height: 26px; }
   .phone.home .attach-thumb img {
     width: 100%; height: 100%; object-fit: cover; display: block;
     outline: 1px solid oklch(0 0 0 / 0.1); outline-offset: -1px;
   }
   .phone.home .attach-cam:active,
+  .phone.home .attach-docs:active,
   .phone.home .attach-thumb:active,
   .phone.home .attach-close:active,
   .phone.home .attach-all:active { transform: scale(0.96); }
@@ -801,6 +850,7 @@
   .phone.home:has(.attach:not([hidden])) .indicator { z-index: 10; }
   @media (prefers-reduced-motion: reduce) {
     .phone.home .attach-cam:active,
+    .phone.home .attach-docs:active,
     .phone.home .attach-thumb:active,
     .phone.home .attach-close:active,
     .phone.home .attach-all:active { transform: none; }
@@ -2015,10 +2065,18 @@
         </div>
         <div class="home-chat" hidden></div>
       <div class="ask">
-        <div class="ask-photo" hidden>
-          <button class="ask-photo-clear" type="button" aria-label="Remove photo"><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 3l6 6M9 3L3 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
-        </div>
         <div class="composer">
+          <div class="ask-photo" hidden>
+            <div class="ask-photo-pic" hidden>
+              <img alt="">
+              <button class="ask-photo-clear" type="button" aria-label="Remove photo"><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 3l6 6M9 3L3 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+            </div>
+            <div class="ask-file" hidden>
+              <span class="ask-file-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5h7l4 4V20a1.5 1.5 0 0 1-1.5 1.5h-9.5A1.5 1.5 0 0 1 5.5 20V5A1.5 1.5 0 0 1 7 3.5z"/><path d="M14 3.5V8h4.5"/></svg></span>
+              <span class="ask-file-copy"><b class="ask-file-name"></b><small class="ask-file-size"></small></span>
+              <button class="ask-file-clear" type="button" aria-label="Remove file"><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 3l6 6M9 3L3 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+            </div>
+          </div>
           <div class="composer-main">
           <button class="plus" type="button" aria-label="Attach"><svg viewBox="0 0 16 16" fill="none"><path d="M8 3.25v9.5M3.25 8h9.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg></button>
           <textarea class="ask-ph" rows="1" placeholder="Ask Citta" aria-label="Ask Citta" autocomplete="off" enterkeyhint="send" readonly></textarea>
@@ -2055,10 +2113,14 @@
             <button class="attach-cam" type="button" data-attach="camera" aria-label="Camera">
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 8.5h2.2l1.2-2h8.2l1.2 2H19.5A1.5 1.5 0 0 1 21 10v8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18v-8A1.5 1.5 0 0 1 4.5 8.5z"/><circle cx="12" cy="13.5" r="3.25"/></svg>
             </button>
+            <button class="attach-docs" type="button" data-attach="files" aria-label="Files">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5h7l4 4V20a1.5 1.5 0 0 1-1.5 1.5h-9.5A1.5 1.5 0 0 1 5.5 20V5A1.5 1.5 0 0 1 7 3.5z"/><path d="M14 3.5V8h4.5"/></svg>
+            </button>
           </div>
         </div>
         <input class="attach-file attach-camera" type="file" accept="image/*" capture="environment" tabindex="-1">
         <input class="attach-file attach-library" type="file" accept="image/*" tabindex="-1">
+        <input class="attach-file attach-docs-input" type="file" tabindex="-1">
       </div>
       <div class="citta-switch" hidden>
         <div class="citta-panel" id="citta-panel" role="dialog" aria-label="Switch Citta">
@@ -3665,12 +3727,24 @@ if (sim) {
   const attach = home.querySelector(".attach");
   const cameraInput = home.querySelector(".attach-camera");
   const libraryInput = home.querySelector(".attach-library");
+  const docsInput = home.querySelector(".attach-docs-input");
   const photoChip = home.querySelector(".ask-photo");
+  const photoPic = photoChip.querySelector(".ask-photo-pic");
+  const photoImg = photoPic.querySelector("img");
+  const fileChip = photoChip.querySelector(".ask-file");
+  const fileName = fileChip.querySelector(".ask-file-name");
+  const fileSize = fileChip.querySelector(".ask-file-size");
   const thumbRow = attach.querySelector(".attach-row");
   const sessionPhotos = [];
-  let photoImg = null;
   let photoUrl = "";
   let photoFile = null;
+  const isImageFile = (file) => Boolean(file && file.type && file.type.startsWith("image/"));
+  const formatFileSize = (bytes) => {
+    const size = Number(bytes) || 0;
+    if (size < 1024) return size + " B";
+    if (size < 1024 * 1024) return (size / 1024).toFixed(size < 10 * 1024 ? 1 : 0) + " KB";
+    return (size / (1024 * 1024)).toFixed(1) + " MB";
+  };
   const closeAttach = () => {
     const wasOpen = !attach.hidden;
     attach.hidden = true;
@@ -3713,25 +3787,38 @@ if (sim) {
     if (photoUrl) URL.revokeObjectURL(photoUrl);
     photoUrl = "";
     photoFile = null;
-    if (photoImg) photoImg.remove();
-    photoImg = null;
+    photoImg.removeAttribute("src");
+    photoImg.alt = "";
+    photoPic.hidden = true;
+    fileChip.hidden = true;
+    fileName.textContent = "";
+    fileSize.textContent = "";
     photoChip.hidden = true;
     cameraInput.value = "";
     libraryInput.value = "";
+    docsInput.value = "";
     paintAskDraft();
   };
   const takePhoto = (file, keepInRow) => {
-    if (!file || !file.type.startsWith("image/")) return;
-    if (keepInRow !== false) rememberPhoto(file);
+    if (!file) return;
     if (photoUrl) URL.revokeObjectURL(photoUrl);
+    photoUrl = "";
     photoFile = file;
-    photoUrl = URL.createObjectURL(file);
-    if (!photoImg) {
-      photoImg = document.createElement("img");
-      photoChip.insertBefore(photoImg, photoChip.firstChild);
+    if (isImageFile(file)) {
+      if (keepInRow !== false) rememberPhoto(file);
+      photoUrl = URL.createObjectURL(file);
+      photoImg.src = photoUrl;
+      photoImg.alt = file.name || "Photo";
+      photoPic.hidden = false;
+      fileChip.hidden = true;
+    } else {
+      photoImg.removeAttribute("src");
+      photoImg.alt = "";
+      photoPic.hidden = true;
+      fileName.textContent = file.name || "File";
+      fileSize.textContent = formatFileSize(file.size);
+      fileChip.hidden = false;
     }
-    photoImg.src = photoUrl;
-    photoImg.alt = file.name || "Photo";
     photoChip.hidden = false;
     closeAttach();
     paintAskDraft();
@@ -3798,12 +3885,16 @@ if (sim) {
   attach.querySelector(".attach-close").addEventListener("click", closeAttach);
   attach.querySelector('[data-attach="camera"]').addEventListener("click", () => cameraInput.click());
   attach.querySelector('[data-attach="library"]').addEventListener("click", () => libraryInput.click());
+  attach.querySelector('[data-attach="files"]').addEventListener("click", () => docsInput.click());
   cameraInput.addEventListener("change", () => takePhoto(cameraInput.files && cameraInput.files[0]));
   libraryInput.addEventListener("change", () => takePhoto(libraryInput.files && libraryInput.files[0]));
-  photoChip.querySelector(".ask-photo-clear").addEventListener("click", (event) => {
+  docsInput.addEventListener("change", () => takePhoto(docsInput.files && docsInput.files[0]));
+  const dropAttachment = (event) => {
     event.stopPropagation();
     clearPhoto();
-  });
+  };
+  photoChip.querySelector(".ask-photo-clear").addEventListener("click", dropAttachment);
+  photoChip.querySelector(".ask-file-clear").addEventListener("click", dropAttachment);
   const sendBtn = home.querySelector(".send");
   const paintAskDraft = () => {
     const voiceOn = ask.classList.contains("is-voice");
@@ -5082,11 +5173,22 @@ if (sim) {
   const homeMine = (text, file) => {
     const bubble = document.createElement("div");
     bubble.className = "home-msg is-mine";
-    if (file) {
+    if (file && file.type && file.type.startsWith("image/")) {
       const img = document.createElement("img");
       img.src = URL.createObjectURL(file);
       img.alt = file.name || "Photo";
       bubble.appendChild(img);
+    } else if (file) {
+      const card = document.createElement("span");
+      card.className = "home-file";
+      const name = document.createElement("b");
+      name.textContent = file.name || "File";
+      const size = document.createElement("small");
+      const bytes = Number(file.size) || 0;
+      size.textContent = bytes < 1024 ? bytes + " B" : bytes < 1024 * 1024 ? (bytes / 1024).toFixed(bytes < 10 * 1024 ? 1 : 0) + " KB" : (bytes / (1024 * 1024)).toFixed(1) + " MB";
+      card.appendChild(name);
+      card.appendChild(size);
+      bubble.appendChild(card);
     }
     if (text) {
       const span = document.createElement("span");
