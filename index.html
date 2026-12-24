@@ -11467,11 +11467,22 @@
   html[data-theme="blue"] .frame.cosmo-admin-on .proto-rule { display: none !important; }
   html[data-theme="blue"] .frame.cosmo-admin-on .main { display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
   html[data-theme="blue"] #cosmoAdminHost {
-    display: none; flex: 1; min-width: 0; min-height: 0; flex-direction: column; background: #f6f7f8; color: #000;
+    display: none; flex: 1; min-width: 0; min-height: 0; flex-direction: column; background: #fff; color: #000;
   }
   html[data-theme="blue"] .frame.cosmo-admin-on #cosmoAdminHost { display: flex; }
   html[data-theme="blue"] #cosmoAdminHost[hidden] { display: none !important; }
   html[data-theme="blue"] #cosmoAdminHost button { font: inherit; cursor: pointer; }
+  html[data-theme="blue"] #cosmoAdminHost .cosmo-admin-back {
+    height: 32px; margin-right: 12px; padding: 0 2px; border: 0; background: transparent;
+    color: #1a1d21; font-size: 14px; font-weight: 500;
+  }
+  html[data-theme="blue"] #cosmoAdminHost .cosmo-admin-back:hover { color: #3c7a94; }
+  html[data-theme="blue"] #cosmoAdminHost .me-scroll { padding: 20px 28px 40px; }
+  html[data-theme="blue"] #cosmoAdminHost .me-stack { gap: 0; }
+  html[data-theme="blue"] #cosmoAdminHost .me-page-kicker { margin: 0; font-size: 12px; color: #8b919a; }
+  html[data-theme="blue"] #cosmoAdminHost .me-page h2 { margin: 4px 0 6px; font-size: 20px; font-weight: 650; letter-spacing: 0; color: #1d1d1f; }
+  html[data-theme="blue"] #cosmoAdminHost .me-page .lead { margin: 0 0 16px; font-size: 13px; line-height: 1.45; color: #656d76; }
+  html[data-theme="blue"] #cosmoAdminHost .me-h h2 { margin: 0 0 4px; font-size: 15px; font-weight: 650; color: #1d1d1f; }
   html[data-theme="blue"] #cosmoAdminHost .me-btn {
     height: 32px; padding: 0 12px; border: 1px solid #e6e8ec; border-radius: 8px;
     background: #fff; color: #1a1d21; font-size: 13px; font-weight: 600;
@@ -11498,7 +11509,7 @@
     margin-left: auto; font-style: normal; font-size: 12px; font-weight: 550; color: #8b919a; flex: none;
   }
   html[data-theme="blue"] #cosmoAdminHost .me-group {
-    padding: 12px 14px; border: 1px solid #e6e8ec; border-radius: 14px; background: #fff;
+    padding: 12px 0; border: 0; border-bottom: 1px solid #e6e8ec; border-radius: 0; background: transparent;
   }
   html[data-theme="blue"] #cosmoAdminHost .me-group b { display: block; font-size: 14px; font-weight: 650; }
   html[data-theme="blue"] #cosmoAdminHost .me-group small { display: block; margin-top: 2px; color: #8b919a; font-size: 12px; }
@@ -17187,6 +17198,11 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
             </div>
           </section>
           <section id="cosmoAdminHost" aria-label="Cosmo management" hidden>
+            <header class="set-bar">
+              <button type="button" class="cosmo-admin-back" id="cosmoAdminBack">Back</button>
+              <h2 id="cosmoAdminTitle">Cosmo Page</h2>
+              <button type="button" class="set-close" id="cosmoAdminClose" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.25 3.25 12.75 12.75M12.75 3.25 3.25 12.75" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+            </header>
             <div class="me-scroll me-page">
               <p class="me-page-kicker" id="cosmoAdminRole"></p>
               <h2 id="cosmoAdminName"></h2>
@@ -17194,7 +17210,6 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
               <div class="me-actions">
                 <button type="button" class="me-btn" disabled title="Saving the public page waits for the account service.">Edit public page</button>
               </div>
-              <div class="me-rule"></div>
               <div class="me-h"><h2>Groups</h2></div>
               <div class="me-stack" id="cosmoAdminGroups"></div>
             </div>
@@ -30997,7 +31012,10 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     cosmoAdminId = '';
     frame.classList.remove('cosmo-admin-on');
     const host = document.getElementById('cosmoAdminHost');
-    if (host) host.hidden = true;
+    if (host) {
+      host.hidden = true;
+      ['left', 'top', 'right', 'bottom', 'width', 'height', 'transform'].forEach((key) => { host.style[key] = ''; });
+    }
     if (!symbionOpen && !settingsOpen && !dirOpen) frame.classList.remove('pane-float');
   }
   function showCosmoAdmin(id, opts) {
@@ -31010,11 +31028,22 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     if (symbionOpen) closeSymbion();
     cosmoAdminOpen = true;
     cosmoAdminId = row.id;
-    screen = 'home';
     applyTheme();
-    frame.classList.remove('cosmo-admin-on');
     const host = document.getElementById('cosmoAdminHost');
-    usePaneFloat(host);
+    if (studioBlue()) {
+      screen = 'cosmo';
+      frame.classList.remove('pane-float', 'symbion-on');
+      frame.classList.add('cosmo-admin-on');
+      if (host) {
+        host.hidden = false;
+        host.querySelector(':scope > .float-chrome')?.remove();
+        ['left', 'top', 'right', 'bottom', 'width', 'height', 'transform'].forEach((key) => { host.style[key] = ''; });
+      }
+    } else {
+      screen = 'home';
+      frame.classList.remove('cosmo-admin-on');
+      usePaneFloat(host);
+    }
     const role = document.getElementById('cosmoAdminRole');
     const name = document.getElementById('cosmoAdminName');
     const about = document.getElementById('cosmoAdminAbout');
@@ -31099,6 +31128,8 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
       paintTrainOverview();
     });
     document.getElementById('symbionClose')?.addEventListener('click', () => setScreen('home'));
+    document.getElementById('cosmoAdminBack')?.addEventListener('click', () => openSymbion('profile'));
+    document.getElementById('cosmoAdminClose')?.addEventListener('click', () => setScreen('home'));
     document.getElementById('symbionHost')?.addEventListener('click', (e) => {
     const tab = e.target.closest('[data-me-tab]');
     if (tab) {
