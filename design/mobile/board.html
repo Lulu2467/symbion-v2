@@ -1331,7 +1331,7 @@
   .phone.group-info .gi-leave,
   .phone.group-info .gi-delete {
     display: block; width: calc(100% - 32px); margin: 16px auto 0; min-height: 48px;
-    border: 0; border-radius: 12px; background: #fff; color: #1a1d21;
+    border: 0; border-radius: 12px; background: #fff; color: #d93025;
     font: inherit; font-size: 16px; line-height: 22px; font-weight: 500;
     box-shadow: inset 0 0 0 1px #eceef1;
   }
@@ -1411,6 +1411,7 @@
     color: #1a1d21; font: inherit; font-size: 17px; line-height: 22px; font-weight: 500;
   }
   .phone.group-info .gi-sheet-group button { box-shadow: inset 0 1px 0 #eceef1; font-weight: 650; }
+  .phone.group-info .gi-sheet-go.is-danger { color: #d93025; }
   .phone.group-info .gi-sheet-cancel { border-radius: 14px; font-weight: 650; }
   @media (prefers-reduced-motion: reduce) {
     .phone.thread .navline .more:active { transform: none; }
@@ -4982,6 +4983,7 @@ if (sim) {
     groupSheetAction = action;
     groupSheetCopy.textContent = copy;
     groupSheetGo.textContent = label;
+    groupSheetGo.classList.toggle("is-danger", action === "leave" || action === "delete");
     groupSheet.hidden = false;
   };
   groupPhone.querySelector(".back").addEventListener("click", () => show(groupPhone.dataset.back || "thread"));
