@@ -142,7 +142,8 @@
   body[data-shot="mail"] .phone.mail,
   body[data-shot="mail-detail"] .phone.mail-detail,
   body[data-shot="me"] .phone.me,
-  body[data-shot="profile"] .phone.profile {
+  body[data-shot="profile"] .phone.profile,
+  body[data-shot="settings"] .phone.settings {
     display: block;
     position: fixed;
     left: 0;
@@ -190,6 +191,7 @@
   body[data-mode="sim"][data-fill="1"] .phone.schedule .scroll,
   body[data-mode="sim"][data-fill="1"] .phone.history .scroll,
   body[data-mode="sim"][data-fill="1"] .phone.profile .scroll,
+  body[data-mode="sim"][data-fill="1"] .phone.settings .scroll,
   body[data-mode="sim"][data-fill="1"] .phone.cosmo-home .scroll,
   body[data-mode="sim"][data-fill="1"] .phone.create-group .scroll,
   body[data-mode="sim"][data-fill="1"] .phone.group-info .scroll {
@@ -1650,6 +1652,7 @@
     transition-property: background-color;
     transition-duration: 150ms; transition-timing-function: ease-out;
   }
+  .me-card + .me-card { margin-top: 12px; }
   .me-card:hover { background: #f7f8f9; }
   .me-card:active { background: #f4f5f6; }
   .me-card .lab {
@@ -1710,6 +1713,47 @@
     width: 16px; height: 16px; flex: none; color: #c5c9ce; display: grid; place-items: center;
   }
   .phone.profile .profile-go svg { width: 16px; height: 16px; display: block; }
+  .phone.settings { background: #FAFAFA; }
+  .phone.settings .scroll { height: 790px; padding: 2px 0 32px; overflow: auto; scrollbar-width: none; }
+  .phone.settings .scroll::-webkit-scrollbar { display: none; }
+  .phone.settings .navline { padding: 0 16px; }
+  .phone.settings .navline:has(> b) > .back { left: 8px; margin-left: 0; }
+  .phone.settings .navline > b {
+    max-width: calc(100% - 120px);
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .phone.settings .settings-list {
+    margin-top: 8px; background: #fff;
+    box-shadow: inset 0 1px 0 #eceef1, inset 0 -1px 0 #eceef1;
+  }
+  .phone.settings .settings-who { padding: 14px 16px; }
+  .phone.settings .settings-who b {
+    display: block; color: #1a1d21; font-size: 16px; line-height: 22px; font-weight: 500;
+  }
+  .phone.settings .settings-who small {
+    display: block; margin-top: 2px; color: #656d76; font-size: 13px; line-height: 18px;
+  }
+  .phone.settings .settings-session { margin-top: 24px; }
+  .phone.settings .settings-out {
+    display: block; width: 100%; min-height: 56px; padding: 0 16px;
+    border: 0; background: #fff; color: #d93025;
+    font: inherit; font-size: 16px; line-height: 22px; font-weight: 500; text-align: left;
+  }
+  .phone.settings .settings-out:active { background: #f7f8f9; }
+  .phone.settings .settings-sheet { position: absolute; inset: 0; z-index: 8; }
+  .phone.settings .settings-sheet[hidden] { display: none; }
+  .phone.settings .settings-sheet-scrim { position: absolute; inset: 0; border: 0; padding: 0; background: rgba(0,0,0,.45); }
+  .phone.settings .settings-sheet-panel { position: absolute; left: 8px; right: 8px; bottom: 28px; display: flex; flex-direction: column; gap: 8px; }
+  .phone.settings .settings-sheet-group { overflow: hidden; border-radius: 14px; background: #fff; }
+  .phone.settings .settings-sheet-group p { margin: 0; padding: 16px; color: #656d76; font-size: 13px; line-height: 18px; text-align: center; }
+  .phone.settings .settings-sheet-group button,
+  .phone.settings .settings-sheet-cancel {
+    display: block; width: 100%; min-height: 56px; border: 0; background: #fff;
+    color: #1a1d21; font: inherit; font-size: 17px; line-height: 22px; font-weight: 500;
+  }
+  .phone.settings .settings-sheet-group button { box-shadow: inset 0 1px 0 #eceef1; color: #d93025; font-weight: 650; }
+  .phone.settings .settings-sheet-group button[hidden] { display: none; }
+  .phone.settings .settings-sheet-cancel { border-radius: 14px; font-weight: 650; }
   .phone.profile .me-file { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
   .phone.profile .profile-photo-page,
   .phone.profile .profile-name-page,
@@ -2312,6 +2356,10 @@
           <span class="lab">Profile</span>
           <span class="me-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         </button>
+        <button class="me-card" type="button" data-me="settings">
+          <span class="lab">Settings</span>
+          <span class="me-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </button>
         <div class="people">
           <div class="who-card" data-who="roland">
             <button class="who-open" type="button" aria-label="Gunther Roland, Heavy-ion physics">
@@ -2422,6 +2470,28 @@
       <div class="indicator" aria-hidden="true"></div>
     </section>
   </div>
+  <div class="col"><p class="cap">Settings</p>
+    <section class="phone settings">
+      <div class="status"><span>9:41</span><span class="status-r" aria-hidden="true"><svg class="sig" width="17" height="12" viewBox="0 0 17 12"><rect x="0" y="7" width="3" height="5" rx="0.6" fill="#000"/><rect x="4.5" y="5" width="3" height="7" rx="0.6" fill="#000"/><rect x="9" y="2.5" width="3" height="9.5" rx="0.6" fill="#000"/><rect x="13.5" y="0" width="3" height="12" rx="0.6" fill="#000"/></svg><svg class="bat" width="25" height="12" viewBox="0 0 25 12"><rect x="0.5" y="0.5" width="21" height="11" rx="2.5" fill="none" stroke="#000"/><rect x="2" y="2" width="16" height="8" rx="1.2" fill="#000"/><path d="M22.6 4h1.2a.8.8 0 0 1 .8.8v2.4a.8.8 0 0 1-.8.8h-1.2V4z" fill="#000"/></svg></span></div>
+      <div class="scroll">
+        <div class="navline"><button class="back" type="button" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M15 6L9 12l6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button><b>Settings</b></div>
+        <div class="settings-list">
+          <div class="settings-who"><b class="settings-name">Lulu</b><small>2849182439@qq.com</small></div>
+        </div>
+        <div class="settings-list settings-session">
+          <button class="settings-out" type="button">Sign out</button>
+        </div>
+      </div>
+      <div class="settings-sheet" hidden>
+        <button class="settings-sheet-scrim" type="button" aria-label="Cancel"></button>
+        <div class="settings-sheet-panel">
+          <div class="settings-sheet-group"><p class="settings-sheet-copy">Sign out of Lulu?</p><button class="settings-sheet-go" type="button">Sign out</button></div>
+          <button class="settings-sheet-cancel" type="button">Cancel</button>
+        </div>
+      </div>
+      <div class="indicator" aria-hidden="true"></div>
+    </section>
+  </div>
 </div>
 <script>
 const params = new URLSearchParams(location.search);
@@ -2453,6 +2523,7 @@ const screenOf = {
   roland: "roland",
   me: "me",
   profile: "profile",
+  settings: "settings",
   history: "history",
   schedule: "schedule",
   mail: "mail",
@@ -2769,6 +2840,8 @@ const paintMe = () => {
   paintFace(meAvNode);
   paintFace(profileThumb);
   profileNameVal.textContent = meState.name;
+  const settingsName = document.querySelector(".phone.settings .settings-name");
+  if (settingsName) settingsName.textContent = meState.name;
   paintPhotoStage();
   if (document.activeElement !== profileNameField) profileNameField.value = meState.name;
   paintNameDone();
@@ -3136,6 +3209,35 @@ const takeAvatarFile = (input) => {
   reader.readAsDataURL(file);
 };
 mePhone.querySelector('[data-me="name"]').addEventListener("click", openProfile);
+const settingsPhone = document.querySelector(".phone.settings");
+const settingsSheet = settingsPhone.querySelector(".settings-sheet");
+const settingsSheetCopy = settingsPhone.querySelector(".settings-sheet-copy");
+const settingsSheetGo = settingsPhone.querySelector(".settings-sheet-go");
+const closeSettingsSheet = () => {
+  settingsSheet.hidden = true;
+  settingsSheetCopy.textContent = "Sign out of " + meState.name + "?";
+  settingsSheetGo.hidden = false;
+};
+const openSettings = () => {
+  closeSettingsSheet();
+  paintMe();
+  show("settings");
+};
+mePhone.querySelector('[data-me="settings"]').addEventListener("click", openSettings);
+settingsPhone.querySelector(".back").addEventListener("click", () => {
+  closeSettingsSheet();
+  show("me");
+});
+settingsPhone.querySelector(".settings-out").addEventListener("click", () => {
+  closeSettingsSheet();
+  settingsSheet.hidden = false;
+});
+settingsSheet.querySelector(".settings-sheet-scrim").addEventListener("click", closeSettingsSheet);
+settingsSheet.querySelector(".settings-sheet-cancel").addEventListener("click", closeSettingsSheet);
+settingsSheetGo.addEventListener("click", () => {
+  settingsSheetCopy.textContent = "Sign out waits for the account service.";
+  settingsSheetGo.hidden = true;
+});
 profilePhone.querySelector('[data-profile="photo"]').addEventListener("click", openPhotoPage);
 profilePhone.querySelector('[data-profile="name"]').addEventListener("click", openNamePage);
 profilePhone.querySelector(".profile-photo-back").addEventListener("click", () => {
