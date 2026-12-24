@@ -492,7 +492,11 @@
   .pane {
     flex: 1; min-width: 0; margin: 0; border-radius: 0; background: #fff;
     border-left: 1px solid var(--line);
-    display: flex; min-height: 0; overflow: hidden;
+    display: flex; flex-direction: column; min-height: 0; overflow: hidden;
+  }
+  .pane-split {
+    flex: 1; min-width: 0; min-height: 0;
+    display: flex; overflow: hidden;
   }
   .channel { flex: 1; min-width: 0; display: flex; flex-direction: column; min-height: 0; }
   .head {
@@ -1128,7 +1132,7 @@
     border-left: 1px solid #eceef1; background: #fff;
   }
   .chat-info .set-body { flex: 1; min-height: 0; overflow: auto; }
-  .chat-info .set-faces { flex-wrap: wrap; padding-top: 4px; }
+  .chat-info .set-faces { flex-wrap: wrap; padding: 16px 16px 16px; }
   .chat-info .finder-card { margin: 0 8px; }
   .chat-info .set-view { display: flex; flex-direction: column; height: 100%; min-height: 0; }
   .chat-info .member-tools .finder-q { flex: 1 1 100%; }
@@ -2159,12 +2163,12 @@ function settingsMenu(c) {
   const topic = c.topic ? `<small>${esc(c.topic)}</small>` : '';
   if (c.kind !== 'channel') {
     const p = people[c.person];
-    return `${setHead('设置', false)}<div class="set-body"><div class="set-id">${face(c.person, 'md')}<span class="set-id-txt"><b>${esc(p.name)}</b></span></div><button type="button" class="set-line" data-tab="files"><span>Files</span>${chev}</button></div>`;
+    return `<div class="set-body"><div class="set-id">${face(c.person, 'md')}<span class="set-id-txt"><b>${esc(p.name)}</b></span></div><button type="button" class="set-line" data-tab="files"><span>Files</span>${chev}</button></div>`;
   }
   const extras = [['files', 'Files'], ['commons', 'Commons'], ['announcements', 'Announcements'], ['tasks', 'Tasks'], ['docs', 'Docs']]
     .map(([id, label]) => `<button type="button" class="set-line" data-tab="${id}"><span>${label}</span>${chev}</button>`).join('');
   const faces = c.members.map((id) => face(id, 'lg')).join('');
-  return `${setHead('设置', false)}<div class="set-body"><div class="set-faces">${faces}</div><button type="button" class="set-id" data-open-about>${groupFace(c)}<span class="set-id-txt"><b>${esc(c.name)}</b>${topic}</span>${chev}</button><button type="button" class="set-line" id="memberBtn"><span>成员</span><span class="set-meta">${c.members.length}</span>${chev}</button>${extras}<div class="set-split"></div><div class="set-group" role="radiogroup" aria-label="消息通知"><p class="set-k">消息通知</p>${radio('all', '全部新消息', notify === 'all')}${radio('mentions', '仅提醒提及', notify === 'mentions')}${radio('mute', '消息免打扰', notify === 'mute')}</div><div class="set-split"></div><button type="button" class="set-check" role="checkbox" aria-checked="${c.starred ? 'true' : 'false'}" data-star-set>${box(!!c.starred)}<span>置顶会话</span></button></div>`;
+  return `<div class="set-body"><div class="set-faces">${faces}</div><button type="button" class="set-id" data-open-about>${groupFace(c)}<span class="set-id-txt"><b>${esc(c.name)}</b>${topic}</span>${chev}</button><button type="button" class="set-line" id="memberBtn"><span>成员</span><span class="set-meta">${c.members.length}</span>${chev}</button>${extras}<div class="set-split"></div><div class="set-group" role="radiogroup" aria-label="消息通知"><p class="set-k">消息通知</p>${radio('all', '全部新消息', notify === 'all')}${radio('mentions', '仅提醒提及', notify === 'mentions')}${radio('mute', '消息免打扰', notify === 'mute')}</div><div class="set-split"></div><button type="button" class="set-check" role="checkbox" aria-checked="${c.starred ? 'true' : 'false'}" data-star-set>${box(!!c.starred)}<span>置顶会话</span></button></div>`;
 }
 function settingsAbout(c) {
   const body = `<div class="about-list">${aboutField('name', 'Channel name', c.name, 'Add a name', false)}${aboutField('topic', 'Topic', c.topic || '', 'Add a topic', false)}${aboutField('about', 'Description', c.about || '', 'Add a description', true)}<div class="about-row"><div><b>Channel manager</b><p>${esc(managerName(c))}</p></div></div></div>`;
@@ -2429,13 +2433,13 @@ function renderPane() {
       <div class="feed" id="threadFeed">${messageHTML(parent, false, true)}${n ? `<div class="countline"><span>${document.documentElement.dataset.embed === '1' ? (n === 1 ? '1 条回复' : n + ' 条回复') : (n === 1 ? '1 reply' : n + ' replies')}</span><i></i></div>${feedHTML(parent.replies, true)}` : ''}<div id="threadSlot"></div></div>
     </aside>` : '';
   const sheets = settingsHTML(c);
-  $('pane').innerHTML = `<section class="channel">
-      <header class="head">${backBtn}${title}${tools}${findBar}</header>
+  $('pane').innerHTML = `<header class="head">${backBtn}${title}${tools}${findBar}</header>
+    <div class="pane-split"><section class="channel">
       ${topic}
       <div class="feed" id="feed">${body}</div>
       <div class="cmp-dim" data-cmp="collapse"${state.tab === 'messages' ? '' : ' hidden'}></div>
       <div id="cmpSlot"${state.tab === 'messages' ? '' : ' hidden'}></div>
-    </section>${threadHTML}${sheets}`;
+    </section>${sheets}</div>${threadHTML}`;
   if (state.tab === 'messages') Composer.mount($('cmpSlot'), c);
   else Composer.park();
   if (parent) {
