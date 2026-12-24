@@ -1316,13 +1316,17 @@
   }
   .phone.group-info .gi-switch[aria-checked="true"] { background: #3c7a94; }
   .phone.group-info .gi-switch[aria-checked="true"] i { transform: translateX(18px); }
-  .phone.group-info .gi-leave {
+  .phone.group-info .gi-leave,
+  .phone.group-info .gi-delete {
     display: block; width: calc(100% - 32px); margin: 16px auto 0; min-height: 48px;
     border: 0; border-radius: 12px; background: #fff; color: #1a1d21;
     font: inherit; font-size: 16px; line-height: 22px; font-weight: 500;
     box-shadow: inset 0 0 0 1px #eceef1;
   }
-  .phone.group-info .gi-leave:active { background: #f7f8f9; }
+  .phone.group-info .gi-leave:active,
+  .phone.group-info .gi-delete:active { background: #f7f8f9; }
+  .phone.group-info .gi-delete { display: none; }
+  .phone.group-info.is-added-friend .gi-delete { display: block; }
   .phone.group-info.is-friend .gi-search,
   .phone.group-info.is-friend .gi-group-only,
   .phone.group-info.is-friend .gi-leave { display: none; }
@@ -2313,6 +2317,7 @@
           <button class="gi-row" type="button" data-gi="clear"><span class="lab">Clear chat history</span></button>
         </div>
         <button class="gi-leave" type="button">Leave group</button>
+        <button class="gi-delete" type="button">Delete friend</button>
       </div>
       <div class="gi-page gi-rename" hidden>
         <div class="status"><span>9:41</span><span class="status-r" aria-hidden="true"><svg class="sig" width="17" height="12" viewBox="0 0 17 12"><rect x="0" y="7" width="3" height="5" rx="0.6" fill="#000"/><rect x="4.5" y="5" width="3" height="7" rx="0.6" fill="#000"/><rect x="9" y="2.5" width="3" height="9.5" rx="0.6" fill="#000"/><rect x="13.5" y="0" width="3" height="12" rx="0.6" fill="#000"/></svg><svg class="bat" width="25" height="12" viewBox="0 0 25 12"><rect x="0.5" y="0.5" width="21" height="11" rx="2.5" fill="none" stroke="#000"/><rect x="2" y="2" width="16" height="8" rx="1.2" fill="#000"/><path d="M22.6 4h1.2a.8.8 0 0 1 .8.8v2.4a.8.8 0 0 1-.8.8h-1.2V4z" fill="#000"/></svg></span></div>
@@ -4887,6 +4892,7 @@ if (sim) {
     if (!chat) return;
     const friend = groupInfoId === "roland" || !chat.group;
     groupPhone.classList.toggle("is-friend", friend);
+    groupPhone.classList.toggle("is-added-friend", friendAdded.has(groupInfoId));
     if (friend) {
       const person = groupPerson(groupInfoId);
       groupPhone.querySelector(".navline > b").textContent = "Chat info";
@@ -5049,6 +5055,7 @@ if (sim) {
   });
   groupPhone.querySelector('[data-gi="clear"]').addEventListener("click", () => openGroupSheet("clear", "Clear chat history?", "Clear"));
   groupPhone.querySelector(".gi-leave").addEventListener("click", () => openGroupSheet("leave", "Leave this group?", "Leave"));
+  groupPhone.querySelector(".gi-delete").addEventListener("click", () => openGroupSheet("delete", "Delete this friend?", "Delete"));
   groupSheet.querySelector(".gi-sheet-scrim").addEventListener("click", closeGroupSheet);
   groupSheet.querySelector(".gi-sheet-cancel").addEventListener("click", closeGroupSheet);
   groupSheetGo.addEventListener("click", () => {
@@ -5075,6 +5082,26 @@ if (sim) {
       if (row) row.remove();
       delete HUMAN_CHATS[groupInfoId];
       delete humanLogs[groupInfoId];
+      show("chats");
+      return;
+    }
+    if (action === "delete") {
+      const id = groupInfoId;
+      if (!friendAdded.has(id)) return;
+      friendAdded.delete(id);
+      writeAddedFriends();
+      const row = chatRow(id);
+      if (row) row.remove();
+      if (id === "elena") {
+        delete HUMAN_CHATS.elena;
+        delete humanLogs.elena;
+      } else if (HUMAN_CHATS[id]) {
+        HUMAN_CHATS[id].messages = [];
+        HUMAN_CHATS[id].pinned = false;
+        humanLogs[id] = [];
+      }
+      document.querySelectorAll(".phone.add-avatar, .phone.add-person").forEach(paintFriendPhone);
+      if (typeof filterChats === "function") filterChats();
       show("chats");
     }
   });
