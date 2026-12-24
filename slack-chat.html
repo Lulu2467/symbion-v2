@@ -499,6 +499,10 @@
     display: flex; overflow: hidden;
   }
   .channel { flex: 1; min-width: 0; display: flex; flex-direction: column; min-height: 0; }
+  .channel-main {
+    position: relative; flex: 1; min-width: 0; min-height: 0;
+    display: flex; flex-direction: column;
+  }
   .head {
     height: 49px; flex: none; display: flex; align-items: center; gap: 8px; padding: 0 12px 0 20px;
   }
@@ -1126,8 +1130,8 @@
   .sheet-set.is-dragging { cursor: grabbing; user-select: none; }
   .sheet-set :is(button, input, label, a) { cursor: pointer; }
   .chat-info {
-    width: 300px; flex: none; align-self: stretch; height: auto; max-height: 100%;
-    min-height: 0; overflow: hidden;
+    position: absolute; top: 0; right: 0; bottom: 0; z-index: 3;
+    width: 300px; min-height: 0; overflow: hidden;
     display: flex; flex-direction: column;
     border-left: 1px solid #eceef1; background: #fff;
   }
@@ -2435,11 +2439,14 @@ function renderPane() {
   const sheets = settingsHTML(c);
   $('pane').innerHTML = `<header class="head">${backBtn}${title}${tools}${findBar}</header>
     <div class="pane-split"><section class="channel">
-      ${topic}
-      <div class="feed" id="feed">${body}</div>
+      <div class="channel-main">
+        ${topic}
+        <div class="feed" id="feed">${body}</div>
+        ${sheets}
+      </div>
       <div class="cmp-dim" data-cmp="collapse"${state.tab === 'messages' ? '' : ' hidden'}></div>
       <div id="cmpSlot"${state.tab === 'messages' ? '' : ' hidden'}></div>
-    </section>${sheets}</div>${threadHTML}`;
+    </section></div>${threadHTML}`;
   if (state.tab === 'messages') Composer.mount($('cmpSlot'), c);
   else Composer.park();
   if (parent) {
