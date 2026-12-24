@@ -477,6 +477,9 @@
   .act.go { background: var(--accent); border-color: var(--accent); color: #fff; }
   .act.go:hover { background: var(--accent-2); }
   .feed.view-feed { display: flex; flex-direction: column; padding-top: 4px; }
+  .request-kicker { margin: 0; padding: 12px 20px 6px; color: #656d76; font-size: 13px; font-weight: 600; }
+  .request-feed .finder-card { width: fit-content; max-width: calc(100% - 24px); }
+  .request-feed .finder-card .grow { flex: 0 1 auto; }
   .pane {
     flex: 1; min-width: 0; margin: 0; border-radius: 0; background: #fff;
     border-left: 1px solid var(--line);
@@ -1854,7 +1857,7 @@ function requestsHTML() {
   const incoming = friendIncoming.map((row) => {
     const p = people[row.id];
     if (!p) return '';
-    return `<article class="finder-card">${face(row.id, 'md')}<div class="grow"><b>${esc(p.name)}</b><small>Wants to be friends</small></div><button type="button" class="act" data-decline="${row.id}">Decline</button><button type="button" class="act go" data-accept="${row.id}">Accept</button></article>`;
+    return `<article class="finder-card">${face(row.id, 'md')}<div class="grow"><b>${esc(p.name)}</b><small>Wants to be friends</small></div><button type="button" class="act" data-decline="${row.id}">Decline</button><button type="button" class="act" data-accept="${row.id}">Accept</button></article>`;
   }).join('');
   const sent = [...friendSent].map((id) => {
     const p = people[id];
@@ -1862,7 +1865,7 @@ function requestsHTML() {
     return `<article class="finder-card">${face(id, 'md')}<div class="grow"><b>${esc(p.name)}</b><small>Request sent</small></div></article>`;
   }).join('');
   if (!incoming && !sent) return '<p class="finder-empty"><b>No friend requests</b>Send a request from Add a friend.</p>';
-  return `${incoming ? `<p class="finder-empty"><b>Incoming</b></p>${incoming}` : ''}${sent ? `<p class="finder-empty"><b>Sent</b></p>${sent}` : ''}`;
+  return `${incoming ? `<p class="request-kicker">Incoming</p>${incoming}` : ''}${sent ? `<p class="request-kicker">Sent</p>${sent}` : ''}`;
 }
 function groupHTML() {
   const ids = friendIds();
@@ -2019,7 +2022,7 @@ function renderView() {
   ThreadComposer.park();
   if (state.view === 'ai-history') { renderAiHistory(); return; }
   if (state.view === 'requests') {
-    $('pane').innerHTML = `<section class="channel"><header class="head"><div class="title"><span class="who-name">Friend requests</span></div>${embedCloseTools()}</header><div class="feed view-feed" id="pickList">${requestsHTML()}</div></section>`;
+    $('pane').innerHTML = `<section class="channel"><header class="head"><div class="title"><span class="who-name">Friend requests</span></div>${embedCloseTools()}</header><div class="feed view-feed request-feed" id="pickList">${requestsHTML()}</div></section>`;
     return;
   }
   if (state.view === 'group') {
