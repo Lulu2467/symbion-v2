@@ -679,29 +679,21 @@
   .phone.home .ask, .phone.home .ask > div, .phone.home .voice-beam-host { width: 100%; }
   .phone.home .voice-beam-host { position: relative; z-index: 5; }
   .phone.home .ask [data-voice-beam] {
-    position: relative; width: 100%; border-radius: 28px;
-    background: #fff;
-    box-shadow: 0 8px 22px rgba(20,24,28,.07), 0 1px 2px rgba(20,24,28,.04);
-  }
-  .phone.home .ask [data-voice-beam]::after,
-  .phone.home .composer::after,
-  .dock::after,
-  .phone.thread .voice-beam-mount [data-voice-beam]::after {
-    content: "";
-    position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
-    box-shadow: inset 0 0 0 1px rgba(28,32,36,.28);
-    -webkit-mask-image: linear-gradient(90deg, #000 0%, rgba(0,0,0,.08) 22%, rgba(0,0,0,.08) 78%, #000 100%);
-    mask-image: linear-gradient(90deg, #000 0%, rgba(0,0,0,.08) 22%, rgba(0,0,0,.08) 78%, #000 100%);
+    width: 100%; border-radius: 28px;
+    background: rgba(255,255,255,.66);
+    backdrop-filter: blur(28px) saturate(1.7);
+    -webkit-backdrop-filter: blur(28px) saturate(1.7);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.88), 0 10px 28px rgba(20,24,28,.08), 0 2px 6px rgba(20,24,28,.04), 0 0 0 1px rgba(20,24,28,.08);
   }
   .phone.home .composer {
-    position: relative;
     display: flex; flex-direction: column; align-items: stretch; min-height: 50px; margin: 0; padding: 9px 10px; border-radius: 25px;
-    background: #fff;
-    box-shadow: 0 8px 22px rgba(20,24,28,.07), 0 1px 2px rgba(20,24,28,.04);
+    background: rgba(255,255,255,.66);
+    backdrop-filter: blur(28px) saturate(1.7);
+    -webkit-backdrop-filter: blur(28px) saturate(1.7);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.88), 0 8px 24px rgba(0,0,0,.06), 0 1px 2px rgba(0,0,0,.04);
   }
   .phone.home .composer:has(.ask-photo:not([hidden])) { padding-top: 12px; }
-  .phone.home .ask [data-voice-beam] .composer { background: transparent; box-shadow: none; }
-  .phone.home .ask [data-voice-beam] .composer::after { content: none; }
+  .phone.home .ask [data-voice-beam] .composer { background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: none; }
   .phone.home .composer.is-voice { touch-action: none; user-select: none; }
   @media (prefers-reduced-motion: reduce) {
     .phone.home .ask [data-voice-beam][data-active],
@@ -1451,8 +1443,10 @@
   .back { width: 44px; height: 44px; margin-left: -8px; border: 0; background: transparent; color: #000; display: grid; place-items: center; padding: 0; flex: none; }
   .dock {
     position: absolute; left: 12px; right: 12px; bottom: 28px; min-height: 48px; height: auto;
-    background: #fff; border-radius: 24px; display: flex; align-items: flex-end; gap: 8px; padding: 8px 8px 8px 6px;
-    box-shadow: 0 8px 22px rgba(20,24,28,.07), 0 1px 2px rgba(20,24,28,.04); color: #656d76; font-size: 15px;
+    background: rgba(255,255,255,.66); border-radius: 24px; display: flex; align-items: flex-end; gap: 8px; padding: 8px 8px 8px 6px;
+    backdrop-filter: blur(28px) saturate(1.7);
+    -webkit-backdrop-filter: blur(28px) saturate(1.7);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.88), 0 4px 16px rgba(0,0,0,.04), 0 1px 2px rgba(0,0,0,.03); color: #656d76; font-size: 15px;
   }
   .dock span { flex: 1; }
   .phone.added .navline {
@@ -1537,16 +1531,16 @@
   .phone.thread .voice-beam-mount .voice-beam-host { width: 100%; height: 100%; }
   .phone.thread .voice-beam-mount .voice-beam-host { position: relative; z-index: 5; }
   .phone.thread .voice-beam-mount [data-voice-beam] {
-    position: relative;
     border-radius: 24px;
-    background: #fff;
-    box-shadow: 0 8px 22px rgba(20,24,28,.07), 0 1px 2px rgba(20,24,28,.04);
+    background: rgba(255,255,255,.66);
+    backdrop-filter: blur(28px) saturate(1.7);
+    -webkit-backdrop-filter: blur(28px) saturate(1.7);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.88), 0 10px 28px rgba(20,24,28,.08), 0 2px 6px rgba(20,24,28,.04), 0 0 0 1px rgba(20,24,28,.08);
   }
   .phone.thread .voice-beam-mount .dock {
     position: relative; left: auto; right: auto; bottom: auto;
     width: 100%; height: auto; background: transparent; box-shadow: none;
   }
-  .phone.thread .voice-beam-mount .dock::after { content: none; }
   @media (prefers-reduced-motion: reduce) {
     .dock .voice:active { transform: none; }
     .phone.thread .voice-beam-mount [data-voice-beam][data-active],
