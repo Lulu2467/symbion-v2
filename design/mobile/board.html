@@ -70,8 +70,17 @@
   .phone.create-group .scroll { overflow-y: auto; }
   .phone.create-group .navline > .group-create {
     position: absolute; right: 0; top: 50%; margin-top: -14px;
-    min-width: 64px; height: 28px; padding: 0 11px; border: 0; border-radius: 12px;
+    min-width: 64px; height: 28px; padding: 0 11px; border: 0; border-radius: 8px;
     background: #494949; color: #ebf5fa; font: inherit; font-size: 13px; line-height: 18px; font-weight: 600;
+  }
+  @supports (corner-shape: superellipse(1.7863)) {
+    .phone.create-group .navline > .group-create {
+      border-radius: 12.8px;
+      corner-shape: superellipse(1.7863);
+    }
+  }
+  .phone.create-group .navline > .group-create.is-smooth-clip {
+    clip-path: var(--create-clip);
   }
   .phone.create-group .navline > .group-create:disabled { background: #ecf0f0; color: #7b838d; cursor: default; }
   .phone.create-group .navline > .group-create:not(:disabled):active { transform: scale(0.96); }
@@ -4116,6 +4125,71 @@ if (sim) {
     };
     scan();
     new MutationObserver(scan).observe(document.body, { childList: true, subtree: true });
+  })();
+  (function paintCreateSmoothCorners() {
+    if (CSS.supports("corner-shape", "superellipse(1.7863)")) return;
+    const radius = 8;
+    const smoothing = 0.6;
+    const toRad = (deg) => (deg * Math.PI) / 180;
+    const n = (v) => v.toFixed(3);
+    const cornerParams = (cornerRadius, cornerSmoothing, budget) => {
+      let p = (1 + cornerSmoothing) * cornerRadius;
+      const s = cornerSmoothing;
+      const arcMeasure = 90 * (1 - s);
+      const arcSectionLength = Math.sin(toRad(arcMeasure / 2)) * cornerRadius * Math.SQRT2;
+      const angleAlpha = (90 - arcMeasure) / 2;
+      const p3ToP4 = cornerRadius * Math.tan(toRad(angleAlpha / 2));
+      const angleBeta = 45 * s;
+      const c = p3ToP4 * Math.cos(toRad(angleBeta));
+      const d = c * Math.tan(toRad(angleBeta));
+      let b = (p - arcSectionLength - c - d) / 3;
+      let a = 2 * b;
+      if (p > budget) {
+        const p1ToP3Max = budget - d - arcSectionLength - c;
+        const minA = p1ToP3Max / 6;
+        const maxB = p1ToP3Max - minA;
+        b = Math.min(b, maxB);
+        a = p1ToP3Max - b;
+        p = Math.min(p, budget);
+      }
+      return { a, b, c, d, p, r: cornerRadius, arc: arcSectionLength };
+    };
+    const squirclePath = (w, h) => {
+      const budget = Math.min(w, h) / 2;
+      const r = Math.min(radius, budget);
+      const { a, b, c, d, p, arc } = cornerParams(r, smoothing, budget);
+      if (r <= 0) return `M0 0H${n(w)}V${n(h)}H0Z`;
+      return [
+        `M${n(w - p)} 0`,
+        `c${n(a)} 0 ${n(a + b)} 0 ${n(a + b + c)} ${n(d)}`,
+        `a${n(r)} ${n(r)} 0 0 1 ${n(arc)} ${n(arc)}`,
+        `c${n(d)} ${n(c)} ${n(d)} ${n(b + c)} ${n(d)} ${n(a + b + c)}`,
+        `L${n(w)} ${n(h - p)}`,
+        `c0 ${n(a)} 0 ${n(a + b)} ${n(-d)} ${n(a + b + c)}`,
+        `a${n(r)} ${n(r)} 0 0 1 ${n(-arc)} ${n(arc)}`,
+        `c${n(-c)} ${n(d)} ${n(-(b + c))} ${n(d)} ${n(-(a + b + c))} ${n(d)}`,
+        `L${n(p)} ${n(h)}`,
+        `c${n(-a)} 0 ${n(-(a + b))} 0 ${n(-(a + b + c))} ${n(-d)}`,
+        `a${n(r)} ${n(r)} 0 0 1 ${n(arc)} ${n(-arc)}`,
+        `c${n(-d)} ${n(-c)} ${n(-d)} ${n(-(b + c))} ${n(-d)} ${n(-(a + b + c))}`,
+        `L0 ${n(p)}`,
+        `c0 ${n(-a)} 0 ${n(-(a + b))} ${n(d)} ${n(-(a + b + c))}`,
+        `a${n(r)} ${n(r)} 0 0 1 ${n(arc)} ${n(-arc)}`,
+        `c${n(c)} ${n(-d)} ${n(b + c)} ${n(-d)} ${n(a + b + c)} ${n(-d)}`,
+        "Z",
+      ].join("");
+    };
+    const btn = document.querySelector(".phone.create-group .group-create");
+    if (!btn) return;
+    const paint = () => {
+      const w = btn.offsetWidth;
+      const h = btn.offsetHeight;
+      if (w < 2 || h < 2) return;
+      btn.style.setProperty("--create-clip", `path("${squirclePath(w, h)}")`);
+      btn.classList.add("is-smooth-clip");
+    };
+    paint();
+    new ResizeObserver(paint).observe(btn);
   })();
   document.querySelector(".phone.roland .back").addEventListener("click", () => {
     show(document.querySelector(".phone.roland").dataset.back || "home");
