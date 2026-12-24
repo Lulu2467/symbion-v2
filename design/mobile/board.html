@@ -374,7 +374,7 @@
   }
   .phone.home .home-chat {
     display: none; flex-direction: column; gap: 20px;
-    flex: 1; min-height: 0; margin-top: 0; padding: 12px 0 56px;
+    flex: 1; min-height: 0; margin-top: 0; padding: 12px 0 18px;
     overflow-y: auto; scrollbar-width: none;
     -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 20px);
     mask-image: linear-gradient(to bottom, transparent 0, #000 20px);
@@ -707,7 +707,13 @@
     content: "";
     position: absolute; left: -16px; right: -16px; bottom: 100%; height: 28px;
     pointer-events: none;
+    opacity: 0;
+    transition: opacity .18s ease;
     background: linear-gradient(0deg, #fff 0%, rgba(255,255,255,.75) 45%, rgba(255,255,255,0) 100%);
+  }
+  .phone.home.show-bot-fade .ask::before { opacity: 1; }
+  @media (prefers-reduced-motion: reduce) {
+    .phone.home .ask::before { transition: none; }
   }
   .phone.home .ask-photo {
     display: flex; align-items: center; gap: 8px; margin: 0 0 8px;
@@ -4412,6 +4418,7 @@ if (sim) {
         feed.scrollTop = feed.scrollHeight;
         sticking = false;
       }
+      if (feed === homeChat) syncHomeChatFade();
       if (ended && !buffer.length && front >= letters.length - 1 + clearDist) { settle(); return; }
       raf = requestAnimationFrame(frame);
     };
@@ -5061,7 +5068,14 @@ if (sim) {
       }
     });
     homeChat.scrollTop = homeChat.scrollHeight;
+    syncHomeChatFade();
   };
+  const syncHomeChatFade = () => {
+    const max = Math.max(0, homeChat.scrollHeight - homeChat.clientHeight);
+    const canScroll = max > 4;
+    home.classList.toggle("show-bot-fade", canScroll && homeChat.scrollTop < max - 6);
+  };
+  homeChat.addEventListener("scroll", syncHomeChatFade, { passive: true });
   const paintCittaThread = (liveLast) => {
     const model = modelName();
     threadPhone.dataset.back = "home";
