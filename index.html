@@ -12584,10 +12584,10 @@
   html[data-theme="blue"] #dirHost .dir-chan-acts .dir-act {
     height: 32px;
     padding: 0 16px;
-    border: 0;
+    border: 1px solid #cfd9de;
     border-radius: 999px;
-    background: #3c7a94;
-    color: #fff;
+    background: #fff;
+    color: #0f1419;
     font-size: 13px;
     font-weight: 600;
     display: inline-flex;
@@ -12599,37 +12599,36 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+    box-sizing: border-box;
   }
-  html[data-theme="blue"] #dirHost .dir-chan-acts .dir-act:hover { background: #316479; }
+  html[data-theme="blue"] #dirHost .dir-chan-acts .dir-act:hover { background: #f7f9f9; }
   html[data-theme="blue"] #dirHost .dir-chan-acts .dir-act.is-main,
   html[data-theme="blue"] #dirHost .dir-chan-acts .dir-act.is-chat {
-    border: 0;
-    background: #3c7a94;
-    color: #fff;
+    border: 1px solid #cfd9de;
+    background: #fff;
+    color: #0f1419;
   }
   html[data-theme="blue"] #dirHost .dir-chan-acts .dir-act.is-main:hover,
-  html[data-theme="blue"] #dirHost .dir-chan-acts .dir-act.is-chat:hover { background: #316479; }
+  html[data-theme="blue"] #dirHost .dir-chan-acts .dir-act.is-chat:hover { background: #f7f9f9; }
   html[data-theme="blue"] #dirHost .dir-chan-acts .dir-act[data-dir-follow].is-main {
-    background: #ebf5fa;
-    color: #3c7a94;
+    border-color: #0f1419;
+    background: #0f1419;
+    color: #fff;
   }
   html[data-theme="blue"] #dirHost .dir-chan-acts .dir-act[data-dir-follow].is-main:hover {
-    background: #e0eef4;
-    color: #316479;
+    border-color: #272c30;
+    background: #272c30;
+    color: #fff;
   }
   html[data-theme="blue"] #dirHost .dir-chan-acts .dir-act[data-dir-follow]:not(.is-main) {
-    padding: 0 12px 0 10px;
-    background: #eeeeee;
-    color: #6e7073;
+    padding: 0 16px;
+    border-color: #cfd9de;
+    background: #fff;
+    color: #0f1419;
   }
   html[data-theme="blue"] #dirHost .dir-chan-acts .dir-act[data-dir-follow]:not(.is-main):hover {
-    background: #e4e4e4;
-    color: #5f6368;
-  }
-  html[data-theme="blue"] #dirHost .dir-chan-acts .dir-act svg {
-    width: 14px;
-    height: 14px;
-    flex: none;
+    background: #f7f9f9;
+    color: #0f1419;
   }
   html[data-theme="blue"] #dirHost .dir-chan-acts .dir-act.is-chat {
     padding: 0 16px;
@@ -27110,12 +27109,6 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     const following = rail && cosmoOn.has(rail);
     const followBtn = dirAct(following ? 'Following' : 'Follow', 'dirFollow', !following);
     followBtn.dataset.dirFollow = rail || person.name;
-    if (following) {
-      followBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="m5 14 3.5 3.5L19 6.5"/></svg>';
-      const followLabel = document.createElement('span');
-      followLabel.textContent = 'Following';
-      followBtn.append(followLabel);
-    }
     const avatar = cosmoAvatarOf(person.name);
     const groups = cosmoGroupsOf(person.name);
     const cover = document.createElement('div');
