@@ -15884,7 +15884,8 @@
   html[data-theme="blue"] #dirHost .dir-public-post .dir-tb-foot {
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: flex-start;
+    gap: 24px;
     width: 100%;
     margin-top: 2px;
     color: #8b919a;
@@ -30421,13 +30422,22 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     stat.appendChild(n);
     return stat;
   }
+  function dirThreadShare() {
+    const stat = document.createElement('span');
+    stat.className = 'dir-tb-stat';
+    stat.innerHTML = DIR_SHARE_ICON;
+    const n = document.createElement('span');
+    n.textContent = 'Share';
+    stat.appendChild(n);
+    return stat;
+  }
   function dirThreadFoot(post) {
     const foot = document.createElement('span');
     foot.className = 'dir-tb-foot';
     const box = document.createElement('div');
     if (post) paintPostComments(box, post);
     foot.append(
-      dirThreadStat(DIR_SHARE_ICON, 0),
+      dirThreadShare(),
       dirThreadStat(DIR_COMMENT_ICON, post ? box.querySelectorAll('.post-cmt').length : 0),
       dirThreadStat(DIR_LIKE_ICON, post ? (parseInt(post.likes, 10) || 0) : 0)
     );
