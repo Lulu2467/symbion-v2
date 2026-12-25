@@ -1613,20 +1613,21 @@
   html[data-theme="blue"] #symbionHost .me-look b { display: block; font-size: 16px; font-weight: 650; }
   html[data-theme="blue"] #symbionHost .me-look p { margin: 4px 0 0; color: #656d76; font-size: 13px; }
   html[data-theme="blue"] #symbionHost.is-portal .me-tabs { display: none; }
-  html[data-theme="blue"] #symbionHost .set-bar { position: relative; z-index: 6; }
-  html[data-theme="blue"] #symbionHost .studio-switch-wrap { position: relative; margin-left: 8px; }
+  html[data-theme="blue"] #symbionHost .set-bar { position: relative; z-index: 6; gap: 8px; padding-right: 12px; }
+  html[data-theme="blue"] #symbionHost .studio-switch-wrap { position: relative; margin-left: 0; }
   html[data-theme="blue"] #symbionHost .studio-switch,
   html[data-theme="blue"] #symbionHost .studio-page {
-    height: 32px; margin-left: 8px; padding: 0 10px; border: 1px solid #e6e8ec; border-radius: 8px;
+    height: 32px; margin: 0; padding: 0 12px; border: 1px solid #e6e8ec; border-radius: 999px;
     background: #fff; color: #1a1d21; font: inherit; font-size: 13px; font-weight: 600;
   }
   html[data-theme="blue"] #symbionHost .studio-switch {
-    display: inline-flex; align-items: center; gap: 6px; margin-left: 0; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
   }
   html[data-theme="blue"] #symbionHost .studio-switch svg { width: 10px; height: 10px; color: #6e6e73; }
   html[data-theme="blue"] #symbionHost .studio-switch:hover,
   html[data-theme="blue"] #symbionHost .studio-switch[aria-expanded="true"] { background: #f6f7f8; }
   html[data-theme="blue"] #symbionHost .studio-page { margin-left: auto; color: #3c7a94; border-color: #c5d4de; }
+  html[data-theme="blue"] #symbionHost .set-close { margin-left: 0; }
   html[data-theme="blue"] #symbionHost .studio-switch:focus,
   html[data-theme="blue"] #symbionHost .studio-page:focus { outline: none; }
   html[data-theme="blue"] #symbionHost .studio-switch-menu {
