@@ -12550,8 +12550,33 @@
   }
   html[data-theme="blue"] #dirHost .dir-chan-svc .dir-act:hover { background: transparent; color: #316479; }
   html[data-theme="blue"] #dirHost .dir-chan-tools { display: flex; align-items: center; gap: 8px; }
-  html[data-theme="blue"] #dirHost .dir-chan-tools .dir-chan-find { width: 220px; flex: none; }
-  html[data-theme="blue"] #dirHost .dir-chan-tools .dir-ask { flex: 1; min-width: 0; }
+  html[data-theme="blue"] #dirHost .dir-chan-tools .dir-chan-find { flex: 1; min-width: 0; width: auto; }
+  html[data-theme="blue"] #dirHost .dir-thread-filter { position: relative; flex: none; }
+  html[data-theme="blue"] #dirHost .dir-thread-filter > button {
+    width: 32px; height: 32px; padding: 0; border: 1px solid #e6e8ec; border-radius: 8px;
+    background: #fff; color: #656d76; display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+  }
+  html[data-theme="blue"] #dirHost .dir-thread-filter > button:hover { background: #f6f7f8; color: #1d1d1f; }
+  html[data-theme="blue"] #dirHost .dir-thread-filter > button[aria-expanded="true"],
+  html[data-theme="blue"] #dirHost .dir-thread-filter > button.is-on {
+    background: #ebf5fa; border-color: #c5d4de; color: #3c7a94;
+  }
+  html[data-theme="blue"] #dirHost .dir-thread-filter > button svg { width: 16px; height: 16px; display: block; }
+  html[data-theme="blue"] #dirHost .dir-thread-menu {
+    position: absolute; left: 0; top: 40px; z-index: 4; min-width: 148px; padding: 6px;
+    border: 1px solid #e6e8ec; border-radius: 10px; background: #fff; box-shadow: 0 8px 24px rgba(16, 24, 40, .08);
+  }
+  html[data-theme="blue"] #dirHost .dir-thread-menu button {
+    display: block; width: 100%; border: 0; border-radius: 8px; background: transparent;
+    padding: 8px 10px; text-align: left; font: inherit; font-size: 13px; color: #1d1d1f; cursor: pointer;
+  }
+  html[data-theme="blue"] #dirHost .dir-thread-menu button:hover { background: #f6f7f8; }
+  html[data-theme="blue"] #dirHost .dir-thread-menu button.is-on { background: #ebf5fa; color: #3c7a94; }
+  html[data-theme="blue"] #dirHost .dir-thread-compose { display: flex; align-items: center; gap: 8px; margin: -8px 0 16px; }
+  html[data-theme="blue"] #dirHost .dir-thread-compose input {
+    flex: 1; min-width: 0; height: 32px; padding: 0 10px; border: 1px solid #e6e8ec; border-radius: 8px; font: inherit; font-size: 13px;
+  }
+  html[data-theme="blue"] #dirHost .dir-thread-compose input:focus { outline: none; }
   html[data-theme="blue"] #dirHost .dir-chan-bar { justify-content: space-between; }
   html[data-theme="blue"] #dirHost .dir-act {
     height: 32px; padding: 0 12px; border: 1px solid #e6e8ec; border-radius: 8px;
@@ -22553,6 +22578,9 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
 
   let screen = 'home', tutorialStep = 1, tutorialDocPhase = null, cittaExpanded = false, newTipSeen = false, postTutorialTipPending = false, teamOpen = false, dirOpen = false, dirTab = 'cosmo', dirPersonName = '', dirQuery = '', dirGroup = 'All', dirSort = 'all', deskOpen = false, settingsOpen = false, settingsSection = 'profile', symbionOpen = false, meTab = 'portal';
   let dirChanTab = 'threads', dirThreadQ = '', dirAsk = '', dirGroupMenu = '', dirChatsOpen = false;
+  let dirThreadFilter = 'all', dirThreadFilterOpen = false, dirComposeOpen = false;
+  const DIR_THREAD_FILTERS = [['all', 'All'], ['images', 'With images'], ['text', 'Text only'], ['liked', 'Most liked']];
+  const DIR_FILTER_ICON = '<svg viewBox="0 0 1024 1024" aria-hidden="true"><path fill="currentColor" d="M880.1 154H143.9c-24.5 0-39.8 26.7-27.5 48L349 597.4V838c0 17.7 14.2 32 31.8 32h262.4c17.6 0 31.8-14.3 31.8-32V597.4L907.7 202c12.2-21.3-3.1-48-27.6-48zM603.4 798H420.6V642h182.9v156z m9.6-236.6l-9.5 16.6h-183l-9.5-16.6L212.7 226h598.6L613 561.4z"/></svg>';
   const dirGroupOpen = new Set();
   const dirApplied = new Set();
   const cosmoGroupJoined = new Set();
@@ -27572,6 +27600,32 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
       empty.textContent = 'Points mall waits for the Token wallet.';
       panel.append(empty);
     } else {
+      const filterWrap = document.createElement('div');
+      filterWrap.className = 'dir-thread-filter';
+      const filterBtn = document.createElement('button');
+      filterBtn.type = 'button';
+      filterBtn.dataset.dirThreadFilter = '1';
+      filterBtn.setAttribute('aria-label', 'Filter threads');
+      filterBtn.setAttribute('aria-haspopup', 'menu');
+      filterBtn.setAttribute('aria-expanded', dirThreadFilterOpen ? 'true' : 'false');
+      if (dirThreadFilter !== 'all') filterBtn.classList.add('is-on');
+      filterBtn.innerHTML = DIR_FILTER_ICON;
+      filterWrap.append(filterBtn);
+      if (dirThreadFilterOpen) {
+        const menu = document.createElement('div');
+        menu.className = 'dir-thread-menu';
+        menu.setAttribute('role', 'menu');
+        DIR_THREAD_FILTERS.forEach(([id, label]) => {
+          const item = document.createElement('button');
+          item.type = 'button';
+          item.setAttribute('role', 'menuitem');
+          item.dataset.dirThreadFilterPick = id;
+          item.textContent = label;
+          if (dirThreadFilter === id) item.classList.add('is-on');
+          menu.append(item);
+        });
+        filterWrap.append(menu);
+      }
       const find = document.createElement('input');
       find.className = 'dir-chan-find';
       find.type = 'search';
@@ -27579,27 +27633,37 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
       find.setAttribute('aria-label', 'Search threads');
       find.value = dirThreadQ;
       find.dataset.dirThreadQ = '1';
-      const ask = document.createElement('form');
-      ask.className = 'dir-ask';
-      ask.dataset.dirAsk = '1';
-      const askIn = document.createElement('input');
-      askIn.type = 'text';
-      askIn.placeholder = 'Ask a question';
-      askIn.setAttribute('aria-label', 'Ask a question');
-      askIn.value = dirAsk;
-      const askGo = document.createElement('button');
-      askGo.type = 'submit';
-      askGo.className = 'dir-act is-main';
-      askGo.textContent = 'Post';
-      ask.append(askIn, askGo);
+      const postBtn = dirAct('Post', 'dirPost', true);
       const tools = document.createElement('div');
       tools.className = 'dir-chan-tools';
-      tools.append(find, ask);
+      tools.append(filterWrap, find, postBtn);
       panel.append(tools);
+      if (dirComposeOpen) {
+        const compose = document.createElement('form');
+        compose.className = 'dir-thread-compose';
+        compose.dataset.dirAsk = '1';
+        const askIn = document.createElement('input');
+        askIn.type = 'text';
+        askIn.placeholder = 'Write a thread';
+        askIn.setAttribute('aria-label', 'Write a thread');
+        askIn.value = dirAsk;
+        compose.append(askIn);
+        panel.append(compose);
+      }
       const q = dirThreadQ.trim().toLowerCase();
       const asked = dirAsked[person.name] || [];
-      const shown = posts.filter((post) => !q || post.title.toLowerCase().includes(q));
-      asked.filter((text) => !q || text.toLowerCase().includes(q)).forEach((text) => {
+      let shown = posts.filter((post) => {
+        const hay = (post.title + ' ' + (post.quote || '')).toLowerCase();
+        if (q && !hay.includes(q)) return false;
+        if (dirThreadFilter === 'images') return !!post.img;
+        if (dirThreadFilter === 'text') return !post.img;
+        return true;
+      });
+      if (dirThreadFilter === 'liked') {
+        shown = shown.slice().sort((a, b) => (parseInt(b.likes, 10) || 0) - (parseInt(a.likes, 10) || 0));
+      }
+      const askedShown = dirThreadFilter === 'images' ? [] : asked.filter((text) => !q || text.toLowerCase().includes(q));
+      askedShown.forEach((text) => {
         const row = document.createElement('p');
         row.className = 'dir-empty';
         row.textContent = text;
@@ -27667,10 +27731,10 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
           mods.appendChild(mod);
         });
         panel.append(mods);
-      } else if (!asked.length) {
+      } else if (!askedShown.length) {
         const empty = document.createElement('p');
         empty.className = 'dir-empty';
-        empty.textContent = q ? 'No threads match.' : 'No public posts yet.';
+        empty.textContent = (q || dirThreadFilter !== 'all') ? 'No threads match.' : 'No public posts yet.';
         panel.append(empty);
       }
       if (msgs.length && !q) {
@@ -28163,6 +28227,9 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
         dirChanTab = 'threads';
         dirThreadQ = '';
         dirAsk = '';
+        dirThreadFilter = 'all';
+        dirThreadFilterOpen = false;
+        dirComposeOpen = false;
         dirGroupMenu = '';
         dirChatsOpen = false;
       }
@@ -28339,6 +28406,7 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     }
     const personMod = e.target.closest('.dir-person-mod');
     if (personMod) {
+      dirThreadFilterOpen = false;
       openPostDetail(DIR_POSTS[Number(personMod.dataset.postIndex)]);
       return;
     }
@@ -28353,6 +28421,9 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
       dirChanTab = 'threads';
       dirThreadQ = '';
       dirAsk = '';
+      dirThreadFilter = 'all';
+      dirThreadFilterOpen = false;
+      dirComposeOpen = false;
       dirGroupMenu = '';
       dirChatsOpen = false;
       renderDir();
@@ -28361,7 +28432,48 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     const chanTab = e.target.closest('[data-dir-chan-tab]');
     if (chanTab) {
       dirChanTab = chanTab.dataset.dirChanTab;
+      dirThreadFilterOpen = false;
       dirGroupMenu = '';
+      renderDir();
+      return;
+    }
+    const threadFilter = e.target.closest('[data-dir-thread-filter]');
+    if (threadFilter) {
+      dirThreadFilterOpen = !dirThreadFilterOpen;
+      renderDir();
+      return;
+    }
+    const threadFilterPick = e.target.closest('[data-dir-thread-filter-pick]');
+    if (threadFilterPick) {
+      dirThreadFilter = threadFilterPick.dataset.dirThreadFilterPick || 'all';
+      dirThreadFilterOpen = false;
+      renderDir();
+      return;
+    }
+    if (dirThreadFilterOpen && !e.target.closest('.dir-thread-filter')) {
+      dirThreadFilterOpen = false;
+      if (!e.target.closest('[data-dir-post], [data-dir-thread-q], [data-dir-ask], [data-dir-follow], [data-dir-twin], [data-cosmo-group], [data-dir-group-more]')) {
+        renderDir();
+        return;
+      }
+    }
+    const postBtn = e.target.closest('[data-dir-post]');
+    if (postBtn) {
+      if (!dirComposeOpen) {
+        dirComposeOpen = true;
+        renderDir();
+        document.querySelector('#dirHost [data-dir-ask] input')?.focus();
+        return;
+      }
+      const text = (document.querySelector('#dirHost [data-dir-ask] input')?.value || dirAsk).trim();
+      if (!text || !dirPersonName) {
+        document.querySelector('#dirHost [data-dir-ask] input')?.focus();
+        return;
+      }
+      dirAsked[dirPersonName] = dirAsked[dirPersonName] || [];
+      dirAsked[dirPersonName].unshift(text);
+      dirAsk = '';
+      dirComposeOpen = false;
       renderDir();
       return;
     }
@@ -28450,6 +28562,17 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     const card = e.target.closest('.dir-card');
     if (card && !card.classList.contains('is-follow')) showToastMsg('Cosmo · ' + card.dataset.dirName);
   });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || !dirThreadFilterOpen) return;
+    dirThreadFilterOpen = false;
+    renderDir();
+  });
+  document.addEventListener('click', (e) => {
+    if (!dirThreadFilterOpen) return;
+    if (e.composedPath().some((node) => node.id === 'dirHost')) return;
+    dirThreadFilterOpen = false;
+    renderDir();
+  });
   document.getElementById('dirHost')?.addEventListener('input', (e) => {
     if (e.target.matches('[data-dir-thread-q]')) {
       dirThreadQ = e.target.value;
@@ -28473,6 +28596,7 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
       dirAsked[dirPersonName] = dirAsked[dirPersonName] || [];
       dirAsked[dirPersonName].unshift(text);
       dirAsk = '';
+      dirComposeOpen = false;
       renderDir();
       return;
     }
@@ -31249,6 +31373,9 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     dirChanTab = 'threads';
     dirThreadQ = '';
     dirAsk = '';
+    dirThreadFilter = 'all';
+    dirThreadFilterOpen = false;
+    dirComposeOpen = false;
     dirGroupMenu = '';
     dirChatsOpen = false;
     renderDir();
