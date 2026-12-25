@@ -27744,10 +27744,20 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
       else frame.classList.add('dir-on');
       pressScenario('home');
     }
+    const keepCosmoPerson = staying && next === 'cosmo' && dirTab === 'cosmo' ? dirPersonName : '';
     dirOpen = true;
     dirPersonName = '';
     if (next !== 'community') dirChao = '';
     dirTab = next;
+    if (next === 'cosmo' && document.documentElement.dataset.theme === 'blue' && !(opts && opts.float)) {
+      dirPersonName = keepCosmoPerson || cosmoDirNames()[0] || '';
+      if (!keepCosmoPerson) {
+        dirChanTab = 'threads';
+        dirThreadQ = '';
+        dirAsk = '';
+        dirGroupMenu = '';
+      }
+    }
     if (!(opts && opts.float)) screen = 'dir';
     const dirHost = document.getElementById('dirHost');
     if (dirHost) dirHost.hidden = false;
@@ -27924,7 +27934,7 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
       return;
     }
     if (e.target.closest('[data-dir-back]')) {
-      dirPersonName = '';
+      dirPersonName = document.documentElement.dataset.theme === 'blue' ? (cosmoDirNames()[0] || '') : '';
       renderDir();
       return;
     }
@@ -30764,9 +30774,9 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     const more = e.target.closest('[data-cosmo-discover]');
     if (more) {
       cosmoColDiscover = true;
-      dirPersonName = '';
       if (!dirOpen) openDir('cosmo');
-      else renderDir();
+      dirPersonName = '';
+      renderDir();
       return;
     }
     const row = e.target.closest('[data-cosmo-col]');
