@@ -12685,6 +12685,13 @@
     position: relative;
     background: #fff;
   }
+  html[data-theme="blue"] #dirHost .dir-chan-head.is-roland {
+    background: #c5ced6 url("assets/roland-cover.jpg") center 36% / cover no-repeat;
+  }
+  html[data-theme="blue"] #dirHost .dir-chan-head.is-roland .dir-chan-id small,
+  html[data-theme="blue"] #dirHost .dir-chan-head.is-roland .dir-chan-stat {
+    color: #4a5158;
+  }
   html[data-theme="blue"] #dirHost .dir-chan-person {
     display: flex;
     align-items: center;
@@ -27630,7 +27637,7 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     const cover = document.createElement('div');
     cover.className = 'dir-chan-cover';
     const head = document.createElement('div');
-    head.className = 'dir-chan-head';
+    head.className = 'dir-chan-head' + (person.name === 'Gunther Roland' ? ' is-roland' : '');
     const id = document.createElement('div');
     id.className = 'dir-chan-id';
     const chanName = document.createElement('b');
