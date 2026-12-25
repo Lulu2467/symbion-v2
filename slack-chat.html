@@ -130,12 +130,28 @@
   .ws-menu .mi svg { width: 16px; height: 16px; color: #1a1d21; }
   html[data-embed] .app > .top, html[data-embed] .rail { display: none; }
   html[data-embed] .app { min-width: 0; height: 100%; }
-  html[data-embed] .side { width: 240px; background: #fff; border-right: 1px solid #eceef1; }
-  html[data-embed] .side-top { height: auto; padding: 10px 12px 4px; }
+  html[data-embed] .side { width: 280px; background: #fff; border-right: 1px solid #eceef1; }
+  html[data-embed] .side-top { height: auto; padding: 10px 12px 8px; }
   html[data-embed] .side-top .search { background: #f5f6f7; }
-  html[data-embed] .side-scroll .sec:first-child { margin-top: 2px; }
+  html[data-embed] .side-scroll { padding: 0 0 8px; }
+  html[data-embed] .dm {
+    width: 100%; margin: 0; height: 64px; gap: 10px; padding: 10px 12px;
+    border-radius: 0; align-items: center;
+  }
+  html[data-embed] .dm .face { width: 40px; height: 40px; margin: 0; border-radius: 8px; font-size: 13px; }
+  html[data-embed] .dm .col { gap: 2px; }
+  html[data-embed] .dm .top .nm { font-size: 14px; font-weight: 500; color: #1d1d1f; }
+  html[data-embed] .dm .when { font-size: 12px; color: #71777d; }
+  html[data-embed] .dm .prev { font-size: 12px; line-height: 16px; color: #656d76; }
+  html[data-embed] .dm .tag { margin-left: 6px; color: #3c7a94; }
+  html[data-embed] .dm:hover { background: #f6f7f8; }
   html[data-embed] .row.on, html[data-embed] .dm.on,
-  html[data-embed] .row.on:hover, html[data-embed] .dm.on:hover { background: #f2f3f5; }
+  html[data-embed] .row.on:hover, html[data-embed] .dm.on:hover {
+    background: #ebf5fa; color: #316479;
+  }
+  html[data-embed] .dm.on .top .nm,
+  html[data-embed] .dm.on .when,
+  html[data-embed] .dm.on .prev { color: #316479; }
   html[data-embed] .who-count { flex: none; color: #8f959e; font-size: 13px; font-weight: 500; }
   html[data-embed] .chat-back { margin-right: 2px; }
   html[data-embed] .face { border-radius: 50%; }
@@ -1813,7 +1829,24 @@ function rowPerson(c, rich) {
   const tag = p.twin ? '<span class="tag">Twin</span>' : '';
   if (!rich) return `<button type="button" class="row${on}" data-id="${c.id}">${face(c.person, 'sm')}<span class="nm">${esc(p.name)}</span>${tag}</button>`;
   const last = lastOf(c);
-  return `<button type="button" class="dm${on}" data-id="${c.id}">${face(c.person, 'sm')}<span class="col"><span class="top"><span class="nm">${esc(p.name)}</span><span class="when">${last ? esc(last.time) : ''}</span></span><span class="prev">${esc(last ? previewOf(c) : 'No messages yet')}</span></span></button>`;
+  return `<button type="button" class="dm${on}" data-id="${c.id}">${face(c.person, 'sm')}<span class="col"><span class="top"><span class="nm">${esc(p.name)}</span>${tag}<span class="when">${last ? esc(last.time) : ''}</span></span><span class="prev">${esc(last ? previewOf(c) : 'No messages yet')}</span></span></button>`;
+}
+function chatPreview(c) {
+  const last = lastOf(c);
+  if (!last) return 'No messages yet';
+  const text = previewOf(c) || 'No messages yet';
+  if (c.kind !== 'channel' || !last.who || last.who === 'lulu') return text;
+  const who = people[last.who];
+  return who ? `${who.name}: ${text}` : text;
+}
+function rowChat(c) {
+  const on = (!state.view || state.view === 'ai-history') && c.id === state.id ? ' on' : '';
+  const unread = c.unread && c.id !== state.id && c.notify !== 'mute' ? ' unread' : '';
+  const last = lastOf(c);
+  const faceHtml = c.kind === 'channel' ? groupFace(c).replace('face sm', 'face sm') : face(c.person, 'sm');
+  const name = c.kind === 'channel' ? c.name : people[c.person].name;
+  const tag = c.kind !== 'channel' && people[c.person].twin ? '<span class="tag">Twin</span>' : '';
+  return `<button type="button" class="dm${on}${unread}" data-id="${c.id}">${faceHtml}<span class="col"><span class="top"><span class="nm">${esc(name)}</span>${tag}<span class="when">${last ? esc(last.time) : ''}</span></span><span class="prev">${esc(chatPreview(c))}</span></span></button>`;
 }
 function section(id, title, html) {
   const shut = state.shut.has(id);
@@ -1840,13 +1873,11 @@ function renderSide() {
   const friends = convos.filter((c) => c.kind === 'dm' && !people[c.person].twin && match(c));
   let html = '';
   if (!q && state.rail === 'home') {
-    const messages = [...twins, ...friends.sort(byRecent)];
-    html += section('messages', 'Direct messages', messages.map((c) => rowPerson(c, false)).join(''));
-    html += section('channels', 'Channels', channels.map(rowChannel).join(''));
+    const rows = [...twins, ...friends, ...channels].sort(byRecent);
+    html += rows.map(rowChat).join('') || '<p class="empty-side">No chats yet</p>';
   } else if (state.rail === 'dms' || q) {
-    const peopleRows = [...twins, ...friends.sort(byRecent)];
-    html += peopleRows.map((c) => rowPerson(c, true)).join('') || '<p class="empty-side">No matches</p>';
-    if (state.rail === 'home' && q) html += channels.map(rowChannel).join('');
+    const peopleRows = [...twins, ...friends, ...(state.rail === 'home' && q ? channels : [])].sort(byRecent);
+    html += peopleRows.map(rowChat).join('') || '<p class="empty-side">No matches</p>';
   } else if (state.rail === 'activity') {
     html += `<p class="empty-side">Mentions and replies show up here. This study keeps the conversation in the channel.</p>`;
   } else {
