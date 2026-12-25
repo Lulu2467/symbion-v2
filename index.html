@@ -14206,9 +14206,41 @@
     min-height: 72px;
     padding: 8px 10px;
   }
-  html[data-theme="blue"] #symbionHost .studio-field input[type="file"] {
-    height: 36px;
-    padding: 6px 10px;
+  html[data-theme="blue"] #symbionHost .studio-file {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  html[data-theme="blue"] #symbionHost .studio-file-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    height: 32px;
+    padding: 0 16px;
+    border: 1px solid #c5d4de;
+    border-radius: 999px;
+    background: #fff;
+    color: #3c7a94;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1;
+    cursor: pointer;
+  }
+  html[data-theme="blue"] #symbionHost .studio-file-btn:hover {
+    background: #ebf5fa;
+    border-color: #9eb8c6;
+  }
+  html[data-theme="blue"] #symbionHost .studio-file-btn input { display: none; }
+  html[data-theme="blue"] #symbionHost .studio-file-name {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: #656d76;
+    font-size: 13px;
+    line-height: 18px;
   }
   html[data-theme="blue"] #symbionHost .studio-note { max-width: none; }
   html[data-theme="blue"] #symbionHost #studioPost .studio-block.studio-form { max-width: none; }
@@ -35409,7 +35441,7 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
       const lookLabel = studioLook === 'live' ? 'Live appearance' : 'Static photo';
       const voiceLabel = studioVoiceMode === 'custom' ? 'Custom voice' : 'Standard voice';
       const pay = studioPay ? `<div class="studio-confirm"><p>${studioPay === 'live' ? 'Live appearance' : 'Custom voice'} needs Token. Confirm to continue.</p><button type="button" class="me-btn" data-studio-pay-ok>Confirm</button> <button type="button" class="me-btn" data-studio-pay-cancel>Cancel</button></div>` : '';
-      profile.innerHTML = `<div class="studio-block"><button type="button" class="studio-face" data-studio-face aria-expanded="${studioFaceOpen ? 'true' : 'false'}"><img src="assets/citta-avatar.png?v=2" alt=""><span><b>${current.name}</b><small>${lookLabel}. Set appearance on the avatar.</small></span></button>${studioFaceOpen ? `<div class="studio-choice"><button type="button" data-studio-look="static" aria-pressed="${studioLook === 'static' ? 'true' : 'false'}">Static photo</button><button type="button" data-studio-look="live" aria-pressed="${studioLook === 'live' ? 'true' : 'false'}">Live</button></div>` : ''}${pay}<div class="studio-pair"><label class="studio-field"><span>Name</span><input id="studioName" value="${current.name}"></label><label class="studio-field"><span>Guardian</span><input id="studioGuardian" value="Lulu"></label></div><label class="studio-field"><span>Bio</span><textarea id="studioBio" rows="3">Personal assistant for Lulu. Lecture notes, reading reports, and section notes stay with the course.</textarea></label><label class="studio-field"><span>Writing style</span><input id="studioStyleFile" type="file" accept=".txt,.md,.pdf,.doc,.docx"><small class="studio-note">${studioStyleFile ? 'Selected ' + studioStyleFile + '. Style distillation waits for the file service.' : 'Upload files to set the writing style.'}</small></label><div class="studio-field"><span>Base model</span><div class="studio-model-wrap" id="studioModelWrap"><button type="button" class="studio-model" id="studioModel" aria-label="Base model" aria-haspopup="menu" aria-expanded="false" aria-controls="studioModelMenu"><span id="studioModelName">Citta</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 6.2 8 9.7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="studio-switch-menu" id="studioModelMenu" role="menu" hidden><button type="button" role="menuitemradio" aria-checked="true" data-studio-model="citta">Citta</button></div></div></div><div class="studio-line"><div class="grow"><b>Voice</b><small>${voiceLabel}</small></div><div class="studio-choice"><button type="button" data-studio-voice="standard" aria-pressed="${studioVoiceMode === 'standard' ? 'true' : 'false'}">Standard</button><button type="button" data-studio-voice="custom" aria-pressed="${studioVoiceMode === 'custom' ? 'true' : 'false'}">Custom</button></div></div></div><p class="studio-note">${current.name} can be the private assistant or the public Cosmo Avatar. Only one Avatar is public. The two keep separate memory.</p>`;
+      profile.innerHTML = `<div class="studio-block"><button type="button" class="studio-face" data-studio-face aria-expanded="${studioFaceOpen ? 'true' : 'false'}"><img src="assets/citta-avatar.png?v=2" alt=""><span><b>${current.name}</b><small>${lookLabel}. Set appearance on the avatar.</small></span></button>${studioFaceOpen ? `<div class="studio-choice"><button type="button" data-studio-look="static" aria-pressed="${studioLook === 'static' ? 'true' : 'false'}">Static photo</button><button type="button" data-studio-look="live" aria-pressed="${studioLook === 'live' ? 'true' : 'false'}">Live</button></div>` : ''}${pay}<div class="studio-pair"><label class="studio-field"><span>Name</span><input id="studioName" value="${current.name}"></label><label class="studio-field"><span>Guardian</span><input id="studioGuardian" value="Lulu"></label></div><label class="studio-field"><span>Bio</span><textarea id="studioBio" rows="3">Personal assistant for Lulu. Lecture notes, reading reports, and section notes stay with the course.</textarea></label><div class="studio-field"><span>Writing style</span><div class="studio-file"><label class="studio-file-btn">Choose file<input id="studioStyleFile" type="file" accept=".txt,.md,.pdf,.doc,.docx"></label><span class="studio-file-name">${studioStyleFile ? studioStyleFile : 'No file chosen'}</span></div><small class="studio-note">${studioStyleFile ? 'Selected ' + studioStyleFile + '. Style distillation waits for the file service.' : 'Upload files to set the writing style.'}</small></div><div class="studio-field"><span>Base model</span><div class="studio-model-wrap" id="studioModelWrap"><button type="button" class="studio-model" id="studioModel" aria-label="Base model" aria-haspopup="menu" aria-expanded="false" aria-controls="studioModelMenu"><span id="studioModelName">Citta</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 6.2 8 9.7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="studio-switch-menu" id="studioModelMenu" role="menu" hidden><button type="button" role="menuitemradio" aria-checked="true" data-studio-model="citta">Citta</button></div></div></div><div class="studio-line"><div class="grow"><b>Voice</b><small>${voiceLabel}</small></div><div class="studio-choice"><button type="button" data-studio-voice="standard" aria-pressed="${studioVoiceMode === 'standard' ? 'true' : 'false'}">Standard</button><button type="button" data-studio-voice="custom" aria-pressed="${studioVoiceMode === 'custom' ? 'true' : 'false'}">Custom</button></div></div></div><p class="studio-note">${current.name} can be the private assistant or the public Cosmo Avatar. Only one Avatar is public. The two keep separate memory.</p>`;
     }
     if (caps) {
       caps.innerHTML = '<div class="studio-block"><div class="studio-line"><div class="grow"><b>Knowledge</b><small>Upload lectures, papers, and notes for retrieval. Unlock with Token.</small></div><button type="button" class="me-btn" data-studio-unlock="Knowledge">Unlock</button></div><div class="studio-line"><div class="grow"><b>Skills</b><small>Choose and enable skills. Download or custom skills use Token.</small></div><button type="button" class="me-btn" data-studio-unlock="Skills">Add skill</button></div><div class="studio-line"><div class="grow"><b>Storage</b><small>Public service chats use 0 of the current space.</small></div><button type="button" class="me-btn" data-studio-unlock="Storage">Buy space</button></div></div>';
