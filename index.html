@@ -12632,27 +12632,7 @@
     flex: none;
   }
   html[data-theme="blue"] #dirHost .dir-chan-acts .dir-act.is-chat {
-    padding: 0 12px 0 6px;
-  }
-  html[data-theme="blue"] #dirHost .dir-chan-acts .dir-twin-av {
-    width: 20px;
-    height: 20px;
-    border-radius: 50%;
-    overflow: hidden;
-    flex: none;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    background: #ebf5fa;
-    color: #3c7a94;
-    font-size: 9px;
-    font-weight: 650;
-  }
-  html[data-theme="blue"] #dirHost .dir-chan-acts .dir-twin-av img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
+    padding: 0 16px;
   }
   html[data-theme="blue"] #dirHost .dir-chan-tabs.dir-chan-nav {
     gap: 22px;
@@ -27156,22 +27136,6 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
       const chat = dirAct(avatar.name, 'dirTwin', true);
       chat.classList.add('is-chat');
       chat.dataset.dirTwin = avatar.id;
-      const twinAv = document.createElement('span');
-      twinAv.className = 'dir-twin-av';
-      twinAv.setAttribute('aria-hidden', 'true');
-      if (person.photo) {
-        const twinImg = document.createElement('img');
-        twinImg.alt = '';
-        twinImg.src = person.photo;
-        twinImg.addEventListener('error', () => {
-          twinImg.remove();
-          twinAv.textContent = person.letter || lectureInitials(person.name);
-        });
-        twinAv.appendChild(twinImg);
-      } else twinAv.textContent = person.letter || lectureInitials(person.name);
-      const twinLabel = document.createElement('span');
-      twinLabel.textContent = avatar.name;
-      chat.replaceChildren(twinAv, twinLabel);
       acts.append(chat);
     }
     head.append(dirAvatar(person), id, acts);
