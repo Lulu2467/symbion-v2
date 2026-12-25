@@ -12656,10 +12656,18 @@
     color: #3c7a94;
   }
   html[data-theme="blue"] #dirHost .dir-act[data-dir-post] svg {
+    display: block;
     width: 16px;
     height: 16px;
     flex: none;
     stroke-width: 2.25;
+    transform: translateY(-1px);
+  }
+  html[data-theme="blue"] #dirHost .dir-act[data-dir-post] span {
+    display: block;
+    height: 16px;
+    line-height: 16px;
+    transform: translateY(-1px);
   }
   html[data-theme="blue"] #dirHost .dir-chan-tabs { display: flex; gap: 18px; border-bottom: 0; }
   html[data-theme="blue"] #dirHost .dir-chan-tabs button {
