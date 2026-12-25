@@ -26242,10 +26242,17 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
       return { leftX, rightX };
     }
 
+    function dockMinTop() {
+      const bar = frame.querySelector('.osbar');
+      const barH = bar && bar.offsetHeight ? bar.offsetHeight : 0;
+      return Math.max(8, barH + 8);
+    }
+
     function clampTop(top) {
       const h = dock.offsetHeight || 44;
-      const maxT = Math.max(8, frame.offsetHeight - h - 8);
-      return Math.min(maxT, Math.max(8, top));
+      const minT = dockMinTop();
+      const maxT = Math.max(minT, frame.offsetHeight - h - 8);
+      return Math.min(maxT, Math.max(minT, top));
     }
 
     function pickSide(left) {
@@ -26469,9 +26476,10 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
       if (frameH < 200) return;
       const phoneDock = document.documentElement.dataset.device === 'phone';
       const inset = phoneDock ? 88 : 24;
-      const maxT = Math.max(8, frameH - h - inset);
+      const minT = dockMinTop();
+      const maxT = Math.max(minT, frameH - h - inset);
       const cur = parseFloat(dock.style.top);
-      const top = Number.isFinite(cur) ? Math.min(maxT, Math.max(8, cur)) : maxT;
+      const top = Number.isFinite(cur) ? Math.min(maxT, Math.max(minT, cur)) : maxT;
       const side = dock.classList.contains('dock-side-left') ? 'left' : 'right';
       applySide(side, top);
     }
