@@ -142,11 +142,14 @@
   html[data-embed] .pane { background: #fff; border-left: 0; }
   html[data-embed] .channel { background: #fff; }
   html[data-embed] #enterCosmo {
-    flex: none; height: 32px; margin-right: 2px; padding: 0 10px;
-    border: 0; border-radius: 8px; background: transparent;
-    color: #1d1d1f; font-size: 13px; font-weight: 500;
+    flex: none; height: 32px; margin-right: 6px; padding: 0 12px 0 10px;
+    border: 1px solid #d7e6ed; border-radius: 999px; background: #f6fbfe;
+    color: #3c7a94; font-size: 13px; font-weight: 500;
+    display: inline-flex; align-items: center; gap: 6px; line-height: 1;
   }
-  html[data-embed] #enterCosmo:hover { background: #f2f3f5; color: #1a1d21; }
+  html[data-embed] #enterCosmo svg { width: 16px; height: 16px; display: block; flex: none; }
+  html[data-embed] #enterCosmo:hover { background: #ebf5fa; border-color: #c5d4de; color: #316479; }
+  html[data-embed] #enterCosmo:active { background: #e4f1f6; color: #316479; }
   html[data-embed] #enterCosmo:focus,
   html[data-embed] #enterCosmo:focus-visible { outline: none; }
   html[data-embed] .head, html[data-embed] .side-top, html[data-embed] .thread-h, html[data-embed] .topic { cursor: grab; }
@@ -2489,7 +2492,7 @@ function renderPane() {
       ? `<button type="button" class="title title-btn" id="aboutBtn">${titleInner}</button>`
       : `<div class="title">${titleInner}</div>`;
   const cosmoEnter = !isCh && p.twin && document.documentElement.dataset.embed === '1'
-    ? '<button type="button" id="enterCosmo" aria-label="Cosmo">Cosmo</button>'
+    ? '<button type="button" id="enterCosmo" aria-label="Cosmo"><svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M13.4926 7.10399C13.7389 7.68677 13.875 8.32738 13.875 8.9998C13.875 11.6922 11.6924 13.8748 9 13.8748C8.32758 13.8748 7.68694 13.7387 7.10417 13.4924M5.3664 12.2499C4.59442 11.3874 4.125 10.2485 4.125 8.9998C4.125 7.11339 5.19648 5.47721 6.76405 4.66669" stroke="currentColor" stroke-width="0.8125" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.55397 11.1003C3.65457 12.5533 3.32574 13.7278 3.79987 14.2011C4.63417 15.0339 7.63875 13.3804 10.5108 10.508C13.3828 7.63549 15.0348 4.63175 14.2004 3.79892C14.0542 3.65294 13.8413 3.58335 13.5741 3.58331" stroke="currentColor" stroke-width="0.8125" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.3542 4.09113V4.93748M10.3542 4.93748V5.78383M10.3542 4.93748H9.67708M10.3542 4.93748H11.0312M11.7083 4.93748L11.1209 4.74168C10.8514 4.65182 10.6398 4.44029 10.55 4.17071L10.3542 3.58331L10.1584 4.17071C10.0685 4.44029 9.85697 4.65182 9.58738 4.74168L9 4.93748L9.58738 5.13328C9.85697 5.22314 10.0685 5.43467 10.1584 5.70425L10.3542 6.29165L10.55 5.70425C10.6398 5.43467 10.8514 5.22314 11.1209 5.13328L11.7083 4.93748Z" stroke="currentColor" stroke-width="0.8125" stroke-linecap="round" stroke-linejoin="round"/></svg><span>cosmo</span></button>'
     : '';
   const tools = isCh
     ? channelTools(c)
