@@ -27524,7 +27524,7 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     personSide.className = 'dir-chan-person';
     personSide.append(dirAvatar(person), id);
     head.append(personSide, acts);
-    paintDirChatsSide(groups, dirChatsOpen);
+    paintDirChatsSide(groups, true);
     const tabs = document.createElement('div');
     tabs.className = 'dir-chan-tabs dir-chan-nav';
     const tabIcons = {
@@ -27544,10 +27544,6 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
       btn.append(text);
       tabs.append(btn);
     });
-    const groupBtn = dirAct('Group', 'dirChats', false);
-    groupBtn.setAttribute('aria-expanded', dirChatsOpen ? 'true' : 'false');
-    groupBtn.setAttribute('aria-controls', 'dirChatsSide');
-    tabs.append(groupBtn);
     const panel = document.createElement('div');
     panel.className = 'dir-chan-panel';
     if (dirChanTab === 'course') {
@@ -28382,13 +28378,6 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     const twinBtn = e.target.closest('[data-dir-twin]');
     if (twinBtn) {
       openChatsConvo({ person: twinBtn.dataset.dirTwin });
-      return;
-    }
-    const chatsBtn = e.target.closest('[data-dir-chats]');
-    if (chatsBtn) {
-      dirChatsOpen = !dirChatsOpen;
-      dirGroupMenu = '';
-      renderDir();
       return;
     }
     const groupOpen = e.target.closest('[data-dir-group-open]');
