@@ -12627,7 +12627,16 @@
     color: #5f6368;
   }
   html[data-theme="blue"] #dirHost .dir-chan-acts .dir-act.is-chat {
+    box-sizing: border-box;
     padding: 0 16px;
+    border: 1px solid #c5d4de;
+    background: #fff;
+    color: #3c7a94;
+  }
+  html[data-theme="blue"] #dirHost .dir-chan-acts .dir-act.is-chat:hover {
+    background: #ebf5fa;
+    border-color: #9eb8c6;
+    color: #316479;
   }
   html[data-theme="blue"] #dirHost .dir-chan-tabs.dir-chan-nav {
     gap: 22px;
@@ -27122,9 +27131,10 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     acts.className = 'dir-chan-acts';
     acts.append(followBtn);
     if (avatar) {
-      const chat = dirAct(avatar.name, 'dirTwin', true);
+      const chat = dirAct('Message', 'dirTwin', true);
       chat.classList.add('is-chat');
       chat.dataset.dirTwin = avatar.id;
+      chat.setAttribute('aria-label', 'Message ' + avatar.name);
       acts.append(chat);
     }
     head.append(dirAvatar(person), id, acts);
