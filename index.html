@@ -12583,11 +12583,13 @@
   html[data-theme="blue"] #dirHost .dir-chan-acts { display: flex; align-items: center; gap: 8px; flex: none; padding: 44px 0 0; }
   html[data-theme="blue"] #dirHost .dir-chan-acts .dir-act {
     height: 32px;
-    padding: 1px 16px 0;
-    border: 1px solid #c5d4de;
+    padding: 0 16px;
+    border: 0;
     border-radius: 999px;
-    background: #fff;
-    color: #3c7a94;
+    background: #494949;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -12597,19 +12599,23 @@
     text-overflow: ellipsis;
     white-space: nowrap;
   }
-  html[data-theme="blue"] #dirHost .dir-chan-acts .dir-act:hover { background: #ebf5fa; border-color: #9eb8c6; }
-  html[data-theme="blue"] #dirHost .dir-chan-acts .dir-act.is-main {
-    border-color: #c5d4de;
-    color: #3c7a94;
-    background: #fff;
-  }
-  html[data-theme="blue"] #dirHost .dir-chan-acts .dir-act.is-main:hover { background: #ebf5fa; border-color: #9eb8c6; }
+  html[data-theme="blue"] #dirHost .dir-chan-acts .dir-act:hover { background: #3d3d3d; }
+  html[data-theme="blue"] #dirHost .dir-chan-acts .dir-act.is-main,
   html[data-theme="blue"] #dirHost .dir-chan-acts .dir-act.is-chat {
-    border-color: #c5d4de;
-    background: #ebf5fa;
-    color: #3c7a94;
+    border: 0;
+    background: #494949;
+    color: #fff;
   }
-  html[data-theme="blue"] #dirHost .dir-chan-acts .dir-act.is-chat:hover { background: #f4f8fa; border-color: #9eb8c6; }
+  html[data-theme="blue"] #dirHost .dir-chan-acts .dir-act.is-main:hover,
+  html[data-theme="blue"] #dirHost .dir-chan-acts .dir-act.is-chat:hover { background: #3d3d3d; }
+  html[data-theme="blue"] #dirHost .dir-chan-acts .dir-act[data-dir-follow]:not(.is-main) {
+    background: #eceff0;
+    color: #7b838d;
+  }
+  html[data-theme="blue"] #dirHost .dir-chan-acts .dir-act[data-dir-follow]:not(.is-main):hover {
+    background: #e2e6e8;
+    color: #5f6770;
+  }
   html[data-theme="blue"] #dirHost .dir-chan-tabs.dir-chan-nav {
     gap: 22px;
     margin: 16px 28px 0;
