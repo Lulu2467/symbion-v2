@@ -16410,18 +16410,37 @@
   }
   html[data-theme="blue"] #dirHost .post-detail-follow {
     flex: none;
+    box-sizing: border-box;
     margin-left: 8px;
     height: 32px;
-    padding: 0 14px;
-    border: 1px solid var(--green);
+    min-width: 92px;
+    padding: 0 16px;
+    border: 1px solid #c5d4de;
     border-radius: 999px;
     background: #fff;
-    color: var(--green);
+    color: #1d1d1f;
     font-size: 13px;
     font-weight: 600;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
   }
-  html[data-theme="blue"] #dirHost .post-detail-follow:hover { background: var(--green-tint); }
-  html[data-theme="blue"] #dirHost .post-detail-follow.on { background: var(--green); color: #fff; }
+  html[data-theme="blue"] #dirHost .post-detail-follow:hover {
+    background: #f6f7f8;
+    border-color: #9eb8c6;
+    color: #1d1d1f;
+  }
+  html[data-theme="blue"] #dirHost .post-detail-follow.on {
+    background: #fff;
+    color: #6e7073;
+    border-color: #d5d8de;
+  }
+  html[data-theme="blue"] #dirHost .post-detail-follow.on:hover {
+    background: #f4f8fa;
+    border-color: #c5d4de;
+    color: #5f6368;
+  }
   html[data-theme="blue"] #dirHost .post-detail-copy { padding: 14px 0 0; }
   html[data-theme="blue"] #dirHost .post-detail-copy:has(.post-detail-body[hidden]) { display: none; }
   html[data-theme="blue"] #dirHost .post-detail-copy h3 {
@@ -29730,6 +29749,31 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     const head = document.getElementById('postCmtCount');
     if (head) head.textContent = n + ' comments';
   }
+  let postDetailNote = null;
+  function postFollowKey(note) {
+    const personName = cosmoNameOfPost(note) || (note && note.name) || '';
+    if (!personName) return '';
+    const rail = cosmoRailOf(personName);
+    if (rail) return rail;
+    if (COSMO_MANAGE.some((row) => row.rail === personName || row.dir === personName)) return personName;
+    return dirPeople().some((person) => person.name === personName) ? personName : '';
+  }
+  function paintPostDetailFollow(note) {
+    const follow = document.getElementById('postDetailFollow');
+    if (!follow) return;
+    const key = postFollowKey(note);
+    follow.hidden = !key;
+    if (!key) {
+      follow.classList.remove('on');
+      follow.removeAttribute('data-dir-follow');
+      follow.textContent = 'Follow';
+      return;
+    }
+    const following = cosmoOn.has(key);
+    follow.dataset.dirFollow = key;
+    follow.classList.toggle('on', following);
+    follow.textContent = following ? 'Following' : 'Follow';
+  }
   function openPostDetail(note) {
     if (document.documentElement.dataset.theme !== 'blue' || !note) return;
     const root = document.getElementById('postDetail');
@@ -29764,9 +29808,8 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     body.hidden = !extra;
     body.textContent = extra;
     paintPostComments(comments, note);
-    const follow = document.getElementById('postDetailFollow');
-    follow.classList.remove('on');
-    follow.textContent = 'Follow';
+    postDetailNote = note;
+    paintPostDetailFollow(note);
     const like = document.getElementById('postDetailLike');
     like.classList.remove('on');
     like.dataset.base = String(parseInt(note.likes, 10) || 0);
@@ -31223,8 +31266,14 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
   }
   document.getElementById('postDetailFollow')?.addEventListener('click', () => {
     const follow = document.getElementById('postDetailFollow');
-    const on = follow.classList.toggle('on');
-    follow.textContent = on ? 'Following' : 'Follow';
+    const key = follow?.dataset.dirFollow;
+    if (!key) return;
+    if (cosmoOn.has(key)) cosmoOn.delete(key);
+    else cosmoOn.add(key);
+    paintCosmoRail();
+    paintCosmoManage();
+    renderDir();
+    paintPostDetailFollow(postDetailNote);
   });
   document.getElementById('postDetailLike')?.addEventListener('click', () => {
     const like = document.getElementById('postDetailLike');
