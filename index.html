@@ -12891,6 +12891,44 @@
     height: 24px;
     color: #b0b4ba;
   }
+  html[data-theme="blue"] #dirChatsSide .dir-group-row { position: relative; }
+  html[data-theme="blue"] #dirChatsSide .dir-group-act {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    min-width: 76px;
+    height: 28px;
+    padding: 0 10px;
+    border: 0;
+    border-radius: 999px;
+    background: #fff;
+    color: #3c7a94;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1;
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+  }
+  html[data-theme="blue"] #dirChatsSide .dir-group-row:has(.dir-group-act):hover .dir-group-main,
+  html[data-theme="blue"] #dirChatsSide .dir-group-row:has(.dir-group-act):focus-within .dir-group-main {
+    padding-right: 80px;
+  }
+  html[data-theme="blue"] #dirChatsSide .dir-group-row:hover .dir-group-act,
+  html[data-theme="blue"] #dirChatsSide .dir-group-row:focus-within .dir-group-act {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  html[data-theme="blue"] #dirChatsSide .dir-group-act:hover { background: #ebf5fa; }
+  @media (hover: none) {
+    html[data-theme="blue"] #dirChatsSide .dir-group-row:has(.dir-group-act) .dir-group-main { padding-right: 80px; }
+    html[data-theme="blue"] #dirChatsSide .dir-group-act {
+      opacity: 1;
+      pointer-events: auto;
+    }
+  }
   html[data-theme="blue"] #dirChatsSide .dir-group-status {
     height: auto;
     padding: 0;
@@ -27962,26 +28000,16 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
       status.className = 'dir-group-status' + (!group.joined && !group.locked ? ' is-join' : '');
       status.hidden = true;
       status.textContent = cosmoGroupStatus(group);
-      const more = document.createElement('button');
-      more.type = 'button';
-      more.className = 'dir-group-more';
-      more.dataset.dirGroupMore = group.id;
-      more.setAttribute('aria-label', 'More');
-      more.setAttribute('aria-expanded', dirGroupMenu === group.id ? 'true' : 'false');
-      more.textContent = '···';
-      row.append(ico, main, status, more);
-      item.append(row);
-      if (dirGroupMenu === group.id) {
-        const menu = document.createElement('div');
-        menu.className = 'dir-group-menu';
-        menu.setAttribute('role', 'menu');
+      row.append(ico, main, status);
+      if (group.joined || !group.locked) {
         const act = document.createElement('button');
         act.type = 'button';
+        act.className = 'dir-group-act';
         act.dataset.cosmoGroup = group.id;
-        act.textContent = group.joined ? 'Open chat' : group.locked ? 'Invite only' : 'Join';
-        menu.append(act);
-        item.append(menu);
+        act.textContent = group.joined ? 'Open chat' : 'Join chat';
+        row.append(act);
       }
+      item.append(row);
       if (group.subs && group.subs.length) {
         group.subs.forEach((subName) => {
           const sub = document.createElement('div');
