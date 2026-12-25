@@ -12638,14 +12638,41 @@
     background: #316479;
     color: #fff;
   }
+  html[data-theme="blue"] #dirHost .dir-chan-acts .dir-act.is-chat {
+    overflow: visible;
+  }
+  html[data-theme="blue"] #dirHost .dir-chan-acts .dir-chat-av {
+    position: relative;
+    width: 20px;
+    height: 20px;
+    flex: none;
+  }
   html[data-theme="blue"] #dirHost .dir-chan-acts .dir-act.is-chat img {
     width: 20px;
     height: 20px;
     border-radius: 50%;
     object-fit: cover;
-    flex: none;
+    display: block;
     outline: 1px solid rgba(255, 255, 255, 0.7);
     outline-offset: -1px;
+  }
+  html[data-theme="blue"] #dirHost .dir-chan-acts .dir-chat-star {
+    position: absolute;
+    right: -3px;
+    bottom: -2px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #fff;
+    color: #3c7a94;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  html[data-theme="blue"] #dirHost .dir-chan-acts .dir-chat-star svg {
+    width: 7px;
+    height: 7px;
+    display: block;
   }
   html[data-theme="blue"] #dirHost .dir-chan-tabs.dir-chan-nav {
     gap: 22px;
@@ -27143,16 +27170,23 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
       const chat = dirAct('', 'dirTwin', true);
       chat.classList.add('is-chat');
       chat.dataset.dirTwin = avatar.id;
-      const shortName = person.name === 'Gunther Roland' ? 'Roland' : person.name.split(' ')[0];
       chat.setAttribute('aria-label', 'Chat with ' + avatar.name);
+      const chatAv = document.createElement('span');
+      chatAv.className = 'dir-chat-av';
       if (person.photo) {
         const faceImg = document.createElement('img');
         faceImg.alt = '';
         faceImg.src = person.photo;
-        chat.append(faceImg);
+        chatAv.append(faceImg);
       }
+      const chatStar = document.createElement('span');
+      chatStar.className = 'dir-chat-star';
+      chatStar.setAttribute('aria-hidden', 'true');
+      chatStar.innerHTML = SPARK_SOLID;
+      chatAv.append(chatStar);
+      chat.append(chatAv);
       const chatLabel = document.createElement('span');
-      chatLabel.textContent = shortName + ' AI · Chat';
+      chatLabel.textContent = 'Chat';
       chat.append(chatLabel);
       acts.append(chat);
     }
