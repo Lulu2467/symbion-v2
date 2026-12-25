@@ -13668,6 +13668,37 @@
   html[data-theme="blue"] #dirHost:has(#postDetail:not([hidden])) #postSearchWrap {
     display: none;
   }
+  html[data-theme="blue"] .frame.dir-on #dirHost.is-person.chats-on:has(#postDetail:not([hidden])) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    grid-template-rows: auto minmax(0, 1fr);
+    overflow: hidden;
+  }
+  html[data-theme="blue"] #dirHost.is-person.chats-on:has(#postDetail:not([hidden])) .dir-body {
+    display: contents;
+  }
+  html[data-theme="blue"] #dirHost.is-person.chats-on:has(#postDetail:not([hidden])) .dir-body > *:not(#dirPerson):not(#dirChatsSide) {
+    display: none !important;
+  }
+  html[data-theme="blue"] #dirHost.is-person.chats-on:has(#postDetail:not([hidden])) .dir-chan-cover,
+  html[data-theme="blue"] #dirHost.is-person.chats-on:has(#postDetail:not([hidden])) .dir-chan-tabs,
+  html[data-theme="blue"] #dirHost.is-person.chats-on:has(#postDetail:not([hidden])) .dir-chan-panel {
+    display: none !important;
+  }
+  html[data-theme="blue"] #dirHost.is-person.chats-on:has(#postDetail:not([hidden])) .dir-chan-head {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+  html[data-theme="blue"] #dirHost.is-person.chats-on:has(#postDetail:not([hidden])) #postDetail {
+    grid-column: 1;
+    grid-row: 2;
+    min-width: 0;
+    min-height: 0;
+  }
+  html[data-theme="blue"] #dirHost.is-person.chats-on:has(#postDetail:not([hidden])) #dirChatsSide {
+    grid-column: 2;
+    grid-row: 2;
+  }
   html[data-theme="blue"] #dirHost .post-detail {
     position: relative;
     inset: auto;
