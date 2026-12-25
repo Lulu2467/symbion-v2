@@ -14270,8 +14270,8 @@
     display: flex;
     flex-direction: column;
     flex: none;
-    width: 248px;
-    min-width: 248px;
+    width: 320px;
+    min-width: 320px;
     min-height: 0;
     align-self: stretch;
     overflow: hidden;
@@ -14283,13 +14283,14 @@
   html[data-theme="blue"] #cosmoCol .cosmo-col-hd {
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    gap: 8px;
     flex: none;
     height: 52px;
-    padding: 0 16px;
+    padding: 0 12px;
   }
   html[data-theme="blue"] #cosmoCol .cosmo-col-hd h2 {
     margin: 0;
+    flex: none;
     font-size: 15px;
     font-weight: 650;
     line-height: 1.2;
@@ -14299,9 +14300,10 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    flex: none;
+    flex: 1 1 auto;
+    min-width: 0;
     height: 32px;
-    margin: 0 12px 8px;
+    margin: 0;
     padding: 0 12px;
     border: 1px solid #e6e8ec;
     border-radius: 999px;
@@ -15127,15 +15129,37 @@
     color: #6e7073;
     border-color: #d5d8de;
   }
-  html[data-theme="blue"] #cosmoCol .cosmo-col-explore { margin: 8px 0 4px; }
-  html[data-theme="blue"] #cosmoCol .cosmo-col-explore .cosmo-col-av {
-    background: #ebf5fa;
-    color: #3c7a94;
+  html[data-theme="blue"] #cosmoCol .cosmo-col-explore {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    flex: none;
+    height: 32px;
+    margin: 0;
+    padding: 0 10px;
+    border: 1px solid #e6e8ec;
+    border-radius: 999px;
+    background: #fff;
+    color: #1d1d1f;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1;
+    cursor: pointer;
   }
-  html[data-theme="blue"] #cosmoCol .cosmo-col-explore .cosmo-col-av svg {
-    width: 20px;
-    height: 20px;
+  html[data-theme="blue"] #cosmoCol .cosmo-col-explore:hover { background: #f6f7f8; }
+  html[data-theme="blue"] #cosmoCol .cosmo-col-explore.is-on,
+  html[data-theme="blue"] #cosmoCol .cosmo-col-explore.is-on:hover {
+    background: #ebf5fa;
+    border-color: #c5d6e0;
+    color: #316479;
+  }
+  html[data-theme="blue"] #cosmoCol .cosmo-col-explore svg {
+    width: 16px;
+    height: 16px;
     display: block;
+    flex: none;
   }
   html[data-theme="blue"] #dirHost.is-person .dir-person {
     width: 100%;
@@ -20782,11 +20806,17 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
             </div>
           </section>
           <aside id="cosmoCol" hidden aria-label="Cosmo">
-            <div class="cosmo-col-hd"><h2>Cosmo</h2></div>
-            <label class="cosmo-col-search">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="6.25"/><path d="M16 16.5 20 20.5" stroke-linecap="round"/></svg>
-              <input id="cosmoColSearch" type="search" placeholder="Search Cosmo" autocomplete="off" aria-label="Search Cosmo">
-            </label>
+            <div class="cosmo-col-hd">
+              <h2>Cosmo</h2>
+              <label class="cosmo-col-search">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="6.25"/><path d="M16 16.5 20 20.5" stroke-linecap="round"/></svg>
+                <input id="cosmoColSearch" type="search" placeholder="Search Cosmo" autocomplete="off" aria-label="Search Cosmo">
+              </label>
+              <button type="button" class="cosmo-col-explore" id="cosmoColExplore" data-cosmo-public="1" aria-label="Explore">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.8551 15.5L18.9298 5.60666C18.6485 4.65457 17.7646 4 16.7601 4C15.475 4 14.4485 5.05662 14.502 6.32437L15 16M22 16.5C22 18.433 20.433 20 18.5 20C16.567 20 15 18.433 15 16.5C15 14.567 16.567 13 18.5 13C20.433 13 22 14.567 22 16.5Z"/><path d="M10 8H14M9 16H15"/><path d="M2.14494 15.5L5.07067 5.60666C5.35192 4.65457 6.23586 4 7.24034 4C8.52545 4 9.55194 5.05662 9.49844 6.32437L9.00044 16M9 16.5C9 18.433 7.433 20 5.5 20C3.567 20 2 18.433 2 16.5C2 14.567 3.567 13 5.5 13C7.433 13 9 14.567 9 16.5Z"/></svg>
+                <span>Explore</span>
+              </button>
+            </div>
             <div class="cosmo-col-list" id="cosmoColList"></div>
             <div class="cosmo-col-mine">
               <button type="button" class="cosmo-col-row" id="cosmoColMine" aria-label="My Cosmo, Lulu">
@@ -34539,24 +34569,12 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     const skip = new Set(followNames);
     const recs = dirPeople().filter((person) => !skip.has(person.name) && cosmoColMatch(person, query));
     const parts = [];
-    const explore = document.createElement('button');
-    explore.type = 'button';
-    explore.className = 'cosmo-col-row cosmo-col-explore' + (!dirPersonName ? ' is-on' : '');
-    explore.dataset.cosmoPublic = '1';
-    explore.setAttribute('aria-label', 'Explore');
-    if (!dirPersonName) explore.setAttribute('aria-current', 'page');
-    const exploreAv = document.createElement('span');
-    exploreAv.className = 'cosmo-col-av';
-    exploreAv.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.8551 15.5L18.9298 5.60666C18.6485 4.65457 17.7646 4 16.7601 4C15.475 4 14.4485 5.05662 14.502 6.32437L15 16M22 16.5C22 18.433 20.433 20 18.5 20C16.567 20 15 18.433 15 16.5C15 14.567 16.567 13 18.5 13C20.433 13 22 14.567 22 16.5Z"/><path d="M10 8H14M9 16H15"/><path d="M2.14494 15.5L5.07067 5.60666C5.35192 4.65457 6.23586 4 7.24034 4C8.52545 4 9.55194 5.05662 9.49844 6.32437L9.00044 16M9 16.5C9 18.433 7.433 20 5.5 20C3.567 20 2 18.433 2 16.5C2 14.567 3.567 13 5.5 13C7.433 13 9 14.567 9 16.5Z"/></svg>';
-    const exploreCopy = document.createElement('span');
-    exploreCopy.className = 'cosmo-col-copy';
-    const exploreName = document.createElement('b');
-    exploreName.textContent = 'Explore';
-    const exploreBlurb = document.createElement('small');
-    exploreBlurb.textContent = 'Posts from every Cosmo';
-    exploreCopy.append(exploreName, exploreBlurb);
-    explore.append(exploreAv, exploreCopy);
-    parts.push(explore);
+    const explore = document.getElementById('cosmoColExplore');
+    if (explore) {
+      explore.classList.toggle('is-on', !dirPersonName);
+      if (!dirPersonName) explore.setAttribute('aria-current', 'page');
+      else explore.removeAttribute('aria-current');
+    }
     const followK = document.createElement('p');
     followK.className = 'cosmo-col-k';
     followK.textContent = 'Following';
@@ -34596,22 +34614,20 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     cosmoColQuery = e.target.value || '';
     paintCosmoCol();
   });
+  document.getElementById('cosmoColExplore')?.addEventListener('click', () => {
+    closePostDetail();
+    dirPersonName = '';
+    dirChanTab = 'threads';
+    dirThreadQ = '';
+    dirAsk = '';
+    dirThreadFilter = 'all';
+    dirThreadFilterOpen = false;
+    dirComposeOpen = false;
+    dirGroupMenu = '';
+    dirChatsOpen = false;
+    renderDir();
+  });
   document.getElementById('cosmoColList')?.addEventListener('click', (e) => {
-    const explore = e.target.closest('[data-cosmo-public]');
-    if (explore) {
-      closePostDetail();
-      dirPersonName = '';
-      dirChanTab = 'threads';
-      dirThreadQ = '';
-      dirAsk = '';
-      dirThreadFilter = 'all';
-      dirThreadFilterOpen = false;
-      dirComposeOpen = false;
-      dirGroupMenu = '';
-      dirChatsOpen = false;
-      renderDir();
-      return;
-    }
     const follow = e.target.closest('[data-cosmo-col-follow]');
     if (follow) {
       const name = follow.dataset.cosmoColFollow;
