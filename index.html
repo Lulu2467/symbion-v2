@@ -12667,22 +12667,21 @@
     background: #e4e4e4;
     color: #5f6368;
   }
-  html[data-theme="blue"] .frame.dir-on #dirHost.is-person .dir-body {
-    flex: 1;
-    min-width: 0;
+  html[data-theme="blue"] .frame.dir-on #dirHost.is-person .dir-body { flex: 1; min-width: 0; }
+  html[data-theme="blue"] .frame.dir-on #dirHost.is-person.chats-on .dir-body {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 380px;
     grid-template-rows: auto auto auto minmax(0, 1fr);
     align-content: stretch;
     padding-bottom: 0;
   }
-  html[data-theme="blue"] #dirHost.is-person #dirPerson { display: contents; }
-  html[data-theme="blue"] #dirHost.is-person .dir-chan-cover { grid-column: 1 / -1; grid-row: 1; }
-  html[data-theme="blue"] #dirHost.is-person .dir-chan-head { grid-column: 1; grid-row: 2; }
-  html[data-theme="blue"] #dirHost.is-person .dir-chan-tabs { grid-column: 1; grid-row: 3; }
-  html[data-theme="blue"] #dirHost.is-person .dir-chan-panel { grid-column: 1; grid-row: 4; min-width: 0; }
+  html[data-theme="blue"] #dirHost.is-person.chats-on #dirPerson { display: contents; }
+  html[data-theme="blue"] #dirHost.is-person.chats-on .dir-chan-cover { grid-column: 1 / -1; grid-row: 1; }
+  html[data-theme="blue"] #dirHost.is-person.chats-on .dir-chan-head { grid-column: 1; grid-row: 2; }
+  html[data-theme="blue"] #dirHost.is-person.chats-on .dir-chan-tabs { grid-column: 1; grid-row: 3; }
+  html[data-theme="blue"] #dirHost.is-person.chats-on .dir-chan-panel { grid-column: 1; grid-row: 4; min-width: 0; }
   html[data-theme="blue"] #dirChatsSide { display: none; }
-  html[data-theme="blue"] #dirHost.is-person #dirChatsSide {
+  html[data-theme="blue"] #dirHost.is-person.chats-on #dirChatsSide {
     display: flex;
     flex-direction: column;
     flex: none;
@@ -12793,6 +12792,30 @@
     flex: none;
   }
   html[data-theme="blue"] #dirHost .dir-chan-tabs.dir-chan-nav button.on { color: #3c7a94; border-bottom-color: #3c7a94; }
+  html[data-theme="blue"] #dirHost .dir-chan-tabs.dir-chan-nav { align-items: center; }
+  html[data-theme="blue"] #dirHost .dir-chan-tabs .dir-act[data-dir-chats] {
+    box-sizing: border-box;
+    margin-left: auto;
+    margin-bottom: 8px;
+    height: 32px;
+    padding: 0 16px;
+    border: 1px solid #c5d4de;
+    border-radius: 999px;
+    background: #fff;
+    color: #3c7a94;
+    font-size: 13px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+  }
+  html[data-theme="blue"] #dirHost .dir-chan-tabs .dir-act[data-dir-chats]:hover,
+  html[data-theme="blue"] #dirHost .dir-chan-tabs .dir-act[data-dir-chats][aria-expanded="true"] {
+    background: #f6f7f8;
+    border-color: #c5d4de;
+    color: #3c7a94;
+  }
   html[data-theme="blue"] #dirHost .dir-chan-panel { padding: 18px 28px 0; }
   html[data-theme="blue"] #dirHost .dir-chan-panel .dir-chan-tools { margin-bottom: 16px; }
   html[data-theme="blue"] #dirHost .dir-groups-hd {
@@ -27313,7 +27336,7 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     personSide.className = 'dir-chan-person';
     personSide.append(dirAvatar(person), id, acts);
     head.append(personSide);
-    paintDirChatsSide(groups, true);
+    paintDirChatsSide(groups, dirChatsOpen);
     const tabs = document.createElement('div');
     tabs.className = 'dir-chan-tabs dir-chan-nav';
     const tabIcons = {
@@ -27333,6 +27356,10 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
       btn.append(text);
       tabs.append(btn);
     });
+    const groupBtn = dirAct('Group', 'dirChats', false);
+    groupBtn.setAttribute('aria-expanded', dirChatsOpen ? 'true' : 'false');
+    groupBtn.setAttribute('aria-controls', 'dirChatsSide');
+    tabs.append(groupBtn);
     const panel = document.createElement('div');
     panel.className = 'dir-chan-panel';
     if (dirChanTab === 'course') {
@@ -28139,6 +28166,13 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     const twinBtn = e.target.closest('[data-dir-twin]');
     if (twinBtn) {
       openChatsConvo({ person: twinBtn.dataset.dirTwin });
+      return;
+    }
+    const chatsBtn = e.target.closest('[data-dir-chats]');
+    if (chatsBtn) {
+      dirChatsOpen = !dirChatsOpen;
+      dirGroupMenu = '';
+      renderDir();
       return;
     }
     const groupOpen = e.target.closest('[data-dir-group-open]');
