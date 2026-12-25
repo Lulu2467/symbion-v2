@@ -12567,10 +12567,18 @@
   html[data-theme="blue"] #dirHost .dir-chan-head {
     display: flex;
     align-items: flex-start;
-    gap: 16px;
+    justify-content: space-between;
+    gap: 24px;
     padding: 0 28px;
     margin-top: -20px;
     position: relative;
+  }
+  html[data-theme="blue"] #dirHost .dir-chan-person {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    min-width: 0;
+    flex: 1;
   }
   html[data-theme="blue"] #dirHost .dir-chan-head .dir-av {
     width: 72px;
@@ -12579,20 +12587,64 @@
     box-sizing: border-box;
     font-size: 22px;
   }
-  html[data-theme="blue"] #dirHost .dir-chan-id { min-width: 0; flex: 1; padding: 23px 0 0; }
+  html[data-theme="blue"] #dirHost .dir-chan-id { min-width: 0; padding: 23px 0 0; }
   html[data-theme="blue"] #dirHost .dir-chan-id b { display: block; font-size: 22px; font-weight: 650; line-height: 1.2; color: #1d1d1f; }
   html[data-theme="blue"] #dirHost .dir-chan-id small { display: block; margin-top: 4px; color: #656d76; font-size: 13px; line-height: 1.35; }
-  html[data-theme="blue"] #dirHost .dir-chan-acts { display: flex; align-items: center; gap: 8px; flex: none; padding: 31px 0 0; }
-  html[data-theme="blue"] #dirHost .dir-chan-pair { display: flex; align-items: center; gap: 8px; }
-  html[data-theme="blue"] #dirHost .dir-chan-pair:has(.is-chat) {
-    display: inline-grid;
-    grid-auto-flow: column;
-    grid-auto-columns: 1fr;
-    align-items: center;
+  html[data-theme="blue"] #dirHost .dir-chan-acts { display: flex; align-items: center; gap: 8px; flex: none; padding: 31px 0 0; position: relative; }
+  html[data-theme="blue"] #dirHost .dir-chan-twin {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    flex: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    text-align: right;
+    cursor: pointer;
   }
-  html[data-theme="blue"] #dirHost .dir-chan-pair:has(.is-chat) .dir-act {
-    box-sizing: border-box;
-    width: 100%;
+  html[data-theme="blue"] #dirHost .dir-chan-twin-id { min-width: 0; padding: 23px 0 0; }
+  html[data-theme="blue"] #dirHost .dir-chan-twin-id b {
+    display: block;
+    font-size: 22px;
+    font-weight: 650;
+    line-height: 1.2;
+    color: #1d1d1f;
+  }
+  html[data-theme="blue"] #dirHost .dir-chan-twin-id small {
+    display: block;
+    margin-top: 4px;
+    color: #3c7a94;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+  html[data-theme="blue"] #dirHost .dir-chan-twin:hover .dir-chan-twin-id small { color: #316479; }
+  html[data-theme="blue"] #dirHost .dir-chan-twin-av {
+    position: relative;
+    width: 72px;
+    height: 72px;
+    flex: none;
+  }
+  html[data-theme="blue"] #dirHost .dir-chan-twin-star {
+    position: absolute;
+    right: -2px;
+    bottom: -2px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #fff;
+    color: #3c7a94;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 0 1px #e6e8ec;
+  }
+  html[data-theme="blue"] #dirHost .dir-chan-twin-star svg {
+    width: 11px;
+    height: 11px;
+    display: block;
   }
   html[data-theme="blue"] #dirHost .dir-chan-acts .dir-act {
     height: 32px;
@@ -12656,7 +12708,7 @@
   }
   html[data-theme="blue"] #dirHost .dir-chats-pop {
     position: absolute;
-    right: 28px;
+    left: 0;
     top: calc(100% + 8px);
     z-index: 4;
     box-sizing: border-box;
@@ -27229,39 +27281,39 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     id.append(chanName, blurb);
     const acts = document.createElement('div');
     acts.className = 'dir-chan-acts';
-    const pair = document.createElement('div');
-    pair.className = 'dir-chan-pair';
-    pair.append(followBtn);
-    if (avatar) {
-      const chat = dirAct('', 'dirTwin', true);
-      chat.classList.add('is-chat');
-      chat.dataset.dirTwin = avatar.id;
-      chat.setAttribute('aria-label', 'Chat with ' + avatar.name);
-      const chatAv = document.createElement('span');
-      chatAv.className = 'dir-chat-av';
-      if (person.photo) {
-        const faceImg = document.createElement('img');
-        faceImg.alt = '';
-        faceImg.src = person.photo;
-        chatAv.append(faceImg);
-      }
-      const chatStar = document.createElement('span');
-      chatStar.className = 'dir-chat-star';
-      chatStar.setAttribute('aria-hidden', 'true');
-      chatStar.innerHTML = SPARK_SOLID;
-      chatAv.append(chatStar);
-      chat.append(chatAv);
-      const chatLabel = document.createElement('span');
-      chatLabel.textContent = 'Chat';
-      chat.append(chatLabel);
-      pair.append(chat);
-    }
-    acts.append(pair);
+    acts.append(followBtn);
     const chatsBtn = dirAct('Chats', 'dirChats', false);
     chatsBtn.setAttribute('aria-expanded', dirChatsOpen ? 'true' : 'false');
     chatsBtn.setAttribute('aria-haspopup', 'dialog');
     acts.append(chatsBtn);
-    head.append(dirAvatar(person), id, acts);
+    const personSide = document.createElement('div');
+    personSide.className = 'dir-chan-person';
+    personSide.append(dirAvatar(person), id, acts);
+    head.append(personSide);
+    if (avatar) {
+      const twin = document.createElement('button');
+      twin.type = 'button';
+      twin.className = 'dir-chan-twin';
+      twin.dataset.dirTwin = avatar.id;
+      twin.setAttribute('aria-label', 'Chat with ' + avatar.name);
+      const twinId = document.createElement('span');
+      twinId.className = 'dir-chan-twin-id';
+      const twinName = document.createElement('b');
+      twinName.textContent = avatar.name;
+      const twinMeta = document.createElement('small');
+      twinMeta.textContent = 'Chat';
+      twinId.append(twinName, twinMeta);
+      const twinAv = document.createElement('span');
+      twinAv.className = 'dir-chan-twin-av';
+      twinAv.append(dirAvatar(person));
+      const twinStar = document.createElement('span');
+      twinStar.className = 'dir-chan-twin-star';
+      twinStar.setAttribute('aria-hidden', 'true');
+      twinStar.innerHTML = SPARK_SOLID;
+      twinAv.append(twinStar);
+      twin.append(twinId, twinAv);
+      head.append(twin);
+    }
     let chatsPop = null;
     if (dirChatsOpen) {
       chatsPop = document.createElement('div');
@@ -27340,7 +27392,7 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
           chatsPop.append(item);
         });
       }
-      head.append(chatsPop);
+      acts.append(chatsPop);
     }
     const tabs = document.createElement('div');
     tabs.className = 'dir-chan-tabs dir-chan-nav';
