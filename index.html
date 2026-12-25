@@ -1344,7 +1344,11 @@
   html[data-theme="blue"] .rail.is-open .r[data-rail="settings"] { display: none; }
   .rail .r[data-rail="home"] { display: none; }
   html[data-theme="blue"] .rail .r[data-rail="home"] { display: flex; }
+  html[data-theme="blue"] #primaryRail > .r[data-rail="home"] { display: none !important; }
   html[data-theme="blue"] .osbar [data-osbar="home"] { display: none; }
+  html[data-theme="blue"] .osbar .logo { cursor: pointer; }
+  html[data-theme="blue"] .osbar-tab.is-home { padding-right: 10px; }
+  html[data-theme="blue"] .osbar-tab.is-home .osbar-tab-x { display: none; }
   html[data-theme="blue"] .discover { display: none; }
   html[data-theme="blue"] .presenter [data-screen="tutorial"],
   html[data-theme="blue"] .presenter [data-screen="welcome"] { display: none; }
@@ -25394,6 +25398,7 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     if (postTutorialTipPending && screen === 'handoff' && !newTipSeen) q.set('tip', '1');
     const h = q.toString();
     history.replaceState(null, '', h ? `#${h}` : location.pathname + location.search);
+    if (typeof syncHomeOsbarTab === 'function') syncHomeOsbarTab();
   }
 
   function positionNewTip() {
@@ -28080,7 +28085,8 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     if (settingsOpen && next !== 'settings') closeSettings();
     if (cosmoAdminOpen && next !== 'cosmo') closeCosmoAdmin();
     screen = next;
-    if (document.documentElement.dataset.theme === 'blue' && next === 'home') markRailCurrent('home');
+    if (document.documentElement.dataset.theme === 'blue' && next === 'home') markRailCurrent('');
+    if (typeof syncHomeOsbarTab === 'function') syncHomeOsbarTab();
     if (next !== 'tutorial') tutorialExploring = false;
     if (next === 'tutorial') {
       tutorialStep = step || 1;
@@ -32273,6 +32279,61 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
   }
 
 
+  function blueHomeTabsOn() {
+    return document.documentElement.dataset.theme === 'blue';
+  }
+  function homeOsbarTab() {
+    return document.querySelector('.osbar-tabs .osbar-tab[data-tab="home"]');
+  }
+  function workOsbarTabs(tabs) {
+    return [...(tabs || document.querySelector('.osbar-tabs'))?.querySelectorAll('.osbar-tab') || []].filter((item) => item.dataset.tab !== 'home');
+  }
+  function homeSurfaceOpen() {
+    return screen === 'home' && !teamOpen && !dirOpen && !deskOpen && !settingsOpen && !symbionOpen && !cosmoAdminOpen;
+  }
+  function ensureHomeOsbarTab() {
+    if (!blueHomeTabsOn()) return null;
+    const tabs = document.querySelector('.osbar-tabs');
+    if (!tabs) return null;
+    let tab = homeOsbarTab();
+    if (!tab) {
+      tab = document.createElement('button');
+      tab.type = 'button';
+      tab.dataset.tab = 'home';
+      tab.className = 'osbar-tab is-home';
+      tab.setAttribute('aria-label', 'Home');
+      tab.innerHTML = `<span class="osbar-tab-label">Home</span>`;
+      bindOsbarTab(tab);
+      tabs.prepend(tab);
+    } else if (tab.parentElement === tabs && tabs.firstElementChild !== tab) {
+      tabs.prepend(tab);
+    }
+    return tab;
+  }
+  function activateHomeOsbarTab() {
+    const tab = ensureHomeOsbarTab();
+    const tabs = document.querySelector('.osbar-tabs');
+    if (!tab || !tabs) return;
+    tabs.querySelectorAll('.osbar-tab').forEach((item) => item.classList.toggle('on', item === tab));
+    document.querySelector('.main')?.classList.remove('is-new-tab');
+  }
+  function syncHomeOsbarTab() {
+    if (!blueHomeTabsOn()) return;
+    const tab = ensureHomeOsbarTab();
+    if (!tab) return;
+    const otherOn = workOsbarTabs().some((item) => item.classList.contains('on'));
+    const onHome = homeSurfaceOpen() && !otherOn;
+    tab.classList.toggle('on', onHome);
+    if (onHome) {
+      workOsbarTabs().forEach((item) => item.classList.remove('on'));
+      markRailCurrent('');
+    }
+  }
+  function openHomeOsbarTab() {
+    activateHomeOsbarTab();
+    setScreen('home');
+    markRailCurrent('');
+  }
   function bindOsbarTab(tab) {
     tab.addEventListener('click', (e) => {
       const tabs = tab.parentElement;
@@ -32282,11 +32343,15 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
         const wasOn = tab.classList.contains('on');
         tab.remove();
         if (!wasOn) return;
-        const next = [...tabs.querySelectorAll('.osbar-tab')].reverse().find((item) => (item.dataset.tab || '').startsWith('cosmo:')) || tabs.querySelector('.osbar-tab:last-child');
+        const next = [...tabs.querySelectorAll('.osbar-tab')].reverse().find((item) => (item.dataset.tab || '').startsWith('cosmo:'))
+          || workOsbarTabs(tabs).slice(-1)[0]
+          || homeOsbarTab();
         if (next && (next.dataset.tab || '').startsWith('cosmo:')) {
           tabs.querySelectorAll('.osbar-tab').forEach((item) => item.classList.remove('on'));
           next.classList.add('on');
           showCosmoAdmin(next.dataset.tab.slice(6), { fromTab: true });
+        } else if (next && next.dataset.tab === 'home') {
+          openHomeOsbarTab();
         } else {
           if (next) {
             tabs.querySelectorAll('.osbar-tab').forEach((item) => item.classList.remove('on'));
@@ -32301,9 +32366,15 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
       }
       tabs.querySelectorAll('.osbar-tab').forEach((item) => item.classList.remove('on'));
       tab.classList.add('on');
+      if (id === 'home') {
+        openHomeOsbarTab();
+        return;
+      }
       if (id.startsWith('cosmo:')) showCosmoAdmin(id.slice(6), { fromTab: true });
       else if (cosmoAdminOpen) {
         closeCosmoAdmin();
+        setScreen('home');
+      } else if (dirOpen || teamOpen || deskOpen || settingsOpen || symbionOpen) {
         setScreen('home');
       }
     });
@@ -32325,6 +32396,7 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     }
     tabs.querySelectorAll('.osbar-tab').forEach((item) => item.classList.remove('on'));
     tab.classList.add('on');
+    if (typeof syncHomeOsbarTab === 'function') syncHomeOsbarTab();
   }
   function openDriveDoc(label) {
     const tabs = document.querySelector('.osbar-tabs');
@@ -32342,14 +32414,15 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
       tabs.appendChild(tab);
       return tab;
     };
+    if (typeof ensureHomeOsbarTab === 'function') ensureHomeOsbarTab();
     const existing = label
-      ? [...tabs.querySelectorAll('.osbar-tab')].find((t) => t.querySelector('.osbar-tab-label')?.textContent === name)
+      ? workOsbarTabs(tabs).find((t) => t.querySelector('.osbar-tab-label')?.textContent === name)
       : null;
     if (existing) {
       tabs.querySelectorAll('.osbar-tab').forEach((t) => t.classList.remove('on'));
       existing.classList.add('on');
-    } else if (tabs.children.length >= 3) {
-      const last = tabs.querySelector('.osbar-tab:last-child');
+    } else if (workOsbarTabs(tabs).length >= 3) {
+      const last = workOsbarTabs(tabs).slice(-1)[0];
       tabs.querySelectorAll('.osbar-tab').forEach((t) => t.classList.remove('on'));
       if (last) {
         if (label) last.querySelector('.osbar-tab-label').textContent = name;
@@ -36665,6 +36738,11 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
   homeKanbanReady = true;
   applyTheme();
   setScreen('home');
+  if (typeof syncHomeOsbarTab === 'function') syncHomeOsbarTab();
+  document.querySelector('.osbar .logo')?.addEventListener('click', () => {
+    if (document.documentElement.dataset.theme !== 'blue') return;
+    openHomeOsbarTab();
+  });
   fit();
   bindCittaScrollFade();
   bindCosmosScrollFade();
