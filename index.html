@@ -12581,6 +12581,7 @@
     margin: 0;
     gap: 0;
   }
+  html[data-theme="blue"] #dirHost.is-person .dir-chan-cover { display: none; }
   html[data-theme="blue"] #dirHost .dir-chan-cover {
     height: 148px;
     background: #e8eef1 center / cover no-repeat;
@@ -12594,16 +12595,17 @@
   }
   html[data-theme="blue"] #dirHost .dir-chan-head {
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     justify-content: space-between;
     gap: 24px;
-    padding: 0 28px;
-    margin-top: -20px;
+    padding: 18px 28px 16px;
+    margin-top: 0;
     position: relative;
+    background: #ebf5fa;
   }
   html[data-theme="blue"] #dirHost .dir-chan-person {
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     gap: 16px;
     min-width: 0;
     flex: 1;
@@ -12611,14 +12613,36 @@
   html[data-theme="blue"] #dirHost .dir-chan-head .dir-av {
     width: 72px;
     height: 72px;
-    border: 3px solid #fff;
+    border: 0;
     box-sizing: border-box;
     font-size: 22px;
   }
-  html[data-theme="blue"] #dirHost .dir-chan-id { min-width: 0; padding: 23px 0 0; }
-  html[data-theme="blue"] #dirHost .dir-chan-id b { display: block; font-size: 22px; font-weight: 650; line-height: 1.2; color: #1d1d1f; }
-  html[data-theme="blue"] #dirHost .dir-chan-id small { display: block; margin-top: 4px; color: #656d76; font-size: 13px; line-height: 1.35; }
-  html[data-theme="blue"] #dirHost .dir-chan-acts { display: flex; align-items: center; gap: 8px; flex: none; padding: 31px 0 0; position: relative; }
+  html[data-theme="blue"] #dirHost .dir-chan-id { min-width: 0; padding: 0; }
+  html[data-theme="blue"] #dirHost .dir-chan-id > b { display: block; font-size: 22px; font-weight: 650; line-height: 28px; color: #1d1d1f; }
+  html[data-theme="blue"] #dirHost .dir-chan-id small { display: block; margin-top: 2px; color: #656d76; font-size: 13px; line-height: 18px; }
+  html[data-theme="blue"] #dirHost .dir-chan-stats {
+    display: flex;
+    align-items: baseline;
+    gap: 18px;
+    margin-top: 8px;
+  }
+  html[data-theme="blue"] #dirHost .dir-chan-stat {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 6px;
+    color: #656d76;
+    font-size: 13px;
+    line-height: 18px;
+  }
+  html[data-theme="blue"] #dirHost .dir-chan-stat b {
+    color: #1d1d1f;
+    font-size: 16px;
+    font-weight: 650;
+    line-height: 20px;
+    font-variant-numeric: tabular-nums;
+  }
+  html[data-theme="blue"] #dirHost .dir-chan-acts { display: flex; align-items: center; gap: 8px; flex: none; padding: 0; position: relative; }
+  html[data-theme="blue"] #dirHost .dir-chan-acts .dir-act[data-dir-follow] { min-width: 92px; }
   html[data-theme="blue"] #dirHost .dir-chan-acts .dir-act {
     height: 32px;
     padding: 0 16px;
@@ -12649,14 +12673,14 @@
   html[data-theme="blue"] #dirHost .dir-chan-acts .dir-act.is-chat:hover { background: #316479; }
   html[data-theme="blue"] #dirHost .dir-chan-acts .dir-act[data-dir-follow].is-main {
     box-sizing: border-box;
-    border: 1px solid #c5d4de;
-    background: #fff;
-    color: #3c7a94;
+    border: 0;
+    background: #3c7a94;
+    color: #fff;
   }
   html[data-theme="blue"] #dirHost .dir-chan-acts .dir-act[data-dir-follow].is-main:hover {
-    background: #f6f7f8;
-    border-color: #c5d4de;
-    color: #3c7a94;
+    background: #316479;
+    border-color: transparent;
+    color: #fff;
   }
   html[data-theme="blue"] #dirHost .dir-chan-acts .dir-act[data-dir-follow]:not(.is-main) {
     padding: 0 16px;
@@ -12671,15 +12695,15 @@
   html[data-theme="blue"] .frame.dir-on #dirHost.is-person.chats-on .dir-body {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 380px;
-    grid-template-rows: auto auto auto minmax(0, 1fr);
+    grid-template-rows: auto auto minmax(0, 1fr);
     align-content: stretch;
     padding-bottom: 0;
   }
   html[data-theme="blue"] #dirHost.is-person.chats-on #dirPerson { display: contents; }
-  html[data-theme="blue"] #dirHost.is-person.chats-on .dir-chan-cover { grid-column: 1 / -1; grid-row: 1; }
-  html[data-theme="blue"] #dirHost.is-person.chats-on .dir-chan-head { grid-column: 1 / -1; grid-row: 2; }
-  html[data-theme="blue"] #dirHost.is-person.chats-on .dir-chan-tabs { grid-column: 1 / -1; grid-row: 3; }
-  html[data-theme="blue"] #dirHost.is-person.chats-on .dir-chan-panel { grid-column: 1; grid-row: 4; min-width: 0; }
+  html[data-theme="blue"] #dirHost.is-person.chats-on .dir-chan-cover { display: none; }
+  html[data-theme="blue"] #dirHost.is-person.chats-on .dir-chan-head { grid-column: 1 / -1; grid-row: 1; }
+  html[data-theme="blue"] #dirHost.is-person.chats-on .dir-chan-tabs { grid-column: 1 / -1; grid-row: 2; }
+  html[data-theme="blue"] #dirHost.is-person.chats-on .dir-chan-panel { grid-column: 1; grid-row: 3; min-width: 0; }
   html[data-theme="blue"] #dirChatsSide { display: none; }
   html[data-theme="blue"] #dirHost.is-person.chats-on #dirChatsSide {
     display: flex;
@@ -12687,7 +12711,7 @@
     flex: none;
     box-sizing: border-box;
     grid-column: 2;
-    grid-row: 4 / -1;
+    grid-row: 3 / -1;
     width: 380px;
     min-width: 0;
     min-height: 0;
@@ -27420,7 +27444,21 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     chanName.textContent = person.name;
     const blurb = document.createElement('small');
     blurb.textContent = face.blurb;
-    id.append(chanName, blurb);
+    const stats = document.createElement('div');
+    stats.className = 'dir-chan-stats';
+    const personPosts = followPostsOf(person.name);
+    const likeTotal = personPosts.reduce((sum, post) => sum + (parseInt(post.likes, 10) || 0), 0);
+    [[personPosts.length, 'Posts'], [likeTotal, 'Likes'], [groups.length, 'Groups']].forEach(([count, label]) => {
+      const item = document.createElement('span');
+      item.className = 'dir-chan-stat';
+      const num = document.createElement('b');
+      num.textContent = String(count);
+      const lab = document.createElement('span');
+      lab.textContent = label;
+      item.append(num, lab);
+      stats.append(item);
+    });
+    id.append(chanName, blurb, stats);
     const acts = document.createElement('div');
     acts.className = 'dir-chan-acts';
     acts.append(followBtn);
@@ -27450,8 +27488,8 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     }
     const personSide = document.createElement('div');
     personSide.className = 'dir-chan-person';
-    personSide.append(dirAvatar(person), id, acts);
-    head.append(personSide);
+    personSide.append(dirAvatar(person), id);
+    head.append(personSide, acts);
     paintDirChatsSide(groups, dirChatsOpen);
     const tabs = document.createElement('div');
     tabs.className = 'dir-chan-tabs dir-chan-nav';
