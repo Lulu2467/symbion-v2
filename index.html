@@ -12610,25 +12610,6 @@
     color: #3c7a94;
   }
   html[data-theme="blue"] #dirHost .dir-chan-acts .dir-act.is-chat:hover { background: #f4f8fa; border-color: #9eb8c6; }
-  html[data-theme="blue"] #dirHost .dir-chan-side {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 8px 0 0;
-  }
-  html[data-theme="blue"] #dirHost .dir-chan-side small {
-    color: #656d76;
-    font-size: 13px;
-    line-height: 1.35;
-  }
-  html[data-theme="blue"] #dirHost .dir-chan-side .dir-act {
-    height: auto;
-    padding: 0;
-    border: 0;
-    background: transparent;
-    color: #3c7a94;
-    font-weight: 500;
-  }
   html[data-theme="blue"] #dirHost .dir-chan-tabs.dir-chan-nav {
     gap: 22px;
     margin: 16px 28px 0;
@@ -22201,7 +22182,6 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
   let screen = 'home', tutorialStep = 1, tutorialDocPhase = null, cittaExpanded = false, newTipSeen = false, postTutorialTipPending = false, teamOpen = false, dirOpen = false, dirTab = 'cosmo', dirPersonName = '', dirQuery = '', dirGroup = 'All', dirSort = 'all', deskOpen = false, settingsOpen = false, settingsSection = 'profile', symbionOpen = false, meTab = 'portal';
   let dirChanTab = 'threads', dirThreadQ = '', dirAsk = '', dirGroupMenu = '';
   const dirGroupOpen = new Set();
-  const dirFriends = new Set(['roland', 'luo']);
   const dirApplied = new Set();
   const dirAsked = {};
   let studioLabel = '';
@@ -27123,20 +27103,6 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
       chat.dataset.dirTwin = avatar.id;
       acts.append(chat);
     }
-    const side = document.createElement('div');
-    side.className = 'dir-chan-side';
-    if (avatar) {
-      const friends = dirAct(dirFriends.has(avatar.id) ? 'Friends' : 'Add friend', 'dirFriends');
-      friends.dataset.dirFriends = avatar.id;
-      const sub = dirAct('Subscribe', 'dirSubscribe');
-      sub.dataset.dirSubscribe = avatar.id;
-      side.append(friends, sub);
-    } else {
-      const none = document.createElement('small');
-      none.textContent = 'No public Avatar yet.';
-      side.append(none);
-    }
-    id.append(side);
     head.append(dirAvatar(person), id, acts);
     const tabs = document.createElement('div');
     tabs.className = 'dir-chan-tabs dir-chan-nav';
@@ -27992,18 +27958,6 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     if (dirGroupMenu && !e.target.closest('.dir-group-menu')) {
       dirGroupMenu = '';
       document.querySelector('#dirPerson .dir-group-menu')?.remove();
-    }
-    const friendsBtn = e.target.closest('[data-dir-friends]');
-    if (friendsBtn) {
-      const id = friendsBtn.dataset.dirFriends;
-      dirFriends.add(id);
-      openChatsConvo({ person: id });
-      return;
-    }
-    const subBtn = e.target.closest('[data-dir-subscribe]');
-    if (subBtn) {
-      showToastMsg('Subscription payment waits for the Token wallet.');
-      return;
     }
     if (e.target.closest('[data-dir-course]')) {
       deskDriveTab = 'courses';
