@@ -12627,16 +12627,25 @@
     color: #5f6368;
   }
   html[data-theme="blue"] #dirHost .dir-chan-acts .dir-act.is-chat {
-    box-sizing: border-box;
-    padding: 0 16px;
-    border: 1px solid #c5d4de;
-    background: #fff;
-    color: #3c7a94;
+    max-width: none;
+    padding: 0 12px 0 4px;
+    border: 0;
+    background: #3c7a94;
+    color: #fff;
+    gap: 6px;
   }
   html[data-theme="blue"] #dirHost .dir-chan-acts .dir-act.is-chat:hover {
-    background: #ebf5fa;
-    border-color: #9eb8c6;
-    color: #316479;
+    background: #316479;
+    color: #fff;
+  }
+  html[data-theme="blue"] #dirHost .dir-chan-acts .dir-act.is-chat img {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex: none;
+    outline: 1px solid rgba(255, 255, 255, 0.7);
+    outline-offset: -1px;
   }
   html[data-theme="blue"] #dirHost .dir-chan-tabs.dir-chan-nav {
     gap: 22px;
@@ -27131,10 +27140,20 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     acts.className = 'dir-chan-acts';
     acts.append(followBtn);
     if (avatar) {
-      const chat = dirAct('Message', 'dirTwin', true);
+      const chat = dirAct('', 'dirTwin', true);
       chat.classList.add('is-chat');
       chat.dataset.dirTwin = avatar.id;
-      chat.setAttribute('aria-label', 'Message ' + avatar.name);
+      const shortName = person.name === 'Gunther Roland' ? 'Roland' : person.name.split(' ')[0];
+      chat.setAttribute('aria-label', 'Chat with ' + avatar.name);
+      if (person.photo) {
+        const faceImg = document.createElement('img');
+        faceImg.alt = '';
+        faceImg.src = person.photo;
+        chat.append(faceImg);
+      }
+      const chatLabel = document.createElement('span');
+      chatLabel.textContent = shortName + ' AI · Chat';
+      chat.append(chatLabel);
       acts.append(chat);
     }
     head.append(dirAvatar(person), id, acts);
