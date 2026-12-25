@@ -14913,6 +14913,151 @@
   html[data-theme="blue"] #dirHost .dir-group-row small { display: block; margin-top: 2px; color: #8b919a; font-size: 12px; }
   html[data-theme="blue"] #dirHost.is-person { background: #fff; }
   html[data-theme="blue"] #dirHost.is-person .dir-body { padding: 0 0 32px; }
+  html[data-theme="blue"] #dirHost.is-public { background: #fff; }
+  html[data-theme="blue"] #dirHost.is-public .dir-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 280px;
+    padding: 0;
+    overflow: hidden;
+  }
+  html[data-theme="blue"] #dirHost.is-public .dir-person {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 280px;
+    grid-column: 1 / -1;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    gap: 0;
+    min-height: 0;
+    height: 100%;
+  }
+  html[data-theme="blue"] #dirHost .dir-public-feed {
+    min-width: 0;
+    min-height: 0;
+    overflow: auto;
+    padding: 8px 20px 32px;
+    overscroll-behavior: contain;
+  }
+  html[data-theme="blue"] #dirHost .dir-public-side {
+    min-width: 0;
+    min-height: 0;
+    overflow: auto;
+    padding: 18px 20px 28px;
+    border-left: 1px solid #e6e8ec;
+    overscroll-behavior: contain;
+  }
+  html[data-theme="blue"] #dirHost .dir-public-side h3 {
+    margin: 0 0 10px;
+    font-size: 15px;
+    font-weight: 650;
+    line-height: 20px;
+    color: #1d1d1f;
+  }
+  html[data-theme="blue"] #dirHost .dir-public-cosmo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    margin: 0;
+    padding: 8px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    text-align: left;
+    color: #1d1d1f;
+    cursor: pointer;
+  }
+  html[data-theme="blue"] #dirHost .dir-public-cosmo:hover { background: #f6f7f8; }
+  html[data-theme="blue"] #dirHost .dir-public-cosmo + .dir-public-cosmo { margin-top: 2px; }
+  html[data-theme="blue"] #dirHost .dir-public-cosmo .dir-tb-av {
+    width: 36px;
+    height: 36px;
+    flex: none;
+    border-radius: 50%;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    background: #ebf5fa;
+    color: #3c7a94;
+    font-size: 12px;
+    font-weight: 650;
+  }
+  html[data-theme="blue"] #dirHost .dir-public-cosmo .dir-tb-av img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  html[data-theme="blue"] #dirHost .dir-public-cosmo b {
+    display: block;
+    font-size: 13px;
+    font-weight: 650;
+    line-height: 18px;
+  }
+  html[data-theme="blue"] #dirHost .dir-public-cosmo small {
+    display: block;
+    margin-top: 2px;
+    color: #71777d;
+    font-size: 12px;
+    line-height: 16px;
+  }
+  html[data-theme="blue"] #dirHost .dir-public-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-width: 0;
+  }
+  html[data-theme="blue"] #dirHost .dir-public-who {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    text-align: left;
+    color: inherit;
+    cursor: pointer;
+  }
+  html[data-theme="blue"] #dirHost .dir-public-who.is-static { cursor: default; }
+  html[data-theme="blue"] #dirHost .dir-public-who .dir-tb-copy { min-width: 0; }
+  html[data-theme="blue"] #dirHost .dir-public-who small {
+    display: block;
+    margin-top: 2px;
+    color: #71777d;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 16px;
+  }
+  html[data-theme="blue"] #dirHost .dir-public-follow {
+    flex: none;
+    box-sizing: border-box;
+    height: 32px;
+    min-width: 92px;
+    padding: 0 16px;
+    border: 1px solid #c5d4de;
+    border-radius: 999px;
+    background: #fff;
+    color: #1d1d1f;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1;
+  }
+  html[data-theme="blue"] #dirHost .dir-public-follow:hover {
+    background: #f6f7f8;
+    border-color: #9eb8c6;
+  }
+  html[data-theme="blue"] #dirHost .dir-public-follow.is-on {
+    color: #6e7073;
+    border-color: #d5d8de;
+  }
+  html[data-theme="blue"] #cosmoCol .cosmo-col-explore { margin: 8px 0 4px; }
+  html[data-theme="blue"] #cosmoCol .cosmo-col-explore .cosmo-col-av {
+    background: #ebf5fa;
+    color: #3c7a94;
+  }
+  html[data-theme="blue"] #cosmoCol .cosmo-col-explore .cosmo-col-av svg {
+    width: 18px;
+    height: 18px;
+    display: block;
+  }
   html[data-theme="blue"] #dirHost.is-person .dir-person {
     width: 100%;
     max-width: none;
@@ -15476,7 +15621,8 @@
   }
   html[data-theme="blue"] #dirHost .dir-ask input:focus { outline: none; }
   html[data-theme="blue"] #dirHost .dir-person-mods { display: flex; flex-direction: column; gap: 0; }
-  html[data-theme="blue"] #dirHost .dir-person-mod {
+  html[data-theme="blue"] #dirHost .dir-person-mod,
+  html[data-theme="blue"] #dirHost .dir-public-post {
     display: flex;
     flex-direction: column;
     align-items: stretch;
@@ -15494,7 +15640,8 @@
     color: inherit;
     cursor: pointer;
   }
-  html[data-theme="blue"] #dirHost .dir-person-mod:hover {
+  html[data-theme="blue"] #dirHost .dir-person-mod:hover,
+  html[data-theme="blue"] #dirHost .dir-public-post:hover {
     background: #f4f8fa;
     border-bottom-color: transparent;
     border-radius: 12px;
@@ -15502,13 +15649,15 @@
   }
   html[data-theme="blue"] #dirHost .dir-person-mod.is-local { cursor: default; }
   html[data-theme="blue"] #dirHost .dir-person-mod.is-local:hover { background: transparent; }
-  html[data-theme="blue"] #dirHost .dir-person-mod .dir-tb-who {
+  html[data-theme="blue"] #dirHost .dir-person-mod .dir-tb-who,
+  html[data-theme="blue"] #dirHost .dir-public-post .dir-tb-who {
     display: flex;
     align-items: center;
     gap: 10px;
     min-width: 0;
   }
-  html[data-theme="blue"] #dirHost .dir-person-mod .dir-tb-av {
+  html[data-theme="blue"] #dirHost .dir-person-mod .dir-tb-av,
+  html[data-theme="blue"] #dirHost .dir-public-post .dir-tb-av {
     width: 40px;
     height: 40px;
     flex: none;
@@ -15522,10 +15671,14 @@
     font-weight: 600;
     line-height: 1;
   }
-  html[data-theme="blue"] #dirHost .dir-person-mod .dir-tb-av img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  html[data-theme="blue"] #dirHost .dir-person-mod .dir-tb-av.sky { background: var(--ui-sky); color: var(--ui-ink-4); }
-  html[data-theme="blue"] #dirHost .dir-person-mod .dir-tb-av.sand { background: #f6e7b8; color: #8a6a2a; }
-  html[data-theme="blue"] #dirHost .dir-person-mod .dir-tb-name {
+  html[data-theme="blue"] #dirHost .dir-person-mod .dir-tb-av img,
+  html[data-theme="blue"] #dirHost .dir-public-post .dir-tb-av img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  html[data-theme="blue"] #dirHost .dir-person-mod .dir-tb-av.sky,
+  html[data-theme="blue"] #dirHost .dir-public-post .dir-tb-av.sky { background: var(--ui-sky); color: var(--ui-ink-4); }
+  html[data-theme="blue"] #dirHost .dir-person-mod .dir-tb-av.sand,
+  html[data-theme="blue"] #dirHost .dir-public-post .dir-tb-av.sand { background: #f6e7b8; color: #8a6a2a; }
+  html[data-theme="blue"] #dirHost .dir-person-mod .dir-tb-name,
+  html[data-theme="blue"] #dirHost .dir-public-post .dir-tb-name {
     display: flex;
     align-items: center;
     gap: 4px;
@@ -15535,20 +15688,23 @@
     font-weight: 650;
     line-height: 20px;
   }
-  html[data-theme="blue"] #dirHost .dir-person-mod .dir-tb-name .dir-name-text {
+  html[data-theme="blue"] #dirHost .dir-person-mod .dir-tb-name .dir-name-text,
+  html[data-theme="blue"] #dirHost .dir-public-post .dir-tb-name .dir-name-text {
     min-width: 0;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
-  html[data-theme="blue"] #dirHost .dir-person-mod .dir-tb-title {
+  html[data-theme="blue"] #dirHost .dir-person-mod .dir-tb-title,
+  html[data-theme="blue"] #dirHost .dir-public-post .dir-tb-title {
     margin: 0;
     color: #1a1d21;
     font-size: 17px;
     font-weight: 650;
     line-height: 1.4;
   }
-  html[data-theme="blue"] #dirHost .dir-person-mod .dir-quote {
+  html[data-theme="blue"] #dirHost .dir-person-mod .dir-quote,
+  html[data-theme="blue"] #dirHost .dir-public-post .dir-quote {
     margin: 0;
     padding: 0;
     border-radius: 0;
@@ -15557,7 +15713,8 @@
     font-size: 15px;
     line-height: 1.65;
   }
-  html[data-theme="blue"] #dirHost .dir-person-mod img.dir-tb-pic {
+  html[data-theme="blue"] #dirHost .dir-person-mod img.dir-tb-pic,
+  html[data-theme="blue"] #dirHost .dir-public-post img.dir-tb-pic {
     width: min(100%, 420px);
     height: auto;
     max-height: 320px;
@@ -15567,7 +15724,8 @@
     display: block;
     background: #f6f7f8;
   }
-  html[data-theme="blue"] #dirHost .dir-person-mod .dir-tb-foot {
+  html[data-theme="blue"] #dirHost .dir-person-mod .dir-tb-foot,
+  html[data-theme="blue"] #dirHost .dir-public-post .dir-tb-foot {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -15578,14 +15736,16 @@
     line-height: 18px;
     font-variant-numeric: tabular-nums;
   }
-  html[data-theme="blue"] #dirHost .dir-person-mod .dir-tb-stat {
+  html[data-theme="blue"] #dirHost .dir-person-mod .dir-tb-stat,
+  html[data-theme="blue"] #dirHost .dir-public-post .dir-tb-stat {
     display: inline-flex;
     align-items: center;
     gap: 6px;
     min-width: 0;
     height: 20px;
   }
-  html[data-theme="blue"] #dirHost .dir-person-mod .dir-tb-stat svg {
+  html[data-theme="blue"] #dirHost .dir-person-mod .dir-tb-stat svg,
+  html[data-theme="blue"] #dirHost .dir-public-post .dir-tb-stat svg {
     width: 18px;
     height: 18px;
     flex: none;
@@ -27260,6 +27420,8 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
           return;
         }
         if (el.dataset.rail === 'cosmo') {
+          closePostDetail();
+          dirPersonName = '';
           openDir('cosmo');
           return;
         }
@@ -29828,6 +29990,24 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     const who = name === 'Gunther Roland' ? 'Prof. Roland' : name;
     return DIR_POSTS.filter((post) => post.name === who);
   }
+  function cosmoNameOfPost(post) {
+    if (!post) return '';
+    if (post.name === 'Prof. Roland') return 'Gunther Roland';
+    return dirPeople().some((person) => person.name === post.name) ? post.name : '';
+  }
+  function cosmoPublicPeople() {
+    const seen = new Set();
+    const people = [];
+    DIR_POSTS.forEach((post) => {
+      const name = cosmoNameOfPost(post);
+      if (!name || seen.has(name)) return;
+      const person = dirPeople().find((row) => row.name === name);
+      if (!person) return;
+      seen.add(name);
+      people.push(person);
+    });
+    return people;
+  }
   function followMessages(name) {
     if (name === 'Gunther Roland') {
       return [{ time: '2h', text: 'Save this Lecture 5 figure; class starts from heavy-ion collisions.' }];
@@ -29995,7 +30175,106 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     host.replaceChildren(text);
     if (verified) host.appendChild(dirVerifiedMark());
   }
+  function renderCosmoPublic(host) {
+    if (!host) return;
+    host.hidden = false;
+    host.className = 'dir-person dir-public';
+    const feed = document.createElement('div');
+    feed.className = 'dir-public-feed';
+    const mods = document.createElement('div');
+    mods.className = 'dir-person-mods';
+    DIR_POSTS.forEach((post) => {
+      const personName = cosmoNameOfPost(post);
+      const person = personName ? dirPeople().find((row) => row.name === personName) : null;
+      const row = document.createElement('article');
+      row.className = 'dir-public-post';
+      row.dataset.postIndex = String(DIR_POSTS.indexOf(post));
+      const head = document.createElement('div');
+      head.className = 'dir-public-head';
+      const who = document.createElement(personName ? 'button' : 'div');
+      who.className = 'dir-public-who' + (personName ? '' : ' is-static');
+      if (personName) {
+        who.type = 'button';
+        who.dataset.cosmoPublicPerson = personName;
+        who.setAttribute('aria-label', personName);
+      }
+      const face = dirThreadWho(post.name, post.photo, post.initial, post.av || post.tone);
+      const copy = document.createElement('span');
+      copy.className = 'dir-tb-copy';
+      const name = face.querySelector('.dir-tb-name');
+      if (name) copy.append(name);
+      if (person) {
+        const blurb = document.createElement('small');
+        blurb.textContent = followFace(person).blurb;
+        copy.append(blurb);
+      }
+      who.append(face.querySelector('.dir-tb-av'), copy);
+      head.append(who);
+      if (personName) {
+        const rail = cosmoRailOf(personName) || personName;
+        if (!cosmoOn.has(rail)) {
+          const follow = document.createElement('button');
+          follow.type = 'button';
+          follow.className = 'dir-public-follow';
+          follow.dataset.dirFollow = rail;
+          follow.textContent = 'Follow';
+          head.append(follow);
+        }
+      }
+      const title = document.createElement('b');
+      title.className = 'dir-tb-title';
+      title.textContent = post.title;
+      row.append(head, title);
+      if (post.quote) {
+        const quote = document.createElement('p');
+        quote.className = 'dir-quote';
+        quote.textContent = post.quote;
+        row.append(quote);
+      }
+      if (post.img) {
+        const shot = document.createElement('img');
+        shot.className = 'dir-tb-pic';
+        shot.alt = '';
+        shot.src = post.img;
+        row.append(shot);
+      }
+      row.append(dirThreadFoot(post));
+      mods.append(row);
+    });
+    feed.append(mods);
+    const side = document.createElement('aside');
+    side.className = 'dir-public-side';
+    side.setAttribute('aria-label', 'Cosmos with posts');
+    const sideTitle = document.createElement('h3');
+    sideTitle.textContent = 'Cosmos';
+    side.append(sideTitle);
+    cosmoPublicPeople().forEach((person) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'dir-public-cosmo';
+      btn.dataset.cosmoPublicPerson = person.name;
+      btn.setAttribute('aria-label', person.name);
+      const av = document.createElement('span');
+      av.className = 'dir-tb-av';
+      if (person.photo) {
+        const img = document.createElement('img');
+        img.alt = '';
+        img.src = person.photo;
+        av.append(img);
+      } else av.textContent = person.letter || lectureInitials(person.name);
+      const copy = document.createElement('span');
+      const name = document.createElement('b');
+      name.textContent = person.name;
+      const blurb = document.createElement('small');
+      blurb.textContent = followFace(person).blurb;
+      copy.append(name, blurb);
+      btn.append(av, copy);
+      side.append(btn);
+    });
+    host.replaceChildren(feed, side);
+  }
   function renderFollowPerson(host) {
+    if (host) host.className = 'dir-person';
     if (!host) return;
     const person = dirPeople().find((p) => p.name === dirPersonName);
     if (!person) {
@@ -30575,7 +30854,9 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     if (none) none.hidden = rows.length > 0;
     if (!grid) return;
     const personHost = document.getElementById('dirPerson');
+    const blueCosmo = document.documentElement.dataset.theme === 'blue' && dirTab === 'cosmo';
     document.getElementById('dirHost')?.classList.toggle('is-person', !!dirPersonName);
+    document.getElementById('dirHost')?.classList.toggle('is-public', blueCosmo && !dirPersonName);
     if (typeof paintCosmoCol === 'function') paintCosmoCol();
     if (dirPersonName) {
       const followHostEarly = document.getElementById('dirFollow');
@@ -30595,6 +30876,19 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
       personHost.replaceChildren();
     }
     paintDirChatsSide([], false);
+    if (blueCosmo) {
+      const followHostPublic = document.getElementById('dirFollow');
+      if (followHostPublic) {
+        followHostPublic.hidden = true;
+        followHostPublic.replaceChildren();
+      }
+      document.getElementById('dirFollowK')?.setAttribute('hidden', '');
+      document.getElementById('dirRecK')?.setAttribute('hidden', '');
+      if (grid) grid.replaceChildren();
+      if (none) none.hidden = true;
+      renderCosmoPublic(personHost);
+      return;
+    }
     const followNames = cosmoDirNames();
     const blue = document.documentElement.dataset.theme === 'blue';
     const followHost = document.getElementById('dirFollow');
@@ -30813,7 +31107,7 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     if (next !== 'community') dirChao = '';
     dirTab = next;
     if (next === 'cosmo' && document.documentElement.dataset.theme === 'blue' && !(opts && opts.float)) {
-      dirPersonName = keepCosmoPerson || cosmoDirNames()[0] || '';
+      dirPersonName = keepCosmoPerson || '';
       if (!keepCosmoPerson) {
         dirChanTab = 'threads';
         dirThreadQ = '';
@@ -30995,6 +31289,26 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
       renderDir();
       return;
     }
+    const publicFollow = e.target.closest('.dir-public [data-dir-follow]');
+    if (publicFollow) {
+      const name = publicFollow.dataset.dirFollow;
+      if (cosmoOn.has(name)) cosmoOn.delete(name);
+      else cosmoOn.add(name);
+      paintCosmoRail();
+      paintCosmoManage();
+      renderDir();
+      return;
+    }
+    const publicPerson = e.target.closest('[data-cosmo-public-person]');
+    if (publicPerson) {
+      openCosmoPerson(publicPerson.dataset.cosmoPublicPerson);
+      return;
+    }
+    const publicPost = e.target.closest('.dir-public-post');
+    if (publicPost) {
+      openPostDetail(DIR_POSTS[Number(publicPost.dataset.postIndex)]);
+      return;
+    }
     const personMod = e.target.closest('.dir-person-mod');
     if (personMod) {
       dirThreadFilterOpen = false;
@@ -31002,7 +31316,7 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
       return;
     }
     if (e.target.closest('[data-dir-back]')) {
-      dirPersonName = document.documentElement.dataset.theme === 'blue' ? (cosmoDirNames()[0] || '') : '';
+      dirPersonName = '';
       renderDir();
       return;
     }
@@ -33962,6 +34276,25 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     const skip = new Set(followNames);
     const recs = dirPeople().filter((person) => !skip.has(person.name) && cosmoColMatch(person, query));
     const parts = [];
+    const explore = document.createElement('button');
+    explore.type = 'button';
+    explore.className = 'cosmo-col-row cosmo-col-explore' + (!dirPersonName ? ' is-on' : '');
+    explore.dataset.cosmoPublic = '1';
+    explore.setAttribute('aria-label', 'Explore');
+    if (!dirPersonName) explore.setAttribute('aria-current', 'page');
+    const exploreAv = document.createElement('span');
+    exploreAv.className = 'cosmo-col-av';
+    const planet = document.querySelector('[data-rail="cosmo"] .rail-ico-planet');
+    if (planet) exploreAv.append(planet.cloneNode(true));
+    const exploreCopy = document.createElement('span');
+    exploreCopy.className = 'cosmo-col-copy';
+    const exploreName = document.createElement('b');
+    exploreName.textContent = 'Explore';
+    const exploreBlurb = document.createElement('small');
+    exploreBlurb.textContent = 'Posts from every Cosmo';
+    exploreCopy.append(exploreName, exploreBlurb);
+    explore.append(exploreAv, exploreCopy);
+    parts.push(explore);
     const followK = document.createElement('p');
     followK.className = 'cosmo-col-k';
     followK.textContent = 'Following';
@@ -34002,6 +34335,21 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     paintCosmoCol();
   });
   document.getElementById('cosmoColList')?.addEventListener('click', (e) => {
+    const explore = e.target.closest('[data-cosmo-public]');
+    if (explore) {
+      closePostDetail();
+      dirPersonName = '';
+      dirChanTab = 'threads';
+      dirThreadQ = '';
+      dirAsk = '';
+      dirThreadFilter = 'all';
+      dirThreadFilterOpen = false;
+      dirComposeOpen = false;
+      dirGroupMenu = '';
+      dirChatsOpen = false;
+      renderDir();
+      return;
+    }
     const follow = e.target.closest('[data-cosmo-col-follow]');
     if (follow) {
       const name = follow.dataset.cosmoColFollow;
