@@ -12760,12 +12760,23 @@
     grid-template-rows: auto auto minmax(0, 1fr);
     align-content: stretch;
     padding-bottom: 0;
+    overflow: hidden;
+    overscroll-behavior: contain;
   }
   html[data-theme="blue"] #dirHost.is-person.chats-on #dirPerson { display: contents; }
   html[data-theme="blue"] #dirHost.is-person.chats-on .dir-chan-cover { display: none; }
   html[data-theme="blue"] #dirHost.is-person.chats-on .dir-chan-head { grid-column: 1 / -1; grid-row: 1; }
   html[data-theme="blue"] #dirHost.is-person.chats-on .dir-chan-tabs { grid-column: 1 / -1; grid-row: 2; }
-  html[data-theme="blue"] #dirHost.is-person.chats-on .dir-chan-panel { grid-column: 1; grid-row: 3; min-width: 0; }
+  html[data-theme="blue"] #dirHost.is-person.chats-on .dir-chan-panel {
+    grid-column: 1;
+    grid-row: 3;
+    min-width: 0;
+    min-height: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding-bottom: 24px;
+    scrollbar-gutter: stable;
+  }
   html[data-theme="blue"] #dirChatsSide { display: none; }
   html[data-theme="blue"] #dirHost.is-person.chats-on #dirChatsSide {
     display: flex;
@@ -12778,6 +12789,7 @@
     min-width: 0;
     min-height: 0;
     overflow: auto;
+    overscroll-behavior: contain;
     padding: 18px 20px 24px 8px;
     background: transparent;
   }
