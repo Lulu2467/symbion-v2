@@ -15019,14 +15019,12 @@
     white-space: nowrap;
   }
   html[data-theme="blue"] #dirHost .dir-chan-acts .dir-act:hover { background: #316479; }
-  html[data-theme="blue"] #dirHost .dir-chan-acts .dir-act.is-main,
-  html[data-theme="blue"] #dirHost .dir-chan-acts .dir-act.is-chat {
+  html[data-theme="blue"] #dirHost .dir-chan-acts .dir-act.is-main {
     border: 0;
     background: #3c7a94;
     color: #fff;
   }
-  html[data-theme="blue"] #dirHost .dir-chan-acts .dir-act.is-main:hover,
-  html[data-theme="blue"] #dirHost .dir-chan-acts .dir-act.is-chat:hover { background: #316479; }
+  html[data-theme="blue"] #dirHost .dir-chan-acts .dir-act.is-main:hover { background: #316479; }
   html[data-theme="blue"] #dirHost .dir-chan-acts .dir-act[data-dir-follow],
   html[data-theme="blue"] #dirHost .dir-chan-acts .dir-act[data-dir-follow].is-main,
   html[data-theme="blue"] #dirHost .dir-chan-acts .dir-act[data-dir-follow]:not(.is-main) {
@@ -15244,16 +15242,18 @@
   }
   html[data-theme="blue"] #dirChatsSide .dir-side-open:hover { background: #ebf5fa; border-color: #9eb8c6; }
   html[data-theme="blue"] #dirHost .dir-chan-acts .dir-act.is-chat {
+    box-sizing: border-box;
     max-width: none;
     padding: 0 12px;
-    border: 0;
-    background: #3c7a94;
-    color: #fff;
+    border: 1px solid #c5d4de;
+    background: #fff;
+    color: #1d1d1f;
     gap: 6px;
   }
   html[data-theme="blue"] #dirHost .dir-chan-acts .dir-act.is-chat:hover {
-    background: #316479;
-    color: #fff;
+    background: #f6f7f8;
+    border-color: #9eb8c6;
+    color: #1d1d1f;
   }
   html[data-theme="blue"] #dirHost .dir-chan-acts .dir-act.is-chat {
     overflow: visible;
@@ -15272,7 +15272,7 @@
     border-radius: 50%;
     object-fit: cover;
     display: block;
-    outline: 1px solid rgba(255, 255, 255, 0.7);
+    outline: 1px solid rgba(0, 0, 0, 0.1);
     outline-offset: -1px;
   }
   html[data-theme="blue"] #dirHost .dir-chan-acts .dir-chat-star {
@@ -15284,6 +15284,7 @@
     border-radius: 50%;
     background: #fff;
     color: #3c7a94;
+    box-shadow: 0 0 0 1px #c5d4de;
     display: inline-flex;
     align-items: center;
     justify-content: center;
