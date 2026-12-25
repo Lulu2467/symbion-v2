@@ -13047,11 +13047,11 @@
     display: flex;
     flex-direction: column;
     align-items: stretch;
-    gap: 8px;
+    gap: 10px;
     width: 100%;
     min-height: 0;
     margin: 0;
-    padding: 16px 4px 14px;
+    padding: 18px 0 16px;
     border: 0;
     border-bottom: 1px solid #e6e8ec;
     border-radius: 0;
@@ -13062,6 +13062,8 @@
     cursor: pointer;
   }
   html[data-theme="blue"] #dirHost .dir-person-mod:hover { background: #f4f8fa; box-shadow: none; }
+  html[data-theme="blue"] #dirHost .dir-person-mod.is-local { cursor: default; }
+  html[data-theme="blue"] #dirHost .dir-person-mod.is-local:hover { background: transparent; }
   html[data-theme="blue"] #dirHost .dir-person-mod .dir-tb-who {
     display: flex;
     align-items: center;
@@ -13069,8 +13071,8 @@
     min-width: 0;
   }
   html[data-theme="blue"] #dirHost .dir-person-mod .dir-tb-av {
-    width: 36px;
-    height: 36px;
+    width: 40px;
+    height: 40px;
     flex: none;
     border-radius: 50%;
     overflow: hidden;
@@ -13091,16 +13093,16 @@
     text-overflow: ellipsis;
     white-space: nowrap;
     color: #1a1d21;
-    font-size: 14px;
-    font-weight: 600;
+    font-size: 15px;
+    font-weight: 650;
     line-height: 20px;
   }
   html[data-theme="blue"] #dirHost .dir-person-mod .dir-tb-title {
     margin: 0;
     color: #1a1d21;
-    font-size: 16px;
+    font-size: 17px;
     font-weight: 650;
-    line-height: 1.45;
+    line-height: 1.4;
   }
   html[data-theme="blue"] #dirHost .dir-person-mod .dir-quote {
     margin: 0;
@@ -13108,7 +13110,7 @@
     border-radius: 0;
     background: transparent;
     color: #1a1d21;
-    font-size: 14px;
+    font-size: 15px;
     line-height: 1.65;
   }
   html[data-theme="blue"] #dirHost .dir-person-mod img.dir-tb-pic {
@@ -13122,9 +13124,10 @@
     background: #f6f7f8;
   }
   html[data-theme="blue"] #dirHost .dir-person-mod .dir-tb-foot {
-    display: flex;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     align-items: center;
-    gap: 22px;
+    width: min(100%, 360px);
     margin-top: 2px;
     color: #8b919a;
     font-size: 13px;
@@ -13135,8 +13138,15 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
+    min-width: 0;
+    height: 20px;
   }
-  html[data-theme="blue"] #dirHost .dir-person-mod .dir-tb-stat svg { width: 16px; height: 16px; display: block; }
+  html[data-theme="blue"] #dirHost .dir-person-mod .dir-tb-stat svg {
+    width: 18px;
+    height: 18px;
+    flex: none;
+    display: block;
+  }
   html[data-theme="blue"] #dirHost .dir-person .dir-empty { margin: 8px 0 0; text-align: left; }
   html[data-theme="blue"] #dirHost .dir-av[data-tone="mint"] { background: #d7efe4; color: #2f7d62; }
   .frame.citta-open #dirHost .dir-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -22579,6 +22589,9 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
   let screen = 'home', tutorialStep = 1, tutorialDocPhase = null, cittaExpanded = false, newTipSeen = false, postTutorialTipPending = false, teamOpen = false, dirOpen = false, dirTab = 'cosmo', dirPersonName = '', dirQuery = '', dirGroup = 'All', dirSort = 'all', deskOpen = false, settingsOpen = false, settingsSection = 'profile', symbionOpen = false, meTab = 'portal';
   let dirChanTab = 'threads', dirThreadQ = '', dirAsk = '', dirGroupMenu = '', dirChatsOpen = false;
   let dirThreadFilter = 'all', dirThreadFilterOpen = false, dirComposeOpen = false;
+  const DIR_SHARE_ICON = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 13a8 8 0 1 1-8-8m3-2h4c1.414 0 2.121 0 2.56.44C21 3.878 21 4.585 21 6v4m-1-6l-9 9"/></svg>';
+  const DIR_COMMENT_ICON = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="square" stroke-linejoin="round" stroke-width="1.5" d="M12 18.001h3c3.3 0 4.95 0 5.975-1.025S22 14.301 22 11.001v-1.5c0-3.3 0-4.95-1.025-5.975S18.3 2.501 15 2.501H9c-3.3 0-4.95 0-5.975 1.025S2 6.201 2 9.501v4.5c0 .465 0 .697.022.892a3.5 3.5 0 0 0 3.086 3.086c.195.022.428.022.892.022v2.08c0 .823 0 1.235.264 1.376s.606-.087 1.29-.543z"/></svg>';
+  const DIR_LIKE_ICON = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 12.5v6c0 .465 0 .697.038.89a2 2 0 0 0 1.572 1.572c.193.038.425.038.89.038s.697 0 .89-.038a2 2 0 0 0 1.572-1.572C7 19.197 7 18.965 7 18.5v-6c0-.465 0-.697-.038-.89a2 2 0 0 0-1.572-1.572C5.197 10 4.965 10 4.5 10s-.697 0-.89.038a2 2 0 0 0-1.572 1.572C2 11.803 2 12.035 2 12.5M14 10h5.51A2.49 2.49 0 0 1 22 12.49a10.8 10.8 0 0 1-.415 2.963l-.652 2.283A4.5 4.5 0 0 1 16.606 21H13.5c-2.8 0-5.667-1.167-6.5-2v-7c0-1 1.232-2.732 3-4.5c1.385-1.385 1.73-2.61 1.868-3.51c.088-.574.55-.99 1.132-.99c1 0 2.5 1 2.5 3s-1 3-1.5 4"/></svg>';
   const DIR_THREAD_FILTERS = [['all', 'All'], ['images', 'With images'], ['text', 'Text only'], ['liked', 'Most liked']];
   const DIR_FILTER_ICON = '<svg viewBox="0 0 1024 1024" aria-hidden="true"><path fill="currentColor" d="M880.1 154H143.9c-24.5 0-39.8 26.7-27.5 48L349 597.4V838c0 17.7 14.2 32 31.8 32h262.4c17.6 0 31.8-14.3 31.8-32V597.4L907.7 202c12.2-21.3-3.1-48-27.6-48zM603.4 798H420.6V642h182.9v156z m9.6-236.6l-9.5 16.6h-183l-9.5-16.6L212.7 226h598.6L613 561.4z"/></svg>';
   const dirGroupOpen = new Set();
@@ -27414,6 +27427,46 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     if (embed.contentDocument && embed.contentDocument.readyState === 'complete') send();
     else embed.addEventListener('load', send, { once: true });
   }
+  function dirThreadStat(icon, count) {
+    const stat = document.createElement('span');
+    stat.className = 'dir-tb-stat';
+    stat.innerHTML = icon;
+    const n = document.createElement('span');
+    n.textContent = String(count);
+    stat.appendChild(n);
+    return stat;
+  }
+  function dirThreadFoot(post) {
+    const foot = document.createElement('span');
+    foot.className = 'dir-tb-foot';
+    const box = document.createElement('div');
+    if (post) paintPostComments(box, post);
+    foot.append(
+      dirThreadStat(DIR_SHARE_ICON, 0),
+      dirThreadStat(DIR_COMMENT_ICON, post ? box.querySelectorAll('.post-cmt').length : 0),
+      dirThreadStat(DIR_LIKE_ICON, post ? (parseInt(post.likes, 10) || 0) : 0)
+    );
+    return foot;
+  }
+  function dirThreadWho(name, photo, initial, tone) {
+    const who = document.createElement('span');
+    who.className = 'dir-tb-who';
+    const av = document.createElement('span');
+    av.className = 'dir-tb-av' + (photo ? '' : ' ' + (tone || 'sky'));
+    if (photo) {
+      const face = document.createElement('img');
+      face.alt = '';
+      face.src = photo;
+      av.appendChild(face);
+    } else {
+      av.textContent = initial || (name || '').slice(0, 1);
+    }
+    const label = document.createElement('span');
+    label.className = 'dir-tb-name';
+    label.textContent = name;
+    who.append(av, label);
+    return who;
+  }
   function renderFollowPerson(host) {
     if (!host) return;
     const person = dirPeople().find((p) => p.name === dirPersonName);
@@ -27663,40 +27716,27 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
         shown = shown.slice().sort((a, b) => (parseInt(b.likes, 10) || 0) - (parseInt(a.likes, 10) || 0));
       }
       const askedShown = dirThreadFilter === 'images' ? [] : asked.filter((text) => !q || text.toLowerCase().includes(q));
-      askedShown.forEach((text) => {
-        const row = document.createElement('p');
-        row.className = 'dir-empty';
-        row.textContent = text;
-        panel.append(row);
-      });
-      if (shown.length) {
+      if (shown.length || askedShown.length) {
         const mods = document.createElement('div');
         mods.className = 'dir-person-mods';
+        askedShown.forEach((text) => {
+          const row = document.createElement('div');
+          row.className = 'dir-person-mod is-local';
+          const title = document.createElement('b');
+          title.className = 'dir-tb-title';
+          title.textContent = text;
+          row.append(dirThreadWho('Lulu', '', 'LU', 'sky'), title, dirThreadFoot(null));
+          mods.appendChild(row);
+        });
         shown.forEach((post) => {
           const mod = document.createElement('button');
           mod.type = 'button';
           mod.className = 'dir-person-mod';
           mod.dataset.postIndex = String(DIR_POSTS.indexOf(post));
-          const who = document.createElement('span');
-          who.className = 'dir-tb-who';
-          const av = document.createElement('span');
-          av.className = 'dir-tb-av' + (post.photo ? '' : ' ' + (post.av || post.tone || 'sky'));
-          if (post.photo) {
-            const face = document.createElement('img');
-            face.alt = '';
-            face.src = post.photo;
-            av.appendChild(face);
-          } else {
-            av.textContent = post.initial || (post.name || '').slice(0, 1);
-          }
-          const name = document.createElement('span');
-          name.className = 'dir-tb-name';
-          name.textContent = post.name;
-          who.append(av, name);
           const title = document.createElement('b');
           title.className = 'dir-tb-title';
           title.textContent = post.title;
-          mod.append(who, title);
+          mod.append(dirThreadWho(post.name, post.photo, post.initial, post.av || post.tone), title);
           if (post.quote) {
             const quote = document.createElement('p');
             quote.className = 'dir-quote';
@@ -27710,24 +27750,7 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
             shot.src = post.img;
             mod.appendChild(shot);
           }
-          const foot = document.createElement('span');
-          foot.className = 'dir-tb-foot';
-          const comments = document.createElement('span');
-          comments.className = 'dir-tb-stat';
-          comments.innerHTML = '<svg viewBox="0 0 1024 1024" fill="currentColor" aria-hidden="true"><path d="M157.568 751.296c-11.008-18.688-18.218667-31.221333-21.802667-37.909333A424.885333 424.885333 0 0 1 85.333333 512C85.333333 276.362667 276.362667 85.333333 512 85.333333s426.666667 191.029333 426.666667 426.666667-191.029333 426.666667-426.666667 426.666667a424.778667 424.778667 0 0 1-219.125333-60.501334 2786.56 2786.56 0 0 0-20.053334-11.765333l-104.405333 28.48c-23.893333 6.506667-45.802667-15.413333-39.285333-39.296l28.437333-104.288z m65.301333 3.786667l-17.258666 63.306666 63.306666-17.258666a32 32 0 0 1 24.522667 3.210666 4515.84 4515.84 0 0 1 32.352 18.944A360.789333 360.789333 0 0 0 512 874.666667c200.298667 0 362.666667-162.368 362.666667-362.666667S712.298667 149.333333 512 149.333333 149.333333 311.701333 149.333333 512c0 60.586667 14.848 118.954667 42.826667 171.136 3.712 6.912 12.928 22.826667 27.370667 47.232a32 32 0 0 1 3.338666 24.714667z m145.994667-70.773334a32 32 0 1 1 40.917333-49.205333A159.189333 159.189333 0 0 0 512 672c37.888 0 73.674667-13.173333 102.186667-36.885333a32 32 0 0 1 40.917333 49.216A223.178667 223.178667 0 0 1 512 736a223.178667 223.178667 0 0 1-143.136-51.690667z"/></svg>';
-          const commentN = document.createElement('span');
-          const box = document.createElement('div');
-          paintPostComments(box, post);
-          commentN.textContent = String(box.querySelectorAll('.post-cmt').length);
-          comments.appendChild(commentN);
-          const likes = document.createElement('span');
-          likes.className = 'dir-tb-stat';
-          likes.innerHTML = '<svg viewBox="0 0 1024 1024" aria-hidden="true"><path fill="currentColor" d="M667.786667 117.333333C832.864 117.333333 938.666667 249.706667 938.666667 427.861333c0 138.250667-125.098667 290.506667-371.573334 461.589334a96.768 96.768 0 0 1-110.186666 0C210.432 718.368 85.333333 566.112 85.333333 427.861333 85.333333 249.706667 191.136 117.333333 356.213333 117.333333c59.616 0 100.053333 20.832 155.786667 68.096C567.744 138.176 608.170667 117.333333 667.786667 117.333333z m0 63.146667c-41.44 0-70.261333 15.189333-116.96 55.04-2.165333 1.845333-14.4 12.373333-17.941334 15.381333a32.32 32.32 0 0 1-41.770666 0c-3.541333-3.018667-15.776-13.536-17.941334-15.381333-46.698667-39.850667-75.52-55.04-116.96-55.04C230.186667 180.48 149.333333 281.258667 149.333333 426.698667 149.333333 537.6 262.858667 675.242667 493.632 834.826667a32.352 32.352 0 0 0 36.736 0C761.141333 675.253333 874.666667 537.6 874.666667 426.698667c0-145.44-80.853333-246.218667-206.88-246.218667z"/></svg>';
-          const likeN = document.createElement('span');
-          likeN.textContent = String(parseInt(post.likes, 10) || 0);
-          likes.appendChild(likeN);
-          foot.append(comments, likes);
-          mod.appendChild(foot);
+          mod.appendChild(dirThreadFoot(post));
           mods.appendChild(mod);
         });
         panel.append(mods);
