@@ -12694,7 +12694,7 @@
   html[data-theme="blue"] .frame.dir-on #dirHost.is-person .dir-body { flex: 1; min-width: 0; }
   html[data-theme="blue"] .frame.dir-on #dirHost.is-person.chats-on .dir-body {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 380px;
+    grid-template-columns: minmax(0, 1fr) 320px;
     grid-template-rows: auto auto minmax(0, 1fr);
     align-content: stretch;
     padding-bottom: 0;
@@ -12712,32 +12712,61 @@
     box-sizing: border-box;
     grid-column: 2;
     grid-row: 3 / -1;
-    width: 380px;
+    width: 320px;
     min-width: 0;
     min-height: 0;
     overflow: auto;
-    padding: 18px 20px 24px 8px;
+    padding: 66px 20px 24px 8px;
     background: transparent;
   }
   html[data-theme="blue"] #dirChatsSide .dir-side-card {
     box-sizing: border-box;
-    padding: 16px 16px 8px;
+    padding: 16px 16px 10px;
     border: 1px solid #e6e8ec;
     border-radius: 12px;
     background: #fff;
   }
-  html[data-theme="blue"] #dirChatsSide .dir-groups-hd { margin-bottom: 4px; }
-  html[data-theme="blue"] #dirChatsSide .dir-groups-hd h3 { font-size: 15px; }
+  html[data-theme="blue"] #dirChatsSide .dir-groups-hd { margin: 0 0 8px; }
+  html[data-theme="blue"] #dirChatsSide .dir-groups-hd h3 {
+    font-size: 15px;
+    font-weight: 650;
+    line-height: 22px;
+    color: #1d1d1f;
+  }
   html[data-theme="blue"] #dirChatsSide .dir-group-item { border-bottom: 0; }
-  html[data-theme="blue"] #dirChatsSide .dir-group-item .dir-group-row { padding: 10px 0; gap: 10px; }
-  html[data-theme="blue"] #dirChatsSide .dir-group-ico { width: 40px; height: 40px; border-radius: 8px; }
+  html[data-theme="blue"] #dirChatsSide .dir-group-item .dir-group-row {
+    align-items: center;
+    padding: 8px 0;
+    gap: 10px;
+  }
+  html[data-theme="blue"] #dirChatsSide .dir-group-ico {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    font-size: 13px;
+  }
   html[data-theme="blue"] #dirChatsSide .dir-group-main b {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 20px;
+    color: #1d1d1f;
   }
   html[data-theme="blue"] #dirChatsSide .dir-group-main small {
-    white-space: normal;
+    margin-top: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: #8b919a;
+    font-size: 12px;
+    line-height: 16px;
+  }
+  html[data-theme="blue"] #dirChatsSide .dir-group-more {
+    width: 24px;
+    height: 24px;
+    color: #b0b4ba;
   }
   html[data-theme="blue"] #dirChatsSide .dir-group-status {
     height: auto;
@@ -12750,7 +12779,12 @@
     color: #3c7a94;
     font-weight: 600;
   }
-  html[data-theme="blue"] #dirChatsSide .dir-group-sub { padding: 0 0 8px 50px; }
+  html[data-theme="blue"] #dirChatsSide .dir-group-sub {
+    padding: 0 0 8px 50px;
+    color: #656d76;
+    font-size: 12px;
+    line-height: 16px;
+  }
   html[data-theme="blue"] #dirChatsSide .dir-empty { margin: 8px 0 12px; }
   html[data-theme="blue"] #dirHost .dir-chan-acts .dir-act.is-chat {
     max-width: none;
@@ -27685,14 +27719,6 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
       item.className = 'dir-group-item';
       const row = document.createElement('div');
       row.className = 'dir-group-row';
-      const caret = document.createElement('button');
-      caret.type = 'button';
-      caret.className = 'dir-group-caret';
-      caret.dataset.dirGroupOpen = group.id;
-      caret.setAttribute('aria-label', group.subs && group.subs.length ? 'Show subgroups' : 'No subgroups');
-      caret.setAttribute('aria-expanded', dirGroupOpen.has(group.id) ? 'true' : 'false');
-      caret.disabled = !(group.subs && group.subs.length);
-      caret.textContent = group.subs && group.subs.length ? '›' : '';
       const ico = document.createElement('span');
       ico.className = 'dir-group-ico';
       ico.textContent = lectureInitials(group.name);
@@ -27703,8 +27729,7 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
       const gName = document.createElement('b');
       gName.textContent = group.name;
       const meta = document.createElement('small');
-      const full = group.members >= 500;
-      meta.textContent = (group.locked ? 'Protected · ' : '') + group.members + ' / 500' + (full ? ' · Full' : '') + (group.subs && group.subs.length ? ' · ' + group.subs.length + ' subgroup' + (group.subs.length > 1 ? 's' : '') : '') + ' · ' + cosmoGroupStatus(group);
+      meta.textContent = group.members + (group.members === 1 ? ' member' : ' members') + ' · ' + cosmoGroupStatus(group);
       main.append(gName, meta);
       const status = document.createElement('span');
       status.className = 'dir-group-status' + (!group.joined && !group.locked ? ' is-join' : '');
@@ -27717,7 +27742,7 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
       more.setAttribute('aria-label', 'More');
       more.setAttribute('aria-expanded', dirGroupMenu === group.id ? 'true' : 'false');
       more.textContent = '···';
-      row.append(caret, ico, main, status, more);
+      row.append(ico, main, status, more);
       item.append(row);
       if (dirGroupMenu === group.id) {
         const menu = document.createElement('div');
@@ -27730,7 +27755,7 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
         menu.append(act);
         item.append(menu);
       }
-      if (dirGroupOpen.has(group.id) && group.subs && group.subs.length) {
+      if (group.subs && group.subs.length) {
         group.subs.forEach((subName) => {
           const sub = document.createElement('div');
           sub.className = 'dir-group-sub';
