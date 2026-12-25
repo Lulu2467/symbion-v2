@@ -1662,7 +1662,15 @@
     border: 0; border-bottom: 1px solid #e6e8ec; background: transparent; text-align: left; color: inherit;
   }
   html[data-theme="blue"] #symbionHost .studio-block .studio-line:last-child { border-bottom: 0; }
-  html[data-theme="blue"] #symbionHost button.studio-line { cursor: pointer; font: inherit; }
+  html[data-theme="blue"] #symbionHost button.studio-line {
+    cursor: pointer;
+    font: inherit;
+    width: calc(100% + 16px);
+    margin: 0 -8px;
+    padding-left: 8px;
+    padding-right: 8px;
+    border-radius: 10px;
+  }
   html[data-theme="blue"] #symbionHost button.studio-line:hover { background: #f6f7f8; }
   html[data-theme="blue"] #symbionHost .studio-line .grow { min-width: 0; flex: 1; }
   html[data-theme="blue"] #symbionHost .studio-line b { display: block; font-size: 14px; font-weight: 650; }
