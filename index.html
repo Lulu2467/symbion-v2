@@ -12582,6 +12582,16 @@
   html[data-theme="blue"] #dirHost .dir-chan-id b { display: block; font-size: 22px; font-weight: 650; line-height: 1.2; color: #1d1d1f; }
   html[data-theme="blue"] #dirHost .dir-chan-id small { display: block; margin-top: 4px; color: #656d76; font-size: 13px; line-height: 1.35; }
   html[data-theme="blue"] #dirHost .dir-chan-acts { display: flex; align-items: center; gap: 8px; flex: none; padding: 31px 0 0; }
+  html[data-theme="blue"] #dirHost .dir-chan-acts:has(.is-chat) {
+    display: inline-grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    align-items: center;
+  }
+  html[data-theme="blue"] #dirHost .dir-chan-acts:has(.is-chat) .dir-act {
+    box-sizing: border-box;
+    width: 100%;
+  }
   html[data-theme="blue"] #dirHost .dir-chan-acts .dir-act {
     height: 32px;
     padding: 0 16px;
