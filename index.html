@@ -30676,7 +30676,7 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
       points: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3.324 13.011c.35-3.002.862-5.253 1.337-6.852c.389-1.312.584-1.968 1.382-2.563S7.657 3 9.289 3h5.422c1.632 0 2.448 0 3.246.596c.798.595.993 1.251 1.382 2.563c.475 1.599.987 3.85 1.338 6.852c.413 3.539.619 5.308-.574 6.648C18.909 21 16.976 21 13.108 21h-2.216c-3.868 0-5.801 0-6.995-1.34s-.986-3.11-.573-6.649"/><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 7a3 3 0 1 0 6 0"/></svg>'
     };
     if (dirChanTab !== 'threads' && dirChanTab !== 'points') dirChanTab = 'threads';
-    [['threads', 'Threads'], ['points', 'Points']].forEach(([tabId, label]) => {
+    [['threads', 'Threads'], ['points', 'Token Mall']].forEach(([tabId, label]) => {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.dataset.dirChanTab = tabId;
@@ -30692,7 +30692,7 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     if (dirChanTab === 'points') {
       const empty = document.createElement('p');
       empty.className = 'dir-empty';
-      empty.textContent = 'Points mall waits for the Token wallet.';
+      empty.textContent = 'Token Mall waits for the Token wallet.';
       panel.append(empty);
     } else {
       const filterWrap = document.createElement('div');
