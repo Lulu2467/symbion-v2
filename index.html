@@ -27151,7 +27151,7 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
       return;
     }
     const rail = cosmoRailOf(person.name);
-    const following = rail && cosmoOn.has(rail);
+    const following = rail ? cosmoOn.has(rail) : cosmoOn.has(person.name);
     const followBtn = dirAct(following ? 'Following' : 'Follow', 'dirFollow', !following);
     followBtn.dataset.dirFollow = rail || person.name;
     const avatar = cosmoAvatarOf(person.name);
@@ -30729,7 +30729,10 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
   ];
   const cosmoOn = new Set(COSMO_MANAGE.map((row) => row.rail));
   function cosmoDirNames() {
-    return COSMO_MANAGE.filter((row) => cosmoOn.has(row.rail) && row.dir).map((row) => row.dir);
+    const managed = COSMO_MANAGE.filter((row) => cosmoOn.has(row.rail) && row.dir).map((row) => row.dir);
+    const known = new Set(managed);
+    const extra = dirPeople().map((person) => person.name).filter((name) => cosmoOn.has(name) && !known.has(name));
+    return managed.concat(extra);
   }
   function paintCosmoRail() {
     document.querySelectorAll('.rail-follow-row').forEach((row) => {
