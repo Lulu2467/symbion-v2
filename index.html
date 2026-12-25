@@ -12565,10 +12565,10 @@
   }
   html[data-theme="blue"] #dirHost .dir-chan-head {
     display: flex;
-    align-items: flex-end;
+    align-items: flex-start;
     gap: 16px;
     padding: 0 28px;
-    margin-top: -28px;
+    margin-top: -36px;
   }
   html[data-theme="blue"] #dirHost .dir-chan-head .dir-av {
     width: 72px;
@@ -12577,10 +12577,10 @@
     box-sizing: border-box;
     font-size: 22px;
   }
-  html[data-theme="blue"] #dirHost .dir-chan-id { min-width: 0; flex: 1; padding-bottom: 2px; }
+  html[data-theme="blue"] #dirHost .dir-chan-id { min-width: 0; flex: 1; padding: 44px 0 0; }
   html[data-theme="blue"] #dirHost .dir-chan-id b { display: block; font-size: 22px; font-weight: 650; line-height: 1.2; color: #1d1d1f; }
   html[data-theme="blue"] #dirHost .dir-chan-id small { display: block; margin-top: 4px; color: #656d76; font-size: 13px; line-height: 1.35; }
-  html[data-theme="blue"] #dirHost .dir-chan-acts { display: flex; align-items: center; gap: 8px; flex: none; padding-bottom: 4px; }
+  html[data-theme="blue"] #dirHost .dir-chan-acts { display: flex; align-items: center; gap: 8px; flex: none; padding: 44px 0 0; }
   html[data-theme="blue"] #dirHost .dir-chan-acts .dir-act {
     height: 32px;
     padding: 1px 16px 0;
@@ -12614,7 +12614,12 @@
     display: flex;
     align-items: center;
     gap: 12px;
-    padding: 10px 28px 0;
+    padding: 8px 0 0;
+  }
+  html[data-theme="blue"] #dirHost .dir-chan-side small {
+    color: #656d76;
+    font-size: 13px;
+    line-height: 1.35;
   }
   html[data-theme="blue"] #dirHost .dir-chan-side .dir-act {
     height: auto;
@@ -27118,7 +27123,6 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
       chat.dataset.dirTwin = avatar.id;
       acts.append(chat);
     }
-    head.append(dirAvatar(person), id, acts);
     const side = document.createElement('div');
     side.className = 'dir-chan-side';
     if (avatar) {
@@ -27132,6 +27136,8 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
       none.textContent = 'No public Avatar yet.';
       side.append(none);
     }
+    id.append(side);
+    head.append(dirAvatar(person), id, acts);
     const tabs = document.createElement('div');
     tabs.className = 'dir-chan-tabs dir-chan-nav';
     [['threads', 'Threads'], ['page', 'Cosmo Page'], ['course', 'Course Block'], ['groups', 'Groups'], ['points', 'Points']].forEach(([tabId, label]) => {
@@ -27353,7 +27359,7 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
         panel.append(sec);
       }
     }
-    host.replaceChildren(back, cover, head, side, tabs, panel);
+    host.replaceChildren(back, cover, head, tabs, panel);
   }
   function dirCard(p, rich) {
     const card = document.createElement(rich ? 'article' : 'button');
