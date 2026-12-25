@@ -12800,25 +12800,30 @@
   }
   html[data-theme="blue"] #dirHost .dir-chan-acts .dir-act.is-main:hover,
   html[data-theme="blue"] #dirHost .dir-chan-acts .dir-act.is-chat:hover { background: #316479; }
-  html[data-theme="blue"] #dirHost .dir-chan-acts .dir-act[data-dir-follow].is-main {
+  html[data-theme="blue"] #dirHost .dir-chan-acts .dir-act[data-dir-follow],
+  html[data-theme="blue"] #dirHost .dir-chan-acts .dir-act[data-dir-follow].is-main,
+  html[data-theme="blue"] #dirHost .dir-chan-acts .dir-act[data-dir-follow]:not(.is-main) {
     box-sizing: border-box;
-    border: 1px solid rgba(255, 255, 255, 0.55);
-    background: rgba(42, 58, 74, 0.78);
-    color: #fff;
-    backdrop-filter: blur(8px);
+    padding: 0 16px;
+    border: 1px solid #c5d4de;
+    background: transparent;
+    color: #3c7a94;
+    backdrop-filter: none;
   }
-  html[data-theme="blue"] #dirHost .dir-chan-acts .dir-act[data-dir-follow].is-main:hover {
-    background: rgba(32, 46, 60, 0.86);
-    border-color: rgba(255, 255, 255, 0.72);
-    color: #fff;
+  html[data-theme="blue"] #dirHost .dir-chan-acts .dir-act[data-dir-follow]:hover,
+  html[data-theme="blue"] #dirHost .dir-chan-acts .dir-act[data-dir-follow].is-main:hover,
+  html[data-theme="blue"] #dirHost .dir-chan-acts .dir-act[data-dir-follow]:not(.is-main):hover {
+    background: #f4f8fa;
+    border-color: #9eb8c6;
+    color: #316479;
   }
   html[data-theme="blue"] #dirHost .dir-chan-acts .dir-act[data-dir-follow]:not(.is-main) {
-    padding: 0 16px;
-    background: #eeeeee;
     color: #6e7073;
+    border-color: #d5d8de;
   }
   html[data-theme="blue"] #dirHost .dir-chan-acts .dir-act[data-dir-follow]:not(.is-main):hover {
-    background: #e4e4e4;
+    background: #f4f8fa;
+    border-color: #c5d4de;
     color: #5f6368;
   }
   html[data-theme="blue"] .frame.dir-on #dirHost.is-person .dir-body { flex: 1; min-width: 0; }
