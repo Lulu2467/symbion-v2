@@ -12064,36 +12064,73 @@
   html[data-theme="blue"] #cosmoCol .cosmo-col-copy b { font-size: 13px; font-weight: 600; line-height: 1.3; }
   html[data-theme="blue"] #cosmoCol .cosmo-col-row.is-on .cosmo-col-copy b { color: #316479; }
   html[data-theme="blue"] #cosmoCol .cosmo-col-copy small { margin-top: 2px; font-size: 12px; font-weight: 400; line-height: 1.3; color: #71777d; }
-  html[data-theme="blue"] #cosmoCol .cosmo-col-more {
+  html[data-theme="blue"] #cosmoCol .cosmo-col-rec {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 44px;
+    margin: 0;
+    padding: 4px 8px;
+    border-radius: 10px;
+  }
+  html[data-theme="blue"] #cosmoCol .cosmo-col-rec + .cosmo-col-rec { margin-top: 2px; }
+  html[data-theme="blue"] #cosmoCol .cosmo-col-rec:hover,
+  html[data-theme="blue"] #cosmoCol .cosmo-col-rec:focus-within { background: #f6f7f8; }
+  html[data-theme="blue"] #cosmoCol .cosmo-col-rec-main {
     display: flex;
     align-items: center;
     gap: 10px;
-    width: 100%;
-    min-height: 40px;
-    margin: 4px 0 0;
-    padding: 6px 8px;
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
     border: 0;
-    border-radius: 10px;
     background: transparent;
-    color: #3c7a94;
+    color: #1d1d1f;
     font: inherit;
-    font-size: 13px;
-    font-weight: 500;
     text-align: left;
     cursor: pointer;
   }
-  html[data-theme="blue"] #cosmoCol .cosmo-col-more:hover { background: #f4f8fa; }
-  html[data-theme="blue"] #cosmoCol .cosmo-col-more i {
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    background: #ebf5fa;
-    font-style: normal;
-    font-size: 18px;
+  html[data-theme="blue"] #cosmoCol .cosmo-col-rec .cosmo-col-av {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+  }
+  html[data-theme="blue"] #cosmoCol .cosmo-col-rec .cosmo-col-copy b {
+    font-size: 13px;
+    font-weight: 500;
+  }
+  html[data-theme="blue"] #cosmoCol .cosmo-col-follow {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    height: 24px;
+    padding: 0 10px;
+    border: 0;
+    border-radius: 999px;
+    background: #3c7a94;
+    color: #fff;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
     line-height: 1;
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+  }
+  html[data-theme="blue"] #cosmoCol .cosmo-col-rec:hover .cosmo-col-follow,
+  html[data-theme="blue"] #cosmoCol .cosmo-col-rec:focus-within .cosmo-col-follow {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  html[data-theme="blue"] #cosmoCol .cosmo-col-follow:hover { background: #316479; }
+  html[data-theme="blue"] #cosmoCol .cosmo-col-rec:hover .cosmo-col-copy,
+  html[data-theme="blue"] #cosmoCol .cosmo-col-rec:focus-within .cosmo-col-copy { padding-right: 62px; }
+  @media (hover: none) {
+    html[data-theme="blue"] #cosmoCol .cosmo-col-follow { opacity: 1; pointer-events: auto; }
+    html[data-theme="blue"] #cosmoCol .cosmo-col-rec .cosmo-col-copy { padding-right: 62px; }
   }
   html[data-theme="blue"] #cosmoCol .cosmo-col-empty {
     margin: 8px;
@@ -31313,7 +31350,6 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     if (typeof paintCosmoCol === 'function') paintCosmoCol();
   }
   let cosmoColQuery = '';
-  let cosmoColDiscover = false;
   function cosmoColPerson(name) {
     return dirPeople().find((person) => person.name === name) || null;
   }
@@ -31350,6 +31386,41 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     btn.append(av, copy);
     return btn;
   }
+  function cosmoColRec(person) {
+    const row = document.createElement('div');
+    row.className = 'cosmo-col-rec';
+    const main = document.createElement('button');
+    main.type = 'button';
+    main.className = 'cosmo-col-rec-main';
+    main.dataset.cosmoCol = person.name;
+    main.setAttribute('aria-label', person.name);
+    const av = document.createElement('span');
+    av.className = 'cosmo-col-av';
+    if (person.photo) {
+      const img = document.createElement('img');
+      img.alt = '';
+      img.src = person.photo;
+      img.addEventListener('error', () => {
+        img.remove();
+        av.textContent = person.letter || lectureInitials(person.name);
+      });
+      av.appendChild(img);
+    } else av.textContent = person.letter || lectureInitials(person.name);
+    const copy = document.createElement('span');
+    copy.className = 'cosmo-col-copy';
+    const name = document.createElement('b');
+    name.textContent = person.name;
+    copy.append(name);
+    main.append(av, copy);
+    const follow = document.createElement('button');
+    follow.type = 'button';
+    follow.className = 'cosmo-col-follow';
+    follow.dataset.cosmoColFollow = cosmoRailOf(person.name) || person.name;
+    follow.textContent = 'Follow';
+    follow.setAttribute('aria-label', 'Follow ' + person.name);
+    row.append(main, follow);
+    return row;
+  }
   function paintCosmoCol() {
     const host = document.getElementById('cosmoColList');
     const col = document.getElementById('cosmoCol');
@@ -31370,24 +31441,16 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
       empty.textContent = query ? 'No Cosmos match.' : 'No Cosmos followed yet.';
       parts.push(empty);
     } else follows.forEach((person) => parts.push(cosmoColRow(person)));
-    const more = document.createElement('button');
-    more.type = 'button';
-    more.className = 'cosmo-col-more';
-    more.dataset.cosmoDiscover = '1';
-    more.innerHTML = '<i aria-hidden="true">+</i><span>Discover more</span>';
-    parts.push(more);
-    if (cosmoColDiscover || (query && recs.length)) {
-      const recK = document.createElement('p');
-      recK.className = 'cosmo-col-k';
-      recK.textContent = 'Recommended';
-      parts.push(recK);
-      if (!recs.length) {
-        const empty = document.createElement('p');
-        empty.className = 'cosmo-col-empty';
-        empty.textContent = 'No Cosmos match.';
-        parts.push(empty);
-      } else recs.slice(0, 8).forEach((person) => parts.push(cosmoColRow(person)));
-    }
+    const recK = document.createElement('p');
+    recK.className = 'cosmo-col-k';
+    recK.textContent = 'Discover more';
+    parts.push(recK);
+    if (!recs.length) {
+      const empty = document.createElement('p');
+      empty.className = 'cosmo-col-empty';
+      empty.textContent = query ? 'No Cosmos match.' : 'No more Cosmos to discover.';
+      parts.push(empty);
+    } else recs.forEach((person) => parts.push(cosmoColRec(person)));
     host.replaceChildren(...parts);
   }
   function openCosmoPerson(name) {
@@ -31408,12 +31471,13 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     paintCosmoCol();
   });
   document.getElementById('cosmoColList')?.addEventListener('click', (e) => {
-    const more = e.target.closest('[data-cosmo-discover]');
-    if (more) {
-      cosmoColDiscover = true;
-      if (!dirOpen) openDir('cosmo');
-      dirPersonName = '';
-      renderDir();
+    const follow = e.target.closest('[data-cosmo-col-follow]');
+    if (follow) {
+      const name = follow.dataset.cosmoColFollow;
+      if (name) cosmoOn.add(name);
+      paintCosmoRail();
+      paintCosmoManage();
+      if (dirOpen) renderDir();
       return;
     }
     const row = e.target.closest('[data-cosmo-col]');
