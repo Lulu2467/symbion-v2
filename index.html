@@ -12730,7 +12730,7 @@
   html[data-theme="blue"] #dirChatsSide .dir-empty { margin: 8px 0 12px; }
   html[data-theme="blue"] #dirHost .dir-chan-acts .dir-act.is-chat {
     max-width: none;
-    padding: 0 12px 0 4px;
+    padding: 0 12px;
     border: 0;
     background: #3c7a94;
     color: #fff;
@@ -12745,7 +12745,9 @@
   }
   html[data-theme="blue"] #dirHost .dir-chan-acts .dir-chat-av {
     position: relative;
-    width: 20px;
+    display: flex;
+    align-items: center;
+    width: 23px;
     height: 20px;
     flex: none;
   }
@@ -12760,8 +12762,8 @@
   }
   html[data-theme="blue"] #dirHost .dir-chan-acts .dir-chat-star {
     position: absolute;
-    right: -3px;
-    bottom: -2px;
+    right: 0;
+    bottom: 0;
     width: 10px;
     height: 10px;
     border-radius: 50%;
