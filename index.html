@@ -12667,18 +12667,29 @@
     background: #e4e4e4;
     color: #5f6368;
   }
-  html[data-theme="blue"] #dirHost .dir-chan-acts .dir-act[data-dir-chats] {
+  html[data-theme="blue"] #dirHost .dir-act[data-dir-chats] {
     box-sizing: border-box;
+    flex: none;
+    height: 32px;
+    padding: 0 16px;
     border: 1px solid #c5d4de;
+    border-radius: 999px;
     background: #fff;
     color: #3c7a94;
+    font-size: 13px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
   }
-  html[data-theme="blue"] #dirHost .dir-chan-acts .dir-act[data-dir-chats]:hover,
-  html[data-theme="blue"] #dirHost .dir-chan-acts .dir-act[data-dir-chats][aria-expanded="true"] {
+  html[data-theme="blue"] #dirHost .dir-act[data-dir-chats]:hover,
+  html[data-theme="blue"] #dirHost .dir-act[data-dir-chats][aria-expanded="true"] {
     background: #f6f7f8;
     border-color: #c5d4de;
     color: #3c7a94;
   }
+  html[data-theme="blue"] #dirHost .dir-chan-tools.is-chats { justify-content: flex-end; }
   html[data-theme="blue"] .frame.dir-on #dirHost.is-person .dir-body { flex: 1; min-width: 0; }
   html[data-theme="blue"] .frame.dir-on #dirHost.is-person.chats-on .dir-body {
     display: grid;
@@ -27280,7 +27291,6 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     const chatsBtn = dirAct('Chats', 'dirChats', false);
     chatsBtn.setAttribute('aria-expanded', dirChatsOpen ? 'true' : 'false');
     chatsBtn.setAttribute('aria-controls', 'dirChatsSide');
-    acts.append(chatsBtn);
     if (avatar) {
       const chat = dirAct('', 'dirTwin', true);
       chat.classList.add('is-chat');
@@ -27332,6 +27342,10 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     const panel = document.createElement('div');
     panel.className = 'dir-chan-panel';
     if (dirChanTab === 'course') {
+      const chatsTools = document.createElement('div');
+      chatsTools.className = 'dir-chan-tools is-chats';
+      chatsTools.append(chatsBtn);
+      panel.append(chatsTools);
       if (person.name === 'Gunther Roland') {
         const card = document.createElement('div');
         card.className = 'dir-course-card';
@@ -27352,6 +27366,10 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
         panel.append(empty);
       }
     } else if (dirChanTab === 'points') {
+      const chatsTools = document.createElement('div');
+      chatsTools.className = 'dir-chan-tools is-chats';
+      chatsTools.append(chatsBtn);
+      panel.append(chatsTools);
       const empty = document.createElement('p');
       empty.className = 'dir-empty';
       empty.textContent = 'Points mall waits for the Token wallet.';
@@ -27379,7 +27397,7 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
       ask.append(askIn, askGo);
       const tools = document.createElement('div');
       tools.className = 'dir-chan-tools';
-      tools.append(find, ask);
+      tools.append(find, ask, chatsBtn);
       panel.append(tools);
       const q = dirThreadQ.trim().toLowerCase();
       const asked = dirAsked[person.name] || [];
