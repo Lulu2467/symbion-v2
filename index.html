@@ -12667,61 +12667,47 @@
     background: #e4e4e4;
     color: #5f6368;
   }
-  html[data-theme="blue"] #dirHost .dir-act[data-dir-chats] {
-    box-sizing: border-box;
-    flex: none;
-    height: 32px;
-    padding: 0 16px;
-    border: 1px solid #c5d4de;
-    border-radius: 999px;
-    background: #fff;
-    color: #3c7a94;
-    font-size: 13px;
-    font-weight: 600;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    line-height: 1;
-  }
-  html[data-theme="blue"] #dirHost .dir-act[data-dir-chats]:hover,
-  html[data-theme="blue"] #dirHost .dir-act[data-dir-chats][aria-expanded="true"] {
-    background: #f6f7f8;
-    border-color: #c5d4de;
-    color: #3c7a94;
-  }
-  html[data-theme="blue"] #dirHost .dir-chan-tools.is-chats { justify-content: flex-end; }
-  html[data-theme="blue"] .frame.dir-on #dirHost.is-person .dir-body { flex: 1; min-width: 0; }
-  html[data-theme="blue"] .frame.dir-on #dirHost.is-person.chats-on .dir-body {
+  html[data-theme="blue"] .frame.dir-on #dirHost.is-person .dir-body {
+    flex: 1;
+    min-width: 0;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 400px;
+    grid-template-columns: minmax(0, 1fr) 380px;
     grid-template-rows: auto auto auto minmax(0, 1fr);
     align-content: stretch;
     padding-bottom: 0;
   }
-  html[data-theme="blue"] #dirHost.is-person.chats-on #dirPerson { display: contents; }
-  html[data-theme="blue"] #dirHost.is-person.chats-on .dir-chan-cover { grid-column: 1 / -1; grid-row: 1; }
-  html[data-theme="blue"] #dirHost.is-person.chats-on .dir-chan-head { grid-column: 1; grid-row: 2; }
-  html[data-theme="blue"] #dirHost.is-person.chats-on .dir-chan-tabs { grid-column: 1; grid-row: 3; }
-  html[data-theme="blue"] #dirHost.is-person.chats-on .dir-chan-panel { grid-column: 1; grid-row: 4; min-width: 0; }
+  html[data-theme="blue"] #dirHost.is-person #dirPerson { display: contents; }
+  html[data-theme="blue"] #dirHost.is-person .dir-chan-cover { grid-column: 1 / -1; grid-row: 1; }
+  html[data-theme="blue"] #dirHost.is-person .dir-chan-head { grid-column: 1; grid-row: 2; }
+  html[data-theme="blue"] #dirHost.is-person .dir-chan-tabs { grid-column: 1; grid-row: 3; }
+  html[data-theme="blue"] #dirHost.is-person .dir-chan-panel { grid-column: 1; grid-row: 4; min-width: 0; }
   html[data-theme="blue"] #dirChatsSide { display: none; }
-  html[data-theme="blue"] #dirHost.chats-on #dirChatsSide {
+  html[data-theme="blue"] #dirHost.is-person #dirChatsSide {
     display: flex;
     flex-direction: column;
     flex: none;
     box-sizing: border-box;
     grid-column: 2;
     grid-row: 2 / -1;
-    width: 400px;
+    width: 380px;
     min-width: 0;
     min-height: 0;
     overflow: auto;
-    padding: 20px 16px 24px;
-    background: #fff;
-    border-left: 1px solid #e6e8ec;
+    padding: 16px 20px 24px 8px;
+    background: transparent;
   }
-  html[data-theme="blue"] #dirChatsSide .dir-groups-hd { margin-bottom: 8px; }
-  html[data-theme="blue"] #dirChatsSide .dir-group-item:last-child { border-bottom: 0; }
+  html[data-theme="blue"] #dirChatsSide .dir-side-card {
+    box-sizing: border-box;
+    padding: 16px 16px 8px;
+    border: 1px solid #e6e8ec;
+    border-radius: 12px;
+    background: #fff;
+  }
+  html[data-theme="blue"] #dirChatsSide .dir-groups-hd { margin-bottom: 4px; }
+  html[data-theme="blue"] #dirChatsSide .dir-groups-hd h3 { font-size: 15px; }
+  html[data-theme="blue"] #dirChatsSide .dir-group-item { border-bottom: 0; }
   html[data-theme="blue"] #dirChatsSide .dir-group-item .dir-group-row { padding: 10px 0; gap: 10px; }
+  html[data-theme="blue"] #dirChatsSide .dir-group-ico { width: 40px; height: 40px; border-radius: 8px; }
   html[data-theme="blue"] #dirChatsSide .dir-group-main b {
     overflow: hidden;
     text-overflow: ellipsis;
@@ -12730,7 +12716,19 @@
   html[data-theme="blue"] #dirChatsSide .dir-group-main small {
     white-space: normal;
   }
-  html[data-theme="blue"] #dirChatsSide .dir-group-sub { padding-left: 64px; }
+  html[data-theme="blue"] #dirChatsSide .dir-group-status {
+    height: auto;
+    padding: 0;
+    background: transparent;
+    color: #8b919a;
+    font-weight: 500;
+  }
+  html[data-theme="blue"] #dirChatsSide .dir-group-status.is-join {
+    color: #3c7a94;
+    font-weight: 600;
+  }
+  html[data-theme="blue"] #dirChatsSide .dir-group-sub { padding: 0 0 8px 50px; }
+  html[data-theme="blue"] #dirChatsSide .dir-empty { margin: 8px 0 12px; }
   html[data-theme="blue"] #dirHost .dir-chan-acts .dir-act.is-chat {
     max-width: none;
     padding: 0 12px 0 4px;
@@ -12829,8 +12827,7 @@
   }
   html[data-theme="blue"] #dirHost .dir-group-caret:hover,
   html[data-theme="blue"] #dirHost .dir-group-more:hover { background: #f6f7f8; color: #1d1d1f; }
-  html[data-theme="blue"] #dirHost .dir-group-caret:disabled { cursor: default; color: transparent; }
-  html[data-theme="blue"] #dirHost .dir-group-caret:disabled:hover { background: transparent; }
+  html[data-theme="blue"] #dirHost .dir-group-caret:disabled { display: none; }
   html[data-theme="blue"] #dirHost .dir-group-caret[aria-expanded="true"] { transform: rotate(90deg); }
   html[data-theme="blue"] #dirHost .dir-group-ico {
     width: 36px;
@@ -27288,9 +27285,6 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     const acts = document.createElement('div');
     acts.className = 'dir-chan-acts';
     acts.append(followBtn);
-    const chatsBtn = dirAct('Chats', 'dirChats', false);
-    chatsBtn.setAttribute('aria-expanded', dirChatsOpen ? 'true' : 'false');
-    chatsBtn.setAttribute('aria-controls', 'dirChatsSide');
     if (avatar) {
       const chat = dirAct('', 'dirTwin', true);
       chat.classList.add('is-chat');
@@ -27319,7 +27313,7 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     personSide.className = 'dir-chan-person';
     personSide.append(dirAvatar(person), id, acts);
     head.append(personSide);
-    paintDirChatsSide(groups);
+    paintDirChatsSide(groups, true);
     const tabs = document.createElement('div');
     tabs.className = 'dir-chan-tabs dir-chan-nav';
     const tabIcons = {
@@ -27342,10 +27336,6 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     const panel = document.createElement('div');
     panel.className = 'dir-chan-panel';
     if (dirChanTab === 'course') {
-      const chatsTools = document.createElement('div');
-      chatsTools.className = 'dir-chan-tools is-chats';
-      chatsTools.append(chatsBtn);
-      panel.append(chatsTools);
       if (person.name === 'Gunther Roland') {
         const card = document.createElement('div');
         card.className = 'dir-course-card';
@@ -27366,10 +27356,6 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
         panel.append(empty);
       }
     } else if (dirChanTab === 'points') {
-      const chatsTools = document.createElement('div');
-      chatsTools.className = 'dir-chan-tools is-chats';
-      chatsTools.append(chatsBtn);
-      panel.append(chatsTools);
       const empty = document.createElement('p');
       empty.className = 'dir-empty';
       empty.textContent = 'Points mall waits for the Token wallet.';
@@ -27397,7 +27383,7 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
       ask.append(askIn, askGo);
       const tools = document.createElement('div');
       tools.className = 'dir-chan-tools';
-      tools.append(find, ask, chatsBtn);
+      tools.append(find, ask);
       panel.append(tools);
       const q = dirThreadQ.trim().toLowerCase();
       const asked = dirAsked[person.name] || [];
@@ -27451,26 +27437,29 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     }
     host.replaceChildren(back, cover, head, tabs, panel);
   }
-  function paintDirChatsSide(groups) {
+  function paintDirChatsSide(groups, show) {
     const side = document.getElementById('dirChatsSide');
     const host = document.getElementById('dirHost');
     if (!side || !host) return;
-    const open = !!(dirChatsOpen && dirPersonName);
+    const open = !!show;
     host.classList.toggle('chats-on', open);
     side.hidden = !open;
     side.replaceChildren();
     if (!open) return;
+    const card = document.createElement('div');
+    card.className = 'dir-side-card';
     const hdGroups = document.createElement('div');
     hdGroups.className = 'dir-groups-hd';
     const title = document.createElement('h3');
-    title.textContent = 'Group chats · ' + groups.length;
+    title.textContent = 'Group chats';
     hdGroups.append(title);
-    side.append(hdGroups);
+    card.append(hdGroups);
+    side.append(card);
     if (!groups.length) {
       const empty = document.createElement('p');
       empty.className = 'dir-empty';
       empty.textContent = 'No group chats yet.';
-      side.append(empty);
+      card.append(empty);
       return;
     }
     groups.forEach((group) => {
@@ -27497,10 +27486,11 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
       gName.textContent = group.name;
       const meta = document.createElement('small');
       const full = group.members >= 500;
-      meta.textContent = (group.locked ? 'Protected · ' : '') + group.members + ' / 500' + (full ? ' · Full' : '') + (group.subs && group.subs.length ? ' · ' + group.subs.length + ' subgroup' + (group.subs.length > 1 ? 's' : '') : '');
+      meta.textContent = (group.locked ? 'Protected · ' : '') + group.members + ' / 500' + (full ? ' · Full' : '') + (group.subs && group.subs.length ? ' · ' + group.subs.length + ' subgroup' + (group.subs.length > 1 ? 's' : '') : '') + ' · ' + cosmoGroupStatus(group);
       main.append(gName, meta);
       const status = document.createElement('span');
-      status.className = 'dir-group-status';
+      status.className = 'dir-group-status' + (!group.joined && !group.locked ? ' is-join' : '');
+      status.hidden = true;
       status.textContent = cosmoGroupStatus(group);
       const more = document.createElement('button');
       more.type = 'button';
@@ -27530,7 +27520,7 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
           item.append(sub);
         });
       }
-      side.append(item);
+      card.append(item);
     });
   }
   function dirCard(p, rich) {
@@ -27628,7 +27618,8 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
       btn.setAttribute('aria-pressed', String(btn.dataset.dirSort === dirSort));
     });
     if (!cosmo) {
-      paintDirChatsSide([]);
+      host.classList.remove('is-person', 'chats-on');
+      paintDirChatsSide([], false);
       if (grid) grid.replaceChildren();
       const personHost = document.getElementById('dirPerson');
       if (personHost) {
@@ -27709,7 +27700,7 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
       personHost.hidden = true;
       personHost.replaceChildren();
     }
-    paintDirChatsSide([]);
+    paintDirChatsSide([], false);
     const followNames = cosmoDirNames();
     const blue = document.documentElement.dataset.theme === 'blue';
     const followHost = document.getElementById('dirFollow');
@@ -28148,13 +28139,6 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     const twinBtn = e.target.closest('[data-dir-twin]');
     if (twinBtn) {
       openChatsConvo({ person: twinBtn.dataset.dirTwin });
-      return;
-    }
-    const chatsBtn = e.target.closest('[data-dir-chats]');
-    if (chatsBtn) {
-      dirChatsOpen = !dirChatsOpen;
-      dirGroupMenu = '';
-      renderDir();
       return;
     }
     const groupOpen = e.target.closest('[data-dir-group-open]');
