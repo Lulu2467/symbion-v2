@@ -12787,13 +12787,20 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
+    box-sizing: border-box;
+    border-bottom: 2px solid transparent;
+    font-weight: 500;
   }
   html[data-theme="blue"] #dirHost .dir-chan-tabs.dir-chan-nav button svg {
     width: 16px;
     height: 16px;
     flex: none;
   }
-  html[data-theme="blue"] #dirHost .dir-chan-tabs.dir-chan-nav button.on { color: #3c7a94; border-bottom-color: #3c7a94; }
+  html[data-theme="blue"] #dirHost .dir-chan-tabs.dir-chan-nav button.on {
+    color: #3c7a94;
+    font-weight: 500;
+    border-bottom-color: #3c7a94;
+  }
   html[data-theme="blue"] #dirHost .dir-chan-tabs.dir-chan-nav { align-items: center; }
   html[data-theme="blue"] #dirHost .dir-chan-tabs .dir-act[data-dir-chats] {
     box-sizing: border-box;
