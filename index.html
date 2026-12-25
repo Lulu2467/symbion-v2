@@ -12966,6 +12966,51 @@
     line-height: 16px;
   }
   html[data-theme="blue"] #dirChatsSide .dir-empty { margin: 8px 0 12px; }
+  html[data-theme="blue"] #dirChatsSide .dir-side-sec { margin: 0 0 14px; }
+  html[data-theme="blue"] #dirChatsSide .dir-side-sec h3 {
+    margin: 0 0 8px;
+    color: #1d1d1f;
+    font-size: 15px;
+    font-weight: 650;
+    line-height: 22px;
+  }
+  html[data-theme="blue"] #dirChatsSide .dir-side-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    min-width: 0;
+    padding: 4px 0 2px;
+  }
+  html[data-theme="blue"] #dirChatsSide .dir-side-copy { min-width: 0; flex: 1; }
+  html[data-theme="blue"] #dirChatsSide .dir-side-copy b {
+    display: block;
+    color: #1d1d1f;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 20px;
+  }
+  html[data-theme="blue"] #dirChatsSide .dir-side-copy small {
+    display: block;
+    margin-top: 2px;
+    color: #8b919a;
+    font-size: 12px;
+    line-height: 16px;
+  }
+  html[data-theme="blue"] #dirChatsSide .dir-side-open {
+    display: inline-flex;
+    align-items: center;
+    height: 28px;
+    margin-top: 8px;
+    padding: 0 12px;
+    border: 1px solid #c5d4de;
+    border-radius: 999px;
+    background: #fff;
+    color: #3c7a94;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1;
+  }
+  html[data-theme="blue"] #dirChatsSide .dir-side-open:hover { background: #ebf5fa; border-color: #9eb8c6; }
   html[data-theme="blue"] #dirHost .dir-chan-acts .dir-act.is-chat {
     max-width: none;
     padding: 0 12px;
@@ -18290,7 +18335,7 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
               <div class="dir-comm" id="dirComm" hidden></div>
               <p class="dir-none" id="dirNone" hidden>No Cosmos match. Change the word or clear the filter.</p>
               <p class="dir-empty" id="dirEmpty" hidden></p>
-              <aside id="dirChatsSide" hidden aria-label="Group chats"></aside>
+              <aside id="dirChatsSide" hidden aria-label="Course, research, and group chats"></aside>
             </div>
             <div class="post-detail" id="postDetail" hidden>
               <div class="post-detail-sheet" role="dialog" aria-modal="true" aria-labelledby="postDetailTitle">
@@ -27618,6 +27663,18 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
       };
     });
   }
+  function cosmoSideProfile(name) {
+    if (name === 'Gunther Roland') {
+      return {
+        course: { name: 'Heavy-ion Physics', meta: 'Course · Prof. Roland' },
+        research: { name: 'Nuclear and particle physics', meta: 'MIT' }
+      };
+    }
+    if (!LECTURE_PROFESSORS.some((row) => row[0] === name)) return { course: null, research: null };
+    const person = dirPeople().find((row) => row.name === name);
+    if (!person || !person.field) return { course: null, research: null };
+    return { course: null, research: { name: person.field, meta: person.school || '' } };
+  }
   function cosmoGroupStatus(group) {
     if (group.joined) return 'Joined';
     if (group.locked) return 'Invite only';
@@ -28013,6 +28070,55 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     if (!open) return;
     const card = document.createElement('div');
     card.className = 'dir-side-card';
+    const profile = cosmoSideProfile(dirPersonName);
+    if (profile.course) {
+      const courseSec = document.createElement('section');
+      courseSec.className = 'dir-side-sec';
+      const courseHd = document.createElement('h3');
+      courseHd.textContent = 'Course';
+      const courseRow = document.createElement('div');
+      courseRow.className = 'dir-side-row';
+      const courseIco = document.createElement('span');
+      courseIco.className = 'dir-group-ico';
+      courseIco.textContent = lectureInitials(profile.course.name);
+      const courseCopy = document.createElement('span');
+      courseCopy.className = 'dir-side-copy';
+      const courseName = document.createElement('b');
+      courseName.textContent = profile.course.name;
+      const courseMeta = document.createElement('small');
+      courseMeta.textContent = profile.course.meta;
+      courseCopy.append(courseName, courseMeta);
+      const open = document.createElement('button');
+      open.type = 'button';
+      open.className = 'dir-side-open';
+      open.dataset.dirCourse = '1';
+      open.textContent = 'Open course';
+      courseCopy.append(open);
+      courseRow.append(courseIco, courseCopy);
+      courseSec.append(courseHd, courseRow);
+      card.append(courseSec);
+    }
+    if (profile.research) {
+      const researchSec = document.createElement('section');
+      researchSec.className = 'dir-side-sec';
+      const researchHd = document.createElement('h3');
+      researchHd.textContent = 'Research';
+      const researchRow = document.createElement('div');
+      researchRow.className = 'dir-side-row';
+      const researchIco = document.createElement('span');
+      researchIco.className = 'dir-group-ico';
+      researchIco.textContent = lectureInitials(profile.research.name);
+      const researchCopy = document.createElement('span');
+      researchCopy.className = 'dir-side-copy';
+      const researchName = document.createElement('b');
+      researchName.textContent = profile.research.name;
+      const researchMeta = document.createElement('small');
+      researchMeta.textContent = profile.research.meta;
+      researchCopy.append(researchName, researchMeta);
+      researchRow.append(researchIco, researchCopy);
+      researchSec.append(researchHd, researchRow);
+      card.append(researchSec);
+    }
     const hdGroups = document.createElement('div');
     hdGroups.className = 'dir-groups-hd';
     const title = document.createElement('h3');
