@@ -833,6 +833,36 @@
   }
   html[data-theme="blue"] .osbar .sp { flex: 1; min-width: 12px; }
   .osbar-plus { display: none; }
+  .osbar-plus-wrap { position: relative; display: inline-flex; flex: none; }
+  .osbar-plus-menu { display: none; }
+  html[data-theme="blue"] .osbar-plus-wrap.is-open { z-index: 8; }
+  html[data-theme="blue"] .osbar-plus-wrap.is-open .osbar-plus { background: var(--ui-wash); color: #1f1f1f; }
+  html[data-theme="blue"] .osbar-plus-menu {
+    display: none;
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    min-width: 168px;
+    padding: 6px;
+    background: #fff;
+    border: 1px solid #e6e6e8;
+    border-radius: 12px;
+    box-shadow: 0 10px 28px rgba(20, 24, 28, .12);
+    z-index: 80;
+  }
+  html[data-theme="blue"] .osbar-plus-wrap.is-open .osbar-plus-menu { display: flex; flex-direction: column; gap: 2px; }
+  html[data-theme="blue"] .osbar-plus-item {
+    display: flex; align-items: center; gap: 8px; width: 100%; min-height: 32px;
+    margin: 0; padding: 6px 10px; border: 0; border-radius: 8px; background: transparent;
+    color: #1d1d1f; font: inherit; font-size: 13px; font-weight: 500; line-height: 18px; text-align: left; cursor: pointer;
+  }
+  html[data-theme="blue"] .osbar-plus-item:hover { background: #ececee; }
+  html[data-theme="blue"] .osbar-plus-item:focus-visible { outline: none; }
+  html[data-theme="blue"] .osbar-plus-item i {
+    width: 18px; height: 18px; display: inline-flex; align-items: center; justify-content: center; flex: none;
+  }
+  html[data-theme="blue"] .osbar-plus-item svg { width: 16px; height: 16px; display: block; }
+  html[data-theme="blue"] .osbar-plus-split { height: 1px; margin: 4px 6px; background: #f0f1f3; }
   .osbar-tabs { display: none; }
   html[data-theme="blue"] .osbar-tabs:not(:empty) {
     display: inline-flex;
@@ -19312,7 +19342,18 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
           <button type="button" class="osbar-nav-btn" aria-label="Reload" data-osbar="reload"><svg class="osbar-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.2-5.8"/><path d="M21 3v6h-6"/></svg></button>
         </div>
         <div class="osbar-tabs" aria-label="Tabs"></div>
-        <button type="button" class="osbar-nav-btn osbar-plus" aria-label="New" data-osbar="new"><svg class="osbar-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+        <div class="osbar-plus-wrap">
+          <button type="button" class="osbar-nav-btn osbar-plus" aria-label="New" aria-haspopup="menu" aria-expanded="false" aria-controls="osbarPlusMenu" data-osbar="new"><svg class="osbar-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+          <div class="osbar-plus-menu" id="osbarPlusMenu" role="menu" aria-label="New">
+            <button type="button" class="osbar-plus-item" role="menuitem" data-plus="doc"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 3.9h8.35L19.85 9.55V18.75a1.35 1.35 0 0 1-1.35 1.35H5.5a1.35 1.35 0 0 1-1.35-1.35V5.25A1.35 1.35 0 0 1 5.5 3.9z"/><path d="M13.65 3.95V9.4h6.05"/><path d="M7.35 12.9h7.5M7.35 16.15h4.9"/></svg></i>Doc</button>
+            <button type="button" class="osbar-plus-item" role="menuitem" data-plus="deck"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4.15" y="3.9" width="15.7" height="11.4" rx="1.45"/><path d="M12 15.3v4.8M8.15 20.1h7.7"/></svg></i>Deck</button>
+            <button type="button" class="osbar-plus-item" role="menuitem" data-plus="numbers"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4.15" y="3.9" width="15.7" height="16.2" rx="1.45"/><path d="M4.15 9.35h15.7M4.15 14.55h15.7M9.55 3.9v16.2M14.6 3.9v16.2"/></svg></i>Numbers</button>
+            <button type="button" class="osbar-plus-item" role="menuitem" data-plus="symtex"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3h12v1H6zm-1 1h14v1H5zM6 5h2v1H6zm11 0h2v1h-2zM6 6h2v1H6zm11 0h2v1h-2zM7 7h2v1H7zm10 0h2v1h-2zM8 8h2v1H8zm1 1h2v1H9zm0 1h2v1H9zm1 1h2v1h-2zm0 1h2v1h-2zM9 13h2v1H9zm0 1h2v1H9zM8 15h2v1H8zm-1 1h2v1H7zm10 0h1v1h-1zM6 17h2v1H6zm11 0h2v1h-2zM6 18h2v1H6zm11 0h2v1h-2zM5 19h14v1H5zm1 1h12v1H6z"/></svg></i>SymTex</button>
+            <button type="button" class="osbar-plus-item" role="menuitem" data-plus="code"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9.25 4.15 4.15 12l5.1 7.85M14.75 4.15 19.85 12l-5.1 7.85M13.55 3.9l-3.1 16.2"/></svg></i>Code</button>
+            <div class="osbar-plus-split" role="separator"></div>
+            <button type="button" class="osbar-plus-item" role="menuitem" data-plus="browser"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.25"/><path d="M3.75 12h16.5M12 3.75c2.4 2.3 3.6 5.05 3.6 8.25s-1.2 5.95-3.6 8.25C9.6 17.95 8.4 15.2 8.4 12s1.2-5.95 3.6-8.25z"/></svg></i>Browser</button>
+          </div>
+        </div>
         <div class="osbar-cosmo">
           <div class="osbar-cosmo-stack">
             <button type="button" class="osbar-cosmo-btn" data-osbar="cosmo">Cosmo</button>
@@ -19532,7 +19573,7 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
                 var search = document.querySelector('.search-wrap');
                 var nav = bar && bar.querySelector('.osbar-nav');
                 var logo = document.querySelector('.logo');
-                var plus = bar && bar.querySelector('.osbar-plus');
+                var plus = bar && (bar.querySelector('.osbar-plus-wrap') || bar.querySelector('.osbar-plus'));
                 var tabs = bar && bar.querySelector('.osbar-tabs');
                 var sp = bar && bar.querySelector(':scope > .sp');
                 if (bar && logo && bar.firstElementChild !== logo) bar.prepend(logo);
@@ -27217,6 +27258,39 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     function openNewTab(label) {
       openDriveDoc(label);
     }
+    function setPlusMenu(open) {
+      const wrap = document.querySelector('.osbar-plus-wrap');
+      const btn = wrap && wrap.querySelector('.osbar-plus');
+      if (!wrap || !btn) return;
+      wrap.classList.toggle('is-open', !!open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+    function openPlusChoice(kind) {
+      setPlusMenu(false);
+      const labels = { doc: 'Doc', deck: 'Deck', numbers: 'Numbers', symtex: 'SymTex', code: 'Code', browser: 'Browser' };
+      const label = labels[kind] || 'New tab';
+      if (kind !== 'browser') {
+        if (dirOpen || teamOpen || deskOpen || settingsOpen || symbionOpen || cosmoAdminOpen) setScreen('home');
+        if (typeof setComposerToolSelection === 'function') setComposerToolSelection(kind);
+      } else if (typeof setComposerToolSelection === 'function') {
+        setComposerToolSelection(null);
+      }
+      openDriveDoc(label);
+    }
+    document.querySelector('.osbar-plus-menu')?.addEventListener('click', (e) => {
+      const item = e.target.closest('[data-plus]');
+      if (!item) return;
+      e.stopPropagation();
+      openPlusChoice(item.dataset.plus);
+    });
+    document.addEventListener('click', (e) => {
+      const wrap = document.querySelector('.osbar-plus-wrap');
+      if (!wrap || !wrap.classList.contains('is-open') || wrap.contains(e.target)) return;
+      setPlusMenu(false);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') setPlusMenu(false);
+    });
 
     function closeTokenMenu() {
       const wrap = document.getElementById('osbarToken');
@@ -27355,7 +27429,7 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
           return;
         }
         if (document.documentElement.dataset.theme === 'blue' && el.dataset.osbar === 'new') {
-          openNewTab();
+          setPlusMenu(!document.querySelector('.osbar-plus-wrap')?.classList.contains('is-open'));
           return;
         }
         if (document.documentElement.dataset.theme === 'blue' && (el.dataset.osbar === 'home' || el.dataset.osbar === 'back')) {
@@ -28395,7 +28469,7 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     const bar = document.querySelector('.osbar');
     const row = document.querySelector('.logo-row');
     if (!search || !bar || !row) return;
-    const plus = bar.querySelector('.osbar-plus');
+    const plus = bar.querySelector('.osbar-plus-wrap') || bar.querySelector('.osbar-plus');
     const tabs = bar.querySelector('.osbar-tabs');
     const sp = bar.querySelector(':scope > .sp');
     const folder = bar.querySelector('.osbar-folder');
