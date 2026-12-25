@@ -3923,34 +3923,32 @@
     padding: 0 12px 12px;
     overflow: hidden;
   }
-  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .hub:has(#screen-home.on) #tail-home .home-remind-win .two,
-  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .hub:has(#screen-home.on) #tail-home:not([data-remind-open]) .home-remind-win .two,
-  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .hub:has(#screen-home.on) #tail-home:not([data-widgets~="kanban"]) .home-remind-win .two {
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-remind-win .two {
     display: flex !important;
     flex-direction: column;
     width: 100%;
     height: 100%;
     min-height: 0;
   }
-  html[data-theme="blue"] .hub:has(#screen-home.on) #tail-home .home-remind-win .two-grid,
-  html[data-theme="blue"] .hub:has(#screen-home.on) #tail-home .home-remind-win .two-col,
-  html[data-theme="blue"] .hub:has(#screen-home.on) #tail-home .home-remind-win .rem-card,
-  html[data-theme="blue"] .hub:has(#screen-home.on) #tail-home .home-remind-win #homeTaskBoard,
-  html[data-theme="blue"] .hub:has(#screen-home.on) #tail-home .home-remind-win .ws-kanban,
-  html[data-theme="blue"] .hub:has(#screen-home.on) #tail-home .home-remind-win .home-kanban-body,
-  html[data-theme="blue"] .hub:has(#screen-home.on) #tail-home .home-remind-win .tk-board {
+  html[data-theme="blue"] .home-remind-win .two-grid,
+  html[data-theme="blue"] .home-remind-win .two-col,
+  html[data-theme="blue"] .home-remind-win .rem-card,
+  html[data-theme="blue"] .home-remind-win #homeTaskBoard,
+  html[data-theme="blue"] .home-remind-win .ws-kanban,
+  html[data-theme="blue"] .home-remind-win .home-kanban-body,
+  html[data-theme="blue"] .home-remind-win .tk-board {
     flex: 1 1 auto;
     min-height: 0;
     height: 100%;
     max-height: 100%;
   }
-  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .hub:has(#screen-home.on) #tail-home .home-remind-win .two-grid > .two-col:first-child {
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-remind-win .two-grid > .two-col:first-child {
     grid-template-rows: 32px minmax(0, 1fr);
     min-height: 0;
     height: 100%;
     overflow: hidden;
   }
-  html[data-theme="blue"] .hub:has(#screen-home.on) #tail-home .home-remind-win .rem-card,
+  html[data-theme="blue"] .home-remind-win .rem-card,
   html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-remind-win .home-mail-card {
     padding: 0;
     border-radius: 0;
@@ -3958,8 +3956,8 @@
     box-shadow: none;
     overflow: hidden;
   }
-  html[data-theme="blue"] .hub:has(#screen-home.on) #tail-home .home-remind-win .tk-col,
-  html[data-theme="blue"] .hub:has(#screen-home.on) #tail-home .home-remind-win .tk-list {
+  html[data-theme="blue"] .home-remind-win .tk-col,
+  html[data-theme="blue"] .home-remind-win .tk-list {
     min-height: 0;
   }
   html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-remind-win .home-mail-list {
@@ -4087,45 +4085,45 @@
   html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-remind-win[data-remind-win="list"] .home-remind-win-body {
     padding: 8px 16px 16px;
   }
-  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .hub:has(#screen-home.on) #tail-home .home-remind-win[data-remind-win="list"] .two-title-l {
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-remind-win[data-remind-win="list"] .two-title-l {
     padding-right: 0;
   }
-  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .hub:has(#screen-home.on) #tail-home .home-remind-win[data-remind-win="list"] .two-grid > .two-col:first-child {
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-remind-win[data-remind-win="list"] .two-grid > .two-col:first-child {
     row-gap: 12px;
   }
-  html[data-theme="blue"]:not([data-palette="green"]) .hub:has(#screen-home.on) .home-remind-win[data-remind-win="list"] #homeTaskBoard .tk-col {
+  html[data-theme="blue"]:not([data-palette="green"]) .home-remind-win[data-remind-win="list"] #homeTaskBoard .tk-col {
     padding: 0 12px;
   }
-  html[data-theme="blue"]:not([data-palette="green"]) .hub:has(#screen-home.on) .home-remind-win[data-remind-win="list"] #homeTaskBoard .tk-col:first-child {
+  html[data-theme="blue"]:not([data-palette="green"]) .home-remind-win[data-remind-win="list"] #homeTaskBoard .tk-col:first-child {
     padding-left: 0;
   }
-  html[data-theme="blue"]:not([data-palette="green"]) .hub:has(#screen-home.on) .home-remind-win[data-remind-win="list"] #homeTaskBoard .tk-col:last-child {
+  html[data-theme="blue"]:not([data-palette="green"]) .home-remind-win[data-remind-win="list"] #homeTaskBoard .tk-col:last-child {
     padding-right: 0;
   }
-  html[data-theme="blue"]:not([data-palette="green"]) .hub:has(#screen-home.on) .home-remind-win[data-remind-win="list"] #homeTaskBoard .tk-col h4 span {
+  html[data-theme="blue"]:not([data-palette="green"]) .home-remind-win[data-remind-win="list"] #homeTaskBoard .tk-col h4 span {
     color: #656d76;
   }
-  html[data-theme="blue"]:not([data-palette="green"]) .hub:has(#screen-home.on) .home-remind-win[data-remind-win="list"] #homeTaskBoard .tk-card {
+  html[data-theme="blue"]:not([data-palette="green"]) .home-remind-win[data-remind-win="list"] #homeTaskBoard .tk-card {
     padding: 12px;
   }
-  html[data-theme="blue"]:not([data-palette="green"]) .hub:has(#screen-home.on) .home-remind-win[data-remind-win="list"] #homeTaskBoard .tk-card > b {
+  html[data-theme="blue"]:not([data-palette="green"]) .home-remind-win[data-remind-win="list"] #homeTaskBoard .tk-card > b {
     text-wrap: pretty;
   }
-  html[data-theme="blue"]:not([data-palette="green"]) .hub:has(#screen-home.on) .home-remind-win[data-remind-win="list"] #homeTaskBoard .tk-list {
+  html[data-theme="blue"]:not([data-palette="green"]) .home-remind-win[data-remind-win="list"] #homeTaskBoard .tk-list {
     padding: 2px 2px 12px 0;
   }
-  html[data-theme="blue"]:not([data-palette="green"]) .hub:has(#screen-home.on) .home-remind-win[data-remind-win="list"] #homeTaskBoard .tk-meta-row {
+  html[data-theme="blue"]:not([data-palette="green"]) .home-remind-win[data-remind-win="list"] #homeTaskBoard .tk-meta-row {
     overflow: visible;
     flex-wrap: wrap;
     row-gap: 4px;
   }
-  html[data-theme="blue"]:not([data-palette="green"]) .hub:has(#screen-home.on) .home-remind-win[data-remind-win="list"] #homeTaskBoard .tk-meta time {
+  html[data-theme="blue"]:not([data-palette="green"]) .home-remind-win[data-remind-win="list"] #homeTaskBoard .tk-meta time {
     max-width: 100%;
     overflow: visible;
     text-overflow: clip;
     white-space: nowrap;
   }
-  html[data-theme="blue"]:not([data-palette="green"]) .hub:has(#screen-home.on) .home-remind-win[data-remind-win="list"] #homeTaskBoard .tk-meet-go {
+  html[data-theme="blue"]:not([data-palette="green"]) .home-remind-win[data-remind-win="list"] #homeTaskBoard .tk-meet-go {
     display: inline-flex;
     align-items: center;
     height: auto;
@@ -4136,29 +4134,29 @@
     overflow: visible;
     text-overflow: clip;
   }
-  html[data-theme="blue"]:not([data-palette="green"]) .hub:has(#screen-home.on) .home-remind-win[data-remind-win="list"] #homeTaskBoard .tk-meet-url {
+  html[data-theme="blue"]:not([data-palette="green"]) .home-remind-win[data-remind-win="list"] #homeTaskBoard .tk-meet-url {
     white-space: normal;
     overflow: visible;
     text-overflow: clip;
     overflow-wrap: anywhere;
   }
-  html[data-theme="blue"]:not([data-palette="green"]) .hub:has(#screen-home.on) .home-remind-win[data-remind-win="list"] #homeTaskBoard .tk-file-card {
+  html[data-theme="blue"]:not([data-palette="green"]) .home-remind-win[data-remind-win="list"] #homeTaskBoard .tk-file-card {
     height: auto;
     min-height: 28px;
     align-items: flex-start;
     padding-top: 6px;
     padding-bottom: 6px;
   }
-  html[data-theme="blue"]:not([data-palette="green"]) .hub:has(#screen-home.on) .home-remind-win[data-remind-win="list"] #homeTaskBoard .tk-file-card > span:last-child {
+  html[data-theme="blue"]:not([data-palette="green"]) .home-remind-win[data-remind-win="list"] #homeTaskBoard .tk-file-card > span:last-child {
     white-space: normal;
     overflow: visible;
     text-overflow: clip;
     overflow-wrap: anywhere;
   }
-  html[data-theme="blue"]:not([data-palette="green"]) .hub:has(#screen-home.on) .home-remind-win[data-remind-win="list"] #homeTaskBoard .tk-empty {
+  html[data-theme="blue"]:not([data-palette="green"]) .home-remind-win[data-remind-win="list"] #homeTaskBoard .tk-empty {
     color: #656d76;
   }
-  html[data-theme="blue"]:not([data-palette="green"]) .hub:has(#screen-home.on) .home-remind-win[data-remind-win="list"] #homeTaskBoard .nc-chip {
+  html[data-theme="blue"]:not([data-palette="green"]) .home-remind-win[data-remind-win="list"] #homeTaskBoard .nc-chip {
     display: flex;
     flex-wrap: wrap;
     align-items: flex-start;
@@ -4167,23 +4165,23 @@
     overflow: visible;
     height: auto;
   }
-  html[data-theme="blue"]:not([data-palette="green"]) .hub:has(#screen-home.on) .home-remind-win[data-remind-win="list"] #homeTaskBoard .nc-ev b {
+  html[data-theme="blue"]:not([data-palette="green"]) .home-remind-win[data-remind-win="list"] #homeTaskBoard .nc-ev b {
     white-space: normal;
     overflow-wrap: break-word;
     word-break: normal;
   }
-  html[data-theme="blue"]:not([data-palette="green"]) .hub:has(#screen-home.on) .home-remind-win[data-remind-win="list"] #homeTaskBoard .kb-todo-when,
-  html[data-theme="blue"]:not([data-palette="green"]) .hub:has(#screen-home.on) .home-remind-win[data-remind-win="list"] #homeTaskBoard .kb-legend .kb-k {
+  html[data-theme="blue"]:not([data-palette="green"]) .home-remind-win[data-remind-win="list"] #homeTaskBoard .kb-todo-when,
+  html[data-theme="blue"]:not([data-palette="green"]) .home-remind-win[data-remind-win="list"] #homeTaskBoard .kb-legend .kb-k {
     color: #656d76;
   }
-  html[data-theme="blue"]:not([data-palette="green"]) .hub:has(#screen-home.on) .home-remind-win[data-remind-win="list"] #homeTaskBoard .desk-week {
+  html[data-theme="blue"]:not([data-palette="green"]) .home-remind-win[data-remind-win="list"] #homeTaskBoard .desk-week {
     min-width: 0;
   }
-  html[data-theme="blue"]:not([data-palette="green"]) .hub:has(#screen-home.on) .home-remind-win[data-remind-win="list"] #homeTaskBoard .desk-week.head,
-  html[data-theme="blue"]:not([data-palette="green"]) .hub:has(#screen-home.on) .home-remind-win[data-remind-win="list"] #homeTaskBoard .desk-week.lane {
+  html[data-theme="blue"]:not([data-palette="green"]) .home-remind-win[data-remind-win="list"] #homeTaskBoard .desk-week.head,
+  html[data-theme="blue"]:not([data-palette="green"]) .home-remind-win[data-remind-win="list"] #homeTaskBoard .desk-week.lane {
     grid-template-columns: 112px repeat(var(--cols), minmax(0, 1fr));
   }
-  html[data-theme="blue"] .hub:has(#screen-home.on) #tail-home .home-remind-win[data-remind-win="list"] > .home-add {
+  html[data-theme="blue"] .home-remind-win[data-remind-win="list"] > .home-add {
     position: absolute;
     right: 16px;
     bottom: 16px;
@@ -4194,13 +4192,2152 @@
       0 8px 18px -10px rgba(20, 24, 28, .22),
       0 2px 6px -2px rgba(20, 24, 28, .10);
   }
-  html[data-theme="blue"] .hub:has(#screen-home.on) #tail-home .home-remind-win[data-remind-win="list"] > .home-add:hover {
+  html[data-theme="blue"] .home-remind-win[data-remind-win="list"] > .home-add:hover {
     background: #fff;
     color: #1d1d1f;
   }
   @media (prefers-reduced-motion: reduce) {
     html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-remind-chev { transition: none; }
   }
+  /* List and Email windows keep the home board look on every page. */
+  html[data-theme="blue"] .home-remind-win .rem-check {
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    border: 1.5px solid var(--line);
+    border-radius: 50%;
+    background: #fff;
+    color: #fff;
+    flex: none;
+    cursor: pointer;
+  }
+  html[data-theme="blue"] .home-remind-win .rem-check svg {
+    width: 18px; height: 18px; display: block;
+  }
+  html[data-theme="blue"] .home-remind-win .rem-check svg path:not(.todo-tick) {
+    display: none;
+  }
+  html[data-theme="blue"] .home-remind-win .rem-check .todo-tick {
+    stroke-dasharray: 18;
+    stroke-dashoffset: 18;
+  }
+  html[data-theme="blue"] .home-remind-win .rem-check:hover {
+    border-color: var(--green); background: #fff;
+  }
+  html[data-theme="blue"] .home-remind-win .rem.is-done .t {
+    color: #8b919a; text-decoration: line-through;
+  }
+  html[data-theme="blue"] .home-remind-win .rem.is-done .rem-check {
+    color: #fff;
+    background: var(--green);
+    border-color: var(--green);
+  }
+  html[data-theme="blue"] .home-remind-win .rem.is-done .rem-check .todo-tick {
+    stroke-dashoffset: 0;
+  }
+  html[data-theme="blue"] .home-remind-win .rem.is-checking .rem-check {
+    animation: rem-check-pop .38s cubic-bezier(.2, .85, .2, 1);
+  }
+  html[data-theme="blue"] .home-remind-win .rem.is-checking .rem-check .todo-tick {
+    animation: rem-tick-draw .32s cubic-bezier(.2, .8, .2, 1) .08s both;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html[data-theme="blue"] .home-remind-win .rem.is-checking .rem-check,
+  html[data-theme="blue"] .home-remind-win .rem.is-checking .rem-check .todo-tick {
+      animation: none;
+    }
+  }
+  html[data-theme="blue"] .home-remind-win .rem.is-done .when,
+  html[data-theme="blue"] .home-remind-win .rem.is-done .meta {
+    opacity: .55;
+  }
+  html[data-theme="blue"] .home-remind-win .rem.is-leaving {
+    opacity: 0; transition: opacity .24s ease;
+  }
+  html[data-theme="blue"] .home-remind-win .btn-soft .todo-mark {
+    width: 12px; height: 12px; flex: none;
+  }
+  html[data-theme="blue"] .home-remind-win .todo-empty {
+    display: block;
+  }
+  html[data-theme="blue"] .home-remind-win .goal-sec {
+    display: none;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]) .home-remind-win .two-grid > .two-col:first-child {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    grid-template-rows: 28px minmax(0, auto);
+    column-gap: 16px;
+    row-gap: 8px;
+    align-items: stretch;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]) .home-remind-win .two-grid > .two-col:first-child > .two-title-l {
+    grid-column: 1; grid-row: 1;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]) .home-remind-win .two-grid > .two-col:first-child > .rem-card {
+    grid-column: 1; grid-row: 2;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-remind-win .two-grid > .two-col:first-child {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 32px minmax(0, auto);
+    row-gap: 8px;
+  }
+  html[data-theme="blue"] .home-remind-win > .two {
+    flex: none;
+    display: flex;
+    flex-direction: column;
+  }
+  html[data-theme="blue"] .home-remind-win .two-grid {
+    flex: none;
+    grid-template-columns: minmax(0, 1fr);
+    column-gap: 0;
+    align-items: start;
+  }
+  html[data-theme="blue"] .home-remind-win .two-grid > .two-col:nth-child(2) {
+    display: none;
+  }
+  html[data-theme="blue"] .home-remind-win .two-grid > .two-col:nth-child(2) > .cosmos-scroll-wrap.two-main-r {
+    position: static;
+    top: auto;
+    right: auto;
+    bottom: auto;
+    left: auto;
+    height: auto;
+  }
+  html[data-theme="blue"] .home-remind-win .cosmos-scroll-wrap > .activity {
+    height: 100%;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    padding: 28px 16px 16px;
+    gap: 20px;
+  }
+  html[data-theme="blue"] .home-remind-win .act-item {
+    align-items: flex-start;
+    gap: 12px;
+  }
+  html[data-theme="blue"] .home-remind-win .act-item .aav {
+    align-self: flex-start;
+    margin-top: 0;
+  }
+  html[data-theme="blue"] .home-remind-win .act-item > div {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    min-width: 0;
+    flex: 1;
+  }
+  html[data-theme="blue"] .home-remind-win .act-item .t {
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 20px;
+    color: #1f1f1f;
+  }
+  html[data-theme="blue"] .home-remind-win .act-item small {
+    margin: 0;
+    font-size: 12px;
+    line-height: 16px;
+    color: #8b919a;
+  }
+  html[data-theme="blue"] .home-remind-win .activity .act-item .act-link {
+    padding: 0;
+    height: 16px;
+    font-size: 12px;
+    line-height: 16px;
+  }
+  html[data-theme="blue"] .home-remind-win .act-item .act-link .ico-ne {
+    width: 11px;
+    height: 11px;
+    margin-left: 4px;
+  }
+  html[data-theme="blue"] .home-remind-win .two-grid > .two-col {
+    gap: 12px;
+  }
+  html[data-theme="blue"] .home-remind-win .two-grid > .two-col:first-child {
+    height: auto;
+    min-height: 0;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 0;
+    gap: 20px;
+  }
+  html[data-theme="blue"] .home-remind-win .rem-card {
+    flex: none;
+    height: var(--home-pair);
+    min-height: var(--home-pair);
+    max-height: var(--home-pair);
+    overflow: hidden;
+  }
+  html[data-theme="blue"] .home-remind-win .two-grid > .two-col:nth-child(2) > .cosmos-scroll-wrap {
+    flex: none;
+    height: var(--home-pair);
+    min-height: var(--home-pair);
+    max-height: var(--home-pair);
+    overflow: hidden;
+  }
+  html[data-theme="blue"] .home-remind-win .rem-card .two-main-l {
+    flex: none;
+    overflow: visible;
+  }
+  html[data-theme="blue"] .home-remind-win .cosmos-scroll-wrap {
+    flex: none;
+    height: var(--home-pair);
+    min-height: var(--home-pair);
+    max-height: var(--home-pair);
+  }
+  html[data-theme="blue"] .home-remind-win .rem-card {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    box-sizing: border-box;
+    position: relative;
+    background: #fff;
+    border: 0;
+    border-radius: 22px;
+    padding: 16px;
+    box-shadow:
+      0 10px 28px rgba(20, 24, 28, 0.06),
+      0 2px 6px rgba(20, 24, 28, 0.04),
+      0 0 0 1px rgba(20, 24, 28, 0.06);
+  }
+  html[data-theme="blue"] .home-remind-win .rem-card:is(:has(.rem-board.is-blank), :has(#tlZoom [data-tl-span="plan"][aria-pressed="true"])):not(:has(.is-cal)):not(:has(.is-add)) .tl-fab {
+    position: absolute;
+    right: 16px;
+    bottom: 16px;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: #d0d0d4;
+    cursor: pointer;
+  }
+  html[data-theme="blue"] .home-remind-win .tl-fab svg {
+    width: 36px; height: 36px; display: block;
+  }
+  html[data-theme="blue"] .home-remind-win .two-title-l {
+    height: 32px;
+    min-height: 32px;
+    max-height: 32px;
+    padding: 0;
+  }
+  html[data-theme="blue"] .home-remind-win .home-canvas {
+    position: relative;
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    height: 32px;
+    margin-left: 0;
+    padding: 3px;
+    gap: 0;
+    border-radius: 999px;
+    background: #f2f2f4;
+  }
+  html[data-theme="blue"] .home-remind-win .home-canvas::before {
+    content: "";
+    position: absolute;
+    top: 3px;
+    bottom: 3px;
+    left: 0;
+    width: var(--seg-w, 0px);
+    border-radius: 999px;
+    background: #fff;
+    box-shadow: 0 1px 3px rgba(20, 24, 28, .12);
+    transform: translateX(var(--seg-x, 3px));
+    transition: --seg-x .46s cubic-bezier(.22, 1, .36, 1), --seg-w .46s cubic-bezier(.22, 1, .36, 1), transform .46s cubic-bezier(.22, 1, .36, 1), width .46s cubic-bezier(.22, 1, .36, 1);
+    pointer-events: none;
+  }
+  html[data-theme="blue"] .home-remind-win .home-canvas.is-set::before {
+    transition: none;
+  }
+  html[data-theme="blue"] .home-remind-win .home-canvas:not(.is-ready)::before {
+    visibility: hidden;
+  }
+  html[data-theme="blue"] .home-remind-win .home-canvas button {
+    position: relative;
+    z-index: 1;
+    height: 26px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: #8e8e93;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 550;
+    box-shadow: none;
+    cursor: pointer;
+  }
+  html[data-theme="blue"] .home-remind-win .home-canvas button:hover {
+    color: #1d1d1f;
+  }
+  html[data-theme="blue"] .home-remind-win .home-canvas button[aria-pressed="true"] {
+    background: #fff;
+    color: #1d1d1f;
+    font-weight: 650;
+    box-shadow: 0 1px 3px rgba(20, 24, 28, .12);
+  }
+  html[data-theme="blue"] .home-remind-win .home-canvas.is-ready button[aria-pressed="true"] {
+    background: transparent;
+    box-shadow: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html[data-theme="blue"] .home-remind-win .home-canvas::before {
+      transition: none;
+    }
+  }
+  html[data-theme="blue"] .home-remind-win .home-add {
+    width: 32px;
+    height: 32px;
+    margin-left: auto;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: #8e8e93;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    cursor: pointer;
+  }
+  html[data-theme="blue"] .home-remind-win .home-add svg {
+    width: 32px; height: 32px; display: block;
+  }
+  html[data-theme="blue"] .home-remind-win .home-add:hover {
+    background: transparent; color: #1d1d1f;
+  }
+  html[data-theme="blue"] .home-remind-win .two-title-l h3 {
+    display: none;
+  }
+  html[data-theme="blue"] .home-remind-win .two-title-l .act-add {
+    display: none;
+  }
+  html[data-theme="blue"] .home-remind-win .rem-board {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    padding: 0;
+    overflow: auto;
+  }
+  html[data-theme="blue"] .home-remind-win .rem-board {
+    flex: 1 1 auto;
+    height: auto;
+    overflow: hidden;
+  }
+  .home-remind-win #homeTaskBoard {
+    display: none;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]) .home-remind-win .rem-board {
+    display: none;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]) .home-remind-win #homeTaskBoard {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    height: 100%;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-remind-win .two-col:first-child:has(#homeTaskBoard .ws-home-cal),
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-remind-win .two-col:first-child:has(#homeTaskBoard .desk-cal),
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-remind-win .two-col:first-child:has(#homeTaskBoard .g-list),
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-remind-win .two-col:first-child:has(#homeTaskBoard .desk-board) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-remind-win .two-col:first-child:has(#homeTaskBoard .ws-home-cal) > .home-follow-col,
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-remind-win .two-col:first-child:has(#homeTaskBoard .desk-cal) > .home-follow-col,
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-remind-win .two-col:first-child:has(#homeTaskBoard .g-list) > .home-follow-col,
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-remind-win .two-col:first-child:has(#homeTaskBoard .desk-board) > .home-follow-col {
+    grid-column: 1;
+    grid-row: 3;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]) .home-remind-win #homeTaskBoard .ws-kanban {
+    flex: 1 1 auto;
+    min-height: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]) .home-remind-win #homeTaskBoard .desk-tools {
+    flex: none;
+    flex-wrap: nowrap;
+    justify-content: flex-end;
+    width: 100%;
+    margin-bottom: 12px;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]) .home-remind-win #homeTaskBoard .desk-tools > .desk-range {
+    margin-right: auto;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]) .home-remind-win #homeTaskBoard .desk-when {
+    gap: 4px; margin-left: auto; flex: none;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]) .home-remind-win #homeTaskBoard .desk-when > .desk-views {
+    margin-left: 0;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]) .home-remind-win #homeTaskBoard .desk-when > button {
+    height: 32px;
+    padding: 0 12px;
+    border-radius: 999px;
+    color: #5f6670;
+    font-size: 13px;
+    font-weight: 500;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]) .home-remind-win #homeTaskBoard .desk-when > button:hover {
+    background: #f4f5f7; color: #1d1d1f;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]) .home-remind-win #homeTaskBoard .desk-range {
+    color: #1d1d1f; font-size: 15px; font-weight: 650; letter-spacing: -.02em; width: auto; min-width: 0;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]) .home-remind-win #homeTaskBoard .tk-board {
+    gap: 0;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]) .home-remind-win #homeTaskBoard .tk-col {
+    padding: 2px 16px 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]) .home-remind-win #homeTaskBoard .tk-col + .tk-col {
+    border-left: 1px solid #eceef2;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]) .home-remind-win #homeTaskBoard .tk-col h4 {
+    margin-bottom: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #1d1d1f;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]) .home-remind-win #homeTaskBoard .tk-col h4 span {
+    background: #f2f3f5;
+    color: #8b9198;
+    font-weight: 600;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]) .home-remind-win #homeTaskBoard .tk-card {
+    gap: 6px;
+    box-sizing: border-box;
+    min-width: 0;
+    max-width: 100%;
+    border: 1px solid #e6e8ec;
+    border-radius: 16px;
+    padding: 16px 14px 14px;
+    background: #fff;
+    box-shadow:
+      0 16px 22px -14px rgba(20, 24, 28, .12),
+      0 4px 8px -6px rgba(20, 24, 28, .06);
+  }
+  html[data-theme="blue"]:not([data-palette="green"]) .home-remind-win #homeTaskBoard .tk-card b {
+    font-weight: 600; letter-spacing: -0.01em;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]) .home-remind-win #homeTaskBoard .tk-card:hover {
+    box-shadow:
+      0 18px 24px -12px rgba(20, 24, 28, .14),
+      0 6px 10px -6px rgba(20, 24, 28, .07);
+  }
+  html[data-theme="blue"]:not([data-palette="green"]) .home-remind-win #homeTaskBoard .tk-type {
+    font-size: 13px; font-weight: 500; color: #71777d;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]) .home-remind-win #homeTaskBoard .tk-list {
+    gap: 14px;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]) .home-remind-win #homeTaskBoard .tk-file-card {
+    height: 28px;
+    padding: 0 10px 0 8px;
+    border: 0;
+    border-radius: 12px;
+    background: #fff;
+    font-size: 12px;
+    font-weight: 500;
+    box-shadow: 0 4px 12px rgba(20, 24, 28, .05), 0 0 0 1px rgba(20, 24, 28, .04);
+  }
+  html[data-theme="blue"]:not([data-palette="green"]) .home-remind-win #homeTaskBoard .tk-meet-go {
+    height: 28px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 999px;
+    background: #eef5f8;
+    font-size: 12px;
+    font-weight: 550;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]) .home-remind-win #homeTaskBoard .tk-card > b,
+  html[data-theme="blue"]:not([data-palette="green"]) .home-remind-win #homeTaskBoard .tk-meet,
+  html[data-theme="blue"]:not([data-palette="green"]) .home-remind-win #homeTaskBoard .tk-files,
+  html[data-theme="blue"]:not([data-palette="green"]) .home-remind-win #homeTaskBoard .tk-meta {
+    max-width: 100%; min-width: 0;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]) .home-remind-win #homeTaskBoard .tk-meta-row {
+    overflow: hidden;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]) .home-remind-win #homeTaskBoard .tk-who {
+    flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]) .home-remind-win #homeTaskBoard .tk-meta time {
+    flex: none; min-width: 0; max-width: calc(100% - 30px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]) .home-remind-win #homeTaskBoard .tk-file-card,
+  html[data-theme="blue"]:not([data-palette="green"]) .home-remind-win #homeTaskBoard .tk-meet-go,
+  html[data-theme="blue"]:not([data-palette="green"]) .home-remind-win #homeTaskBoard .tk-meet-url {
+    max-width: 100%; min-width: 0; box-sizing: border-box;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]) .home-remind-win #homeTaskBoard .tk-meet-go {
+    display: block; line-height: 28px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]) .home-remind-win #homeTaskBoard .tk-meet-url {
+    display: block; width: 100%;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]) .home-remind-win #homeTaskBoard .tk-meta {
+    margin-top: 8px;
+    padding-top: 10px;
+    border-top-color: rgba(20, 24, 28, .05);
+  }
+  html[data-theme="blue"]:not([data-palette="green"]) .home-remind-win #homeTaskBoard .tk-meta time {
+    font-size: 12px;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]) .home-remind-win #homeTaskBoard .tk-list:has(.tk-empty) {
+    align-items: flex-start;
+    justify-content: flex-start;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]) .home-remind-win #homeTaskBoard .tk-empty {
+    margin: 4px 2px 0;
+    color: #b0b4ba;
+    font-size: 13px;
+    font-weight: 500;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]) .home-remind-win #homeTaskBoard .g-row {
+    border: 1px solid #e6e8ec;
+    border-radius: 14px;
+    box-shadow: none;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]) .home-remind-win #homeTaskBoard .home-kanban-body:has(.desk-board) {
+    overflow: hidden;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]) .home-remind-win #homeTaskBoard .desk-board {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    border-color: transparent;
+    border-radius: 14px;
+    box-shadow: 0 0 0 1px rgba(20, 24, 28, .06);
+  }
+  html[data-theme="blue"]:not([data-palette="green"]) .home-remind-win #homeTaskBoard .desk-week.head {
+    flex: none;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]) .home-remind-win #homeTaskBoard .desk-week.lane {
+    flex: 1 1 0;
+    min-height: 72px;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]) .home-remind-win #homeTaskBoard .desk-lane-name,
+  html[data-theme="blue"]:not([data-palette="green"]) .home-remind-win #homeTaskBoard .desk-track {
+    min-height: 100%;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]) .home-remind-win #homeTaskBoard .nc-chip {
+    white-space: normal;
+    height: auto;
+    align-items: flex-start;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]) .home-remind-win #homeTaskBoard .nc-ev b {
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]) .home-remind-win #homeTaskBoard .home-kanban-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: auto;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]) .home-remind-win #homeTaskBoard .home-kanban-body:not(:has(.tk-board)):not(:has(.ws-home-cal)) {
+    overflow: auto;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]) .home-remind-win #homeTaskBoard .home-kanban-body:has(.ws-home-cal) {
+    overflow: hidden;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]) .home-remind-win #homeTaskBoard .home-kanban-body:has(.tk-board) {
+    overflow: hidden;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]) .home-remind-win #homeTaskBoard .ws-home-cal {
+    width: auto;
+    max-width: none;
+    margin: 0;
+    flex: 1 1 auto;
+    min-height: 0;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    overflow: hidden;
+    box-shadow: none;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-remind-win #homeTaskBoard .ws-home-cal .kb-split {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    flex: 1 1 auto;
+    min-height: 0;
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-remind-win #homeTaskBoard .ws-home-cal .kb-split > .kb-pane:has(.nc) {
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 0;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-remind-win #homeTaskBoard .ws-home-cal .kb-legend {
+    display: flex;
+    flex-direction: column;
+    align-self: stretch;
+    width: 300px;
+    flex: none;
+    min-height: 0;
+    overflow: auto;
+    background: #fff;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]) .home-remind-win #homeTaskBoard .ws-home-cal .tl-body,
+  html[data-theme="blue"]:not([data-palette="green"]) .home-remind-win #homeTaskBoard .ws-home-cal .tl-body > .kb,
+  html[data-theme="blue"]:not([data-palette="green"]) .home-remind-win #homeTaskBoard .ws-home-cal .kb-sched,
+  html[data-theme="blue"]:not([data-palette="green"]) .home-remind-win #homeTaskBoard .ws-home-cal .kb-pane,
+  html[data-theme="blue"]:not([data-palette="green"]) .home-remind-win #homeTaskBoard .ws-home-cal .nc {
+    flex: 1 1 auto;
+    min-height: 0;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    width: 100%;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]) .home-remind-win #homeTaskBoard .ws-home-cal .kb-pane:not(:has(.nc)) {
+    overflow: auto;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]) .home-remind-win #homeTaskBoard .ws-home-cal .nc-scroll {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: auto;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]) .home-remind-win #homeTaskBoard .tk-board {
+    display: grid;
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  html[data-theme="blue"][data-device="phone"] .home-remind-win #homeTaskBoard .tk-board {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    width: 100%;
+  }
+  html[data-theme="blue"][data-device="phone"] .home-remind-win #homeTaskBoard .tk-col {
+    flex: 0 0 100%;
+    scroll-snap-align: start;
+    min-width: 0;
+    overflow: auto;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]) .home-remind-win #homeTaskBoard .tk-file-ico svg {
+    width: 12px;
+    height: 14px;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]) .home-remind-win #homeTaskBoard .tk-col {
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  html[data-theme="blue"][data-device="phone"] .home-remind-win #homeTaskBoard .tk-col {
+    overflow-y: auto;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]) .home-remind-win #homeTaskBoard .tk-list {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    padding: 6px 4px 18px 6px;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]) .home-remind-win #homeTaskBoard .tk-list::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+    display: none;
+  }
+  html[data-theme="blue"] .home-remind-win #homeTimeline,
+  html[data-theme="blue"] .home-remind-win #tlBody,
+  html[data-theme="blue"] .home-remind-win #tlBody > .kb {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  html[data-theme="blue"] .home-remind-win #tlBody > .kb {
+    overflow: hidden;
+  }
+  html[data-theme="blue"] .home-remind-win .rem-board.is-cal,
+  html[data-theme="blue"] .home-remind-win .rem-board.is-add {
+    min-height: 0; height: 100%;
+  }
+  html[data-theme="blue"] .home-remind-win .rem-week {
+    display: flex; gap: 4px; width: 100%; align-items: stretch; margin: 2px 0 12px;
+  }
+  html[data-theme="blue"] .home-remind-win .rem-day {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    margin: 0;
+    padding: 6px 0 8px;
+    border: 0;
+    border-radius: 14px;
+    background: transparent;
+    color: #8b919a;
+    font: inherit;
+    cursor: pointer;
+  }
+  html[data-theme="blue"] .home-remind-win .rem-day span,
+  html[data-theme="blue"] .home-remind-win .rem-day b {
+    position: relative; z-index: 1;
+  }
+  html[data-theme="blue"] .home-remind-win .rem-day span {
+    font-size: 11px; font-weight: 500; line-height: 14px;
+  }
+  html[data-theme="blue"] .home-remind-win .rem-day b {
+    font-size: 15px; font-weight: 600; line-height: 20px; color: #1f1f1f;
+  }
+  html[data-theme="blue"] .home-remind-win .rem-day.is-on {
+    background: transparent;
+  }
+  html[data-theme="blue"] .home-remind-win .rem-day.is-on::before {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 48px;
+    transform: translateX(-50%);
+    border-radius: 14px;
+    background: var(--green-tint);
+  }
+  html[data-theme="blue"] .home-remind-win .rem-day.is-on,
+  html[data-theme="blue"] .home-remind-win .rem-day.is-on span,
+  html[data-theme="blue"] .home-remind-win .rem-day.is-on b {
+    color: var(--green-dark);
+  }
+  html[data-theme="blue"] .home-remind-win .rem-day.is-past,
+  html[data-theme="blue"] .home-remind-win .rem-day.is-past span,
+  html[data-theme="blue"] .home-remind-win .rem-day.is-past b,
+  html[data-theme="blue"] .home-remind-win .rem-day.is-past.is-on,
+  html[data-theme="blue"] .home-remind-win .rem-day.is-past.is-on span,
+  html[data-theme="blue"] .home-remind-win .rem-day.is-past.is-on b {
+    color: #b0b5bc;
+  }
+  html[data-theme="blue"] .home-remind-win .rem-day.is-past.has-dot::after {
+    background: #c5c9ce;
+  }
+  html[data-theme="blue"] .home-remind-win .rem-day::after {
+    content: "";
+    position: relative;
+    z-index: 1;
+    width: 4px;
+    height: 4px;
+    margin-top: 2px;
+    border-radius: 50%;
+    background: transparent;
+  }
+  html[data-theme="blue"] .home-remind-win .rem-day.has-dot::after {
+    background: var(--green);
+  }
+  html[data-theme="blue"] .home-remind-win .rem-filters,
+  html[data-theme="blue"] .home-remind-win .two-main-l {
+    display: none;
+  }
+  html[data-theme="blue"] .home-remind-win .rem-board {
+    position: relative;
+  }
+  html[data-theme="blue"] .home-remind-win .rem-day.is-on::before {
+    content: none;
+  }
+  html[data-theme="blue"] .home-remind-win .rem-day b {
+    display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%;
+  }
+  html[data-theme="blue"] .home-remind-win .rem-day.is-on:not(.is-today) b,
+  html[data-theme="blue"] .home-remind-win .rem-day.is-past.is-on b {
+    background: #1d1d1f; color: #fff;
+  }
+  html[data-theme="blue"] .home-remind-win .rem-day.is-today span,
+  html[data-theme="blue"] .home-remind-win .rem-day.is-today:not(.is-on) b {
+    color: var(--green-dark); background: transparent;
+  }
+  html[data-theme="blue"] .home-remind-win .rem-day.is-today.is-on b {
+    background: var(--green-dark); color: #fff;
+  }
+  html[data-theme="blue"] .home-remind-win .rem-day.is-pop b {
+    animation: rem-day-pop .32s cubic-bezier(.22, 1, .36, 1);
+  }
+  html[data-theme="blue"] .home-remind-win .tl-bar {
+    display: flex; align-items: center; justify-content: space-between; margin: 4px 2px 10px;
+  }
+  html[data-theme="blue"] .home-remind-win .tl-date {
+    border: 0; background: transparent; padding: 0; font: inherit; font-size: 22px; font-weight: 650;
+    letter-spacing: -0.03em; color: var(--green-dark); cursor: pointer;
+  }
+  html[data-theme="blue"] .home-remind-win .tl-zoom {
+    position: relative;
+    display: flex; align-items: center; height: 32px; padding: 3px; border-radius: 999px; background: #f2f2f4;
+  }
+  html[data-theme="blue"] .home-remind-win .tl-zoom::before {
+    content: "";
+    position: absolute; top: 3px; bottom: 3px; left: 3px; width: calc(50% - 3px);
+    border-radius: 999px; background: #fff; box-shadow: 0 1px 3px rgba(20, 24, 28, .12);
+    transition: transform .46s cubic-bezier(.22, 1, .36, 1);
+  }
+  html[data-theme="blue"] .home-remind-win .tl-zoom:has([data-tl-span="plan"][aria-pressed="true"])::before {
+    transform: translateX(100%);
+  }
+  html[data-theme="blue"] .home-remind-win .tl-zoom button {
+    position: relative; z-index: 1; flex: 1;
+    height: 26px; padding: 0 14px; border: 0; border-radius: 999px; background: transparent;
+    color: #8e8e93; font: inherit; font-size: 14px; font-weight: 550; cursor: pointer;
+    transition: color .18s ease;
+  }
+  html[data-theme="blue"] .home-remind-win #tlBody.is-swap {
+    animation: tl-swap .46s cubic-bezier(.22, 1, .36, 1);
+  }
+  html[data-theme="blue"] .home-remind-win .tl-zoom button[aria-pressed="true"] {
+    background: transparent; color: #1d1d1f; box-shadow: none;
+  }
+  html[data-theme="blue"] .home-remind-win .tl-plan {
+    display: flex; flex-direction: column; gap: 2px; padding: 6px 2px 72px;
+  }
+  html[data-theme="blue"] .home-remind-win .tl-plan-row {
+    display: flex; align-items: center; gap: 12px; width: 100%; height: 44px; padding: 0 6px;
+    border: 0; border-radius: 10px; background: transparent; text-align: left;
+    font: inherit; font-size: 15px; color: #1d1d1f; cursor: pointer;
+  }
+  html[data-theme="blue"] .home-remind-win .tl-plan-mark {
+    position: relative;
+    flex: none; width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid #d0d0d4;
+    display: flex; align-items: center; justify-content: center; color: transparent; background: #fff;
+  }
+  html[data-theme="blue"] .home-remind-win .tl-plan-row.is-done .tl-plan-mark {
+    border-color: var(--green-dark); background: var(--green-dark); color: #fff;
+  }
+  html[data-theme="blue"] .home-remind-win .tl-plan-mark svg {
+    width: 12px; height: 12px;
+  }
+  html[data-theme="blue"] .home-remind-win .tl-plan-row[data-pop] .tl-plan-mark svg {
+    animation: tl-plan-heart 640ms cubic-bezier(.3, 1.6, .4, 1) both;
+  }
+  html[data-theme="blue"] .home-remind-win .tl-plan-row[data-pop] .tl-plan-mark::after {
+    content: "";
+    position: absolute; left: 50%; top: 50%; width: 22px; height: 22px; margin: -11px 0 0 -11px;
+    box-sizing: border-box; border-radius: 50%; border: 11px solid var(--green-dark); pointer-events: none;
+    animation: tl-plan-bloom 560ms cubic-bezier(.25, .8, .35, 1) both;
+  }
+  html[data-theme="blue"] .home-remind-win .tl-plan-row[data-pop] .tl-plan-mark::before {
+    content: "";
+    position: absolute; left: 50%; top: 50%; width: 4px; height: 4px; margin: -2px 0 0 -2px;
+    border-radius: 50%; pointer-events: none;
+    animation: tl-plan-dots 620ms cubic-bezier(.2, .8, .3, 1) 160ms both;
+  }
+  html[data-theme="blue"] .home-remind-win .tl-plan-name {
+    min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  html[data-theme="blue"] .home-remind-win .tl-plan-time {
+    flex: none; margin-left: auto; min-width: 46px; text-align: right;
+    font-size: 13px; font-variant-numeric: tabular-nums; color: #8e8e93;
+  }
+  html[data-theme="blue"] .home-remind-win .tl-day {
+    position: relative; display: flex; flex-direction: column; gap: 0; padding: 2px 0 8px;
+  }
+  html[data-theme="blue"] .home-remind-win .tl-day::before {
+    content: ""; position: absolute; left: 73px; top: 22px; bottom: 22px; width: 2px;
+    background: repeating-linear-gradient(to bottom, var(--ui-line-7) 0 10px, transparent 10px 18px);
+  }
+  html[data-theme="blue"] .home-remind-win .tl-item,
+  html[data-theme="blue"] .home-remind-win .tl-gap {
+    position: relative; display: grid; grid-template-columns: 46px 40px minmax(0, 1fr) 26px;
+    align-items: center; column-gap: 8px; min-height: 64px;
+  }
+  html[data-theme="blue"] .home-remind-win .tl-time {
+    font-size: 12px; font-weight: 600; color: #8b919a; text-align: right;
+  }
+  html[data-theme="blue"] .home-remind-win .tl-mark {
+    width: 36px; height: 36px; margin: 0 auto; border-radius: 50%; background: var(--ui-soft-2); color: var(--green-dark);
+    display: flex; align-items: center; justify-content: center; z-index: 1; box-shadow: 0 0 0 4px #fff;
+  }
+  html[data-theme="blue"] .home-remind-win .tl-mark svg {
+    width: 16px; height: 16px; display: block;
+  }
+  html[data-theme="blue"] .home-remind-win .tl-item.is-block {
+    align-items: start; min-height: 84px; padding: 6px 0;
+  }
+  html[data-theme="blue"] .home-remind-win .tl-item.is-block .tl-time {
+    padding-top: 12px;
+  }
+  html[data-theme="blue"] .home-remind-win .tl-item.is-block .tl-mark {
+    width: 36px; height: 72px; border-radius: 18px; background: #e7eef2;
+  }
+  html[data-theme="blue"] .home-remind-win .tl-item.is-block .tl-check {
+    margin-top: 14px;
+  }
+  html[data-theme="blue"] .home-remind-win .tl-main small {
+    display: block; font-size: 12px; font-weight: 500; color: #8b919a; line-height: 1.3;
+  }
+  html[data-theme="blue"] .home-remind-win .tl-main b {
+    display: block; margin-top: 1px; font-size: 15px; font-weight: 650; color: #1f1f1f; line-height: 1.3;
+  }
+  html[data-theme="blue"] .home-remind-win .tl-main em {
+    display: block; margin-top: 2px; font-style: normal; font-size: 12px; color: #8b919a;
+  }
+  html[data-theme="blue"] .home-remind-win .tl-item.is-done .tl-main b {
+    color: #8b919a; text-decoration: line-through;
+  }
+  html[data-theme="blue"] .home-remind-win .tl-check {
+    width: 22px; height: 22px; margin-left: auto; border-radius: 50%; border: 1.5px solid var(--ui-line-6); background: #fff; color: transparent;
+    display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer;
+  }
+  html[data-theme="blue"] .home-remind-win .tl-check svg {
+    width: 12px; height: 12px;
+  }
+  html[data-theme="blue"] .home-remind-win .tl-check[aria-pressed="true"] {
+    background: var(--green-dark); border-color: var(--green-dark); color: #fff;
+  }
+  html[data-theme="blue"] .home-remind-win .tl-gap {
+    min-height: 52px;
+  }
+  html[data-theme="blue"] .home-remind-win .tl-gap p {
+    display: flex; align-items: center; gap: 8px; margin: 0; font-size: 13px; color: #8b919a;
+  }
+  html[data-theme="blue"] .home-remind-win .tl-gap button {
+    height: 26px; padding: 0 10px; border: 0; border-radius: 999px;
+    background: var(--green-tint); color: var(--green-dark); font: inherit; font-size: 12px; font-weight: 650; cursor: pointer;
+  }
+  html[data-theme="blue"] .home-remind-win .tl-nowdot {
+    width: 10px; height: 10px; margin: 0 auto; border-radius: 50%; background: var(--green-dark);
+    box-shadow: 0 0 0 3px #fff; z-index: 1;
+  }
+  html[data-theme="blue"] .home-remind-win .tl-gap.is-now .tl-time {
+    color: var(--green-dark);
+  }
+  html[data-theme="blue"] .home-remind-win .tl-week {
+    display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; min-height: 280px; padding: 4px 0 8px;
+  }
+  html[data-theme="blue"] .home-remind-win .tl-col {
+    position: relative; display: flex; flex-direction: column; align-items: center; min-height: 260px;
+  }
+  html[data-theme="blue"] .home-remind-win .tl-spine {
+    position: absolute; top: 28px; bottom: 28px; width: 3px; border-radius: 3px;
+    background: linear-gradient(var(--green), var(--ui-fade));
+  }
+  html[data-theme="blue"] .home-remind-win .tl-cap,
+  html[data-theme="blue"] .home-remind-win .tl-foot {
+    position: relative; z-index: 1; width: 26px; height: 26px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; background: var(--green-tint); color: var(--green-dark);
+  }
+  html[data-theme="blue"] .home-remind-win .tl-foot {
+    margin-top: auto; background: #eef2f4; color: #8b919a;
+  }
+  html[data-theme="blue"] .home-remind-win .tl-cap svg,
+  html[data-theme="blue"] .home-remind-win .tl-foot svg {
+    width: 14px; height: 14px;
+  }
+  html[data-theme="blue"] .home-remind-win .tl-block {
+    position: absolute; left: 50%; transform: translateX(-50%); z-index: 1; width: 34px;
+    border: 0; border-radius: 12px; background: #fff; box-shadow: 0 1px 4px rgba(20, 24, 28, .12); cursor: pointer;
+  }
+  html[data-theme="blue"] .home-remind-win .tl-block.is-on {
+    outline: 2px solid var(--green-dark);
+  }
+  html[data-theme="blue"] .home-remind-win .tl-card {
+    display: flex; align-items: center; gap: 10px; margin-top: 8px; padding: 10px 12px;
+    border-radius: 14px; background: #fff; box-shadow: 0 8px 24px rgba(20, 24, 28, .08); border: 1px solid #eef0f2; cursor: pointer;
+  }
+  html[data-theme="blue"] .home-remind-win .tl-card .tl-mark {
+    flex: none;
+  }
+  html[data-theme="blue"] .home-remind-win .tl-card b {
+    display: block; font-size: 14px;
+  }
+  html[data-theme="blue"] .home-remind-win .tl-card small {
+    color: #8b919a; font-size: 12px;
+  }
+  html[data-theme="blue"] .home-remind-win .tl-pop {
+    position: absolute; left: 0; right: 0; bottom: 0; z-index: 5; max-height: 86%; overflow: auto;
+    background: #fff; border-radius: 18px 18px 14px 14px; box-shadow: 0 -8px 28px rgba(20, 24, 28, .12);
+    padding: 14px 14px 16px;
+  }
+  html[data-theme="blue"] .home-remind-win .tl-pop-top {
+    display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;
+  }
+  html[data-theme="blue"] .home-remind-win .tl-pop-top b {
+    font-size: 17px; color: var(--green-dark);
+  }
+  html[data-theme="blue"] .home-remind-win .tl-pop-top button,
+  html[data-theme="blue"] .home-remind-win .tl-x {
+    height: 32px; padding: 0 12px; border: 1px solid #e4e6ea; border-radius: 999px; background: #fff;
+    font: inherit; font-size: 13px; cursor: pointer;
+  }
+  html[data-theme="blue"] .home-remind-win .tl-x {
+    width: 32px; padding: 0;
+  }
+  html[data-theme="blue"] .home-remind-win .rem-board.is-cal {
+    min-height: 0;
+  }
+  html[data-theme="blue"] .home-remind-win .rem-board.is-cal #homeTimeline {
+    display: none;
+  }
+  html[data-theme="blue"] .home-remind-win .rem-board.is-cal #tlCal:not([hidden]) {
+    position: relative; inset: auto; display: flex; flex-direction: column; flex: 1;
+    width: 100%; height: auto; min-height: 0; max-height: none; overflow: visible;
+    box-shadow: none; border-radius: 0; padding: 2px 0 8px; background: transparent;
+  }
+  html[data-theme="blue"] .home-remind-win .rem-board.is-cal .tl-month {
+    flex: 1; min-height: 0; grid-template-rows: 28px; grid-auto-rows: 1fr;
+  }
+  html[data-theme="blue"] .home-remind-win .rem-board.is-cal .tl-month button {
+    height: 100%;
+  }
+  html[data-theme="blue"] .home-remind-win .rem-board.is-add {
+    min-height: 0;
+  }
+  html[data-theme="blue"] .home-remind-win .rem-board.is-add #homeTimeline {
+    display: none;
+  }
+  html[data-theme="blue"] .home-remind-win .rem-board.is-add #tlAdd:not([hidden]) {
+    position: relative; inset: auto; display: flex; flex-direction: column; width: 100%;
+    min-height: 0; max-height: none; overflow: visible;
+    box-shadow: none; border-radius: 0; padding: 2px 4px 16px; background: transparent;
+  }
+  html[data-theme="blue"] .home-remind-win .rem-board.is-add #tlAdd .tl-pop-top b {
+    font-size: 22px; font-weight: 650; letter-spacing: -0.03em; color: var(--green-dark);
+  }
+  html[data-theme="blue"] .home-remind-win .tl-month {
+    display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0;
+  }
+  html[data-theme="blue"] .home-remind-win .tl-month > i {
+    text-align: center; font-style: normal; font-size: 12px; font-weight: 500; color: #8b919a; padding-bottom: 8px;
+  }
+  html[data-theme="blue"] .home-remind-win .tl-month button {
+    height: 48px; border: 0; background: transparent; border-radius: 0; padding: 2px 0 0;
+    display: flex; flex-direction: column; align-items: center; gap: 3px;
+    font: inherit; font-size: 14px; font-weight: 600; color: #1d1d1f; cursor: pointer;
+  }
+  html[data-theme="blue"] .home-remind-win .tl-month button b {
+    width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 600;
+  }
+  html[data-theme="blue"] .home-remind-win .tl-month button.is-on b {
+    background: #1d1d1f; color: #fff;
+  }
+  html[data-theme="blue"] .home-remind-win .tl-month button.is-today:not(.is-on) b {
+    color: var(--green-dark);
+  }
+  html[data-theme="blue"] .home-remind-win .tl-dots {
+    display: flex; gap: 3px; height: 5px; align-items: center;
+  }
+  html[data-theme="blue"] .home-remind-win .tl-dots i {
+    width: 5px; height: 5px; border-radius: 50%; font-style: normal;
+  }
+  html[data-theme="blue"] .home-remind-win .tl-dots .is-course {
+    background: var(--green-dark);
+  }
+  html[data-theme="blue"] .home-remind-win .tl-dots .is-email {
+    background: var(--ui-dot-2);
+  }
+  html[data-theme="blue"] .home-remind-win .tl-dots .is-yours {
+    background: var(--ui-dot-3);
+  }
+  html[data-theme="blue"] .home-remind-win .tl-suggest {
+    display: flex; flex-direction: column; gap: 6px; margin: 8px 0 12px;
+  }
+  html[data-theme="blue"] .home-remind-win .tl-suggest button,
+  html[data-theme="blue"] .home-remind-win .tl-times button,
+  html[data-theme="blue"] .home-remind-win .tl-durs button {
+    border: 0; background: #f4f7f8; border-radius: 10px; font: inherit; cursor: pointer; text-align: left;
+  }
+  html[data-theme="blue"] .home-remind-win .tl-suggest button {
+    padding: 8px 10px;
+  }
+  html[data-theme="blue"] .home-remind-win .tl-suggest small {
+    display: block; color: #8b919a; font-size: 12px;
+  }
+  html[data-theme="blue"] .home-remind-win .tl-name {
+    width: 100%; box-sizing: border-box; border: 0; border-bottom: 1px solid #e4e6ea; padding: 8px 0; font: inherit; font-size: 16px; font-weight: 600;
+  }
+  html[data-theme="blue"] .home-remind-win .tl-label {
+    margin: 12px 0 6px; font-size: 13px; font-weight: 650;
+  }
+  html[data-theme="blue"] .home-remind-win .tl-times,
+  html[data-theme="blue"] .home-remind-win .tl-durs {
+    display: flex; flex-wrap: wrap; gap: 6px;
+  }
+  html[data-theme="blue"] .home-remind-win .tl-times button,
+  html[data-theme="blue"] .home-remind-win .tl-durs button {
+    padding: 6px 10px; font-size: 13px;
+  }
+  html[data-theme="blue"] .home-remind-win .tl-times button.is-on,
+  html[data-theme="blue"] .home-remind-win .tl-durs button.is-on {
+    background: var(--green-dark); color: #fff;
+  }
+  html[data-theme="blue"] .home-remind-win .tl-create {
+    width: 100%; margin-top: 14px; height: 40px; border: 0; border-radius: 12px; background: var(--green); color: #fff;
+    font: inherit; font-size: 15px; font-weight: 650; cursor: pointer;
+  }
+  html[data-theme="blue"] .home-remind-win .rem-filters {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    width: 100%;
+    box-sizing: border-box;
+    height: 36px;
+    margin: 0;
+    padding: 3px;
+    border-radius: 999px;
+    background: #f4f6f8;
+  }
+  html[data-theme="blue"] .home-remind-win .rem-filters button {
+    flex: 1 1 0;
+    height: 30px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: #8b919a;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  html[data-theme="blue"] .home-remind-win .rem-filters button.is-on {
+    background: #fff;
+    color: var(--green-dark);
+    box-shadow: 0 1px 2px rgba(31, 35, 40, .08);
+  }
+  html[data-theme="blue"] .home-remind-win .rem-group {
+    padding: 8px 4px 4px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 16px;
+    color: #5f6368;
+  }
+  html[data-theme="blue"] .home-remind-win .rem-group:first-child {
+    padding-top: 0;
+  }
+  html[data-theme="blue"] .home-remind-win .rem-none {
+    margin: 0;
+    padding: 0 4px;
+    font-size: 13px;
+    line-height: 20px;
+    color: #8b919a;
+  }
+  html[data-theme="blue"] .home-remind-win .two-main-l {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    padding: 0;
+    box-shadow: none;
+  }
+  html[data-theme="blue"] .home-remind-win .rem-card > .two-main-l {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    overflow: hidden;
+    flex: none;
+    opacity: 0;
+    pointer-events: none;
+  }
+  html[data-theme="blue"] .home-remind-win .tl-bar,
+  html[data-theme="blue"] .home-remind-win .rem-week {
+    display: none;
+  }
+  html[data-theme="blue"] .home-remind-win .rem-board:has(.kb),
+  html[data-theme="blue"] .home-remind-win .rem-board:has(.nc) {
+    flex: 1 1 auto;
+    min-height: 0;
+    height: auto;
+    gap: 0;
+    overflow: hidden;
+  }
+  html[data-theme="blue"] .home-remind-win .tl:has(.kb),
+  html[data-theme="blue"] .home-remind-win .tl:has(.nc) {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  html[data-theme="blue"] .home-remind-win #tlBody:has(.kb),
+  html[data-theme="blue"] .home-remind-win #tlBody:has(.nc) {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    overflow: hidden;
+  }
+  html[data-theme="blue"] .home-remind-win .nc {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    color: #37352f;
+    user-select: none;
+  }
+  html[data-theme="blue"] .home-remind-win .nc-tool {
+    display: flex; align-items: center; gap: 2px; height: 36px; flex: none;
+  }
+  html[data-theme="blue"] .home-remind-win .nc-tool button {
+    height: 28px; padding: 0 8px; border: 0; border-radius: 6px; background: transparent;
+    color: #37352f; font: inherit; font-size: 13px; font-weight: 500; cursor: pointer;
+  }
+  html[data-theme="blue"] .home-remind-win .nc-tool button:hover {
+    background: #efefef;
+  }
+  html[data-theme="blue"] .home-remind-win .nc-title {
+    margin-left: 4px; font-size: 15px; font-weight: 600;
+  }
+  html[data-theme="blue"] .home-remind-win .nc-head,
+  html[data-theme="blue"] .home-remind-win .nc-all {
+    display: flex; flex: none;
+  }
+  html[data-theme="blue"] .home-remind-win .nc-gutter {
+    width: 56px; flex: none;
+  }
+  html[data-theme="blue"] .home-remind-win .nc-days,
+  html[data-theme="blue"] .home-remind-win .nc-all-cols,
+  html[data-theme="blue"] .home-remind-win .nc-cols {
+    flex: 1; min-width: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+  html[data-theme="blue"] .home-remind-win .nc-head {
+    border-bottom: 1px solid #ededec;
+  }
+  html[data-theme="blue"] .home-remind-win .nc-day {
+    display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 2px 0 8px;
+  }
+  html[data-theme="blue"] .home-remind-win .nc-day small {
+    font-size: 11px; font-weight: 560; letter-spacing: .06em; color: #91918e;
+  }
+  html[data-theme="blue"] .home-remind-win .nc-day b {
+    width: 28px; height: 28px; display: flex; align-items: center; justify-content: center;
+    border-radius: 50%; font-size: 16px; font-weight: 560; line-height: 1;
+  }
+  html[data-theme="blue"] .home-remind-win .nc-day.is-today b {
+    background: #37352f; color: #fff;
+  }
+  html[data-theme="blue"] .home-remind-win .nc-all {
+    border-bottom: 1px solid #ededec; padding: 4px 0;
+  }
+  html[data-theme="blue"] .home-remind-win .nc-all-cell {
+    min-width: 0; display: flex; flex-direction: column; gap: 2px; padding: 0 2px;
+  }
+  html[data-theme="blue"] .home-remind-win .nc-scroll {
+    flex: 1; min-height: 0; overflow: auto; display: flex;
+  }
+  html[data-theme="blue"] .home-remind-win .nc-time {
+    position: relative; width: 56px; flex: none;
+  }
+  html[data-theme="blue"] .home-remind-win .nc-time span,
+  html[data-theme="blue"] .home-remind-win .nc-now-label {
+    position: absolute; right: 8px; transform: translateY(-50%);
+    font-size: 11px; line-height: 1; color: #a4a4a2; white-space: nowrap;
+  }
+  html[data-theme="blue"] .home-remind-win .nc-now-label {
+    color: #eb5757; font-weight: 600; z-index: 2;
+  }
+  html[data-theme="blue"] .home-remind-win .nc-col {
+    position: relative;
+    border-left: 1px solid #ededec;
+    background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 39px, #ededec 39px, #ededec 40px);
+  }
+  html[data-theme="blue"] .home-remind-win .nc-ev,
+  html[data-theme="blue"] .home-remind-win .nc-draft {
+    position: absolute; z-index: 1; overflow: hidden; border-radius: 4px; padding: 1px 5px;
+    font-size: 11px; line-height: 14px; font-weight: 600; cursor: grab;
+  }
+  html[data-theme="blue"] .home-remind-win .nc-ev b,
+  html[data-theme="blue"] .home-remind-win .nc-chip {
+    display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600;
+  }
+  html[data-theme="blue"] .home-remind-win .nc-ev small {
+    display: block; font-size: 11px; font-weight: 500; opacity: .75;
+  }
+  html[data-theme="blue"] .home-remind-win .nc-ev.is-done,
+  html[data-theme="blue"] .home-remind-win .nc-chip.is-done {
+    opacity: .45;
+  }
+  html[data-theme="blue"] .home-remind-win .nc-ev.is-done b {
+    text-decoration: line-through;
+  }
+  html[data-theme="blue"] .home-remind-win .nc-ev.is-course,
+  html[data-theme="blue"] .home-remind-win .nc-chip.is-course,
+  html[data-theme="blue"] .home-remind-win .nc-draft {
+    background: var(--ui-draft); color: var(--ui-ink);
+  }
+  html[data-theme="blue"] .home-remind-win .nc-ev.is-email,
+  html[data-theme="blue"] .home-remind-win .nc-chip.is-email {
+    background: #dbeddb; color: #1c3829;
+  }
+  html[data-theme="blue"] .home-remind-win .nc-ev.is-yours,
+  html[data-theme="blue"] .home-remind-win .nc-chip.is-yours {
+    background: #e8deee; color: #412454;
+  }
+  html[data-theme="blue"] .home-remind-win .nc-chip {
+    position: relative; border: 0; border-radius: 4px; padding: 2px 6px; text-align: left;
+    font: inherit; font-size: 12px; cursor: pointer;
+  }
+  html[data-theme="blue"] .home-remind-win .nc-resize {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 6px; cursor: ns-resize;
+  }
+  html[data-theme="blue"] .home-remind-win .nc-now {
+    position: absolute; left: 0; right: 0; z-index: 3; height: 0; border-top: 2px solid #eb5757; pointer-events: none;
+  }
+  html[data-theme="blue"] .home-remind-win .nc-now::before {
+    content: ""; position: absolute; left: -4px; top: -5px; width: 8px; height: 8px; border-radius: 50%; background: #eb5757;
+  }
+  html[data-theme="blue"] .home-remind-win .nc-name {
+    width: 100%; height: 100%; border: 0; padding: 0; background: transparent; color: inherit;
+    font: inherit; font-size: 11px; font-weight: 600; outline: none;
+  }
+  html[data-theme="blue"] .home-remind-win .nc-all-name {
+    display: block; width: 100%; height: 22px; margin-top: 2px; padding: 2px 6px; border: 0; border-radius: 4px;
+    background: var(--ui-draft); color: var(--ui-ink); font: inherit; font-size: 11px; font-weight: 600; outline: none;
+  }
+  html[data-theme="blue"] .home-remind-win .nc-pop {
+    position: absolute; z-index: 6; top: calc(100% + 4px); left: 0; min-width: 180px;
+    padding: 8px 10px; border-radius: 8px; background: #fff; color: #37352f;
+    box-shadow: 0 8px 24px rgba(15, 15, 15, .12); border: 1px solid #ececec; cursor: default;
+  }
+  html[data-theme="blue"] .home-remind-win .nc-pop b {
+    font-size: 13px; font-weight: 650; white-space: normal;
+  }
+  html[data-theme="blue"] .home-remind-win .nc-pop small {
+    display: block; margin-top: 2px; color: #787774; font-size: 12px; font-weight: 500; opacity: 1;
+  }
+  html[data-theme="blue"] .home-remind-win .nc-pop button {
+    margin-top: 8px; height: 26px; padding: 0 8px; border: 0; border-radius: 6px; background: #f1f1ef;
+    font: inherit; font-size: 12px; font-weight: 560; color: #37352f; cursor: pointer;
+  }
+  html[data-theme="blue"] .home-remind-win .kb {
+    flex: 1; min-height: 0; overflow: auto; padding: 2px 2px 8px;
+  }
+  html[data-theme="blue"] .home-remind-win .kb-day {
+    margin: 12px 4px 4px; font-size: 12px; font-weight: 600; letter-spacing: .04em; color: #8b9198;
+  }
+  html[data-theme="blue"] .home-remind-win .kb-day:first-child {
+    margin-top: 2px;
+  }
+  html[data-theme="blue"] .home-remind-win .kb-row {
+    display: flex; align-items: center; gap: 12px; width: 100%; min-height: 52px; padding: 8px 8px;
+    border-radius: 10px;
+  }
+  html[data-theme="blue"] .home-remind-win .kb-ico {
+    flex: none; width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center;
+  }
+  html[data-theme="blue"] .home-remind-win .kb-ico svg {
+    width: 14px; height: 14px; display: block;
+  }
+  html[data-theme="blue"] .home-remind-win .kb-main {
+    min-width: 0; flex: 1;
+  }
+  html[data-theme="blue"] .home-remind-win .kb-main b,
+  html[data-theme="blue"] .home-remind-win .kb-main small {
+    display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  html[data-theme="blue"] .home-remind-win .kb-main b {
+    font-size: 15px; font-weight: 600; line-height: 20px; color: #1d1d1f;
+  }
+  html[data-theme="blue"] .home-remind-win .kb-main small {
+    margin-top: 2px; font-size: 12px; line-height: 16px; font-weight: 500;
+  }
+  html[data-theme="blue"] .home-remind-win .kb-time {
+    flex: none; min-width: 64px; text-align: right; font-size: 13px; font-variant-numeric: tabular-nums; color: #6e7378;
+  }
+  html[data-theme="blue"] .home-remind-win .kb-row.is-personal .kb-ico {
+    background: var(--ui-soft-2); color: var(--green-dark);
+  }
+  html[data-theme="blue"] .home-remind-win .kb-row.is-personal .kb-main small {
+    color: var(--green-dark);
+  }
+  html[data-theme="blue"] .home-remind-win .kb-row.is-wuhan .kb-ico {
+    background: #e5f4ec; color: #1f6b4a;
+  }
+  html[data-theme="blue"] .home-remind-win .kb-row.is-wuhan .kb-main small {
+    color: #1f6b4a;
+  }
+  html[data-theme="blue"] .home-remind-win .kb-row.is-research .kb-ico {
+    background: #f3eaf8; color: #6a4c93;
+  }
+  html[data-theme="blue"] .home-remind-win .kb-row.is-research .kb-main small {
+    color: #6a4c93;
+  }
+  html[data-theme="blue"] .home-remind-win .kb-row.is-course .kb-ico {
+    background: #fbf0dc; color: #9a5b12;
+  }
+  html[data-theme="blue"] .home-remind-win .kb-row.is-course .kb-main small {
+    color: #9a5b12;
+  }
+  html[data-theme="blue"] .home-remind-win .kb-sched {
+    flex: 1; min-height: 0; display: flex; flex-direction: column; overflow: hidden; padding: 0;
+  }
+  html[data-theme="blue"] .home-remind-win .kb-calbar {
+    height: 32px; padding: 0 2px;
+  }
+  html[data-theme="blue"] .home-remind-win .kb-month-title {
+    font-size: 16px; font-weight: 700; color: #1d1d1f; letter-spacing: -.02em;
+  }
+  html[data-theme="blue"] .home-remind-win .kb-calbar button[aria-pressed="true"] {
+    background: transparent; box-shadow: none; font-weight: 700;
+  }
+  html[data-theme="blue"] .home-remind-win .kb-plus {
+    width: 26px; padding: 0; font-size: 16px; line-height: 1;
+  }
+  html[data-theme="blue"] .home-remind-win .kb-pane:has(.nc) {
+    overflow: hidden; display: flex; flex-direction: column;
+  }
+  html[data-theme="blue"] .home-remind-win .kb-sched .nc-day.is-today small,
+  html[data-theme="blue"] .home-remind-win .kb-sched .nc-day.is-today b {
+    color: #eb5757; background: transparent;
+  }
+  html[data-theme="blue"] .home-remind-win .kb-sched .nc-day b {
+    width: auto; height: auto; border-radius: 0; font-size: 15px; font-weight: 600; line-height: 20px;
+  }
+  html[data-theme="blue"] .home-remind-win .kb-sched .nc-day {
+    gap: 0; padding: 2px 0 4px;
+  }
+  html[data-theme="blue"] .home-remind-win .kb-sched .nc-tz,
+  html[data-theme="blue"] .home-remind-win .kb-sched .nc-all-label {
+    display: flex; align-items: center; justify-content: flex-end; padding-right: 6px;
+    font-size: 10px; color: #a4a4a2; white-space: nowrap;
+  }
+  html[data-theme="blue"] .home-remind-win .kb-sched .nc.is-day .nc-days,
+  html[data-theme="blue"] .home-remind-win .kb-sched .nc.is-day .nc-all-cols,
+  html[data-theme="blue"] .home-remind-win .kb-sched .nc.is-day .nc-cols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  html[data-theme="blue"] .home-remind-win .kb-sched .nc-ev.is-personal,
+  html[data-theme="blue"] .home-remind-win .kb-sched .nc-chip.is-personal {
+    background: var(--ui-soft-2); color: var(--green-dark);
+  }
+  html[data-theme="blue"] .home-remind-win .kb-sched .nc-ev.is-wuhan,
+  html[data-theme="blue"] .home-remind-win .kb-sched .nc-chip.is-wuhan {
+    background: #e5f4ec; color: #1f6b4a;
+  }
+  html[data-theme="blue"] .home-remind-win .kb-sched .nc-ev.is-research,
+  html[data-theme="blue"] .home-remind-win .kb-sched .nc-chip.is-research {
+    background: #f3eaf8; color: #6a4c93;
+  }
+  html[data-theme="blue"] .home-remind-win .kb-sched .nc-ev.is-course,
+  html[data-theme="blue"] .home-remind-win .kb-sched .nc-chip.is-course {
+    background: #fbf0dc; color: #9a5b12;
+  }
+  html[data-theme="blue"] .home-remind-win .kb-sched .nc-ev.is-occupied,
+  html[data-theme="blue"] .home-remind-win .kb-sched .nc-chip.is-occupied {
+    background: #eef0f2; color: #6e7378;
+  }
+  html[data-theme="blue"] .home-remind-win .kb-sched .nc-ev.is-occupied .kb-ico,
+  html[data-theme="blue"] .home-remind-win .kb-sched .nc-chip.is-occupied .kb-ico,
+  html[data-theme="blue"] .home-remind-win .kb-chip.is-occupied .kb-ico {
+    display: none;
+  }
+  html[data-theme="blue"] .home-remind-win .kb-sched .nc-ev .kb-ico,
+  html[data-theme="blue"] .home-remind-win .kb-sched .nc-chip .kb-ico {
+    display: inline-flex; width: 14px; height: 14px; margin-right: 3px; vertical-align: -2px; background: transparent; flex: none;
+  }
+  html[data-theme="blue"] .home-remind-win .kb-sched .nc-chip {
+    display: flex; align-items: center; min-height: 18px; border-radius: 4px;
+  }
+  html[data-theme="blue"] .home-remind-win .kb-sched .nc-ev {
+    border-radius: 6px;
+  }
+  html[data-theme="blue"] .home-remind-win .kb-sched .nc-ev.is-invite,
+  html[data-theme="blue"] .home-remind-win .kb-sched .nc-chip.is-invite,
+  html[data-theme="blue"] .home-remind-win .kb-chip.is-invite {
+    background: #fff; color: var(--green-dark); box-shadow: inset 0 0 0 1px var(--green);
+  }
+  html[data-theme="blue"] .home-remind-win .kb-sched .nc-ev.is-declined,
+  html[data-theme="blue"] .home-remind-win .kb-sched .nc-chip.is-declined,
+  html[data-theme="blue"] .home-remind-win .kb-chip.is-declined {
+    opacity: .45;
+  }
+  html[data-theme="blue"] .home-remind-win .kd-rsvp {
+    display: flex; gap: 8px; padding: 0 16px 8px;
+  }
+  html[data-theme="blue"] .home-remind-win .kd-rsvp button {
+    flex: 1; height: 32px; border: 1px solid #e6e8ec; border-radius: 8px; background: #fff;
+    color: #1d1d1f; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
+  }
+  html[data-theme="blue"] .home-remind-win .kd-rsvp button[data-kd-rsvp="yes"][aria-pressed="true"] {
+    background: var(--green); border-color: var(--green); color: #fff;
+  }
+  html[data-theme="blue"] .home-remind-win .kd-rsvp button[data-kd-rsvp="no"][aria-pressed="true"] {
+    background: #fdecea; border-color: #f3c1bc; color: #d93025;
+  }
+  html[data-theme="blue"] .home-remind-win .kd-rsvp button[data-kd-rsvp="maybe"][aria-pressed="true"] {
+    background: #f3f5f7; border-color: #d0d4d8; color: #1d1d1f;
+  }
+  html[data-theme="blue"] .home-remind-win .kb-bar {
+    display: flex; align-items: center; gap: 6px; height: 36px; flex: none;
+  }
+  html[data-theme="blue"] .home-remind-win .kb-bar.kb-calbar {
+    height: auto; padding: 0 2px 16px; box-sizing: border-box; justify-content: flex-end;
+  }
+  html[data-theme="blue"] .home-remind-win .kb-bar.kb-calbar .kb-month-title {
+    margin-right: auto;
+  }
+  html[data-theme="blue"] .home-remind-win .kb-bar button {
+    height: 26px; padding: 0 8px; border: 0; border-radius: 6px; background: transparent;
+    color: #37352f; font: inherit; font-size: 12px; font-weight: 550; cursor: pointer;
+  }
+  html[data-theme="blue"] .home-remind-win .kb-bar button:hover {
+    background: #f2f2f4;
+  }
+  html[data-theme="blue"] .home-remind-win .kb-bar button[aria-pressed="true"] {
+    background: #fff; box-shadow: 0 1px 2px rgba(20, 24, 28, .12);
+  }
+  html[data-theme="blue"] .home-remind-win .kb-range {
+    font-size: 13px; font-weight: 650; color: #1d1d1f; padding: 0 2px;
+  }
+  html[data-theme="blue"] .home-remind-win .kb-seg {
+    position: relative; display: flex; align-items: center; height: 32px; padding: 3px; border-radius: 999px; background: #f2f2f4;
+  }
+  html[data-theme="blue"] .home-remind-win .kb-seg::before {
+    content: "";
+    position: absolute; top: 3px; bottom: 3px; left: 3px; width: calc((100% - 6px) / 3);
+    border-radius: 999px; background: #fff; box-shadow: 0 1px 3px rgba(20, 24, 28, .12);
+    transform: translateX(calc(var(--kb-i, 1) * 100%));
+    transition: transform .46s cubic-bezier(.22, 1, .36, 1);
+  }
+  html[data-theme="blue"] .home-remind-win .kb-seg.is-set::before {
+    transition: none;
+  }
+  html[data-theme="blue"] .home-remind-win .kb-seg[data-span="day"] {
+    --kb-i: 0;
+  }
+  html[data-theme="blue"] .home-remind-win .kb-seg[data-span="week"] {
+    --kb-i: 1;
+  }
+  html[data-theme="blue"] .home-remind-win .kb-seg[data-span="month"] {
+    --kb-i: 2;
+  }
+  html[data-theme="blue"] .home-remind-win .kb-seg button {
+    position: relative; z-index: 1; flex: 1; min-width: 52px; border-radius: 999px; color: #8e8e93;
+    transition: color .18s ease;
+  }
+  html[data-theme="blue"] .home-remind-win .kb-seg button:hover {
+    background: transparent;
+  }
+  html[data-theme="blue"] .home-remind-win .kb-seg button[aria-pressed="true"] {
+    background: transparent; box-shadow: none; color: #1d1d1f;
+  }
+  html[data-theme="blue"] .home-remind-win .kb-pane.is-swap {
+    animation: tl-swap .46s cubic-bezier(.22, 1, .36, 1);
+  }
+  html[data-theme="blue"] .home-remind-win .kb-add {
+    margin-left: 4px; background: var(--green) !important; color: #fff !important;
+  }
+  html[data-theme="blue"] .home-remind-win .kb-split {
+    flex: 1; min-height: 0; display: flex; border-top: 1px solid #ededec;
+  }
+  html[data-theme="blue"] .home-remind-win .kb-pane {
+    flex: 1; min-width: 0; overflow: auto;
+  }
+  html[data-theme="blue"] .home-remind-win .kb-legend {
+    width: 300px; flex: none; overflow: auto; border-left: 1px solid #ededec; padding: 0 0 12px;
+  }
+  html[data-theme="blue"] .home-remind-win .kb-legend b {
+    display: block; padding: 10px 12px 6px; font-size: 15px; font-weight: 650; line-height: 20px; color: #1d1d1f;
+  }
+  html[data-theme="blue"] .home-remind-win .kb-detail {
+    width: 300px; padding: 0 0 12px; background: #fff;
+  }
+  html[data-theme="blue"] .home-remind-win .kd-top {
+    display: flex; align-items: center; height: 36px; padding: 0 12px; font-size: 13px; font-weight: 650; color: #1d1d1f;
+  }
+  html[data-theme="blue"] .home-remind-win .kd-more {
+    margin-left: auto; display: flex; align-items: center; justify-content: center;
+    width: 24px; height: 24px; padding: 0; border: 0; border-radius: 6px;
+    background: transparent; color: #8b9198; cursor: pointer;
+  }
+  html[data-theme="blue"] .home-remind-win .kd-more:hover {
+    background: #f3f4f6; color: #1a1d21;
+  }
+  html[data-theme="blue"] .home-remind-win .kd-more svg {
+    width: 16px; height: 16px;
+  }
+  html[data-theme="blue"] .home-remind-win .kd-title {
+    display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 16px 16px 14px; border-bottom: 1px solid #ededec;
+  }
+  html[data-theme="blue"] .home-remind-win .kd-title b,
+  html[data-theme="blue"] .home-remind-win .kd-name {
+    min-width: 0; width: 100%; font-size: 15px; font-weight: 650; line-height: 20px; color: #1d1d1f;
+  }
+  html[data-theme="blue"] .home-remind-win .kd-title b {
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  html[data-theme="blue"] .home-remind-win .kd-name {
+    border: 0; padding: 0; height: 20px; background: transparent; font: inherit; font-size: 15px; font-weight: 650; line-height: 20px; outline: none; cursor: text;
+  }
+  html[data-theme="blue"] .home-remind-win .kd-name::placeholder {
+    color: #a1a6ac; font-weight: 500;
+  }
+  html[data-theme="blue"] .home-remind-win .kd-clock {
+    min-width: 0; height: 28px; border: 0; border-radius: 6px; padding: 0 6px; background: transparent;
+    color: #1d1d1f; font: inherit; font-size: 13px; font-weight: 500; line-height: 28px;
+    white-space: nowrap; cursor: pointer; text-align: left;
+  }
+  html[data-theme="blue"] .home-remind-win .kd-clock:hover,
+  html[data-theme="blue"] .home-remind-win .kd-clock.is-open {
+    background: #f3f4f6;
+  }
+  html[data-theme="blue"] .home-remind-win .kd-allday {
+    width: 100%; border: 0; background: transparent; font: inherit; color: inherit; text-align: left; cursor: pointer;
+  }
+  html[data-theme="blue"] .home-remind-win .kd-allday:hover,
+  html[data-theme="blue"] .home-remind-win .kd-date:hover {
+    background: #f6f7f8;
+  }
+  html[data-theme="blue"] .home-remind-win .kd-date {
+    position: relative; cursor: pointer;
+  }
+  html[data-theme="blue"] .home-remind-win .kd-date-input {
+    position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; border: 0;
+  }
+  html[data-theme="blue"] .home-remind-win textarea.kd-note {
+    display: block; width: 100%; box-sizing: border-box; border: 0; resize: none; background: transparent;
+    font: inherit; font-size: 13px; line-height: 18px; color: #1d1d1f; outline: none; cursor: text;
+  }
+  html[data-theme="blue"] .home-remind-win textarea.kd-note::placeholder {
+    color: #a1a6ac;
+  }
+  html[data-theme="blue"] .home-remind-win .nc-all-draft {
+    display: block; border-radius: 4px; padding: 2px 6px; font-size: 12px; font-weight: 600; background: var(--ui-draft); color: var(--ui-ink);
+  }
+  html[data-theme="blue"] .home-remind-win .kd-mark {
+    width: 28px; height: 28px; margin-top: 0; display: flex; align-items: center; justify-content: center; flex: none;
+    border: 0; padding: 0; border-radius: 6px; background: transparent; color: inherit; cursor: pointer;
+  }
+  html[data-theme="blue"] .home-remind-win .kd-mark:hover,
+  html[data-theme="blue"] .home-remind-win .kd-mark.is-open {
+    background: #f3f4f6;
+  }
+  html[data-theme="blue"] .home-remind-win .kd-mark svg {
+    width: 16px; height: 16px;
+  }
+  html[data-theme="blue"] .home-remind-win .kd-icons {
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px;
+    margin: 0 16px 8px; padding: 8px; background: #f6f7f8; border-radius: 8px;
+  }
+  html[data-theme="blue"] .home-remind-win .kd-icons button {
+    height: 28px; border: 0; border-radius: 6px; background: transparent; color: #5f6368;
+    display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer;
+  }
+  html[data-theme="blue"] .home-remind-win .kd-icons button.is-on,
+  html[data-theme="blue"] .home-remind-win .kd-icons button:hover {
+    background: #fff; color: var(--green);
+  }
+  html[data-theme="blue"] .home-remind-win .kd-icons svg {
+    width: 16px; height: 16px;
+  }
+  html[data-theme="blue"] .home-remind-win .kd-row {
+    display: flex; align-items: center; gap: 8px; min-height: 32px; padding: 0 16px; font-size: 13px; color: #1d1d1f;
+  }
+  html[data-theme="blue"] .home-remind-win .kd-tz {
+    width: 100%; border: 0; background: transparent; font: inherit; font-size: 13px; font-weight: 400; color: inherit; text-align: left; cursor: pointer; border-radius: 8px;
+  }
+  html[data-theme="blue"] .home-remind-win .kd-tz:hover,
+  html[data-theme="blue"] .home-remind-win .kd-tz.is-open {
+    background: #f3f4f6;
+  }
+  html[data-theme="blue"] .home-remind-win .kd-tz > span {
+    flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  html[data-theme="blue"] .home-remind-win .kd-tz-chev {
+    margin-left: auto; width: 14px; height: 14px; color: #8b9198; flex: none;
+  }
+  html[data-theme="blue"] .home-remind-win .kd-repeat {
+    width: auto; margin: 8px 16px; padding: 0 8px; border-radius: 8px; background: #f3f4f6;
+    color: #8b9198; cursor: pointer; box-sizing: border-box;
+  }
+  html[data-theme="blue"] .home-remind-win .kd-repeat.is-set {
+    color: #1d1d1f;
+  }
+  html[data-theme="blue"] .home-remind-win .kd-repeat.is-open {
+    background: #eceef1;
+  }
+  html[data-theme="blue"] .home-remind-win .kd-repeat svg {
+    color: #8b9198;
+  }
+  html[data-theme="blue"] .home-remind-win .kd-repeat-chev {
+    margin-left: auto; width: 14px; height: 14px;
+  }
+  html[data-theme="blue"] .home-remind-win .kd-row > svg,
+  html[data-theme="blue"] .home-remind-win .kd-row > .kb-ico svg {
+    width: 16px; height: 16px; flex: none; color: #8b9198;
+  }
+  html[data-theme="blue"] .home-remind-win .kd-row.is-off,
+  html[data-theme="blue"] .home-remind-win .kd-row.is-off svg {
+    color: #c5c5c7;
+  }
+  html[data-theme="blue"] .home-remind-win button.kd-act {
+    width: 100%; border: 0; background: transparent; font: inherit; font-size: 13px; font-weight: 400; text-align: left; cursor: pointer; color: #1d1d1f;
+  }
+  html[data-theme="blue"] .home-remind-win button.kd-act:hover {
+    background: #f6f7f8;
+  }
+  html[data-theme="blue"] .home-remind-win .kd-act.is-set span {
+    color: var(--green);
+  }
+  html[data-theme="blue"] .home-remind-win .kd-meet {
+    display: flex; flex-direction: column; align-items: flex-start; gap: 4px; margin: 4px 16px 8px 40px;
+  }
+  html[data-theme="blue"] .home-remind-win .kd-meet-go {
+    height: 28px; padding: 0 10px; border: 1px solid var(--green); border-radius: 6px; background: #fff;
+    color: var(--green); font: inherit; font-size: 13px; font-weight: 500; cursor: pointer;
+  }
+  html[data-theme="blue"] .home-remind-win .kd-meet-go:hover {
+    background: var(--green-tint);
+  }
+  html[data-theme="blue"] .home-remind-win .kd-meet-url {
+    border: 0; padding: 0; background: transparent; color: #8b9198; font: inherit; font-size: 12px; cursor: pointer; text-align: left;
+  }
+  html[data-theme="blue"] .home-remind-win .kd-meet-url:hover {
+    color: var(--green);
+  }
+  html[data-theme="blue"] .home-remind-win .kd-meet-x {
+    border: 0; padding: 0; background: transparent; color: #8b9198; font: inherit; font-size: 12px; cursor: pointer;
+  }
+  html[data-theme="blue"] .home-remind-win .kd-attach {
+    margin: 2px 16px 8px 40px; display: flex; flex-direction: column; gap: 6px;
+  }
+  html[data-theme="blue"] .home-remind-win .kd-attach-k {
+    font-size: 13px; color: #1d1d1f;
+  }
+  html[data-theme="blue"] .home-remind-win .kd-file-card {
+    display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px 8px 8px 10px;
+    border: 1px solid #e6e8ec; border-radius: 8px; background: #fff; color: #1d1d1f; font-size: 13px;
+  }
+  html[data-theme="blue"] .home-remind-win .kd-file-card > span:last-of-type {
+    min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  html[data-theme="blue"] .home-remind-win .kd-file-ico {
+    width: 28px; height: 32px; flex: none; display: flex;
+  }
+  html[data-theme="blue"] .home-remind-win .kd-file-ico svg {
+    width: 28px; height: 32px; display: block;
+  }
+  html[data-theme="blue"] .home-remind-win .kd-file-card button {
+    margin-left: auto; width: 24px; height: 24px; padding: 0; border: 0; border-radius: 6px; background: transparent; color: #8b9198; cursor: pointer; font-size: 14px;
+  }
+  html[data-theme="blue"] .home-remind-win .kd-file-card button:hover {
+    background: #f3f4f6; color: #1d1d1f;
+  }
+  html[data-theme="blue"] .home-remind-win .kd-row span {
+    min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  html[data-theme="blue"] .home-remind-win .kd-sub {
+    padding: 12px 16px 8px 40px; font-size: 13px; line-height: 18px; color: #1d1d1f;
+  }
+  html[data-theme="blue"] .home-remind-win .kd-arrow {
+    color: #8b9198;
+  }
+  html[data-theme="blue"] .home-remind-win .kd-time,
+  html[data-theme="blue"] .home-remind-win .kd-dur {
+    margin-left: auto; flex: none; color: #8b9198; font-size: 12px;
+  }
+  html[data-theme="blue"] .home-remind-win .kd-gap {
+    height: 0; border-top: 1px solid #ededec; margin: 8px 16px;
+  }
+  html[data-theme="blue"] .home-remind-win .kd-label {
+    padding: 0 16px; font-size: 13px; font-weight: 500; color: #8b9198;
+  }
+  html[data-theme="blue"] .home-remind-win .kd-note {
+    min-height: 28px; padding: 4px 16px 8px; font-size: 13px; line-height: 18px; color: #1d1d1f;
+  }
+  html[data-theme="blue"] .home-remind-win .kd-dot {
+    width: 10px; height: 10px; border-radius: 3px; flex: none;
+  }
+  html[data-theme="blue"] .home-remind-win .kd-tog {
+    width: 28px; height: 16px; border-radius: 8px; background: #e6e6e8; position: relative; flex: none;
+  }
+  html[data-theme="blue"] .home-remind-win .kd-tog::after {
+    content: ""; position: absolute; top: 2px; left: 2px; width: 12px; height: 12px; border-radius: 50%; background: #fff;
+    box-shadow: 0 1px 2px rgba(20, 24, 28, .25);
+  }
+  html[data-theme="blue"] .home-remind-win .kd-tog.is-on {
+    background: var(--green);
+  }
+  html[data-theme="blue"] .home-remind-win .kd-tog.is-on::after {
+    left: 14px;
+  }
+  html[data-theme="blue"] .home-remind-win .kd-busy {
+    position: relative; padding-left: 40px;
+  }
+  html[data-theme="blue"] .home-remind-win .kd-vis {
+    margin-left: auto; display: inline-flex; align-items: center; justify-content: space-between; gap: 4px;
+    min-width: 148px; height: 28px; padding: 0 8px; box-sizing: border-box;
+    border: 1px solid #e6e8ec; border-radius: 8px; background: #f6f7f8; color: #1d1d1f;
+    font: inherit; font-size: 13px; cursor: pointer;
+  }
+  html[data-theme="blue"] .home-remind-win .kd-vis svg {
+    width: 12px; height: 12px; color: #8b9198;
+  }
+  html[data-theme="blue"] .home-remind-win .kb-sched .nc-ev.is-open,
+  html[data-theme="blue"] .home-remind-win .kb-sched .nc-chip.is-open,
+  html[data-theme="blue"] .home-remind-win .kb-sched .kb-chip.is-open {
+    box-shadow: inset 0 0 0 1.5px currentColor;
+  }
+  html[data-theme="blue"] .home-remind-win .kb-legend .kb-k {
+    margin: 8px 0 2px; padding: 0 12px; font-size: 12px; font-weight: 500; letter-spacing: 0; color: #8b9198;
+  }
+  html[data-theme="blue"] .home-remind-win .kb-rule {
+    display: flex; align-items: center; gap: 10px; min-height: 32px; padding: 0 12px; font-size: 13px; color: #1d1d1f;
+  }
+  html[data-theme="blue"] .home-remind-win .kb-legend .kb-todo-k {
+    display: flex; align-items: center; gap: 4px; width: 100%; margin: 8px 0 2px; padding: 0 12px;
+    border: 0; background: transparent; font: inherit; text-align: left; cursor: pointer;
+  }
+  html[data-theme="blue"] .home-remind-win .kb-todo-k svg {
+    width: 12px; height: 12px; flex: none;
+  }
+  html[data-theme="blue"] .home-remind-win .kb-todos[hidden] {
+    display: none;
+  }
+  html[data-theme="blue"] .home-remind-win .kb-todo {
+    display: flex; align-items: center; gap: 8px; min-height: 32px; padding: 0 12px;
+  }
+  html[data-theme="blue"] .home-remind-win .kb-tick {
+    width: 16px; height: 16px; flex: none; display: inline-flex; align-items: center; justify-content: center;
+    padding: 0; border: 1.5px solid #c5c8cc; border-radius: 50%; background: #fff; color: #fff; cursor: pointer;
+  }
+  html[data-theme="blue"] .home-remind-win .kb-tick svg {
+    width: 12px; height: 12px; opacity: 0;
+  }
+  html[data-theme="blue"] .home-remind-win .kb-todo.is-done .kb-tick {
+    border-color: var(--green); background: var(--green);
+  }
+  html[data-theme="blue"] .home-remind-win .kb-todo.is-done .kb-tick svg {
+    opacity: 1;
+  }
+  html[data-theme="blue"] .home-remind-win .kb-todo.is-new .kb-tick {
+    border-style: dashed; cursor: default;
+  }
+  html[data-theme="blue"] .home-remind-win .kb-todo-name {
+    flex: 1; min-width: 0; border: 0; padding: 0; background: transparent; font: inherit; font-size: 13px;
+    color: #1d1d1f; outline: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  html[data-theme="blue"] .home-remind-win .kb-todo.is-done .kb-todo-name {
+    color: #8b9198; text-decoration: line-through;
+  }
+  html[data-theme="blue"] .home-remind-win .kb-todo-name::placeholder {
+    color: #a1a6ac;
+  }
+  html[data-theme="blue"] .home-remind-win .kb-todo-when {
+    flex: none; font-size: 12px; color: #8b9198;
+  }
+  html[data-theme="blue"] .home-remind-win .kb-swatch {
+    width: 18px; height: 18px; border-radius: 4px; display: flex; align-items: center; justify-content: center; flex: none;
+  }
+  html[data-theme="blue"] .home-remind-win .kb-swatch svg {
+    width: 16px; height: 16px; display: block; flex: none;
+  }
+  html[data-theme="blue"] .home-remind-win .kb-sched .kb-ico svg,
+  html[data-theme="blue"] .home-remind-win .kb-chip .kb-ico svg {
+    width: 14px; height: 14px; display: block; flex: none;
+  }
+  html[data-theme="blue"] .home-remind-win .kb-table {
+    display: grid; grid-template-columns: 108px repeat(var(--cols), minmax(64px, 1fr)); min-width: max(100%, calc(108px + var(--cols) * 72px));
+  }
+  html[data-theme="blue"] .home-remind-win .kb-h,
+  html[data-theme="blue"] .home-remind-win .kb-name,
+  html[data-theme="blue"] .home-remind-win .kb-cell {
+    border-right: 1px solid #f0f0ee; border-bottom: 1px solid #f0f0ee;
+  }
+  html[data-theme="blue"] .home-remind-win .kb-h,
+  html[data-theme="blue"] .home-remind-win .kb-corner {
+    position: sticky; top: 0; z-index: 2; min-height: 36px; background: #f7f7f5;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 11px; color: #86868b;
+  }
+  html[data-theme="blue"] .home-remind-win .kb-corner {
+    align-items: flex-start; padding-left: 8px; font-weight: 600; color: #6e7378; z-index: 3;
+  }
+  html[data-theme="blue"] .home-remind-win .kb-h b {
+    min-width: 20px; height: 20px; border-radius: 10px; display: flex; align-items: center; justify-content: center;
+    font-size: 13px; color: #1d1d1f;
+  }
+  html[data-theme="blue"] .home-remind-win .kb-h.is-today b {
+    background: #37352f; color: #fff;
+  }
+  html[data-theme="blue"] .home-remind-win .kb-name,
+  html[data-theme="blue"] .home-remind-win .kb-corner {
+    position: sticky; left: 0; background: #fff;
+  }
+  html[data-theme="blue"] .home-remind-win .kb-name {
+    z-index: 1; display: flex; align-items: center; padding: 0 8px; font-size: 13px; font-weight: 550; color: #1d1d1f; background: #fff;
+  }
+  html[data-theme="blue"] .home-remind-win .kb-cell {
+    min-height: 42px; padding: 3px; display: flex; flex-direction: column; gap: 3px;
+  }
+  html[data-theme="blue"] .home-remind-win .kb-cell.is-today {
+    background: rgba(55, 53, 47, .03);
+  }
+  html[data-theme="blue"] .home-remind-win .kb-chip {
+    display: flex; align-items: center; gap: 3px; width: 100%; min-height: 20px; padding: 1px 4px;
+    border: 0; border-radius: 4px; text-align: left; font: inherit; cursor: grab;
+  }
+  html[data-theme="blue"] .home-remind-win .kb-chip b,
+  html[data-theme="blue"] .home-remind-win .kb-chip small {
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; font-weight: 600; line-height: 14px;
+  }
+  html[data-theme="blue"] .home-remind-win .kb-chip small {
+    font-weight: 500; opacity: .8;
+  }
+  html[data-theme="blue"] .home-remind-win .kb-chip.is-personal {
+    background: var(--ui-soft-2); color: var(--green-dark);
+  }
+  html[data-theme="blue"] .home-remind-win .kb-chip.is-wuhan {
+    background: #e5f4ec; color: #1f6b4a;
+  }
+  html[data-theme="blue"] .home-remind-win .kb-chip.is-research {
+    background: #f3eaf8; color: #6a4c93;
+  }
+  html[data-theme="blue"] .home-remind-win .kb-chip.is-course {
+    background: #fbf0dc; color: #9a5b12;
+  }
+  html[data-theme="blue"] .home-remind-win .kb-chip.is-occupied {
+    background: #eef0f2; color: #6e7378;
+  }
+  html[data-theme="blue"] .home-remind-win .kb-swatch.is-personal {
+    background: var(--ui-soft-2); color: var(--green-dark);
+  }
+  html[data-theme="blue"] .home-remind-win .kb-swatch.is-wuhan {
+    background: #e5f4ec; color: #1f6b4a;
+  }
+  html[data-theme="blue"] .home-remind-win .kb-swatch.is-research {
+    background: #f3eaf8; color: #6a4c93;
+  }
+  html[data-theme="blue"] .home-remind-win .kb-swatch.is-course {
+    background: #fbf0dc; color: #9a5b12;
+  }
+  html[data-theme="blue"] .home-remind-win .kb-swatch.is-occupied {
+    background: #eef0f2; color: #6e7378;
+  }
+  html[data-theme="blue"] .home-remind-win .kb-swatch.is-task {
+    background: #f4f4f5; color: #37352f;
+  }
+  html[data-theme="blue"] .home-remind-win .kb-month {
+    display: grid; grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+  html[data-theme="blue"] .home-remind-win .kb-month .kb-h {
+    position: static; min-height: 24px;
+  }
+  html[data-theme="blue"] .home-remind-win .kb-month .kb-cell {
+    min-height: 64px;
+  }
+  html[data-theme="blue"] .home-remind-win .kb-lines {
+    display: flex; flex-direction: column;
+  }
+  html[data-theme="blue"] .home-remind-win .kb-line {
+    display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 4px 8px; border-bottom: 1px solid #f0f0ee; font-size: 13px;
+  }
+  html[data-theme="blue"] .home-remind-win .kb-line .who {
+    width: 108px; flex: none; color: #1d1d1f; font-weight: 550;
+  }
+  html[data-theme="blue"] .home-remind-win .rem-add {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    align-self: flex-end;
+    width: 36px;
+    height: 36px;
+    margin: 16px 0 0 auto;
+    border: 1px solid #e6e8ec;
+    border-radius: 50%;
+    background: #fff;
+    color: transparent;
+    font: inherit;
+    font-size: 0;
+    cursor: pointer;
+  }
+  html[data-theme="blue"] .home-remind-win .rem-add:hover {
+    background: #f6f7f8;
+  }
+  html[data-theme="blue"] .home-remind-win .rem-add::before {
+    content: "";
+    width: 14px;
+    height: 14px;
+    background:
+      linear-gradient(#8b919a, #8b919a) center / 12px 1.5px no-repeat,
+      linear-gradient(#8b919a, #8b919a) center / 1.5px 12px no-repeat;
+  }
+  html[data-theme="blue"] .home-remind-win .week-tools-close,
+  html[data-theme="blue"] .home-remind-win .week-tools-hd .badge {
+    display: none;
+  }
+  html[data-theme="blue"] .home-remind-win .rem button.t {
+    cursor: pointer;
+  }
+  html[data-theme="blue"] .home-remind-win .rem .when {
+    width: 88px;
+    line-height: 1.25;
+    white-space: pre-line;
+    font-variant-numeric: tabular-nums;
+  }
+  html[data-theme="blue"] .home-remind-win .two-title-l .sub {
+    display: none;
+  }
+  html[data-theme="blue"] .home-remind-win .rem {
+    position: relative;
+    display: grid;
+    grid-template-columns: 22px auto minmax(0, 1fr);
+    align-items: center;
+    column-gap: 8px;
+    row-gap: 2px;
+    margin: 0;
+    padding: 10px 4px;
+    min-height: 44px;
+    border-radius: 0;
+    border-bottom: 0;
+  }
+  html[data-theme="blue"] .home-remind-win .rem[hidden] {
+    display: none !important;
+  }
+  html[data-theme="blue"] .home-remind-win .rem:hover {
+    background: transparent;
+  }
+  html[data-theme="blue"] .home-remind-win .rem .col {
+    display: contents;
+  }
+  html[data-theme="blue"] .home-remind-win .rem .t,
+  html[data-theme="blue"] .home-remind-win .rem button.t,
+  html[data-theme="blue"] .home-remind-win .rem .todo-inline {
+    grid-column: 2 / -1;
+    grid-row: 1;
+    font-size: 14px;
+    font-weight: 500;
+    color: #1f1f1f;
+  }
+  html[data-theme="blue"] .home-remind-win .rem .when {
+    grid-column: 2;
+    grid-row: 2;
+    width: auto;
+    white-space: normal;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.3;
+    color: #8b919a;
+  }
+  html[data-theme="blue"] .home-remind-win .rem .when.hot {
+    color: #8b919a;
+  }
+  html[data-theme="blue"] .home-remind-win .rem .meta {
+    grid-column: 3; grid-row: 2; align-self: center;
+  }
+  html[data-theme="blue"] .home-remind-win .rem .meta:has(.todo-note[hidden]) {
+    display: none;
+  }
+  html[data-theme="blue"] .home-remind-win .rem .badge {
+    display: none;
+  }
+  html[data-theme="blue"] .home-remind-win .rem .rem-check {
+    position: static;
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    transform: none;
+    justify-self: center;
+  }
+  html[data-theme="blue"] .home-remind-win .rem .when,
+  html[data-theme="blue"] .home-remind-win .rem .badge {
+    cursor: pointer;
+  }
+  html[data-theme="blue"] .home-remind-win .rem .meta {
+    flex-direction: row;
+    align-items: center;
+    gap: 6px;
+    white-space: normal;
+    overflow: visible;
+    font-size: 13px;
+    color: #8b919a;
+  }
+  html[data-theme="blue"] .home-remind-win .todo-note {
+    font-size: 12px; line-height: 1.35; color: var(--faint);
+  }
+  html[data-theme="blue"] .home-remind-win .todo-inline {
+    width: 100%;
+    border: 0;
+    padding: 0;
+    margin: 0;
+    font: inherit;
+    font-size: 14px;
+    color: #1a1d21;
+    background: transparent;
+    outline: none;
+  }
+  html[data-theme="blue"] .home-remind-win .todo-inline::placeholder {
+    color: #b0b4ba;
+  }
+  html[data-theme="blue"] .home-remind-win .act-add[data-action="add-reminder"]::after {
+    content: none;
+  }
+  html[data-theme="blue"] .home-remind-win .btn-soft {
+    display: none;
+  }
+  html[data-theme="blue"] .home-remind-win .rem .badge,
+  html[data-theme="blue"] .home-remind-win .rem .badge.course,
+  html[data-theme="blue"] .home-remind-win .rem .badge.email,
+  html[data-theme="blue"] .home-remind-win .rem .badge.yours,
+  html[data-theme="blue"] .home-remind-win .rem .badge:not(.email):not(.yours) {
+    background: transparent;
+    color: #8b919a;
+    padding: 0;
+    font-size: 13px;
+    font-weight: 400;
+  }
+  html[data-theme="blue"][data-device="phone"] .home-remind-win .two-grid > .two-col:first-child {
+    display: block;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  html[data-theme="blue"][data-device="phone"] .home-remind-win #homeTaskBoard .tk-board {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+  }
+  html[data-theme="blue"][data-device="phone"] .home-remind-win #homeTaskBoard .tk-col {
+    flex: 0 0 86%;
+    scroll-snap-align: start;
+    min-height: 0;
+  }
+
   html[data-theme="blue"]:not([data-palette="green"]) .mail-browser {
     position: fixed;
     inset: 0;
@@ -19293,7 +21430,7 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     remDayPop = '';
   }
   function syncRemBoard(animate) {
-    const list = document.querySelector('#tail-home .two-main-l');
+    const list = document.querySelector(':is(#tail-home, .home-remind-win) .two-main-l');
     if (!list) return;
     const blue = document.documentElement.dataset.theme === 'blue';
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -19311,7 +21448,7 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
       rems.forEach((rem) => { rem.hidden = false; });
       return;
     }
-    const week = document.querySelector('#tail-home .rem-week');
+    const week = document.querySelector('#tail-home .rem-week, .home-remind-win .rem-week');
     if (week) renderRemWeek(week, rems);
     const anchor = list.querySelector('.rem-add');
     const visible = [];
@@ -19401,7 +21538,7 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     if (notes) meta.append(document.createTextNode(notes));
   }
   function syncTodoEmpty() {
-    const list = document.querySelector('#tail-home .two-main-l');
+    const list = document.querySelector(':is(#tail-home, .home-remind-win) .two-main-l');
     if (!list) return;
     const left = [...list.querySelectorAll('.rem')];
     let empty = list.querySelector('.todo-empty');
@@ -19492,7 +21629,7 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     return `${String(Math.floor(mins / 60)).padStart(2, '0')}:${String(mins % 60).padStart(2, '0')}`;
   }
   function tlEventsFor(iso) {
-    const list = document.querySelector('#tail-home .two-main-l');
+    const list = document.querySelector(':is(#tail-home, .home-remind-win) .two-main-l');
     const rows = [...(list ? list.querySelectorAll('.rem') : [])].filter((rem) => todoWhenParts(rem).date === iso);
     const events = rows.map((rem) => {
       const parts = todoWhenParts(rem);
@@ -20261,7 +22398,7 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     return 'research';
   }
   function kbHomeOn(iso) {
-    const list = document.querySelector('#tail-home .two-main-l');
+    const list = document.querySelector(':is(#tail-home, .home-remind-win) .two-main-l');
     if (!list) return [];
     return [...list.querySelectorAll('.rem')].flatMap((rem) => {
       const parts = todoWhenParts(rem);
@@ -20398,7 +22535,7 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     const box = kbBox();
     if (box.todos) return box.todos;
     box.todoOpen = true;
-    box.todos = [...document.querySelectorAll('#tail-home .two-main-l .rem')].map((rem, index) => {
+    box.todos = [...document.querySelectorAll(':is(#tail-home, .home-remind-win) .two-main-l .rem')].map((rem, index) => {
       const parts = todoWhenParts(rem);
       let time = parts.time;
       if (time && tlMins(time) < 7 * 60) time = tlClock(tlMins(time) + 12 * 60);
@@ -20945,7 +23082,7 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     if (prev.allDay) { tlAddTime = ""; tlCreateItem(title); tlAddTime = "10:00"; }
     else { tlAddTime = tlClock(prev.start); tlAddDur = prev.dur || 60; tlCreateItem(title); }
     if (prev.note || prev.task || prev.visibility || prev.tz || prev.repeat || (prev.files && prev.files.length) || prev.meet) {
-      const list = document.querySelector("#tail-home .two-main-l");
+      const list = document.querySelector(":is(#tail-home, .home-remind-win) .two-main-l");
       const rem = [...(list ? list.querySelectorAll(".rem") : [])].reverse().find((row) => row.querySelector(".t")?.textContent.trim() === title);
       if (rem) {
         if (prev.note) { rem.dataset.dur = String(prev.dur || 60); setTodoNotes(rem, prev.note); }
@@ -21450,7 +23587,7 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     if (tlPlan) { paintTlPlan(host); return; }
     if (tlWeek) { paintTlWeek(host); return; }
     const events = tlEventsFor(remDay);
-    const board = document.querySelector('#tail-home .rem-board');
+    const board = document.querySelector('#tail-home .rem-board, .home-remind-win .rem-board');
     if (!events.length) {
       tlCache = events;
       host.innerHTML = '';
@@ -21493,7 +23630,7 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
   function paintTlPlan(host) {
     const events = tlEventsFor(remDay);
     tlCache = events;
-    const board = document.querySelector('#tail-home .rem-board');
+    const board = document.querySelector('#tail-home .rem-board, .home-remind-win .rem-board');
     if (!events.length) {
       host.innerHTML = '';
       board?.classList.add('is-blank');
@@ -21532,7 +23669,7 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     });
   }
   function paintTlWeek(host) {
-    document.querySelector('#tail-home .rem-board')?.classList.remove('is-blank');
+    document.querySelector('#tail-home .rem-board, .home-remind-win .rem-board')?.classList.remove('is-blank');
     const start = todoParseIso(remDay) || new Date();
     start.setDate(start.getDate() - ((start.getDay() + 6) % 7));
     const cols = Array.from({ length: 7 }, (_, i) => {
@@ -21560,7 +23697,7 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     const add = document.getElementById('tlAdd');
     if (cal) cal.hidden = true;
     if (add) add.hidden = true;
-    document.querySelector('#tail-home .rem-board')?.classList.remove('is-cal', 'is-add');
+    document.querySelector('#tail-home .rem-board, .home-remind-win .rem-board')?.classList.remove('is-cal', 'is-add');
     document.getElementById('tlDate')?.setAttribute('aria-expanded', 'false');
   }
   function tlOpenCal() {
@@ -21589,7 +23726,7 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     }
     pop.innerHTML = `<div class="tl-pop-top"><b>${TODO_MONTHS_LONG[first.getMonth()]} ${first.getFullYear()}</b><span><button type="button" data-tl-today>Today</button> <button type="button" class="tl-x" data-tl-close aria-label="Close">×</button></span></div><div class="tl-month">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map((d) => `<i>${d}</i>`).join('')}${cells.join('')}</div>`;
     pop.hidden = false;
-    const board = document.querySelector('#tail-home .rem-board');
+    const board = document.querySelector('#tail-home .rem-board, .home-remind-win .rem-board');
     board?.classList.remove('is-add');
     board?.classList.add('is-cal');
     document.getElementById('tlDate')?.setAttribute('aria-expanded', 'true');
@@ -21599,7 +23736,7 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     const cal = document.getElementById('tlCal');
     if (!pop) return;
     if (cal) cal.hidden = true;
-    const board = document.querySelector('#tail-home .rem-board');
+    const board = document.querySelector('#tail-home .rem-board, .home-remind-win .rem-board');
     board?.classList.remove('is-cal');
     board?.classList.add('is-add');
     tlAddTime = time || '10:00';
@@ -21617,7 +23754,7 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
   function tlCreateItem(titleArg) {
     const title = String(titleArg || document.getElementById('tlName')?.value || '').trim();
     if (!title) return;
-    const list = document.querySelector('#tail-home .two-main-l');
+    const list = document.querySelector(':is(#tail-home, .home-remind-win) .two-main-l');
     const sample = list?.querySelector('.rem');
     if (!list || !sample) return;
     const rem = sample.cloneNode(true);
@@ -21828,7 +23965,7 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     const time = timeOn ? document.getElementById('todoTime').value : '';
     const when = date ? (time ? `${date}T${time}` : date) : '';
     const notes = document.getElementById('todoNotes').value.trim();
-    const list = document.querySelector('#tail-home .two-main-l');
+    const list = document.querySelector(':is(#tail-home, .home-remind-win) .two-main-l');
     if (todoEditing) {
       writeTodoRow(todoEditing, title, type, when, notes);
       showToastMsg('To-do updated');
@@ -21933,7 +24070,7 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     syncTodoEmpty();
   }
   function startTodoRow() {
-    const list = document.querySelector('#tail-home .two-main-l');
+    const list = document.querySelector(':is(#tail-home, .home-remind-win) .two-main-l');
     if (!list) return;
     const existing = list.querySelector('.rem.is-draft');
     if (existing) {
@@ -24490,18 +26627,18 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
         return;
       }
 
-      const kbBtn = e.target.closest('#tail-home [data-kb], .ws-home-cal [data-kb]');
+      const kbBtn = e.target.closest('#tail-home [data-kb], .home-remind-win [data-kb], .ws-home-cal [data-kb]');
       if (kbBtn) {
         kbAct(kbBtn.dataset.kb, kbBtn.dataset.kbVal || '');
         return;
       }
-      const kbCell = e.target.closest('#tail-home [data-kb-cell], .ws-home-cal [data-kb-cell]');
+      const kbCell = e.target.closest('#tail-home [data-kb-cell], .home-remind-win [data-kb-cell], .ws-home-cal [data-kb-cell]');
       if (kbCell && !e.target.closest('.kb-chip') && !kbCell.closest('.kb-month')) {
         if (kbBox().suppress) { kbBox().suppress = false; return; }
         kbAdd(kbCell.dataset.who, kbCell.dataset.iso);
         return;
       }
-      const tlHit = e.target.closest('#tlFab, #tail-home [data-tl-i], #tail-home [data-tl-add], #tlDate, #tlZoom, #tlCal button, #tlAdd button, #tlAdd [data-tl-idea], #tail-home [data-tl-day], #tail-home [data-tl-open], #tail-home [data-nc]');
+      const tlHit = e.target.closest('#tlFab, #tail-home [data-tl-i], .home-remind-win [data-tl-i], #tail-home [data-tl-add], .home-remind-win [data-tl-add], #tlDate, #tlZoom, #tlCal button, #tlAdd button, #tlAdd [data-tl-idea], #tail-home [data-tl-day], .home-remind-win [data-tl-day], #tail-home [data-tl-open], .home-remind-win [data-tl-open], #tail-home [data-nc], .home-remind-win [data-nc]');
       if (tlHit) {
         const nav = e.target.closest('[data-nc]');
         if (nav) {
@@ -24590,7 +26727,7 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
         return;
       }
 
-      const remDayBtn = e.target.closest('#tail-home [data-rem-day]');
+      const remDayBtn = e.target.closest('#tail-home [data-rem-day], .home-remind-win [data-rem-day]');
       if (remDayBtn) {
         tlWeek = false;
         tlPick = -1;
@@ -24605,10 +26742,10 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
         }
         return;
       }
-      const remFilterBtn = e.target.closest('#tail-home [data-rem-filter]');
+      const remFilterBtn = e.target.closest('#tail-home [data-rem-filter], .home-remind-win [data-rem-filter]');
       if (remFilterBtn) {
         remFilter = remFilterBtn.dataset.remFilter;
-        document.querySelectorAll('#tail-home [data-rem-filter]').forEach((btn) => {
+        document.querySelectorAll('#tail-home [data-rem-filter], .home-remind-win [data-rem-filter]').forEach((btn) => {
           const on = btn === remFilterBtn;
           btn.classList.toggle('is-on', on);
           btn.setAttribute('aria-selected', on ? 'true' : 'false');
@@ -24617,13 +26754,13 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
         return;
       }
 
-      const todoCheck = e.target.closest('#tail-home .rem-check');
+      const todoCheck = e.target.closest('#tail-home .rem-check, .home-remind-win .rem-check');
       if (todoCheck && document.documentElement.dataset.theme === 'blue') {
         toggleTodoDone(todoCheck.closest('.rem'));
         return;
       }
 
-      const todoBadge = e.target.closest('#tail-home .rem .badge');
+      const todoBadge = e.target.closest('#tail-home .rem .badge, .home-remind-win .rem .badge');
       if (todoBadge && document.documentElement.dataset.theme === 'blue') {
         const rem = todoBadge.closest('.rem');
         if (!rem.classList.contains('is-draft')) {
@@ -24634,14 +26771,14 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
         return;
       }
 
-      const todoWhen = e.target.closest('#tail-home .rem .when');
+      const todoWhen = e.target.closest('#tail-home .rem .when, .home-remind-win .rem .when');
       if (todoWhen && document.documentElement.dataset.theme === 'blue') {
         const rem = todoWhen.closest('.rem');
         if (!rem.classList.contains('is-draft')) openTodoEditor(rem);
         return;
       }
 
-      const todoTitle = e.target.closest('#tail-home .rem button.t, #tail-home .rem .t');
+      const todoTitle = e.target.closest('#tail-home .rem button.t, #tail-home .rem .t, .home-remind-win .rem button.t, .home-remind-win .rem .t');
       if (todoTitle && document.documentElement.dataset.theme === 'blue') {
         openTodoEditor(todoTitle.closest('.rem'));
         return;
@@ -24649,7 +26786,7 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
 
       const soft = e.target.closest('.btn-soft');
       if (soft) {
-        if (document.documentElement.dataset.theme === 'blue' && soft.closest('#tail-home')) {
+        if (document.documentElement.dataset.theme === 'blue' && soft.closest('#tail-home, .home-remind-win')) {
           openTodoEditor(soft.closest('.rem'));
           return;
         }
@@ -24671,7 +26808,7 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
 
       const addRem = e.target.closest('[data-action="add-reminder"]');
       if (addRem) {
-        if (document.documentElement.dataset.theme === 'blue' && addRem.closest('#tail-home')) {
+        if (document.documentElement.dataset.theme === 'blue' && addRem.closest('#tail-home, .home-remind-win')) {
           openTodoEditor(null);
           return;
         }
@@ -24978,11 +27115,7 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
         const remindKind = el.closest('.osbar-bell-menu')?.contains(el) ? el.dataset.remind : '';
         if (remindKind) {
           toggleOsbarBell(false);
-          const home = document.getElementById('screen-home');
-          if (home && !home.classList.contains('on')) setScreen('home');
-          const win = document.querySelector('[data-remind-win="' + remindKind + '"]');
-          if (win && !win.hidden) return;
-          document.querySelector('#homeRemind [data-remind="' + remindKind + '"]')?.click();
+          if (typeof openHomeRemindWin === 'function') openHomeRemindWin(remindKind, el);
           return;
         }
         if (document.documentElement.dataset.theme === 'blue' && el.dataset.osbar === 'bell') {
@@ -35100,7 +37233,7 @@ function paintHomeEmail() {
   const body = document.getElementById('homeEmailBody');
   const count = document.getElementById('homeEmailCount');
   if (!body) return;
-  const rows = [...document.querySelectorAll('#tail-home .two-main-l .rem')].filter((rem) => rem.querySelector('.badge.email') && !rem.classList.contains('is-done'));
+  const rows = [...document.querySelectorAll(':is(#tail-home, .home-remind-win) .two-main-l .rem')].filter((rem) => rem.querySelector('.badge.email') && !rem.classList.contains('is-done'));
   body.replaceChildren();
   if (!homeMailConnected()) {
     if (count) count.hidden = true;
@@ -35252,7 +37385,7 @@ function homeRemindTodayCount() {
   const today = todoDateIso(new Date());
   const board = homeRemindBoardItems();
   if (board.length) return board.filter((item) => gCovers(item, today)).length;
-  return [...document.querySelectorAll('#tail-home .two-main-l .rem')].filter((rem) => {
+  return [...document.querySelectorAll(':is(#tail-home, .home-remind-win) .two-main-l .rem')].filter((rem) => {
     if (rem.classList.contains('is-done')) return false;
     return todoWhenParts(rem).date === today;
   }).length;
@@ -35262,7 +37395,7 @@ function homeRemindTodoCount() {
   if (board.length) return board.length;
   const cards = document.querySelectorAll('#homeTaskBoard .tk-col[data-g-col="todo"] .tk-card');
   if (cards.length) return cards.length;
-  return [...document.querySelectorAll('#tail-home .two-main-l .rem')].filter((rem) => !rem.classList.contains('is-done')).length;
+  return [...document.querySelectorAll(':is(#tail-home, .home-remind-win) .two-main-l .rem')].filter((rem) => !rem.classList.contains('is-done')).length;
 }
 function homeRemindUnreadCount() {
   let seen = [];
@@ -35282,7 +37415,7 @@ function paintHomeRemind() {
   if (!email || !list || !notes) return;
   if (!homeMailConnected()) email.textContent = 'Email · No mailbox connected';
   else {
-    const replies = [...document.querySelectorAll('#tail-home .two-main-l .rem')].filter((rem) => rem.querySelector('.badge.email') && !rem.classList.contains('is-done')).length;
+    const replies = [...document.querySelectorAll(':is(#tail-home, .home-remind-win) .two-main-l .rem')].filter((rem) => rem.querySelector('.badge.email') && !rem.classList.contains('is-done')).length;
     email.textContent = replies ? 'Email · ' + homeRemindCount(replies, 'needs a reply', 'need a reply') : 'Email · Nothing needs a reply';
   }
   const due = homeRemindTodayCount();
@@ -35321,12 +37454,12 @@ function homeRemindListItems() {
       meta: gWhen(item),
     }));
   }
-  const rems = [...document.querySelectorAll('#tail-home .two-main-l .rem')].filter((rem) => !rem.classList.contains('is-done'));
+  const rems = [...document.querySelectorAll(':is(#tail-home, .home-remind-win) .two-main-l .rem')].filter((rem) => !rem.classList.contains('is-done'));
   const due = rems.filter((rem) => todoWhenParts(rem).date === today);
   return (due.length ? due : rems).map(homeRemindRemItem);
 }
 function homeRemindEmailItems() {
-  return [...document.querySelectorAll('#tail-home .two-main-l .rem')].filter((rem) => rem.querySelector('.badge.email') && !rem.classList.contains('is-done')).map(homeRemindRemItem);
+  return [...document.querySelectorAll(':is(#tail-home, .home-remind-win) .two-main-l .rem')].filter((rem) => rem.querySelector('.badge.email') && !rem.classList.contains('is-done')).map(homeRemindRemItem);
 }
 const HOME_REMIND_WIN = { w: 840, h: 580 };
 let homeRemindWinZ = 46;
@@ -35373,12 +37506,26 @@ function clampHomeRemindWin(win, left, top) {
     top: Math.min(Math.max(pad, top), Math.max(pad, maxTop)),
   };
 }
+function mountHomeRemindHost() {
+  const host = document.getElementById('homeRemindWins');
+  const main = document.querySelector('.main');
+  if (host && main && host.parentElement !== main) main.appendChild(host);
+}
 function placeHomeRemindWin(win, row) {
   const { origin, scaleX, scaleY } = homeRemindWinMetrics(win);
-  const rr = row.getBoundingClientRect();
-  const rowRight = Math.max(...[...document.querySelectorAll('#homeRemind .home-remind-row')].map((item) => item.getBoundingClientRect().right));
-  let left = (rowRight + 8 - origin.left) / scaleX;
-  let top = (rr.top - origin.top) / scaleY;
+  const fromHome = !!row?.closest('#homeRemind');
+  const anchor = fromHome ? row : (document.querySelector('#osbarBell .osbar-remind-btn') || row);
+  const rr = anchor.getBoundingClientRect();
+  let left;
+  let top;
+  if (fromHome) {
+    const rowRight = Math.max(...[...document.querySelectorAll('#homeRemind .home-remind-row')].map((item) => item.getBoundingClientRect().right));
+    left = (rowRight + 8 - origin.left) / scaleX;
+    top = (rr.top - origin.top) / scaleY;
+  } else {
+    left = (rr.right - win.offsetWidth - origin.left) / scaleX;
+    top = (rr.bottom + 8 - origin.top) / scaleY;
+  }
   const next = clampHomeRemindWin(win, left, top);
   win.style.left = next.left + 'px';
   win.style.top = next.top + 'px';
@@ -35455,13 +37602,13 @@ function mountHomeRemindWin(kind) {
   const body = win?.querySelector('[data-remind-body]');
   if (!win || !body) return;
   if (kind === 'email') {
-    const mail = document.querySelector('#tail-home [data-home-widget="email"]');
+    const mail = document.querySelector('#homeRemindWinEmail [data-home-widget="email"], #tail-home [data-home-widget="email"]');
     if (mail && mail.parentElement !== body) body.appendChild(mail);
     if (mail) mail.hidden = false;
     paintHomeEmail();
   }
   if (kind === 'list') {
-    const kanban = document.querySelector('#tail-home .two');
+    const kanban = document.querySelector('#homeRemindWinList .two, #tail-home .two');
     if (kanban && kanban.parentElement !== body) body.appendChild(kanban);
     paintHomeTaskBoard();
   }
@@ -35486,6 +37633,7 @@ function closeHomeRemindWin(kind) {
   win.hidden = true;
   unmountHomeRemindWin(kind);
   document.querySelector('#homeRemind [data-remind="' + kind + '"]')?.setAttribute('aria-expanded', 'false');
+  document.querySelector('#osbarBell [data-remind="' + kind + '"]')?.setAttribute('aria-expanded', 'false');
 }
 function closeHomeRemindPop() {
   ['email', 'list', 'notes'].forEach((kind) => closeHomeRemindWin(kind));
@@ -35574,10 +37722,13 @@ function bindHomeRemindWins() {
     });
   });
 }
+window.openHomeRemindWin = openHomeRemindWin;
 function openHomeRemindWin(kind, row, opts) {
   const win = homeRemindWin(kind);
   if (!win || !row) return;
+  mountHomeRemindHost();
   bindHomeRemindWins();
+  const openWins = [...document.querySelectorAll('.home-remind-win')].filter((item) => !item.hidden);
   if (!win.hidden) {
     if (opts && opts.keep) {
       raiseHomeRemindWin(win);
@@ -35586,12 +37737,24 @@ function openHomeRemindWin(kind, row, opts) {
     closeHomeRemindWin(kind);
     return;
   }
+  const keep = openWins[0] ? { left: openWins[0].style.left, top: openWins[0].style.top } : null;
+  openWins.forEach((item) => closeHomeRemindWin(item.dataset.remindWin));
   mountHomeRemindWin(kind);
   sizeHomeRemindWins();
   win.hidden = false;
   row.setAttribute('aria-expanded', 'true');
+  document.querySelector('#homeRemind [data-remind="' + kind + '"]')?.setAttribute('aria-expanded', 'true');
+  document.querySelector('#osbarBell [data-remind="' + kind + '"]')?.setAttribute('aria-expanded', 'true');
   raiseHomeRemindWin(win);
-  placeHomeRemindWin(win, row);
+  if (keep?.left) {
+    win.style.left = keep.left;
+    win.style.top = keep.top;
+    const next = clampHomeRemindWin(win, parseFloat(keep.left) || 16, parseFloat(keep.top) || 16);
+    win.style.left = next.left + 'px';
+    win.style.top = next.top + 'px';
+  } else {
+    placeHomeRemindWin(win, row);
+  }
 }
 function onHomeRemindClick(event) {
   const toggle = event.target.closest('.home-remind-toggle');
@@ -35618,9 +37781,10 @@ function onHomeRemindClick(event) {
   }
 }
 function syncHomeWidgets() {
+  mountHomeRemindHost();
   const tail = document.getElementById('tail-home');
   const stack = document.getElementById('homeDockStack');
-  const kanban = tail?.querySelector('.two');
+  const kanban = tail?.querySelector('.two') || document.querySelector('#homeRemindWinList .two');
   if (!tail || !stack || !kanban) return;
   if (!homeWidgetsOn()) {
     tail.removeAttribute('data-widgets');
@@ -35640,6 +37804,7 @@ function syncHomeWidgets() {
     if (!tail.dataset.widgetBound) {
       tail.dataset.widgetBound = '1';
       tail.addEventListener('click', onHomeWidgetClick);
+      document.getElementById('homeRemindWins')?.addEventListener('click', onHomeWidgetClick);
       document.getElementById('homeRemind')?.addEventListener('click', onHomeRemindClick);
       document.querySelector('[data-rail="home"]')?.addEventListener('click', closeHomeRemindBoard);
       document.addEventListener('click', (event) => {
@@ -35686,7 +37851,7 @@ function syncHomeWidgets() {
 function paintHomeTaskBoard() {
   const slot = document.getElementById('homeTaskBoard');
   const c = chats.find((row) => row.id === 'hip');
-  const titleRow = document.querySelector('#tail-home .two-title-l');
+  const titleRow = document.querySelector('#homeRemindWinList .two-title-l, #tail-home .two-title-l');
   if (!slot || !c) { syncHomeWidgets(); return; }
   const root = document.documentElement;
   const homeBoard = root.dataset.theme === 'blue' && root.dataset.palette !== 'green';
@@ -38655,7 +40820,7 @@ if (homeBoard && !homeBoard.dataset.dragBound) {
     else paintHomeTaskBoard();
   });
 }
-document.getElementById('tail-home')?.addEventListener('click', (e) => {
+function onHomeBoardClick(e) {
   if (e.target.closest('#homeTaskBoard')) {
     if (e.target.closest('.tk-faces-pop')) return;
     const faces = e.target.closest('[data-g-faces]');
@@ -38706,7 +40871,9 @@ document.getElementById('tail-home')?.addEventListener('click', (e) => {
   if (gSpan === 'month') gFocus = new Date(gFocus.getFullYear(), gFocus.getMonth() + dir, 1);
   else gFocus = gAddDays(gFocus, dir * (gSpan === 'day' ? 1 : 7));
   paintHomeTaskBoard();
-});
+}
+document.getElementById('tail-home')?.addEventListener('click', onHomeBoardClick);
+document.getElementById('homeRemindWinList')?.addEventListener('click', onHomeBoardClick);
 })();
 </script>
 
