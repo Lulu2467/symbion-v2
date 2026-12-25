@@ -15751,6 +15751,79 @@
     flex: none;
     display: block;
   }
+  html[data-theme="blue"] #dirHost .dir-public-feed .dir-person-mods { max-width: 640px; }
+  html[data-theme="blue"] #dirHost .dir-public-post {
+    gap: 8px;
+    padding: 16px 0 14px;
+    border-radius: 0;
+  }
+  html[data-theme="blue"] #dirHost .dir-public-post:hover {
+    background: transparent;
+    border-bottom-color: #e6e8ec;
+    border-radius: 0;
+  }
+  html[data-theme="blue"] #dirHost .dir-public-post .dir-tb-title {
+    font-size: 16px;
+    line-height: 22px;
+  }
+  html[data-theme="blue"] #dirHost .dir-public-post .dir-quote {
+    font-size: 14px;
+    line-height: 1.55;
+    color: #3c4043;
+  }
+  html[data-theme="blue"] #dirHost .dir-public-post img.dir-tb-pic {
+    width: 220px;
+    max-width: 100%;
+    height: 148px;
+    min-height: 0;
+    max-height: 148px;
+    object-fit: cover;
+    object-position: center top;
+  }
+  html[data-theme="blue"] #dirHost .dir-public-cmts {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: #f6f7f8;
+  }
+  html[data-theme="blue"] #dirHost .dir-public-cmt {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    min-width: 0;
+  }
+  html[data-theme="blue"] #dirHost .dir-public-cmt .dir-tb-av {
+    width: 20px;
+    height: 20px;
+    flex: none;
+    border-radius: 50%;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    background: #ebf5fa;
+    color: #3c7a94;
+    font-size: 10px;
+    font-weight: 650;
+  }
+  html[data-theme="blue"] #dirHost .dir-public-cmt .dir-tb-av img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  html[data-theme="blue"] #dirHost .dir-public-cmt p {
+    margin: 0;
+    min-width: 0;
+    color: #3c4043;
+    font-size: 13px;
+    line-height: 18px;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+  html[data-theme="blue"] #dirHost .dir-public-cmt b {
+    margin-right: 6px;
+    color: #1d1d1f;
+    font-weight: 650;
+  }
   html[data-theme="blue"] #dirHost .dir-person .dir-empty { margin: 8px 0 0; text-align: left; }
   html[data-theme="blue"] #dirHost .dir-av[data-tone="mint"] { background: #d7efe4; color: #2f7d62; }
   .frame.citta-open #dirHost .dir-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -30175,6 +30248,34 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     host.replaceChildren(text);
     if (verified) host.appendChild(dirVerifiedMark());
   }
+  function publicCommentPreview(post) {
+    const box = document.createElement('div');
+    paintPostComments(box, post);
+    const preview = document.createElement('div');
+    preview.className = 'dir-public-cmts';
+    [...box.querySelectorAll('.post-cmt')].filter((row) => !row.classList.contains('is-reply')).slice(0, 2).forEach((row) => {
+      const item = document.createElement('div');
+      item.className = 'dir-public-cmt';
+      const av = document.createElement('span');
+      av.className = 'dir-tb-av';
+      const srcAv = row.querySelector('.post-cmt-av');
+      const img = srcAv?.querySelector('img');
+      if (img) {
+        const face = document.createElement('img');
+        face.alt = '';
+        face.src = img.src;
+        av.append(face);
+      } else av.textContent = (srcAv?.textContent || '').trim();
+      const line = document.createElement('p');
+      const name = document.createElement('b');
+      name.textContent = row.querySelector('.post-cmt-head b')?.textContent || '';
+      line.append(name, document.createTextNode(row.querySelector('.post-cmt-text')?.textContent || ''));
+      item.append(av, line);
+      preview.append(item);
+    });
+    if (!preview.childElementCount) preview.hidden = true;
+    return preview;
+  }
   function renderCosmoPublic(host) {
     if (!host) return;
     host.hidden = false;
@@ -30204,22 +30305,23 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
       const name = face.querySelector('.dir-tb-name');
       if (name) copy.append(name);
       if (person) {
+        const posts = followPostsOf(person.name);
+        const likes = posts.reduce((sum, item) => sum + (parseInt(item.likes, 10) || 0), 0);
         const blurb = document.createElement('small');
-        blurb.textContent = followFace(person).blurb;
+        blurb.textContent = posts.length + ' posts · ' + likes + ' likes';
         copy.append(blurb);
       }
       who.append(face.querySelector('.dir-tb-av'), copy);
       head.append(who);
       if (personName) {
         const rail = cosmoRailOf(personName) || personName;
-        if (!cosmoOn.has(rail)) {
-          const follow = document.createElement('button');
-          follow.type = 'button';
-          follow.className = 'dir-public-follow';
-          follow.dataset.dirFollow = rail;
-          follow.textContent = 'Follow';
-          head.append(follow);
-        }
+        const following = cosmoOn.has(rail);
+        const follow = document.createElement('button');
+        follow.type = 'button';
+        follow.className = 'dir-public-follow' + (following ? ' is-on' : '');
+        follow.dataset.dirFollow = rail;
+        follow.textContent = following ? 'Following' : 'Follow';
+        head.append(follow);
       }
       const title = document.createElement('b');
       title.className = 'dir-tb-title';
@@ -30238,7 +30340,7 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
         shot.src = post.img;
         row.append(shot);
       }
-      row.append(dirThreadFoot(post));
+      row.append(publicCommentPreview(post), dirThreadFoot(post));
       mods.append(row);
     });
     feed.append(mods);
