@@ -12679,16 +12679,29 @@
     border-color: #c5d4de;
     color: #3c7a94;
   }
-  html[data-theme="blue"] .frame.dir-on #dirHost.is-person.chats-on { flex-direction: row; }
   html[data-theme="blue"] .frame.dir-on #dirHost.is-person .dir-body { flex: 1; min-width: 0; }
+  html[data-theme="blue"] .frame.dir-on #dirHost.is-person.chats-on .dir-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 400px;
+    grid-template-rows: auto auto auto minmax(0, 1fr);
+    align-content: stretch;
+    padding-bottom: 0;
+  }
+  html[data-theme="blue"] #dirHost.is-person.chats-on #dirPerson { display: contents; }
+  html[data-theme="blue"] #dirHost.is-person.chats-on .dir-chan-cover { grid-column: 1 / -1; grid-row: 1; }
+  html[data-theme="blue"] #dirHost.is-person.chats-on .dir-chan-head { grid-column: 1; grid-row: 2; }
+  html[data-theme="blue"] #dirHost.is-person.chats-on .dir-chan-tabs { grid-column: 1; grid-row: 3; }
+  html[data-theme="blue"] #dirHost.is-person.chats-on .dir-chan-panel { grid-column: 1; grid-row: 4; min-width: 0; }
   html[data-theme="blue"] #dirChatsSide { display: none; }
   html[data-theme="blue"] #dirHost.chats-on #dirChatsSide {
     display: flex;
     flex-direction: column;
     flex: none;
     box-sizing: border-box;
+    grid-column: 2;
+    grid-row: 2 / -1;
     width: 400px;
-    min-width: 400px;
+    min-width: 0;
     min-height: 0;
     overflow: auto;
     padding: 20px 16px 24px;
@@ -17833,8 +17846,8 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
               <div class="dir-comm" id="dirComm" hidden></div>
               <p class="dir-none" id="dirNone" hidden>No Cosmos match. Change the word or clear the filter.</p>
               <p class="dir-empty" id="dirEmpty" hidden></p>
+              <aside id="dirChatsSide" hidden aria-label="Group chats"></aside>
             </div>
-            <aside id="dirChatsSide" hidden aria-label="Group chats"></aside>
             <div class="post-detail" id="postDetail" hidden>
               <button type="button" class="post-detail-x" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
               <div class="post-detail-sheet" role="dialog" aria-modal="true" aria-labelledby="postDetailTitle">
