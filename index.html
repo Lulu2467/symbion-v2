@@ -12611,12 +12611,15 @@
   html[data-theme="blue"] #dirHost .dir-chan-acts .dir-act.is-main:hover,
   html[data-theme="blue"] #dirHost .dir-chan-acts .dir-act.is-chat:hover { background: #316479; }
   html[data-theme="blue"] #dirHost .dir-chan-acts .dir-act[data-dir-follow].is-main {
-    background: #ebf5fa;
+    box-sizing: border-box;
+    border: 1px solid #c5d4de;
+    background: #fff;
     color: #3c7a94;
   }
   html[data-theme="blue"] #dirHost .dir-chan-acts .dir-act[data-dir-follow].is-main:hover {
-    background: #e0eef4;
-    color: #316479;
+    background: #f6f7f8;
+    border-color: #c5d4de;
+    color: #3c7a94;
   }
   html[data-theme="blue"] #dirHost .dir-chan-acts .dir-act[data-dir-follow]:not(.is-main) {
     padding: 0 16px;
