@@ -171,6 +171,27 @@
   html[data-embed] .who-count { flex: none; color: #8f959e; font-size: 13px; font-weight: 500; }
   html[data-embed] .chat-back { margin-right: 2px; }
   html[data-embed] .face { border-radius: 50%; }
+  html[data-embed] .dm .face { position: relative; }
+  html[data-embed] .dm .dot,
+  html[data-embed] .dm.unread .face::after {
+    top: -2px;
+    right: -2px;
+    bottom: auto;
+    width: 10px;
+    height: 10px;
+    border: 2px solid #fff;
+    background: #f43530;
+  }
+  html[data-embed] .dm.unread .face::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+  }
+  html[data-embed] .dm.unread .face:has(.dot)::after { display: none; }
+  html[data-embed] .dm:hover .dot,
+  html[data-embed] .dm:hover.unread .face::after { border-color: #f6f7f8; }
+  html[data-embed] .dm.on .dot,
+  html[data-embed] .dm.on.unread .face::after { border-color: #ebf5fa; }
   html[data-embed] .pane { background: #fff; border-left: 0; }
   html[data-embed] .channel { background: #fff; }
   html[data-embed] #enterCosmo {
