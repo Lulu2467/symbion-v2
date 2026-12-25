@@ -12570,6 +12570,7 @@
     gap: 16px;
     padding: 0 28px;
     margin-top: -20px;
+    position: relative;
   }
   html[data-theme="blue"] #dirHost .dir-chan-head .dir-av {
     width: 72px;
@@ -12582,13 +12583,14 @@
   html[data-theme="blue"] #dirHost .dir-chan-id b { display: block; font-size: 22px; font-weight: 650; line-height: 1.2; color: #1d1d1f; }
   html[data-theme="blue"] #dirHost .dir-chan-id small { display: block; margin-top: 4px; color: #656d76; font-size: 13px; line-height: 1.35; }
   html[data-theme="blue"] #dirHost .dir-chan-acts { display: flex; align-items: center; gap: 8px; flex: none; padding: 31px 0 0; }
-  html[data-theme="blue"] #dirHost .dir-chan-acts:has(.is-chat) {
+  html[data-theme="blue"] #dirHost .dir-chan-pair { display: flex; align-items: center; gap: 8px; }
+  html[data-theme="blue"] #dirHost .dir-chan-pair:has(.is-chat) {
     display: inline-grid;
     grid-auto-flow: column;
     grid-auto-columns: 1fr;
     align-items: center;
   }
-  html[data-theme="blue"] #dirHost .dir-chan-acts:has(.is-chat) .dir-act {
+  html[data-theme="blue"] #dirHost .dir-chan-pair:has(.is-chat) .dir-act {
     box-sizing: border-box;
     width: 100%;
   }
@@ -12640,6 +12642,41 @@
     background: #e4e4e4;
     color: #5f6368;
   }
+  html[data-theme="blue"] #dirHost .dir-chan-acts .dir-act[data-dir-chats] {
+    box-sizing: border-box;
+    border: 1px solid #c5d4de;
+    background: #fff;
+    color: #3c7a94;
+  }
+  html[data-theme="blue"] #dirHost .dir-chan-acts .dir-act[data-dir-chats]:hover,
+  html[data-theme="blue"] #dirHost .dir-chan-acts .dir-act[data-dir-chats][aria-expanded="true"] {
+    background: #f6f7f8;
+    border-color: #c5d4de;
+    color: #3c7a94;
+  }
+  html[data-theme="blue"] #dirHost .dir-chats-pop {
+    position: absolute;
+    right: 28px;
+    top: calc(100% + 8px);
+    z-index: 4;
+    box-sizing: border-box;
+    width: 420px;
+    max-height: min(520px, calc(100vh - 220px));
+    overflow: auto;
+    padding: 8px 16px 4px;
+    border: 1px solid #e6e8ec;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 8px 24px rgba(16, 24, 40, .08);
+  }
+  html[data-theme="blue"] #dirHost .dir-chats-pop .dir-groups-hd { margin-bottom: 0; }
+  html[data-theme="blue"] #dirHost .dir-chats-pop .dir-group-item:last-child { border-bottom: 0; }
+  html[data-theme="blue"] #dirHost .dir-chats-pop .dir-group-item .dir-group-row { padding: 10px 0; gap: 10px; }
+  html[data-theme="blue"] #dirHost .dir-chats-pop .dir-group-main b,
+  html[data-theme="blue"] #dirHost .dir-chats-pop .dir-group-main small {
+    white-space: nowrap;
+  }
+  html[data-theme="blue"] #dirHost .dir-chats-pop .dir-group-sub { padding-left: 64px; }
   html[data-theme="blue"] #dirHost .dir-chan-acts .dir-act.is-chat {
     max-width: none;
     padding: 0 12px 0 4px;
@@ -22263,9 +22300,10 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
   }));
 
   let screen = 'home', tutorialStep = 1, tutorialDocPhase = null, cittaExpanded = false, newTipSeen = false, postTutorialTipPending = false, teamOpen = false, dirOpen = false, dirTab = 'cosmo', dirPersonName = '', dirQuery = '', dirGroup = 'All', dirSort = 'all', deskOpen = false, settingsOpen = false, settingsSection = 'profile', symbionOpen = false, meTab = 'portal';
-  let dirChanTab = 'threads', dirThreadQ = '', dirAsk = '', dirGroupMenu = '';
+  let dirChanTab = 'threads', dirThreadQ = '', dirAsk = '', dirGroupMenu = '', dirChatsOpen = false;
   const dirGroupOpen = new Set();
   const dirApplied = new Set();
+  const cosmoGroupJoined = new Set();
   const dirAsked = {};
   let studioLabel = '';
   let studioTrainOpen = false;
@@ -27066,7 +27104,19 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
       { id: 'office', name: 'Office hours', members: 2, joined: false, locked: true },
       { id: 'board', name: 'Open QGP board', members: 1, joined: false, locked: false },
       { id: 'seminar', name: 'Heavy seminar', members: 1, joined: false, locked: false }
-    ];
+    ].map((group) => {
+      const joinedNow = !group.joined && cosmoGroupJoined.has(group.id);
+      return {
+        ...group,
+        joined: group.joined || joinedNow,
+        members: group.members + (joinedNow ? 1 : 0)
+      };
+    });
+  }
+  function cosmoGroupStatus(group) {
+    if (group.joined) return 'Joined';
+    if (group.locked) return 'Invite only';
+    return 'Join';
   }
   function dirAct(label, key, main) {
     const btn = document.createElement('button');
@@ -27179,7 +27229,9 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     id.append(chanName, blurb);
     const acts = document.createElement('div');
     acts.className = 'dir-chan-acts';
-    acts.append(followBtn);
+    const pair = document.createElement('div');
+    pair.className = 'dir-chan-pair';
+    pair.append(followBtn);
     if (avatar) {
       const chat = dirAct('', 'dirTwin', true);
       chat.classList.add('is-chat');
@@ -27202,43 +27254,31 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
       const chatLabel = document.createElement('span');
       chatLabel.textContent = 'Chat';
       chat.append(chatLabel);
-      acts.append(chat);
+      pair.append(chat);
     }
+    acts.append(pair);
+    const chatsBtn = dirAct('Chats', 'dirChats', false);
+    chatsBtn.setAttribute('aria-expanded', dirChatsOpen ? 'true' : 'false');
+    chatsBtn.setAttribute('aria-haspopup', 'dialog');
+    acts.append(chatsBtn);
     head.append(dirAvatar(person), id, acts);
-    const tabs = document.createElement('div');
-    tabs.className = 'dir-chan-tabs dir-chan-nav';
-    const tabIcons = {
-      threads: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 13.001h8m-8-5h4"/><path stroke="currentColor" stroke-linecap="square" stroke-linejoin="round" stroke-width="1.5" d="M12 18.001h3c3.3 0 4.95 0 5.975-1.025S22 14.301 22 11.001v-1.5c0-3.3 0-4.95-1.025-5.975S18.3 2.501 15 2.501H9c-3.3 0-4.95 0-5.975 1.025S2 6.201 2 9.501v4.5c0 .465 0 .697.022.892a3.5 3.5 0 0 0 3.086 3.086c.195.022.428.022.892.022v2.08c0 .823 0 1.235.264 1.376s.606-.087 1.29-.543z"/></svg>',
-      page: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 7h8m-8 4h4m1 10.5V21c0-2.828 0-4.243.879-5.121C14.757 15 16.172 15 19 15h.5m.5-1.657V10c0-3.771 0-5.657-1.172-6.828S15.771 2 12 2S6.343 2 5.172 3.172S4 6.229 4 10v4.544c0 3.245 0 4.868.886 5.967a4 4 0 0 0 .603.603C6.59 22 8.211 22 11.456 22c.705 0 1.058 0 1.381-.114q.1-.036.197-.082c.31-.148.559-.397 1.058-.896l4.736-4.736c.579-.578.867-.867 1.02-1.235c.152-.368.152-.776.152-1.594"/></svg>',
-      course: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M1.998 8c0 1.341 8.096 5 9.988 5s9.987-3.659 9.987-5c0-1.343-8.096-5.001-9.987-5.001s-9.988 3.658-9.988 5"/><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="m5.992 11 1.251 5.8c.086.398.284.769.614 1.005c2.222 1.595 6.034 1.595 8.256 0c.33-.236.527-.607.613-1.005l1.251-5.8m2.5-1.5v7m0 0c-.79 1.447-1.14 2.222-1.496 3.501c-.077.455-.016.684.298.888c.127.083.28.112.431.112h1.519a.8.8 0 0 0 .457-.125c.291-.201.366-.422.287-.875c-.311-1.187-.708-2-1.496-3.5"/></svg>',
-      groups: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M18.5 20.5c-.234-2.931-2.658-5.252-5.692-5.448L11.999 15q-.431.012-.811.03C8.18 15.172 5.73 17.597 5.5 20.5m9.75-11.25a3.25 3.25 0 1 1-6.5 0a3.25 3.25 0 0 1 6.5 0M5.502 8.5A3.25 3.25 0 0 1 9.5 3.752M18.496 8.5A3.25 3.25 0 0 0 14.5 3.752M22 18c-.18-2.263-2-4.5-4-5M2 18c.18-2.263 2-4.5 4-5"/></svg>',
-      points: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3.324 13.011c.35-3.002.862-5.253 1.337-6.852c.389-1.312.584-1.968 1.382-2.563S7.657 3 9.289 3h5.422c1.632 0 2.448 0 3.246.596c.798.595.993 1.251 1.382 2.563c.475 1.599.987 3.85 1.338 6.852c.413 3.539.619 5.308-.574 6.648C18.909 21 16.976 21 13.108 21h-2.216c-3.868 0-5.801 0-6.995-1.34s-.986-3.11-.573-6.649"/><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 7a3 3 0 1 0 6 0"/></svg>'
-    };
-    [['threads', 'Threads'], ['page', 'Cosmo Page'], ['course', 'Course Block'], ['groups', 'Groups'], ['points', 'Points']].forEach(([tabId, label]) => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.dataset.dirChanTab = tabId;
-      btn.className = dirChanTab === tabId ? 'on' : '';
-      btn.innerHTML = tabIcons[tabId];
-      const text = document.createElement('span');
-      text.textContent = label;
-      btn.append(text);
-      tabs.append(btn);
-    });
-    const panel = document.createElement('div');
-    panel.className = 'dir-chan-panel';
-    if (dirChanTab === 'groups') {
+    let chatsPop = null;
+    if (dirChatsOpen) {
+      chatsPop = document.createElement('div');
+      chatsPop.className = 'dir-chats-pop';
+      chatsPop.setAttribute('role', 'dialog');
+      chatsPop.setAttribute('aria-label', 'Chats');
       const hdGroups = document.createElement('div');
       hdGroups.className = 'dir-groups-hd';
       const title = document.createElement('h3');
-      title.textContent = 'Groups · ' + groups.length;
+      title.textContent = 'Chats · ' + groups.length;
       hdGroups.append(title);
-      panel.append(hdGroups);
+      chatsPop.append(hdGroups);
       if (!groups.length) {
         const empty = document.createElement('p');
         empty.className = 'dir-empty';
-        empty.textContent = 'No groups yet.';
-        panel.append(empty);
+        empty.textContent = 'No group chats yet.';
+        chatsPop.append(empty);
       } else {
         groups.forEach((group) => {
           const item = document.createElement('div');
@@ -27268,7 +27308,7 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
           main.append(gName, meta);
           const status = document.createElement('span');
           status.className = 'dir-group-status';
-          status.textContent = group.joined ? 'Joined' : dirApplied.has(group.id) ? 'Request sent' : group.locked ? 'Invite only' : 'Apply';
+          status.textContent = cosmoGroupStatus(group);
           const more = document.createElement('button');
           more.type = 'button';
           more.className = 'dir-group-more';
@@ -27285,7 +27325,7 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
             const act = document.createElement('button');
             act.type = 'button';
             act.dataset.cosmoGroup = group.id;
-            act.textContent = group.joined ? 'Open chat' : group.locked ? 'Invite only' : dirApplied.has(group.id) ? 'Request sent' : 'Apply';
+            act.textContent = group.joined ? 'Open chat' : group.locked ? 'Invite only' : 'Join';
             menu.append(act);
             item.append(menu);
           }
@@ -27297,46 +27337,33 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
               item.append(sub);
             });
           }
-          panel.append(item);
+          chatsPop.append(item);
         });
       }
-    } else if (dirChanTab === 'page') {
-      const about = document.createElement('p');
-      about.className = 'dir-empty';
-      about.textContent = face.blurb;
-      panel.append(about);
-      if (posts.length) {
-        const mods = document.createElement('div');
-        mods.className = 'dir-person-mods';
-        posts.forEach((post) => {
-          const mod = document.createElement('button');
-          mod.type = 'button';
-          mod.className = 'dir-person-mod';
-          mod.dataset.postIndex = String(DIR_POSTS.indexOf(post));
-          if (post.img) {
-            const shot = document.createElement('img');
-            shot.alt = '';
-            shot.src = post.img;
-            mod.appendChild(shot);
-          } else if (post.quote) {
-            const quote = document.createElement('p');
-            quote.className = 'dir-quote';
-            quote.textContent = post.quote;
-            mod.appendChild(quote);
-          }
-          const title = document.createElement('b');
-          title.textContent = post.title;
-          mod.appendChild(title);
-          mods.appendChild(mod);
-        });
-        panel.append(mods);
-      } else {
-        const empty = document.createElement('p');
-        empty.className = 'dir-empty';
-        empty.textContent = 'No public posts yet.';
-        panel.append(empty);
-      }
-    } else if (dirChanTab === 'course') {
+      head.append(chatsPop);
+    }
+    const tabs = document.createElement('div');
+    tabs.className = 'dir-chan-tabs dir-chan-nav';
+    const tabIcons = {
+      threads: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 13.001h8m-8-5h4"/><path stroke="currentColor" stroke-linecap="square" stroke-linejoin="round" stroke-width="1.5" d="M12 18.001h3c3.3 0 4.95 0 5.975-1.025S22 14.301 22 11.001v-1.5c0-3.3 0-4.95-1.025-5.975S18.3 2.501 15 2.501H9c-3.3 0-4.95 0-5.975 1.025S2 6.201 2 9.501v4.5c0 .465 0 .697.022.892a3.5 3.5 0 0 0 3.086 3.086c.195.022.428.022.892.022v2.08c0 .823 0 1.235.264 1.376s.606-.087 1.29-.543z"/></svg>',
+      course: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M1.998 8c0 1.341 8.096 5 9.988 5s9.987-3.659 9.987-5c0-1.343-8.096-5.001-9.987-5.001s-9.988 3.658-9.988 5"/><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="m5.992 11 1.251 5.8c.086.398.284.769.614 1.005c2.222 1.595 6.034 1.595 8.256 0c.33-.236.527-.607.613-1.005l1.251-5.8m2.5-1.5v7m0 0c-.79 1.447-1.14 2.222-1.496 3.501c-.077.455-.016.684.298.888c.127.083.28.112.431.112h1.519a.8.8 0 0 0 .457-.125c.291-.201.366-.422.287-.875c-.311-1.187-.708-2-1.496-3.5"/></svg>',
+      points: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3.324 13.011c.35-3.002.862-5.253 1.337-6.852c.389-1.312.584-1.968 1.382-2.563S7.657 3 9.289 3h5.422c1.632 0 2.448 0 3.246.596c.798.595.993 1.251 1.382 2.563c.475 1.599.987 3.85 1.338 6.852c.413 3.539.619 5.308-.574 6.648C18.909 21 16.976 21 13.108 21h-2.216c-3.868 0-5.801 0-6.995-1.34s-.986-3.11-.573-6.649"/><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 7a3 3 0 1 0 6 0"/></svg>'
+    };
+    if (dirChanTab !== 'threads' && dirChanTab !== 'course' && dirChanTab !== 'points') dirChanTab = 'threads';
+    [['threads', 'Threads'], ['course', 'Course Block'], ['points', 'Points']].forEach(([tabId, label]) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.dataset.dirChanTab = tabId;
+      btn.className = dirChanTab === tabId ? 'on' : '';
+      btn.innerHTML = tabIcons[tabId];
+      const text = document.createElement('span');
+      text.textContent = label;
+      btn.append(text);
+      tabs.append(btn);
+    });
+    const panel = document.createElement('div');
+    panel.className = 'dir-chan-panel';
+    if (dirChanTab === 'course') {
       if (person.name === 'Gunther Roland') {
         const card = document.createElement('div');
         card.className = 'dir-course-card';
@@ -27837,6 +27864,7 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
         dirThreadQ = '';
         dirAsk = '';
         dirGroupMenu = '';
+        dirChatsOpen = false;
       }
     }
     if (!(opts && opts.float)) screen = 'dir';
@@ -28026,6 +28054,7 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
       dirThreadQ = '';
       dirAsk = '';
       dirGroupMenu = '';
+      dirChatsOpen = false;
       renderDir();
       return;
     }
@@ -28033,6 +28062,7 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     if (chanTab) {
       dirChanTab = chanTab.dataset.dirChanTab;
       dirGroupMenu = '';
+      dirChatsOpen = false;
       renderDir();
       return;
     }
@@ -28049,6 +28079,13 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     const twinBtn = e.target.closest('[data-dir-twin]');
     if (twinBtn) {
       openChatsConvo({ person: twinBtn.dataset.dirTwin });
+      return;
+    }
+    const chatsBtn = e.target.closest('[data-dir-chats]');
+    if (chatsBtn) {
+      dirChatsOpen = !dirChatsOpen;
+      dirGroupMenu = '';
+      renderDir();
       return;
     }
     const groupOpen = e.target.closest('[data-dir-group-open]');
@@ -28069,6 +28106,12 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     if (dirGroupMenu && !e.target.closest('.dir-group-menu')) {
       dirGroupMenu = '';
       document.querySelector('#dirPerson .dir-group-menu')?.remove();
+    }
+    if (dirChatsOpen && !e.target.closest('.dir-chats-pop') && !e.target.closest('[data-dir-chats]')) {
+      dirChatsOpen = false;
+      dirGroupMenu = '';
+      renderDir();
+      return;
     }
     if (e.target.closest('[data-dir-course]')) {
       deskDriveTab = 'courses';
@@ -28093,8 +28136,8 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
         showToastMsg('This group is full.');
         return;
       }
-      dirApplied.add(id);
-      showToastMsg('Request sent. Joining waits for approval.');
+      cosmoGroupJoined.add(id);
+      dirGroupMenu = '';
       renderDir();
       return;
     }
@@ -30836,6 +30879,7 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     dirThreadQ = '';
     dirAsk = '';
     dirGroupMenu = '';
+    dirChatsOpen = false;
     renderDir();
   }
   document.getElementById('cosmoColSearch')?.addEventListener('input', (e) => {
