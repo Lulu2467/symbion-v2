@@ -6026,10 +6026,10 @@
   html[data-theme="blue"] #primaryRail > .r[data-rail="cosmo"] { order: 3; }
   .rail .r[data-rail="drive"] { display: none; }
   html[data-theme="blue"] .rail .r[data-rail="drive"] { display: flex; }
-  html[data-theme="blue"] #primaryRail > .r[data-rail="cosmo"],
   html[data-theme="blue"] #tabbar > .r[data-rail="cosmo"],
   html[data-theme="blue"]:not([data-home="v2"]) #primaryRail > .r[data-rail="drive"],
   html[data-theme="blue"]:not([data-home="v2"]) #tabbar > .r[data-rail="drive"] { display: none !important; }
+  html[data-theme="blue"] #primaryRail > .r[data-rail="cosmo"] { display: flex !important; }
   html[data-theme="blue"] #primaryRail > .r[data-rail="community"] { order: 4; }
   html[data-theme="blue"] #primaryRail > .r[data-rail="drive"] { order: 5; }
   html[data-theme="blue"] #primaryRail > .r[data-rail="desk"] { order: 5; }
@@ -6522,8 +6522,12 @@
   html[data-theme="blue"][data-home="v2"]:not([data-palette="green"]) #meAccount [data-rail-account="history"] { display: none; }
   .rail .r .rail-ico-spark { width: 15px; height: 15px; }
   .rail .r .rail-ico-spark-line { display: none; }
-  html[data-theme="blue"] .rail .r[data-rail="cosmo"] .rail-ico-spark-solid { display: none; }
-  html[data-theme="blue"] .rail .r[data-rail="cosmo"] .rail-ico-spark-line { display: block; width: 18px; height: 18px; }
+  html[data-theme="blue"] .rail .r[data-rail="cosmo"] .rail-ico-spark-solid,
+  html[data-theme="blue"] .rail .r[data-rail="cosmo"] .rail-ico-spark-line { display: none; }
+  html[data-theme="blue"] .rail .r[data-rail="cosmo"] .rail-ico-planet { display: block; width: 18px; height: 18px; }
+  html[data-theme="blue"] .rail .r[data-rail="cosmo"] .rail-ico-planet-on { display: none; width: 18px; height: 18px; }
+  html[data-theme="blue"] .rail .r[data-rail="cosmo"].on .rail-ico-planet { display: none; }
+  html[data-theme="blue"] .rail .r[data-rail="cosmo"].on .rail-ico-planet-on { display: block; }
   .rail .r .rail-ico-chev { width: 14px; height: 14px; }
   .rail .r .rail-ico-cosmo { width: 16px; height: 16px; }
   .round .chev-ico { width: 12px; height: 12px; display: block; flex: none; margin: 0; transform: translateX(0.5px); }
@@ -11910,6 +11914,173 @@
   .frame.dir-on .logo-row,
   .frame.dir-on .proto-rule { display: none !important; }
   .frame.dir-on .main { display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+  html[data-theme="blue"] .frame.dir-on .main { flex-direction: row; }
+  #cosmoCol { display: none; }
+  html[data-theme="blue"] .frame.dir-on #cosmoCol {
+    display: flex;
+    flex-direction: column;
+    flex: none;
+    width: 248px;
+    min-width: 248px;
+    min-height: 0;
+    align-self: stretch;
+    overflow: hidden;
+    background: #fff;
+    border-right: 1px solid #e6e8ec;
+    color: #1d1d1f;
+  }
+  html[data-theme="blue"] #cosmoCol[hidden] { display: none !important; }
+  html[data-theme="blue"] #cosmoCol .cosmo-col-hd {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex: none;
+    height: 52px;
+    padding: 0 16px;
+  }
+  html[data-theme="blue"] #cosmoCol .cosmo-col-hd h2 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 650;
+    line-height: 1.2;
+    color: #1d1d1f;
+  }
+  html[data-theme="blue"] #cosmoCol .cosmo-col-search {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: none;
+    height: 32px;
+    margin: 0 12px 8px;
+    padding: 0 12px;
+    border: 1px solid #e6e8ec;
+    border-radius: 999px;
+    background: #fff;
+    color: #8b919a;
+  }
+  html[data-theme="blue"] #cosmoCol .cosmo-col-search svg { width: 16px; height: 16px; flex: none; }
+  html[data-theme="blue"] #cosmoCol .cosmo-col-search input {
+    flex: 1 1 auto;
+    width: 0;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    outline: none;
+    background: none;
+    appearance: none;
+    -webkit-appearance: none;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    color: #1d1d1f;
+  }
+  html[data-theme="blue"] #cosmoCol .cosmo-col-search input::placeholder { color: #b0b4ba; }
+  html[data-theme="blue"] #cosmoCol .cosmo-col-search input::-webkit-search-decoration,
+  html[data-theme="blue"] #cosmoCol .cosmo-col-search input::-webkit-search-cancel-button { display: none; }
+  html[data-theme="blue"] #cosmoCol .cosmo-col-list {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    padding: 4px 8px 12px;
+  }
+  html[data-theme="blue"] #cosmoCol .cosmo-col-k {
+    margin: 12px 8px 6px;
+    font-size: 12px;
+    font-weight: 650;
+    letter-spacing: .04em;
+    line-height: 1.2;
+    color: #71777d;
+  }
+  html[data-theme="blue"] #cosmoCol .cosmo-col-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 52px;
+    margin: 0;
+    padding: 6px 8px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: #1d1d1f;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+  html[data-theme="blue"] #cosmoCol .cosmo-col-row:hover { background: #f6f7f8; }
+  html[data-theme="blue"] #cosmoCol .cosmo-col-row.is-on { background: #ebf5fa; }
+  html[data-theme="blue"] #cosmoCol .cosmo-col-row.is-on:hover { background: #ebf5fa; }
+  html[data-theme="blue"] #cosmoCol .cosmo-col-av {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    overflow: hidden;
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #ececee;
+    color: #6e7378;
+    font-size: 13px;
+    font-weight: 650;
+  }
+  html[data-theme="blue"] #cosmoCol .cosmo-col-av img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  html[data-theme="blue"] #cosmoCol .cosmo-col-copy { min-width: 0; flex: 1; }
+  html[data-theme="blue"] #cosmoCol .cosmo-col-copy b,
+  html[data-theme="blue"] #cosmoCol .cosmo-col-copy small {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  html[data-theme="blue"] #cosmoCol .cosmo-col-copy b { font-size: 13px; font-weight: 600; line-height: 1.3; }
+  html[data-theme="blue"] #cosmoCol .cosmo-col-row.is-on .cosmo-col-copy b { color: #316479; }
+  html[data-theme="blue"] #cosmoCol .cosmo-col-copy small { margin-top: 2px; font-size: 12px; font-weight: 400; line-height: 1.3; color: #71777d; }
+  html[data-theme="blue"] #cosmoCol .cosmo-col-more {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 40px;
+    margin: 4px 0 0;
+    padding: 6px 8px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: #3c7a94;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+  }
+  html[data-theme="blue"] #cosmoCol .cosmo-col-more:hover { background: #f4f8fa; }
+  html[data-theme="blue"] #cosmoCol .cosmo-col-more i {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #ebf5fa;
+    font-style: normal;
+    font-size: 18px;
+    line-height: 1;
+  }
+  html[data-theme="blue"] #cosmoCol .cosmo-col-empty {
+    margin: 8px;
+    font-size: 13px;
+    line-height: 1.4;
+    color: #71777d;
+  }
+  html[data-theme="blue"] #cosmoCol .cosmo-col-mine {
+    flex: none;
+    padding: 8px;
+    border-top: 1px solid #e6e8ec;
+  }
+  html[data-theme="blue"] .frame.dir-on #dirPerson .dir-back { display: none; }
+  html[data-theme="blue"] .frame.dir-on #dirHost.is-person .dir-top { display: none; }
   #dirHost {
     display: none;
     flex: 1;
@@ -15921,7 +16092,7 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
             <button type="button" class="r o" id="railExpand" aria-label="Expand rail" aria-expanded="false"><svg class="rail-ico rail-ico-chev" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="rail-ico rail-ico-panel" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="3.25" y="4.25" width="17.5" height="15.5" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M8.75 4.25v15.5M8.75 9.75h12" stroke="currentColor" stroke-width="1.5"/></svg></button>
           </div>
           <button type="button" class="r" data-rail="home" aria-label="Home"><svg class="rail-ico" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="currentColor" d="M923.733333 394.666667c-85.333333-70.4-206.933333-174.933333-362.666666-309.333334C533.333333 61.866667 490.666667 61.866667 462.933333 85.333333c-155.733333 134.4-277.333333 238.933333-362.666666 309.333334-14.933333 14.933333-25.6 34.133333-25.6 53.333333 0 38.4 32 70.4 70.4 70.4H192v358.4c0 29.866667 23.466667 53.333333 53.333333 53.333333H405.333333c29.866667 0 53.333333-23.466667 53.333334-53.333333v-206.933333h106.666666v206.933333c0 29.866667 23.466667 53.333333 53.333334 53.333333h160c29.866667 0 53.333333-23.466667 53.333333-53.333333V518.4h46.933333c38.4 0 70.4-32 70.4-70.4 0-21.333333-10.666667-40.533333-25.6-53.333333z m-44.8 59.733333h-57.6c-29.866667 0-53.333333 23.466667-53.333333 53.333333v358.4h-138.666667V661.333333c0-29.866667-23.466667-53.333333-53.333333-53.333333h-128c-29.866667 0-53.333333 23.466667-53.333333 53.333333v206.933334H256V507.733333c0-29.866667-23.466667-53.333333-53.333333-53.333333H145.066667c-4.266667 0-6.4-2.133333-6.4-6.4 0-2.133333 2.133333-4.266667 2.133333-6.4 85.333333-70.4 206.933333-174.933333 362.666667-309.333333 4.266667-4.266667 10.666667-4.266667 14.933333 0 155.733333 134.4 277.333333 238.933333 362.666667 309.333333 2.133333 2.133333 2.133333 2.133333 2.133333 4.266667 2.133333 6.4-2.133333 8.533333-4.266667 8.533333z"/></svg><span class="rail-lab">Home</span></button>
-          <button type="button" class="r" data-rail="cosmo" aria-label="Cosmo"><svg class="rail-ico rail-ico-spark rail-ico-spark-solid" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M538.112 38.4c-15.36-44.544-39.936-44.544-55.296 0l-84.992 250.88c-14.848 44.544-64 93.184-108.032 108.544L40.448 482.816c-44.544 15.36-44.544 39.936 0 55.296l247.808 86.016c44.544 15.36 93.184 64.512 108.544 108.544l86.528 251.392c15.36 44.544 39.936 44.544 55.296 0l84.48-249.856c14.848-44.544 63.488-93.184 108.032-108.544l252.928-86.528c44.544-15.36 44.544-39.936 0-54.784l-248.832-83.968c-44.544-14.848-93.184-63.488-108.544-108.032-1.536-0.512-88.576-253.952-88.576-253.952z" fill="currentColor"/></svg><svg class="rail-ico rail-ico-spark rail-ico-spark-line" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M510.464 950.784c-14.336 0-40.96-6.656-55.808-50.688l-69.12-200.192c-8.704-25.088-39.424-55.808-64.512-64.512l-197.12-68.608c-44.032-15.36-50.688-41.984-50.688-56.32 0-14.336 6.656-40.96 50.688-55.808L322.56 387.072c25.6-8.704 55.808-38.912 64.512-64l67.584-200.192c14.848-44.032 41.472-50.688 55.808-50.688 14.336 0 40.96 6.656 55.808 50.688l69.632 201.728c8.704 25.088 39.424 55.296 64 64l198.656 67.072c44.032 14.848 50.688 41.472 51.2 55.808 0 14.336-6.656 40.96-50.688 55.808l-201.728 69.12c-25.088 8.704-55.296 38.912-64 64l-67.072 199.168c-14.848 44.544-41.472 51.2-55.808 51.2zM181.76 510.976l163.328 56.832c46.08 15.872 92.672 62.976 108.544 109.056l56.832 164.864 55.296-164.352c15.36-46.08 62.464-93.184 108.544-109.056l166.4-56.832-163.328-55.296c-46.08-15.872-93.184-62.464-109.056-108.544l-57.344-166.912-56.32 165.376c-15.872 46.08-62.464 93.184-108.544 108.544l-164.352 56.32z"/></svg><span class="rail-lab">Cosmo</span></button>
+          <button type="button" class="r" data-rail="cosmo" aria-label="Cosmo"><svg class="rail-ico rail-ico-planet" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M13.4926 7.10399C13.7389 7.68677 13.875 8.32738 13.875 8.9998C13.875 11.6922 11.6924 13.8748 9 13.8748C8.32758 13.8748 7.68694 13.7387 7.10417 13.4924M5.3664 12.2499C4.59442 11.3874 4.125 10.2485 4.125 8.9998C4.125 7.11339 5.19648 5.47721 6.76405 4.66669" stroke="currentColor" stroke-width="0.8125" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.55397 11.1003C3.65457 12.5533 3.32574 13.7278 3.79987 14.2011C4.63417 15.0339 7.63875 13.3804 10.5108 10.508C13.3828 7.63549 15.0348 4.63175 14.2004 3.79892C14.0542 3.65294 13.8413 3.58335 13.5741 3.58331" stroke="currentColor" stroke-width="0.8125" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.3542 4.09113V4.93748M10.3542 4.93748V5.78383M10.3542 4.93748H9.67708M10.3542 4.93748H11.0312M11.7083 4.93748L11.1209 4.74168C10.8514 4.65182 10.6398 4.44029 10.55 4.17071L10.3542 3.58331L10.1584 4.17071C10.0685 4.44029 9.85697 4.65182 9.58738 4.74168L9 4.93748L9.58738 5.13328C9.85697 5.22314 10.0685 5.43467 10.1584 5.70425L10.3542 6.29165L10.55 5.70425C10.6398 5.43467 10.8514 5.22314 11.1209 5.13328L11.7083 4.93748Z" stroke="currentColor" stroke-width="0.8125" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="rail-ico rail-ico-planet-on" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M10.4213 3.9163V4.78937M10.4213 4.78937V5.66244M10.4213 4.78937H9.72287M10.4213 4.78937H11.1198M11.8182 4.78937L11.2123 4.58738C10.9342 4.49469 10.716 4.27648 10.6233 3.9984L10.4213 3.39246L10.2193 3.9984C10.1266 4.27648 9.90844 4.49469 9.63034 4.58738L9.02441 4.78937L9.63034 4.99135C9.90844 5.08404 10.1266 5.30225 10.2193 5.58034L10.4213 6.18628L10.6233 5.58034C10.716 5.30225 10.9342 5.08404 11.2123 4.99135L11.8182 4.78937Z" stroke="currentColor" stroke-width="0.807104" stroke-linecap="round" stroke-linejoin="round"/><path d="M13.0591 3.12427C13.5757 3.04326 14.1522 3.08811 14.5552 3.49438C14.958 3.90102 14.9973 4.47841 14.9116 4.99438C14.8233 5.52596 14.5836 6.1309 14.2437 6.76294C13.5599 8.03397 12.4069 9.53251 10.9546 10.9719C9.50246 12.4111 7.99423 13.5496 6.71729 14.2219C6.08215 14.5563 5.47431 14.7916 4.94189 14.8752C4.42533 14.9562 3.84867 14.9114 3.4458 14.5051C3.04309 14.0987 3.00283 13.5219 3.08838 13.0061C3.15411 12.6104 3.30354 12.1732 3.51611 11.7151C3.7108 12.1586 3.95431 12.5757 4.2417 12.9583C4.22022 13.0397 4.20388 13.1166 4.19189 13.1887C4.12921 13.5666 4.21175 13.6907 4.23975 13.719C4.26863 13.7477 4.39243 13.8308 4.76904 13.7717C5.13196 13.7148 5.61638 13.5392 6.19678 13.2336C7.3513 12.6258 8.77138 11.5616 10.1675 10.178C11.5637 8.79415 12.6411 7.3828 13.2593 6.23364C13.5697 5.65648 13.7488 5.17404 13.8091 4.81177C13.8717 4.43472 13.7904 4.30924 13.7622 4.28052C13.7338 4.25206 13.6097 4.16949 13.2319 4.22876C13.1836 4.23635 13.1332 4.24628 13.0806 4.25806C12.6996 3.96241 12.2841 3.70943 11.8403 3.50708C12.2726 3.31674 12.6845 3.18306 13.0591 3.12427Z" fill="currentColor"/><path d="M13.4214 5.91077C14.0301 6.78043 14.3891 7.83804 14.3892 8.9801C14.389 11.9424 11.9872 14.3443 9.0249 14.3444C7.87397 14.3444 6.80876 13.9799 5.93506 13.3629C6.0198 13.322 6.10837 13.2811 6.19775 13.234C7.35222 12.6262 8.77242 11.5619 10.1685 10.1783C11.5646 8.79464 12.642 7.38311 13.2603 6.23401C13.3198 6.12328 13.3714 6.01436 13.4214 5.91077Z" fill="currentColor"/><path d="M7.88525 3.73792C7.81874 4.09928 7.66879 5.16937 8.13232 5.62756C8.40988 5.90187 8.69822 5.86286 9.02588 6.07483C9.64758 6.4771 9.51389 7.42689 10.3667 7.41565C11.1736 7.40468 11.2991 6.68674 11.7085 6.07483C11.7157 6.06408 11.7235 6.05354 11.731 6.0426L12.2407 6.42737C11.6169 7.46101 10.6732 8.65564 9.49268 9.82581C8.1168 11.1893 6.71228 12.2326 5.56982 12.8229C5.5063 12.8557 5.44281 12.8854 5.38135 12.9147C4.3238 11.9349 3.66064 10.5354 3.66064 8.9801C3.66067 6.40866 5.47018 4.26041 7.88525 3.73792Z" fill="currentColor"/></svg><span class="rail-lab">Cosmo</span></button>
           <div class="rail-follow" aria-label="Following">
             <div class="rail-follow-k"><svg class="rail-follow-line" viewBox="0 0 1024 1024" aria-hidden="true"><path d="M84.309333 490.666667h812.714667c11.221333 0 20.309333 9.557333 20.309333 21.333333s-9.088 21.333333-20.309333 21.333333H84.309333A20.864 20.864 0 0 1 64 512c0-11.776 9.088-21.333333 20.309333-21.333333z" fill="#bfbfbf"/></svg>FOLLOWING</div>
             <button type="button" class="rail-follow-row" data-follow="Prof. Gunther Roland" aria-label="Prof. Gunther Roland"><span class="av is-gr">GR</span><span class="nm">Prof. Gunther Roland</span></button>
@@ -17248,6 +17419,20 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
               <div class="me-stack" id="cosmoAdminGroups"></div>
             </div>
           </section>
+          <aside id="cosmoCol" hidden aria-label="Cosmo">
+            <div class="cosmo-col-hd"><h2>Cosmo</h2></div>
+            <label class="cosmo-col-search">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="6.25"/><path d="M16 16.5 20 20.5" stroke-linecap="round"/></svg>
+              <input id="cosmoColSearch" type="search" placeholder="Search Cosmo" autocomplete="off" aria-label="Search Cosmo">
+            </label>
+            <div class="cosmo-col-list" id="cosmoColList"></div>
+            <div class="cosmo-col-mine">
+              <button type="button" class="cosmo-col-row" id="cosmoColMine" aria-label="My Cosmo, Lulu">
+                <span class="cosmo-col-av" aria-hidden="true">LU</span>
+                <span class="cosmo-col-copy"><b>Lulu</b><small>My Cosmo</small></span>
+              </button>
+            </div>
+          </aside>
           <section id="dirHost" aria-label="Cosmo">
             <div class="dir-top">
               <div class="dir-row">
@@ -23989,10 +24174,16 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     frame.querySelectorAll('.rail-follow-row').forEach((el) => {
       el.addEventListener('click', () => {
         const v2follow = document.documentElement.dataset.home === 'v2' && document.documentElement.dataset.palette !== 'green';
+        const followName = el.dataset.follow || '';
+        const mapped = (typeof COSMO_MANAGE !== 'undefined' ? COSMO_MANAGE : []).find((row) => row.rail === followName);
+        if (mapped && mapped.dir && typeof openCosmoPerson === 'function') {
+          openCosmoPerson(mapped.dir);
+          return;
+        }
         openDir('cosmo', v2follow ? { float: true } : undefined);
         const search = document.getElementById('dirSearch');
         if (!search) return;
-        search.value = el.dataset.follow || '';
+        search.value = followName;
         search.dispatchEvent(new Event('input', { bubbles: true }));
       });
     });
@@ -26987,6 +27178,8 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     if (none) none.hidden = rows.length > 0;
     if (!grid) return;
     const personHost = document.getElementById('dirPerson');
+    document.getElementById('dirHost')?.classList.toggle('is-person', !!dirPersonName);
+    if (typeof paintCosmoCol === 'function') paintCosmoCol();
     if (dirPersonName) {
       const followHostEarly = document.getElementById('dirFollow');
       if (followHostEarly) {
@@ -27223,6 +27416,8 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     if (!(opts && opts.float)) screen = 'dir';
     const dirHost = document.getElementById('dirHost');
     if (dirHost) dirHost.hidden = false;
+    const cosmoCol = document.getElementById('cosmoCol');
+    if (cosmoCol) cosmoCol.hidden = document.documentElement.dataset.theme !== 'blue' || !!(opts && opts.float);
     markDirRail();
     renderDir();
     syncHash();
@@ -27234,6 +27429,8 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     frame.classList.remove('dir-on');
     const dirHost = document.getElementById('dirHost');
     if (dirHost) dirHost.hidden = true;
+    const cosmoCol = document.getElementById('cosmoCol');
+    if (cosmoCol) cosmoCol.hidden = true;
     if (!symbionOpen && !settingsOpen && !cosmoAdminOpen) frame.classList.remove('pane-float');
     frame.querySelectorAll('#primaryRail .r[data-rail], #tabbar .r[data-rail]').forEach((r) => {
       r.classList.remove('on');
@@ -30109,7 +30306,110 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
       row.hidden = !cosmoOn.has(row.dataset.follow || '');
     });
     if (typeof paintHomeFollow === 'function') paintHomeFollow();
+    if (typeof paintCosmoCol === 'function') paintCosmoCol();
   }
+  let cosmoColQuery = '';
+  let cosmoColDiscover = false;
+  function cosmoColPerson(name) {
+    return dirPeople().find((person) => person.name === name) || null;
+  }
+  function cosmoColMatch(person, query) {
+    if (!query) return true;
+    return (person.name + ' ' + person.field + ' ' + person.school + ' ' + person.blurb).toLowerCase().includes(query);
+  }
+  function cosmoColRow(person) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'cosmo-col-row' + (dirPersonName === person.name ? ' is-on' : '');
+    btn.dataset.cosmoCol = person.name;
+    btn.setAttribute('aria-label', person.name);
+    if (dirPersonName === person.name) btn.setAttribute('aria-current', 'page');
+    const av = document.createElement('span');
+    av.className = 'cosmo-col-av';
+    if (person.photo) {
+      const img = document.createElement('img');
+      img.alt = '';
+      img.src = person.photo;
+      img.addEventListener('error', () => {
+        img.remove();
+        av.textContent = person.letter || lectureInitials(person.name);
+      });
+      av.appendChild(img);
+    } else av.textContent = person.letter || lectureInitials(person.name);
+    const copy = document.createElement('span');
+    copy.className = 'cosmo-col-copy';
+    const name = document.createElement('b');
+    name.textContent = person.name;
+    const blurb = document.createElement('small');
+    blurb.textContent = followFace(person).blurb;
+    copy.append(name, blurb);
+    btn.append(av, copy);
+    return btn;
+  }
+  function paintCosmoCol() {
+    const host = document.getElementById('cosmoColList');
+    const col = document.getElementById('cosmoCol');
+    if (!host || !col || col.hidden) return;
+    const query = cosmoColQuery.trim().toLowerCase();
+    const followNames = cosmoDirNames();
+    const follows = followNames.map(cosmoColPerson).filter(Boolean).filter((person) => cosmoColMatch(person, query));
+    const skip = new Set(followNames);
+    const recs = dirPeople().filter((person) => !skip.has(person.name) && cosmoColMatch(person, query));
+    const parts = [];
+    const followK = document.createElement('p');
+    followK.className = 'cosmo-col-k';
+    followK.textContent = 'Following';
+    parts.push(followK);
+    if (!follows.length) {
+      const empty = document.createElement('p');
+      empty.className = 'cosmo-col-empty';
+      empty.textContent = query ? 'No Cosmos match.' : 'No Cosmos followed yet.';
+      parts.push(empty);
+    } else follows.forEach((person) => parts.push(cosmoColRow(person)));
+    const more = document.createElement('button');
+    more.type = 'button';
+    more.className = 'cosmo-col-more';
+    more.dataset.cosmoDiscover = '1';
+    more.innerHTML = '<i aria-hidden="true">+</i><span>Discover more</span>';
+    parts.push(more);
+    if (cosmoColDiscover || (query && recs.length)) {
+      const recK = document.createElement('p');
+      recK.className = 'cosmo-col-k';
+      recK.textContent = 'Recommended';
+      parts.push(recK);
+      if (!recs.length) {
+        const empty = document.createElement('p');
+        empty.className = 'cosmo-col-empty';
+        empty.textContent = 'No Cosmos match.';
+        parts.push(empty);
+      } else recs.slice(0, 8).forEach((person) => parts.push(cosmoColRow(person)));
+    }
+    host.replaceChildren(...parts);
+  }
+  function openCosmoPerson(name) {
+    if (!dirOpen) openDir('cosmo');
+    dirPersonName = name;
+    renderDir();
+  }
+  document.getElementById('cosmoColSearch')?.addEventListener('input', (e) => {
+    cosmoColQuery = e.target.value || '';
+    paintCosmoCol();
+  });
+  document.getElementById('cosmoColList')?.addEventListener('click', (e) => {
+    const more = e.target.closest('[data-cosmo-discover]');
+    if (more) {
+      cosmoColDiscover = true;
+      dirPersonName = '';
+      if (!dirOpen) openDir('cosmo');
+      else renderDir();
+      return;
+    }
+    const row = e.target.closest('[data-cosmo-col]');
+    if (row) openCosmoPerson(row.dataset.cosmoCol);
+  });
+  document.getElementById('cosmoColMine')?.addEventListener('click', () => {
+    openSettings('cosmos');
+  });
   function paintCosmoManage() {
     const host = document.getElementById('setCosmos');
     if (!host) return;
