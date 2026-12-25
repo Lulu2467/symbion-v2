@@ -3979,16 +3979,106 @@
   }
   html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-remind-win .home-widget-hd,
   html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-remind-win .home-widget-x { display: none; }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-remind-win[data-remind-win="notes"] .home-remind-win-body { padding: 0; }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-remind-notes {
+    display: flex;
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-remind-notes-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: none;
+    width: 96px;
+    padding: 8px 8px 12px;
+    border-right: 1px solid #e6e8ec;
+    overflow-y: auto;
+    scrollbar-width: none;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-remind-notes-nav::-webkit-scrollbar { display: none; }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-remind-notes-nav button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    padding: 8px 4px 10px;
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+    color: #656d76;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 16px;
+    cursor: pointer;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-remind-notes-nav button:hover { background: #f6f7f8; color: #1d1d1f; }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-remind-notes-nav button[aria-selected="true"],
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-remind-notes-nav button[aria-selected="true"]:hover {
+    background: #f6f7f8;
+    color: #1d1d1f;
+    font-weight: 600;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-remind-notes-ico {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: #f2f3f5;
+    color: inherit;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-remind-notes-nav button[aria-selected="true"] .home-remind-notes-ico { background: #fff; }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-remind-notes-ico svg { width: 20px; height: 20px; display: block; }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-remind-notes-main {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 0;
+    padding: 4px 12px 12px;
+  }
   html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-remind-notes-bar {
     display: flex;
     align-items: center;
-    justify-content: space-between;
     gap: 12px;
     flex: none;
-    padding: 0 4px 12px;
+    padding: 4px 8px 12px;
   }
-  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-remind-win .osbar-bell-mark { margin-left: auto; }
-  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-remind-win .osbar-bell-tabs { margin: 0; }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-remind-notes-bar b {
+    margin-right: auto;
+    font-size: 16px;
+    font-weight: 650;
+    line-height: 22px;
+    color: #1d1d1f;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-remind-notes-unread {
+    height: 28px;
+    padding: 0 10px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: #656d76;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-remind-notes-unread:hover { background: #f6f7f8; color: #1d1d1f; }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-remind-notes-unread[aria-pressed="true"] {
+    background: #f6f7f8;
+    color: #1d1d1f;
+    font-weight: 600;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-remind-win .osbar-bell-mark { margin-left: 0; }
+  html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-remind-win .osbar-bell-list:has(.osbar-bell-empty) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
   html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .home-remind-win .osbar-bell-list {
     flex: 1 1 auto;
     max-height: none;
@@ -17388,11 +17478,24 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
                     <button type="button" class="home-remind-win-x" data-remind-close="notes" aria-label="Close Notifications"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.25 3.25 12.75 12.75M12.75 3.25 3.25 12.75" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
                   </header>
                   <div class="home-remind-win-body" data-remind-body="notes">
-                    <div class="home-remind-notes-bar">
-                      <div class="osbar-bell-tabs" role="tablist" aria-label="Filter notifications"><button type="button" role="tab" data-remind-bell-tab="all" aria-selected="true">All<span hidden></span></button><button type="button" role="tab" data-remind-bell-tab="unread" aria-selected="false">Unread<span hidden></span></button></div>
-                      <button type="button" class="osbar-bell-mark" data-remind-bell-mark>Mark all as read</button>
+                    <div class="home-remind-notes">
+                      <nav class="home-remind-notes-nav" role="tablist" aria-label="Notification kinds">
+                        <button type="button" role="tab" data-remind-note-kind="all" aria-selected="true"><span class="home-remind-notes-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M2.5 12C2.5 7.52166 2.5 5.28249 3.89124 3.89124C5.28249 2.5 7.52166 2.5 12 2.5C16.4783 2.5 18.7175 2.5 20.1088 3.89124C21.5 5.28249 21.5 7.52166 21.5 12C21.5 16.4783 21.5 18.7175 20.1088 20.1088C18.7175 21.5 16.4783 21.5 12 21.5C7.52166 21.5 5.28249 21.5 3.89124 20.1088C2.5 18.7175 2.5 16.4783 2.5 12Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M21.5 13.5H16.5743C15.7322 13.5 15.0706 14.2036 14.6995 14.9472C14.2963 15.7551 13.4889 16.5 12 16.5C10.5111 16.5 9.70373 15.7551 9.30054 14.9472C8.92942 14.2036 8.26777 13.5 7.42566 13.5H2.5" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span><span>All</span></button>
+                        <button type="button" role="tab" data-remind-note-kind="posts" aria-selected="false"><span class="home-remind-notes-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M8 7L16 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 11L12 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 21.5V21C13 18.1716 13 16.7574 13.8787 15.8787C14.7574 15 16.1716 15 19 15H19.5M20 13.3431V10C20 6.22876 20 4.34315 18.8284 3.17157C17.6569 2 15.7712 2 12 2C8.22877 2 6.34315 2 5.17157 3.17157C4 4.34314 4 6.22876 4 10L4 14.5442C4 17.7892 4 19.4117 4.88607 20.5107C5.06508 20.7327 5.26731 20.9349 5.48933 21.1139C6.58831 22 8.21082 22 11.4558 22C12.1614 22 12.5141 22 12.8372 21.886C12.9044 21.8623 12.9702 21.835 13.0345 21.8043C13.3436 21.6564 13.593 21.407 14.0919 20.9081L18.8284 16.1716C19.4065 15.5935 19.6955 15.3045 19.8478 14.9369C20 14.5694 20 14.1606 20 13.3431Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Posts</span></button>
+                        <button type="button" role="tab" data-remind-note-kind="live" aria-selected="false"><span class="home-remind-notes-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M17 21C18.8692 21 19.8038 21 20.5 20.5981C20.9561 20.3348 21.3348 19.9561 21.5981 19.5C22 18.8038 22 17.8692 22 16C22 14.1308 22 13.1962 21.5981 12.5C21.3348 12.0439 20.9561 11.6652 20.5 11.4019C19.8038 11 18.8692 11 17 11H7C5.13077 11 4.19615 11 3.5 11.4019C3.04394 11.6652 2.66523 12.0439 2.40192 12.5C2 13.1962 2 14.1308 2 16C2 17.8692 2 18.8038 2.40192 19.5C2.66523 19.9561 3.04394 20.3348 3.5 20.5981C4.19615 21 5.13077 21 7 21H17Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 6C15.0227 4.77354 13.5929 4 12 4C10.4071 4 8.97726 4.77354 8 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 8C13.5114 7.38677 12.7965 7 12 7C11.2035 7 10.4886 7.38677 10 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 14V18H6.5M19 18H17V16M17 16V14H19M17 16H18.5M9 14V18M11.5 14L13 18L14.5 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Live</span></button>
+                        <button type="button" role="tab" data-remind-note-kind="replies" aria-selected="false"><span class="home-remind-notes-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M8 13.5H16M8 8.5H12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.09881 19C4.7987 18.8721 3.82475 18.4816 3.17157 17.8284C2 16.6569 2 14.7712 2 11V10.5C2 6.72876 2 4.84315 3.17157 3.67157C4.34315 2.5 6.22876 2.5 10 2.5H14C17.7712 2.5 19.6569 2.5 20.8284 3.67157C22 4.84315 22 6.72876 22 10.5V11C22 14.7712 22 16.6569 20.8284 17.8284C19.6569 19 17.7712 19 14 19C13.4395 19.0125 12.9931 19.0551 12.5546 19.155C11.3562 19.4309 10.2465 20.0441 9.14987 20.5789C7.58729 21.3408 6.806 21.7218 6.31569 21.3651C5.37769 20.6665 6.29454 18.5019 6.5 17.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span><span>Replies</span></button>
+                        <button type="button" role="tab" data-remind-note-kind="insights" aria-selected="false"><span class="home-remind-notes-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M8 16.4998C6.7725 15.4011 6 13.7768 6 11.9998C6 8.68605 8.68629 5.99976 12 5.99976C15.3137 5.99976 18 8.68605 18 11.9998C18 13.7768 17.2275 15.4011 16 16.4998" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M12 11.9998V16.4998" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.5 18.9998H14.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.5 21.4998H13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.5 11.9998H2.5M5.98438 5.97632L5.23438 5.23022M18.0195 5.97632L18.7695 5.23022M21.5 11.9998H20.5M12 2.49976V3.49976" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Insights</span></button>
+                        <button type="button" role="tab" data-remind-note-kind="shares" aria-selected="false"><span class="home-remind-notes-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M10.0017 3C7.05534 3.03208 5.41096 3.21929 4.31838 4.31188C2.99988 5.63037 2.99988 7.75248 2.99988 11.9966C2.99988 16.2409 2.99988 18.363 4.31838 19.6815C5.63688 21 7.75899 21 12.0032 21C16.2474 21 18.3695 21 19.688 19.6815C20.7808 18.5887 20.9678 16.9438 20.9999 13.9963" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 3H18C19.4142 3 20.1213 3 20.5607 3.43934C21 3.87868 21 4.58579 21 6V10M20 4L11 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Shares</span></button>
+                      </nav>
+                      <div class="home-remind-notes-main">
+                        <div class="home-remind-notes-bar">
+                          <b id="homeRemindNotesKind">All</b>
+                          <button type="button" class="home-remind-notes-unread" data-remind-bell-tab="unread" aria-pressed="false">Unread</button>
+                          <button type="button" class="osbar-bell-mark" data-remind-bell-mark>Mark all as read</button>
+                        </div>
+                        <div class="osbar-bell-list" id="homeRemindNotesList"></div>
+                      </div>
                     </div>
-                    <div class="osbar-bell-list" id="homeRemindNotesList"></div>
                   </div>
                 </section>
               </div>
@@ -17529,11 +17632,11 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
                   <div class="two-title-r"><h3><span class="cosmos-title-full">From your Cosmos</span><span class="cosmos-title-short">Cosmos</span></h3><span class="new-badge">5 new</span></div>
                   <div class="cosmos-scroll-wrap two-main-r">
                   <aside class="activity" data-cosmos-scroll>
-                    <div class="act-item"><span class="aav">GR</span><div><div class="t">Prof. Roland’s twin posted lecture 5 slides</div><small>Heavy-ion Physics · 1h ago</small><button type="button" class="act-link">Turn into study notes<span class="ico-ne" aria-hidden="true"><svg viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0.353516 14.5L14.3535 0.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/><path d="M1.85352 0.5H14.3535V13" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg></span></button></div></div>
-                    <div class="act-item"><span class="aav">W</span><div><div class="t">Wangyu Luo is going live soon (the real person)</div><small>Live at 3:10 · twin has a recap ready</small><button type="button" class="act-link">Set reminder<span class="ico-ne" aria-hidden="true"><svg viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0.353516 14.5L14.3535 0.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/><path d="M1.85352 0.5H14.3535V13" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg></span></button></div></div>
-                    <div class="act-item"><span class="aav">EP</span><div><div class="t">2 replies to your #cosmology thread</div><small>Prof. Pajer’s twin + @maya_k</small><button type="button" class="act-link">Open thread<span class="ico-ne" aria-hidden="true"><svg viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0.353516 14.5L14.3535 0.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/><path d="M1.85352 0.5H14.3535V13" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg></span></button></div></div>
-                    <div class="act-item"><span class="aav">HX</span><div><div class="t">Prof. Xu’s twin: new insight on pricing data</div><small>AI &amp; decisions · today</small><button type="button" class="act-link">View insight<span class="ico-ne" aria-hidden="true"><svg viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0.353516 14.5L14.3535 0.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/><path d="M1.85352 0.5H14.3535V13" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg></span></button></div></div>
-                    <div class="act-item"><span class="aav">AR</span><div><div class="t">Anastasia’s twin shared a climate-math notebook</div><small>Physics &amp; Space · 3h ago</small><button type="button" class="act-link">Open in Code<span class="ico-ne" aria-hidden="true"><svg viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0.353516 14.5L14.3535 0.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/><path d="M1.85352 0.5H14.3535V13" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg></span></button></div></div>
+                    <div class="act-item" data-note-kind="posts"><span class="aav">GR</span><div><div class="t">Prof. Roland’s twin posted lecture 5 slides</div><small>Heavy-ion Physics · 1h ago</small><button type="button" class="act-link">Turn into study notes<span class="ico-ne" aria-hidden="true"><svg viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0.353516 14.5L14.3535 0.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/><path d="M1.85352 0.5H14.3535V13" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg></span></button></div></div>
+                    <div class="act-item" data-note-kind="live"><span class="aav">W</span><div><div class="t">Wangyu Luo is going live soon (the real person)</div><small>Live at 3:10 · twin has a recap ready</small><button type="button" class="act-link">Set reminder<span class="ico-ne" aria-hidden="true"><svg viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0.353516 14.5L14.3535 0.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/><path d="M1.85352 0.5H14.3535V13" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg></span></button></div></div>
+                    <div class="act-item" data-note-kind="replies"><span class="aav">EP</span><div><div class="t">2 replies to your #cosmology thread</div><small>Prof. Pajer’s twin + @maya_k</small><button type="button" class="act-link">Open thread<span class="ico-ne" aria-hidden="true"><svg viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0.353516 14.5L14.3535 0.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/><path d="M1.85352 0.5H14.3535V13" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg></span></button></div></div>
+                    <div class="act-item" data-note-kind="insights"><span class="aav">HX</span><div><div class="t">Prof. Xu’s twin: new insight on pricing data</div><small>AI &amp; decisions · today</small><button type="button" class="act-link">View insight<span class="ico-ne" aria-hidden="true"><svg viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0.353516 14.5L14.3535 0.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/><path d="M1.85352 0.5H14.3535V13" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg></span></button></div></div>
+                    <div class="act-item" data-note-kind="shares"><span class="aav">AR</span><div><div class="t">Anastasia’s twin shared a climate-math notebook</div><small>Physics &amp; Space · 3h ago</small><button type="button" class="act-link">Open in Code<span class="ico-ne" aria-hidden="true"><svg viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0.353516 14.5L14.3535 0.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/><path d="M1.85352 0.5H14.3535V13" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg></span></button></div></div>
                   </aside>
                   </div>
                 </div>
@@ -35228,6 +35331,8 @@ function homeRemindEmailItems() {
 const HOME_REMIND_WIN = { w: 840, h: 580 };
 let homeRemindWinZ = 46;
 let homeRemindNotesTab = 'all';
+let homeRemindNotesKind = 'all';
+const HOME_NOTE_KIND_LABEL = { all: 'All', posts: 'Posts', live: 'Live', replies: 'Replies', insights: 'Insights', shares: 'Shares' };
 function homeRemindWin(kind) {
   return document.querySelector('[data-remind-win="' + kind + '"]');
 }
@@ -35298,22 +35403,21 @@ function paintHomeRemindNotes() {
   const seen = readHomeRemindBellSeen();
   const items = [...document.querySelectorAll('#tail-home .activity .act-item')].map((item) => {
     const title = item.querySelector('.t')?.textContent?.trim() || '';
-    return { item, title, unread: !!title && !seen.includes(title) };
+    return { item, title, kind: item.dataset.noteKind || '', unread: !!title && !seen.includes(title) };
   }).filter((row) => row.title);
-  const unread = items.filter((row) => row.unread).length;
-  win.querySelectorAll('[data-remind-bell-tab]').forEach((tab) => {
-    const n = tab.dataset.remindBellTab === 'unread' ? unread : items.length;
-    const badge = tab.querySelector('span');
-    tab.setAttribute('aria-selected', tab.dataset.remindBellTab === homeRemindNotesTab ? 'true' : 'false');
-    if (badge) {
-      badge.textContent = String(n);
-      badge.hidden = !n;
-    }
+  const inKind = homeRemindNotesKind === 'all' ? items : items.filter((row) => row.kind === homeRemindNotesKind);
+  const unread = inKind.filter((row) => row.unread).length;
+  win.querySelectorAll('[data-remind-note-kind]').forEach((tab) => {
+    tab.setAttribute('aria-selected', tab.dataset.remindNoteKind === homeRemindNotesKind ? 'true' : 'false');
   });
+  const unreadBtn = win.querySelector('[data-remind-bell-tab="unread"]');
+  if (unreadBtn) unreadBtn.setAttribute('aria-pressed', homeRemindNotesTab === 'unread' ? 'true' : 'false');
+  const kindTitle = win.querySelector('#homeRemindNotesKind');
+  if (kindTitle) kindTitle.textContent = HOME_NOTE_KIND_LABEL[homeRemindNotesKind] || 'All';
   const mark = win.querySelector('[data-remind-bell-mark]');
-  if (mark) mark.disabled = !unread;
+  if (mark) mark.disabled = !items.some((row) => row.unread);
   list.replaceChildren();
-  const shown = homeRemindNotesTab === 'unread' ? items.filter((row) => row.unread) : items;
+  const shown = homeRemindNotesTab === 'unread' ? inKind.filter((row) => row.unread) : inKind;
   if (!shown.length) {
     const empty = document.createElement('p');
     empty.className = 'osbar-bell-empty';
@@ -35345,8 +35449,6 @@ function paintHomeRemindNotes() {
     list.append(row);
   });
   paintHomeRemind();
-  const tabs = win.querySelector('.osbar-bell-tabs');
-  if (tabs && typeof gPlaceSlidingSeg === 'function') gPlaceSlidingSeg(tabs);
 }
 function mountHomeRemindWin(kind) {
   const win = homeRemindWin(kind);
@@ -35402,13 +35504,16 @@ function bindHomeRemindWins() {
       closeHomeRemindWin(close.dataset.remindClose);
       return;
     }
+    const kind = event.target.closest('[data-remind-note-kind]');
+    if (kind) {
+      homeRemindNotesKind = kind.dataset.remindNoteKind;
+      paintHomeRemindNotes();
+      return;
+    }
     const tab = event.target.closest('[data-remind-bell-tab]');
     if (tab) {
-      const tabs = tab.closest('.osbar-bell-tabs');
-      const prev = tabs?.querySelector('[aria-selected="true"]');
-      homeRemindNotesTab = tab.dataset.remindBellTab;
+      homeRemindNotesTab = homeRemindNotesTab === 'unread' ? 'all' : 'unread';
       paintHomeRemindNotes();
-      if (tabs && typeof gPlaceSlidingSeg === 'function') gPlaceSlidingSeg(tabs, prev);
       return;
     }
     if (event.target.closest('[data-remind-bell-mark]')) {
