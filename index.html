@@ -15196,12 +15196,38 @@
   html[data-theme="blue"] #dirHost .dir-chan-head.is-roland .dir-chan-stat {
     color: #4a5158;
   }
-  html[data-theme="blue"] #dirHost .dir-chan-person {
+  html[data-theme="blue"] #dirHost .dir-chan-person,
+  html[data-theme="blue"] #dirHost .dir-chan-twin {
     display: flex;
     align-items: center;
     gap: 18px;
     min-width: 0;
-    flex: 1;
+    flex: none;
+  }
+  html[data-theme="blue"] #dirHost .dir-chan-person { flex: 1; }
+  html[data-theme="blue"] #dirHost .dir-chan-twin { margin-left: auto; }
+  html[data-theme="blue"] #dirHost .dir-chan-twin-av {
+    position: relative;
+    flex: none;
+  }
+  html[data-theme="blue"] #dirHost .dir-chan-twin-mark {
+    position: absolute;
+    right: -1px;
+    bottom: 2px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #fff;
+    color: #3c7a94;
+    box-shadow: 0 0 0 1px #c5d4de;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  html[data-theme="blue"] #dirHost .dir-chan-twin-mark svg {
+    width: 12px;
+    height: 12px;
+    display: block;
   }
   html[data-theme="blue"] #dirHost .dir-chan-head .dir-av {
     width: 84px;
@@ -30253,8 +30279,8 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     return row ? row.rail : '';
   }
   function cosmoAvatarOf(name) {
-    if (name === 'Gunther Roland') return { id: 'roland', name: "Prof. Roland's twin" };
-    if (name === 'Wangyu Luo') return { id: 'luo', name: '骆王宇' };
+    if (name === 'Gunther Roland') return { id: 'roland', name: "Prof. Roland's twin", photo: 'assets/gunther-roland-illustrated.jpg' };
+    if (name === 'Wangyu Luo') return { id: 'luo', name: '骆王宇', photo: 'assets/luo-wangyu.png' };
     return null;
   }
   function cosmoGroupsOf(name) {
@@ -30604,34 +30630,43 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     const acts = document.createElement('div');
     acts.className = 'dir-chan-acts';
     acts.append(followBtn);
+    const personSide = document.createElement('div');
+    personSide.className = 'dir-chan-person';
+    personSide.append(dirAvatar(person), id, acts);
+    head.append(personSide);
     if (avatar) {
-      const chat = dirAct('', 'dirTwin', true);
+      const twin = document.createElement('div');
+      twin.className = 'dir-chan-twin';
+      const twinAv = document.createElement('span');
+      twinAv.className = 'dir-chan-twin-av';
+      twinAv.append(dirAvatar({
+        name: avatar.name,
+        photo: avatar.photo || person.photo,
+        letter: person.letter,
+        tone: person.tone
+      }));
+      const twinMark = document.createElement('span');
+      twinMark.className = 'dir-chan-twin-mark';
+      twinMark.setAttribute('aria-hidden', 'true');
+      twinMark.innerHTML = SPARK_SOLID;
+      twinAv.append(twinMark);
+      const twinId = document.createElement('div');
+      twinId.className = 'dir-chan-id';
+      const twinName = document.createElement('b');
+      paintDirName(twinName, avatar.name, false);
+      const twinBlurb = document.createElement('small');
+      twinBlurb.textContent = 'AI avatar';
+      twinId.append(twinName, twinBlurb);
+      const twinActs = document.createElement('div');
+      twinActs.className = 'dir-chan-acts';
+      const chat = dirAct('Chat', 'dirTwin', true);
       chat.classList.add('is-chat');
       chat.dataset.dirTwin = avatar.id;
       chat.setAttribute('aria-label', 'Chat with ' + avatar.name);
-      const chatAv = document.createElement('span');
-      chatAv.className = 'dir-chat-av';
-      if (person.photo) {
-        const faceImg = document.createElement('img');
-        faceImg.alt = '';
-        faceImg.src = person.photo;
-        chatAv.append(faceImg);
-      }
-      const chatStar = document.createElement('span');
-      chatStar.className = 'dir-chat-star';
-      chatStar.setAttribute('aria-hidden', 'true');
-      chatStar.innerHTML = SPARK_SOLID;
-      chatAv.append(chatStar);
-      chat.append(chatAv);
-      const chatLabel = document.createElement('span');
-      chatLabel.textContent = 'Chat';
-      chat.append(chatLabel);
-      acts.append(chat);
+      twinActs.append(chat);
+      twin.append(twinAv, twinId, twinActs);
+      head.append(twin);
     }
-    const personSide = document.createElement('div');
-    personSide.className = 'dir-chan-person';
-    personSide.append(dirAvatar(person), id);
-    head.append(personSide, acts);
     paintDirChatsSide(groups, true);
     const tabs = document.createElement('div');
     tabs.className = 'dir-chan-tabs dir-chan-nav';
