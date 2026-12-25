@@ -1685,6 +1685,48 @@
   html[data-theme="blue"] #symbionHost .studio-field textarea:focus,
   html[data-theme="blue"] #symbionHost .studio-model:focus { outline: none; }
   html[data-theme="blue"] #symbionHost .studio-note { margin: 16px 0 0; max-width: 800px; color: #656d76; font-size: 13px; line-height: 1.45; }
+  html[data-theme="blue"] #symbionHost .me-tabs { position: relative; }
+  html[data-theme="blue"] #symbionHost .me-tabs::after {
+    content: "";
+    position: absolute; left: 28px; right: 28px; bottom: -1px; height: 2px;
+    background: linear-gradient(90deg, #c5d4de 0%, #3c7a94 52%, #316479 100%);
+    opacity: .9;
+  }
+  html[data-theme="blue"] #symbionHost .me-tab[data-me-tab="profile"] { color: #5d8496; }
+  html[data-theme="blue"] #symbionHost .me-tab[data-me-tab="capabilities"] { color: #3c7a94; }
+  html[data-theme="blue"] #symbionHost .me-tab[data-me-tab="post"] { color: #316479; }
+  html[data-theme="blue"] #symbionHost .me-tab.on { color: #1d1d1f; }
+  html[data-theme="blue"] #symbionHost .studio-face {
+    display: flex; align-items: center; gap: 12px; width: 100%; margin: 0 0 16px; padding: 0;
+    border: 0; background: transparent; text-align: left; cursor: pointer; font: inherit; color: inherit;
+  }
+  html[data-theme="blue"] #symbionHost .studio-face img,
+  html[data-theme="blue"] #symbionHost .studio-face .studio-face-fallback {
+    width: 56px; height: 56px; border-radius: 50%; object-fit: cover; background: #ebf5fa; flex: none;
+  }
+  html[data-theme="blue"] #symbionHost .studio-face b { display: block; font-size: 14px; font-weight: 650; }
+  html[data-theme="blue"] #symbionHost .studio-face small { display: block; margin-top: 2px; color: #656d76; font-size: 13px; }
+  html[data-theme="blue"] #symbionHost .studio-choice { display: flex; gap: 8px; margin: 0 0 16px; }
+  html[data-theme="blue"] #symbionHost .studio-choice button {
+    height: 32px; padding: 0 14px; border: 1px solid #c5d4de; border-radius: 999px;
+    background: #fff; color: #3c7a94; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
+  }
+  html[data-theme="blue"] #symbionHost .studio-choice button[aria-pressed="true"] { background: #ebf5fa; border-color: #9eb8c6; }
+  html[data-theme="blue"] #symbionHost .studio-confirm {
+    max-width: 800px; margin: 0 0 16px; padding: 12px 14px; border: 1px solid #c5d4de; border-radius: 12px; background: #f6fafc;
+  }
+  html[data-theme="blue"] #symbionHost .studio-confirm p { margin: 0 0 10px; color: #1d1d1f; font-size: 13px; line-height: 1.45; }
+  html[data-theme="blue"] #symbionHost .studio-compose { position: relative; }
+  html[data-theme="blue"] #symbionHost .studio-compose textarea { padding-right: 44px; }
+  html[data-theme="blue"] #symbionHost .studio-send {
+    position: absolute; right: 8px; bottom: 8px; width: 28px; height: 28px; padding: 0;
+    border: 0; border-radius: 999px; background: #3c7a94; color: #fff; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  html[data-theme="blue"] #symbionHost .studio-send svg { width: 14px; height: 14px; display: block; }
+  html[data-theme="blue"] #symbionHost .studio-mode.is-rec { box-shadow: inset 0 0 0 1px #3c7a94; }
+  html[data-theme="blue"] #setHost .set-bar h2,
+  html[data-theme="blue"] #setHost .set-nav-head h2 { letter-spacing: 0; }
   html[data-theme="blue"] #symbionHost #studioPost .me-btn + .me-btn { margin-left: 8px; }
   html[data-theme="blue"] #symbionHost #studioPost .studio-block > .me-btn { margin-top: 16px; }
   html[data-theme="blue"] #symbionHost .me-thread,
@@ -19597,8 +19639,8 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
             </button>
           </div>
           <button type="button" class="p" aria-label="Prof. Roland">GR</button><button type="button" class="p" aria-label="Wang">W</button><button type="button" class="p" aria-label="Prof. Pajer">EP</button><button type="button" class="p" aria-label="Prof. Xu">HX</button>
-          <button type="button" class="rail-ai" id="railAi" aria-label="Symbion"><span class="rail-ai-av" aria-hidden="true"><svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" d="M538.112 38.4c-15.36-44.544-39.936-44.544-55.296 0l-84.992 250.88c-14.848 44.544-64 93.184-108.032 108.544L40.448 482.816c-44.544 15.36-44.544 39.936 0 55.296l247.808 86.016c44.544 15.36 93.184 64.512 108.544 108.544l86.528 251.392c15.36 44.544 39.936 44.544 55.296 0l84.48-249.856c14.848-44.544 63.488-93.184 108.032-108.544l252.928-86.528c44.544-15.36 44.544-39.936 0-54.784l-248.832-83.968c-44.544-14.848-93.184-63.488-108.544-108.032-1.536-0.512-88.576-253.952-88.576-253.952z"/></svg></span><span class="rail-ai-copy"><b>Symbion</b></span></button>
-          <button type="button" class="rail-me" id="railMe" aria-label="Lulu"><span class="rail-me-av" id="railMeAv" aria-hidden="true">LU</span><span class="rail-me-copy"><b id="railMeName">Lulu</b></span></button>
+          <button type="button" class="rail-ai" id="railAi" aria-label="Symbion Studio"><span class="rail-ai-av" aria-hidden="true"><svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" d="M538.112 38.4c-15.36-44.544-39.936-44.544-55.296 0l-84.992 250.88c-14.848 44.544-64 93.184-108.032 108.544L40.448 482.816c-44.544 15.36-44.544 39.936 0 55.296l247.808 86.016c44.544 15.36 93.184 64.512 108.544 108.544l86.528 251.392c15.36 44.544 39.936 44.544 55.296 0l84.48-249.856c14.848-44.544 63.488-93.184 108.032-108.544l252.928-86.528c44.544-15.36 44.544-39.936 0-54.784l-248.832-83.968c-44.544-14.848-93.184-63.488-108.544-108.032-1.536-0.512-88.576-253.952-88.576-253.952z"/></svg></span><span class="rail-ai-copy"><b>Studio</b></span></button>
+          <button type="button" class="rail-me" id="railMe" aria-label="Me"><span class="rail-me-av" id="railMeAv" aria-hidden="true">LU</span><span class="rail-me-copy"><b id="railMeName">Me</b></span></button>
           <div class="rail-me-menu" id="railMeMenu" role="menu" hidden>
             <div class="rail-me-head">
               <span class="rail-me-face" id="railMeMenuAv" aria-hidden="true">LU</span>
@@ -20409,12 +20451,12 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
           </div>
           <section id="setHost" aria-label="Settings" hidden>
             <header class="set-bar">
-              <h2>Account Hub</h2>
+              <h2>Me</h2>
               <button type="button" class="set-close" data-set-act="back" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.25 3.25 12.75 12.75M12.75 3.25 3.25 12.75" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
             </header>
             <div class="set-shell">
               <nav class="set-nav" aria-label="Account settings">
-                <div class="set-nav-head"><button type="button" class="set-back" data-set-act="back" aria-label="Back"><svg viewBox="0 0 1024 1024" aria-hidden="true"><path d="M679.13916 138.387837c10.304693 0 20.602224 3.941775 28.457122 11.791557 15.733333 15.733333 15.733333 41.172725 0 56.906058L397.262304 517.418406l314.834478 314.836525c15.733333 15.733333 15.733333 41.171702 0 56.905034s-41.171702 15.733333-56.905034 0L311.900148 545.868365c-15.734356-15.733333-15.734356-41.172725 0-56.906058L650.683061 150.179394C658.532843 142.335752 668.830373 138.387837 679.13916 138.387837L679.13916 138.387837zM679.13916 138.387837" fill="#272636"/></svg></button><h2>Account Hub</h2></div>
+                <div class="set-nav-head"><button type="button" class="set-back" data-set-act="back" aria-label="Back"><svg viewBox="0 0 1024 1024" aria-hidden="true"><path d="M679.13916 138.387837c10.304693 0 20.602224 3.941775 28.457122 11.791557 15.733333 15.733333 15.733333 41.172725 0 56.906058L397.262304 517.418406l314.834478 314.836525c15.733333 15.733333 15.733333 41.171702 0 56.905034s-41.171702 15.733333-56.905034 0L311.900148 545.868365c-15.734356-15.733333-15.734356-41.172725 0-56.906058L650.683061 150.179394C658.532843 142.335752 668.830373 138.387837 679.13916 138.387837L679.13916 138.387837zM679.13916 138.387837" fill="#272636"/></svg></button><h2>Me</h2></div>
                 <p class="set-kicker">GENERAL</p>
                 <button type="button" data-set="profile" aria-current="page">Edit profile</button>
                 <p class="set-kicker" data-kicker="cosmos">COSMOS</p>
@@ -20443,7 +20485,7 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
                 <div class="set-top"><p>SETTINGS</p></div>
                 <div class="set-card" data-set-panel="profile">
                   <h3>Profile</h3>
-                  <p class="sub">Manage your identity and basic account information.</p>
+                  <p class="sub">Personal information for this account.</p>
                   <label><span>IDENTITY (OPTIONAL)</span>
                     <select id="setIdentity" aria-label="Identity (optional)">
                       <option value="">Select…</option>
@@ -20604,7 +20646,7 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
                     <button type="button" class="set-quiet" data-set="about">About Symbion</button>
                     <button type="button" class="set-quiet" data-set="history">Recent history</button>
                   </div>
-                  <p class="set-note">Account Hub keeps every account-menu destination in one place.</p>
+                  <p class="set-note">Me keeps personal information and account settings in one place.</p>
                 </div>
                 <div class="set-card" data-set-panel="about" hidden>
                   <h3>About Symbion</h3>
@@ -20707,7 +20749,7 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
           <section id="deskHost" aria-label="Desk" hidden></section>
           <section id="noteHost" aria-label="Notifications" hidden><div class="note-body"><h2>Notifications</h2><div id="railNotes" class="rail-notes"></div></div></section>
           <section id="editHost" aria-label="Editor" hidden><div class="edit-body"><h2 id="editTitle">Doc</h2><button type="button" class="edit-new" id="editNew"><i aria-hidden="true">+</i><span id="editNewLabel">New Doc</span></button><p class="edit-k">Recent</p><div id="editRecent"></div><div class="edit-sheet" id="editSheet" hidden><h3 id="editSheetName"></h3><div class="edit-page"></div></div></div></section>
-          <section id="symbionHost" aria-label="My Symbion" hidden>
+          <section id="symbionHost" aria-label="Symbion Studio" hidden>
             <header class="set-bar">
               <h2 id="symbionTitle">My Cosmo</h2>
               <div class="studio-switch-wrap" id="studioAvatarWrap" hidden>
@@ -20722,7 +20764,7 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
               <button type="button" class="studio-page" id="studioCosmoPage" hidden>Cosmo Page</button>
               <button type="button" class="set-close" id="symbionClose" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.25 3.25 12.75 12.75M12.75 3.25 3.25 12.75" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
             </header>
-            <div class="me-tabs" role="tablist" aria-label="My Symbion">
+            <div class="me-tabs" role="tablist" aria-label="Symbion Studio">
               <button type="button" class="me-tab on" data-me-tab="memory" role="tab" aria-selected="true">Memory</button>
               <button type="button" class="me-tab" data-me-tab="training" role="tab" aria-selected="false" hidden>Training</button>
               <button type="button" class="me-tab" data-me-tab="look" role="tab" aria-selected="false" hidden>Appearance</button>
@@ -35186,12 +35228,23 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     { id: 'bright', name: 'Bright' }
   ];
   let siVoice = 'warm';
+  const studioAvatars = [{ id: 'citta', name: 'Citta' }];
+  let studioAvatarId = 'citta';
+  let studioLook = 'static';
+  let studioVoiceMode = 'standard';
+  let studioPay = '';
+  let studioFaceOpen = false;
+  let studioStyleFile = '';
+  const STUDIO_SEND = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h12M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   function studioBlue() {
     return document.documentElement.dataset.theme === 'blue' && document.documentElement.dataset.palette !== 'green' && document.documentElement.dataset.home !== 'v2';
   }
   function symbionCan(id) {
     if (studioBlue()) return id === 'profile' || id === 'capabilities' || id === 'post';
     return id === 'memory' || (meHasSI && (id === 'training' || id === 'look'));
+  }
+  function studioCurrent() {
+    return studioAvatars.find((row) => row.id === studioAvatarId) || studioAvatars[0];
   }
   function paintStudio() {
     const title = document.getElementById('symbionTitle');
@@ -35201,7 +35254,14 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     const profile = document.getElementById('studioProfile');
     const caps = document.getElementById('studioCaps');
     const post = document.getElementById('studioPost');
-    if (title) title.textContent = 'Your Avatar';
+    const current = studioCurrent();
+    const avatarName = document.getElementById('studioAvatarName');
+    const avatarMenu = document.getElementById('studioAvatarMenu');
+    if (title) title.textContent = 'Your Avatar ' + current.name;
+    if (avatarName) avatarName.textContent = current.name;
+    if (avatarMenu) {
+      avatarMenu.innerHTML = studioAvatars.map((row) => `<button type="button" role="menuitemradio" aria-checked="${row.id === studioAvatarId ? 'true' : 'false'}" data-studio-avatar="${row.id}">${row.name}</button>`).join('') + (studioAvatars.length < 2 ? '<button type="button" role="menuitem" data-studio-add>Add Avatar</button>' : '');
+    }
     if (sw) sw.hidden = false;
     if (page) page.hidden = false;
     if (dash) {
@@ -35209,19 +35269,24 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
       dash.innerHTML = '<div class="studio-dash"><section><h3>Earnings</h3><p class="studio-facts"><span>Lectures <b>0</b></span><span>Subscriptions <b>0</b></span><span>Token calls <b>0</b></span></p><button type="button" class="me-btn" data-studio-price>Set Price</button></section><section><h3>Activities</h3><p class="studio-facts"><span>Lectures today <b>0</b></span><span>Questions answered <b>0</b></span><span>Skill calls <b>0</b></span></p><button type="button" class="me-btn" data-studio-audience>Audience Chats</button></section></div><p class="studio-note" id="studioAudience" hidden>No audience chats yet.</p>';
     }
     if (profile) {
-      profile.innerHTML = '<div class="studio-block"><div class="studio-pair"><label class="studio-field"><span>Name</span><input id="studioName" value="Citta"></label><label class="studio-field"><span>Guardian</span><input id="studioGuardian" value="Lulu"></label></div><label class="studio-field"><span>Bio</span><textarea id="studioBio" rows="3">Personal assistant for Lulu. Lecture notes, reading reports, and section notes stay with the course.</textarea></label><label class="studio-field"><span>Writing style</span><input id="studioStyle" value="Chapters open with the claim, then the figure, then the caveat."></label><div class="studio-field"><span>Base model</span><div class="studio-model-wrap" id="studioModelWrap"><button type="button" class="studio-model" id="studioModel" aria-label="Base model" aria-haspopup="menu" aria-expanded="false" aria-controls="studioModelMenu"><span id="studioModelName">Citta</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 6.2 8 9.7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="studio-switch-menu" id="studioModelMenu" role="menu" hidden><button type="button" role="menuitemradio" aria-checked="true" data-studio-model="citta">Citta</button></div></div></div></div><div class="studio-block"><div class="studio-line"><div class="grow"><b>Appearance</b><small>Static photo. Live appearance waits for Token payment.</small></div><button type="button" class="me-btn" data-studio-live>Set Live</button></div><div class="studio-line"><div class="grow"><b>Voice</b><small>Standard. Custom voice waits for Token payment.</small></div><button type="button" class="me-btn" data-studio-voice>Customize</button></div></div><p class="studio-note">Citta is the private assistant. Cosmo can name one public Avatar. The two keep separate memory.</p>';
+      const lookLabel = studioLook === 'live' ? 'Live appearance' : 'Static photo';
+      const voiceLabel = studioVoiceMode === 'custom' ? 'Custom voice' : 'Standard voice';
+      const pay = studioPay ? `<div class="studio-confirm"><p>${studioPay === 'live' ? 'Live appearance' : 'Custom voice'} needs Token. Confirm to continue.</p><button type="button" class="me-btn" data-studio-pay-ok>Confirm</button> <button type="button" class="me-btn" data-studio-pay-cancel>Cancel</button></div>` : '';
+      profile.innerHTML = `<div class="studio-block"><button type="button" class="studio-face" data-studio-face aria-expanded="${studioFaceOpen ? 'true' : 'false'}"><img src="assets/citta-avatar.png?v=2" alt=""><span><b>${current.name}</b><small>${lookLabel}. Set appearance on the avatar.</small></span></button>${studioFaceOpen ? `<div class="studio-choice"><button type="button" data-studio-look="static" aria-pressed="${studioLook === 'static' ? 'true' : 'false'}">Static photo</button><button type="button" data-studio-look="live" aria-pressed="${studioLook === 'live' ? 'true' : 'false'}">Live</button></div>` : ''}${pay}<div class="studio-pair"><label class="studio-field"><span>Name</span><input id="studioName" value="${current.name}"></label><label class="studio-field"><span>Guardian</span><input id="studioGuardian" value="Lulu"></label></div><label class="studio-field"><span>Bio</span><textarea id="studioBio" rows="3">Personal assistant for Lulu. Lecture notes, reading reports, and section notes stay with the course.</textarea></label><label class="studio-field"><span>Writing style</span><input id="studioStyleFile" type="file" accept=".txt,.md,.pdf,.doc,.docx"><small class="studio-note">${studioStyleFile ? 'Selected ' + studioStyleFile + '. Style distillation waits for the file service.' : 'Upload files to set the writing style.'}</small></label><div class="studio-field"><span>Base model</span><div class="studio-model-wrap" id="studioModelWrap"><button type="button" class="studio-model" id="studioModel" aria-label="Base model" aria-haspopup="menu" aria-expanded="false" aria-controls="studioModelMenu"><span id="studioModelName">Citta</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 6.2 8 9.7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="studio-switch-menu" id="studioModelMenu" role="menu" hidden><button type="button" role="menuitemradio" aria-checked="true" data-studio-model="citta">Citta</button></div></div></div><div class="studio-line"><div class="grow"><b>Voice</b><small>${voiceLabel}</small></div><div class="studio-choice"><button type="button" data-studio-voice="standard" aria-pressed="${studioVoiceMode === 'standard' ? 'true' : 'false'}">Standard</button><button type="button" data-studio-voice="custom" aria-pressed="${studioVoiceMode === 'custom' ? 'true' : 'false'}">Custom</button></div></div></div><p class="studio-note">${current.name} can be the private assistant or the public Cosmo Avatar. Only one Avatar is public. The two keep separate memory.</p>`;
     }
     if (caps) {
-      caps.innerHTML = '<div class="studio-block"><div class="studio-line"><div class="grow"><b>Knowledge</b><small>Lecture 5, Reading report, Phase diagram, Notes and slides.</small></div><button type="button" class="me-btn" data-studio-unlock="Knowledge">Unlock</button></div><div class="studio-line"><div class="grow"><b>Skills</b><small>No skills enabled yet.</small></div><button type="button" class="me-btn" data-studio-unlock="Skills">Add skill</button></div><div class="studio-line"><div class="grow"><b>Storage</b><small>0 of the current space used.</small></div><button type="button" class="me-btn" data-studio-unlock="Storage">Buy space</button></div></div>';
+      caps.innerHTML = '<div class="studio-block"><div class="studio-line"><div class="grow"><b>Knowledge</b><small>Upload lectures, papers, and notes for retrieval. Unlock with Token.</small></div><button type="button" class="me-btn" data-studio-unlock="Knowledge">Unlock</button></div><div class="studio-line"><div class="grow"><b>Skills</b><small>Choose and enable skills. Download or custom skills use Token.</small></div><button type="button" class="me-btn" data-studio-unlock="Skills">Add skill</button></div><div class="studio-line"><div class="grow"><b>Storage</b><small>Public service chats use 0 of the current space.</small></div><button type="button" class="me-btn" data-studio-unlock="Storage">Buy space</button></div></div>';
     }
     if (post) {
       if (studioTrainOpen) {
-        const rows = SI_LABELS.filter((row) => studioDone[row.id]).map((row) => `<div class="studio-line"><div class="grow"><b>${row.title}</b><small>${studioDone[row.id]}</small></div></div>`).join('') || '<p class="studio-note">No submitted labels yet.</p>';
-        post.innerHTML = `<div class="studio-block"><div class="studio-line"><div class="grow"><b>Train List</b><small>0 Token until a label is confirmed for training.</small></div><button type="button" class="me-btn" data-studio-train-back>Back</button><button type="button" class="me-btn" data-studio-train-send>Send to train</button></div>${rows}</div>`;
+        const done = SI_LABELS.filter((row) => studioDone[row.id]);
+        const rows = done.map((row) => `<div class="studio-line"><div class="grow"><b>${row.title}</b><small>${studioDone[row.id]}</small></div></div>`).join('') || '<p class="studio-note">No submitted labels yet.</p>';
+        post.innerHTML = `<div class="studio-block"><div class="studio-line"><div class="grow"><b>Train List</b><small>${done.length} ${done.length === 1 ? 'question' : 'questions'}. Token total is calculated when training starts.</small></div><button type="button" class="me-btn" data-studio-train-back>Back</button><button type="button" class="me-btn" data-studio-train-send>Send to train</button></div>${rows}</div>`;
       } else if (studioLabel) {
         const row = SI_LABELS.find((item) => item.id === studioLabel);
-        const mode = studioMode[studioLabel] || 'correction';
-        post.innerHTML = row ? `<div class="studio-block studio-form"><div class="studio-line"><div class="grow"><b>${row.title}</b><small>${row.answer}</small></div><button type="button" class="me-btn" data-studio-mode="correction">Correction</button><button type="button" class="me-btn" data-studio-mode="guidance">Guidance</button></div>${mode === 'guidance' ? '<p class="studio-note">Say how you want this answered. New answers wait for the model service.</p><label class="studio-field"><span>Guidance</span><textarea id="studioGuide" rows="3"></textarea></label>' : `<label class="studio-field"><span>Correction</span><textarea id="studioFix" rows="3">${row.answer}</textarea></label>`}<button type="button" class="me-btn" data-studio-submit>Submit</button></div>` : '';
+        const recommended = row && row.label ? 'correction' : 'guidance';
+        const mode = studioMode[studioLabel] || recommended;
+        post.innerHTML = row ? `<div class="studio-block studio-form"><div class="studio-line"><div class="grow"><b>${row.title}</b><small>${row.answer}</small></div><button type="button" class="me-btn studio-mode${recommended === 'correction' ? ' is-rec' : ''}" data-studio-mode="correction">Correction</button><button type="button" class="me-btn studio-mode${recommended === 'guidance' ? ' is-rec' : ''}" data-studio-mode="guidance">Guidance</button></div>${mode === 'guidance' ? '<p class="studio-note">Say how you want this answered. New answers wait for the model service.</p><label class="studio-field studio-compose"><span>Guidance</span><textarea id="studioGuide" rows="3"></textarea><button type="button" class="studio-send" data-studio-submit aria-label="Submit">' + STUDIO_SEND + '</button></label>' : '<label class="studio-field studio-compose"><span>Correction</span><textarea id="studioFix" rows="3">' + row.answer + '</textarea><button type="button" class="studio-send" data-studio-submit aria-label="Submit">' + STUDIO_SEND + '</button></label>'}</div>` : '';
       } else {
         const open = SI_LABELS.filter((row) => !studioDone[row.id]);
         const rows = open.map((row) => `<button type="button" class="studio-line" data-studio-label="${row.id}"><div class="grow"><b>${row.title}</b><small>${row.answer}</small></div></button>`).join('') || '<p class="studio-note">No questions to label.</p>';
@@ -35767,7 +35832,13 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     document.getElementById('symbionClose')?.addEventListener('click', () => setScreen('home'));
     document.getElementById('cosmoAdminBack')?.addEventListener('click', () => openSymbion('profile'));
     document.getElementById('cosmoAdminClose')?.addEventListener('click', () => setScreen('home'));
-    document.getElementById('symbionHost')?.addEventListener('click', (e) => {
+    document.getElementById('symbionHost')?.addEventListener('change', (e) => {
+    const file = e.target.closest('#studioStyleFile');
+    if (!file) return;
+    studioStyleFile = file.files && file.files[0] ? file.files[0].name : '';
+    paintStudio();
+  });
+  document.getElementById('symbionHost')?.addEventListener('click', (e) => {
     const tab = e.target.closest('[data-me-tab]');
     if (tab) {
       setStudioAvatarMenu(false);
@@ -35827,7 +35898,54 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
       return;
     }
     if (e.target.closest('[data-studio-avatar]')) {
+      studioAvatarId = e.target.closest('[data-studio-avatar]').dataset.studioAvatar;
       setStudioAvatarMenu(false);
+      paintStudio();
+      return;
+    }
+    if (e.target.closest('[data-studio-add]')) {
+      if (studioAvatars.length < 2) {
+        studioAvatars.push({ id: 'second', name: 'Avatar 2' });
+        studioAvatarId = 'second';
+      }
+      setStudioAvatarMenu(false);
+      paintStudio();
+      return;
+    }
+    if (e.target.closest('[data-studio-face]')) {
+      studioFaceOpen = !studioFaceOpen;
+      paintStudio();
+      return;
+    }
+    const lookBtn = e.target.closest('[data-studio-look]');
+    if (lookBtn) {
+      if (lookBtn.dataset.studioLook === 'live' && studioLook !== 'live') studioPay = 'live';
+      else {
+        studioLook = 'static';
+        studioPay = '';
+      }
+      paintStudio();
+      return;
+    }
+    const voiceBtn = e.target.closest('[data-studio-voice]');
+    if (voiceBtn) {
+      if (voiceBtn.dataset.studioVoice === 'custom' && studioVoiceMode !== 'custom') studioPay = 'voice';
+      else {
+        studioVoiceMode = 'standard';
+        studioPay = '';
+      }
+      paintStudio();
+      return;
+    }
+    if (e.target.closest('[data-studio-pay-ok]')) {
+      showToastMsg((studioPay === 'live' ? 'Live appearance' : 'Custom voice') + ' waits for Token payment.');
+      studioPay = '';
+      paintStudio();
+      return;
+    }
+    if (e.target.closest('[data-studio-pay-cancel]')) {
+      studioPay = '';
+      paintStudio();
       return;
     }
     if (e.target.closest('#studioModel')) {
@@ -35847,10 +35965,6 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
       if (box) box.hidden = false;
       return;
     }
-    if (e.target.closest('[data-studio-live]') || e.target.closest('[data-studio-voice]')) {
-      showToastMsg('This waits for Token payment.');
-      return;
-    }
     const unlock = e.target.closest('[data-studio-unlock]');
     if (unlock) { showToastMsg(unlock.dataset.studioUnlock + ' waits for Token payment.'); return; }
     const labelBtn = e.target.closest('[data-studio-label]');
@@ -35858,7 +35972,8 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     const modeBtn = e.target.closest('[data-studio-mode]');
     if (modeBtn) { studioMode[studioLabel] = modeBtn.dataset.studioMode; paintStudio(); return; }
     if (e.target.closest('[data-studio-submit]')) {
-      const mode = studioMode[studioLabel] || 'correction';
+      const row = SI_LABELS.find((item) => item.id === studioLabel);
+      const mode = studioMode[studioLabel] || (row && row.label ? 'correction' : 'guidance');
       if (mode === 'guidance') {
         showToastMsg('New answers wait for the model service.');
         return;
@@ -36265,9 +36380,9 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     const menuName = document.getElementById('railMeMenuName');
     if (menuAv) menuAv.firstChild.textContent = initials;
     if (menuName) menuName.textContent = next;
-    if (railName) railName.textContent = next;
+    if (railName) railName.textContent = document.documentElement.dataset.theme === 'blue' ? 'Me' : next;
 
-    if (railMe) railMe.setAttribute('aria-label', next);
+    if (railMe) railMe.setAttribute('aria-label', document.documentElement.dataset.theme === 'blue' ? 'Me' : next);
     const note = document.getElementById('accountPictureNote');
     if (note) note.textContent = `${next} · ${initials}. Picture changes stay on this account.`;
   }
