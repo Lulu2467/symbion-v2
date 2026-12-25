@@ -12679,29 +12679,34 @@
     border-color: #c5d4de;
     color: #3c7a94;
   }
-  html[data-theme="blue"] #dirHost .dir-chats-pop {
-    position: absolute;
-    left: 0;
-    top: calc(100% + 8px);
-    z-index: 4;
+  html[data-theme="blue"] .frame.dir-on #dirHost.is-person.chats-on { flex-direction: row; }
+  html[data-theme="blue"] .frame.dir-on #dirHost.is-person .dir-body { flex: 1; min-width: 0; }
+  html[data-theme="blue"] #dirChatsSide { display: none; }
+  html[data-theme="blue"] #dirHost.chats-on #dirChatsSide {
+    display: flex;
+    flex-direction: column;
+    flex: none;
     box-sizing: border-box;
-    width: 420px;
-    max-height: min(520px, calc(100vh - 220px));
+    width: 400px;
+    min-width: 400px;
+    min-height: 0;
     overflow: auto;
-    padding: 8px 16px 4px;
-    border: 1px solid #e6e8ec;
-    border-radius: 12px;
+    padding: 20px 16px 24px;
     background: #fff;
-    box-shadow: 0 8px 24px rgba(16, 24, 40, .08);
+    border-left: 1px solid #e6e8ec;
   }
-  html[data-theme="blue"] #dirHost .dir-chats-pop .dir-groups-hd { margin-bottom: 0; }
-  html[data-theme="blue"] #dirHost .dir-chats-pop .dir-group-item:last-child { border-bottom: 0; }
-  html[data-theme="blue"] #dirHost .dir-chats-pop .dir-group-item .dir-group-row { padding: 10px 0; gap: 10px; }
-  html[data-theme="blue"] #dirHost .dir-chats-pop .dir-group-main b,
-  html[data-theme="blue"] #dirHost .dir-chats-pop .dir-group-main small {
+  html[data-theme="blue"] #dirChatsSide .dir-groups-hd { margin-bottom: 8px; }
+  html[data-theme="blue"] #dirChatsSide .dir-group-item:last-child { border-bottom: 0; }
+  html[data-theme="blue"] #dirChatsSide .dir-group-item .dir-group-row { padding: 10px 0; gap: 10px; }
+  html[data-theme="blue"] #dirChatsSide .dir-group-main b {
+    overflow: hidden;
+    text-overflow: ellipsis;
     white-space: nowrap;
   }
-  html[data-theme="blue"] #dirHost .dir-chats-pop .dir-group-sub { padding-left: 64px; }
+  html[data-theme="blue"] #dirChatsSide .dir-group-main small {
+    white-space: normal;
+  }
+  html[data-theme="blue"] #dirChatsSide .dir-group-sub { padding-left: 64px; }
   html[data-theme="blue"] #dirHost .dir-chan-acts .dir-act.is-chat {
     max-width: none;
     padding: 0 12px 0 4px;
@@ -17829,6 +17834,7 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
               <p class="dir-none" id="dirNone" hidden>No Cosmos match. Change the word or clear the filter.</p>
               <p class="dir-empty" id="dirEmpty" hidden></p>
             </div>
+            <aside id="dirChatsSide" hidden aria-label="Group chats"></aside>
             <div class="post-detail" id="postDetail" hidden>
               <button type="button" class="post-detail-x" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
               <div class="post-detail-sheet" role="dialog" aria-modal="true" aria-labelledby="postDetailTitle">
@@ -27260,7 +27266,7 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     acts.append(followBtn);
     const chatsBtn = dirAct('Chats', 'dirChats', false);
     chatsBtn.setAttribute('aria-expanded', dirChatsOpen ? 'true' : 'false');
-    chatsBtn.setAttribute('aria-haspopup', 'dialog');
+    chatsBtn.setAttribute('aria-controls', 'dirChatsSide');
     acts.append(chatsBtn);
     if (avatar) {
       const chat = dirAct('', 'dirTwin', true);
@@ -27290,86 +27296,7 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     personSide.className = 'dir-chan-person';
     personSide.append(dirAvatar(person), id, acts);
     head.append(personSide);
-    let chatsPop = null;
-    if (dirChatsOpen) {
-      chatsPop = document.createElement('div');
-      chatsPop.className = 'dir-chats-pop';
-      chatsPop.setAttribute('role', 'dialog');
-      chatsPop.setAttribute('aria-label', 'Chats');
-      const hdGroups = document.createElement('div');
-      hdGroups.className = 'dir-groups-hd';
-      const title = document.createElement('h3');
-      title.textContent = 'Chats · ' + groups.length;
-      hdGroups.append(title);
-      chatsPop.append(hdGroups);
-      if (!groups.length) {
-        const empty = document.createElement('p');
-        empty.className = 'dir-empty';
-        empty.textContent = 'No group chats yet.';
-        chatsPop.append(empty);
-      } else {
-        groups.forEach((group) => {
-          const item = document.createElement('div');
-          item.className = 'dir-group-item';
-          const row = document.createElement('div');
-          row.className = 'dir-group-row';
-          const caret = document.createElement('button');
-          caret.type = 'button';
-          caret.className = 'dir-group-caret';
-          caret.dataset.dirGroupOpen = group.id;
-          caret.setAttribute('aria-label', group.subs && group.subs.length ? 'Show subgroups' : 'No subgroups');
-          caret.setAttribute('aria-expanded', dirGroupOpen.has(group.id) ? 'true' : 'false');
-          caret.disabled = !(group.subs && group.subs.length);
-          caret.textContent = group.subs && group.subs.length ? '›' : '';
-          const ico = document.createElement('span');
-          ico.className = 'dir-group-ico';
-          ico.textContent = lectureInitials(group.name);
-          const main = document.createElement('button');
-          main.type = 'button';
-          main.className = 'dir-group-main';
-          main.dataset.cosmoGroup = group.id;
-          const gName = document.createElement('b');
-          gName.textContent = group.name;
-          const meta = document.createElement('small');
-          const full = group.members >= 500;
-          meta.textContent = (group.locked ? 'Protected · ' : '') + group.members + ' / 500' + (full ? ' · Full' : '') + (group.subs && group.subs.length ? ' · ' + group.subs.length + ' subgroup' + (group.subs.length > 1 ? 's' : '') : '');
-          main.append(gName, meta);
-          const status = document.createElement('span');
-          status.className = 'dir-group-status';
-          status.textContent = cosmoGroupStatus(group);
-          const more = document.createElement('button');
-          more.type = 'button';
-          more.className = 'dir-group-more';
-          more.dataset.dirGroupMore = group.id;
-          more.setAttribute('aria-label', 'More');
-          more.setAttribute('aria-expanded', dirGroupMenu === group.id ? 'true' : 'false');
-          more.textContent = '···';
-          row.append(caret, ico, main, status, more);
-          item.append(row);
-          if (dirGroupMenu === group.id) {
-            const menu = document.createElement('div');
-            menu.className = 'dir-group-menu';
-            menu.setAttribute('role', 'menu');
-            const act = document.createElement('button');
-            act.type = 'button';
-            act.dataset.cosmoGroup = group.id;
-            act.textContent = group.joined ? 'Open chat' : group.locked ? 'Invite only' : 'Join';
-            menu.append(act);
-            item.append(menu);
-          }
-          if (dirGroupOpen.has(group.id) && group.subs && group.subs.length) {
-            group.subs.forEach((subName) => {
-              const sub = document.createElement('div');
-              sub.className = 'dir-group-sub';
-              sub.textContent = subName;
-              item.append(sub);
-            });
-          }
-          chatsPop.append(item);
-        });
-      }
-      acts.append(chatsPop);
-    }
+    paintDirChatsSide(groups);
     const tabs = document.createElement('div');
     tabs.className = 'dir-chan-tabs dir-chan-nav';
     const tabIcons = {
@@ -27493,6 +27420,88 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     }
     host.replaceChildren(back, cover, head, tabs, panel);
   }
+  function paintDirChatsSide(groups) {
+    const side = document.getElementById('dirChatsSide');
+    const host = document.getElementById('dirHost');
+    if (!side || !host) return;
+    const open = !!(dirChatsOpen && dirPersonName);
+    host.classList.toggle('chats-on', open);
+    side.hidden = !open;
+    side.replaceChildren();
+    if (!open) return;
+    const hdGroups = document.createElement('div');
+    hdGroups.className = 'dir-groups-hd';
+    const title = document.createElement('h3');
+    title.textContent = 'Group chats · ' + groups.length;
+    hdGroups.append(title);
+    side.append(hdGroups);
+    if (!groups.length) {
+      const empty = document.createElement('p');
+      empty.className = 'dir-empty';
+      empty.textContent = 'No group chats yet.';
+      side.append(empty);
+      return;
+    }
+    groups.forEach((group) => {
+      const item = document.createElement('div');
+      item.className = 'dir-group-item';
+      const row = document.createElement('div');
+      row.className = 'dir-group-row';
+      const caret = document.createElement('button');
+      caret.type = 'button';
+      caret.className = 'dir-group-caret';
+      caret.dataset.dirGroupOpen = group.id;
+      caret.setAttribute('aria-label', group.subs && group.subs.length ? 'Show subgroups' : 'No subgroups');
+      caret.setAttribute('aria-expanded', dirGroupOpen.has(group.id) ? 'true' : 'false');
+      caret.disabled = !(group.subs && group.subs.length);
+      caret.textContent = group.subs && group.subs.length ? '›' : '';
+      const ico = document.createElement('span');
+      ico.className = 'dir-group-ico';
+      ico.textContent = lectureInitials(group.name);
+      const main = document.createElement('button');
+      main.type = 'button';
+      main.className = 'dir-group-main';
+      main.dataset.cosmoGroup = group.id;
+      const gName = document.createElement('b');
+      gName.textContent = group.name;
+      const meta = document.createElement('small');
+      const full = group.members >= 500;
+      meta.textContent = (group.locked ? 'Protected · ' : '') + group.members + ' / 500' + (full ? ' · Full' : '') + (group.subs && group.subs.length ? ' · ' + group.subs.length + ' subgroup' + (group.subs.length > 1 ? 's' : '') : '');
+      main.append(gName, meta);
+      const status = document.createElement('span');
+      status.className = 'dir-group-status';
+      status.textContent = cosmoGroupStatus(group);
+      const more = document.createElement('button');
+      more.type = 'button';
+      more.className = 'dir-group-more';
+      more.dataset.dirGroupMore = group.id;
+      more.setAttribute('aria-label', 'More');
+      more.setAttribute('aria-expanded', dirGroupMenu === group.id ? 'true' : 'false');
+      more.textContent = '···';
+      row.append(caret, ico, main, status, more);
+      item.append(row);
+      if (dirGroupMenu === group.id) {
+        const menu = document.createElement('div');
+        menu.className = 'dir-group-menu';
+        menu.setAttribute('role', 'menu');
+        const act = document.createElement('button');
+        act.type = 'button';
+        act.dataset.cosmoGroup = group.id;
+        act.textContent = group.joined ? 'Open chat' : group.locked ? 'Invite only' : 'Join';
+        menu.append(act);
+        item.append(menu);
+      }
+      if (dirGroupOpen.has(group.id) && group.subs && group.subs.length) {
+        group.subs.forEach((subName) => {
+          const sub = document.createElement('div');
+          sub.className = 'dir-group-sub';
+          sub.textContent = subName;
+          item.append(sub);
+        });
+      }
+      side.append(item);
+    });
+  }
   function dirCard(p, rich) {
     const card = document.createElement(rich ? 'article' : 'button');
     if (!rich) card.type = 'button';
@@ -27588,6 +27597,7 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
       btn.setAttribute('aria-pressed', String(btn.dataset.dirSort === dirSort));
     });
     if (!cosmo) {
+      paintDirChatsSide([]);
       if (grid) grid.replaceChildren();
       const personHost = document.getElementById('dirPerson');
       if (personHost) {
@@ -27668,6 +27678,7 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
       personHost.hidden = true;
       personHost.replaceChildren();
     }
+    paintDirChatsSide([]);
     const followNames = cosmoDirNames();
     const blue = document.documentElement.dataset.theme === 'blue';
     const followHost = document.getElementById('dirFollow');
@@ -28090,7 +28101,6 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     if (chanTab) {
       dirChanTab = chanTab.dataset.dirChanTab;
       dirGroupMenu = '';
-      dirChatsOpen = false;
       renderDir();
       return;
     }
@@ -28133,13 +28143,7 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     }
     if (dirGroupMenu && !e.target.closest('.dir-group-menu')) {
       dirGroupMenu = '';
-      document.querySelector('#dirPerson .dir-group-menu')?.remove();
-    }
-    if (dirChatsOpen && !e.target.closest('.dir-chats-pop') && !e.target.closest('[data-dir-chats]')) {
-      dirChatsOpen = false;
-      dirGroupMenu = '';
-      renderDir();
-      return;
+      document.querySelector('#dirChatsSide .dir-group-menu')?.remove();
     }
     if (e.target.closest('[data-dir-course]')) {
       deskDriveTab = 'courses';
