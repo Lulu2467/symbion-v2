@@ -1613,7 +1613,8 @@
   html[data-theme="blue"] #symbionHost .me-look b { display: block; font-size: 16px; font-weight: 650; }
   html[data-theme="blue"] #symbionHost .me-look p { margin: 4px 0 0; color: #656d76; font-size: 13px; }
   html[data-theme="blue"] #symbionHost.is-portal .me-tabs { display: none; }
-  html[data-theme="blue"] #symbionHost .set-bar { position: relative; z-index: 6; gap: 8px; padding-right: 12px; }
+  html[data-theme="blue"] #symbionHost .set-bar { position: relative; z-index: 6; gap: 10px; height: 66px; padding: 0 50px; }
+  html[data-theme="blue"] #symbionHost .set-bar h2 { margin: 0; font-size: 18px; font-weight: 660; letter-spacing: -0.024em; line-height: 1.3; color: #1d1d1f; }
   html[data-theme="blue"] #symbionHost .studio-switch-wrap { position: relative; margin-left: 0; }
   html[data-theme="blue"] #symbionHost .studio-switch,
   html[data-theme="blue"] #symbionHost .studio-page {
@@ -1628,14 +1629,15 @@
   html[data-theme="blue"] #symbionHost .studio-switch[aria-expanded="true"] { background: #f6f7f8; }
   html[data-theme="blue"] #symbionHost .studio-page {
     margin-left: auto;
-    height: 32px;
-    padding: 0 14px;
+    height: 33px;
+    min-height: 33px;
+    padding: 6px 12px;
     border: 0;
-    border-radius: 999px;
+    border-radius: 8px;
     background: #ebf5fa;
     color: #3c7a94;
     font-size: 13px;
-    font-weight: 600;
+    font-weight: 570;
     cursor: pointer;
   }
   html[data-theme="blue"] #symbionHost .studio-page:hover { background: #dceef6; }
@@ -14179,8 +14181,15 @@
   html[data-theme="blue"] #symbionHost .me-scroll {
     flex: 1;
     min-width: 0;
-    padding: 20px 28px 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 32px 50px 52px;
     background: #f6f7f8;
+  }
+  html[data-theme="blue"] #symbionHost .me-scroll > .studio-switch-wrap,
+  html[data-theme="blue"] #symbionHost .me-scroll > .me-panel {
+    width: min(100%, 940px);
   }
   html[data-theme="blue"] #symbionHost .studio-dash {
     max-width: none;
@@ -14294,16 +14303,17 @@
   html[data-theme="blue"] #symbionHost .studio-id b {
     display: block;
     font-size: 22px;
-    font-weight: 700;
-    letter-spacing: -0.03em;
-    line-height: 1.2;
+    font-weight: 660;
+    letter-spacing: -0.024em;
+    line-height: 1.4;
   }
   html[data-theme="blue"] #symbionHost .studio-id small {
     display: block;
-    margin-top: 2px;
+    margin-top: 4px;
     color: #8b919a;
     font-size: 13px;
-    font-weight: 400;
+    font-weight: 430;
+    line-height: 1.5;
   }
   html[data-theme="blue"] #symbionHost .studio-id svg {
     width: 16px;
@@ -14316,11 +14326,11 @@
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 16px;
-    margin: 0 0 14px;
+    margin: 0 0 20px;
   }
   html[data-theme="blue"] #symbionHost #studioDash .studio-dash section {
     margin: 0;
-    padding: 16px 19px 18px;
+    padding: 16px 19px;
     background: #fff;
     border: 1px solid #e6e8ec;
     border-radius: 16px;
@@ -14331,44 +14341,54 @@
     justify-content: space-between;
     gap: 12px;
   }
+  html[data-theme="blue"] #symbionHost .studio-dash-top {
+    min-height: 29px;
+  }
   html[data-theme="blue"] #symbionHost .studio-dash-top b {
-    font-size: 15px;
-    font-weight: 650;
+    font-size: 16px;
+    font-weight: 660;
     color: #1d1d1f;
   }
   html[data-theme="blue"] #symbionHost .studio-dash-link {
     margin: 0;
-    padding: 0;
+    padding: 4px 6px;
     border: 0;
+    border-radius: 8px;
     background: none;
     color: #3c7a94;
     font: inherit;
-    font-size: 13px;
-    font-weight: 600;
+    font-size: 14px;
+    font-weight: 560;
+    line-height: 1.5;
     cursor: pointer;
   }
   html[data-theme="blue"] #symbionHost .studio-dash-link:hover { color: #316479; }
   html[data-theme="blue"] #symbionHost .studio-total {
     display: flex;
-    align-items: baseline;
-    gap: 7px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
     margin: 12px 0;
     color: #1d1d1f;
+  }
+  html[data-theme="blue"] #symbionHost .studio-total strong {
+    display: block;
     font-size: 26px;
-    font-weight: 700;
-    letter-spacing: -0.04em;
-    line-height: 1;
+    font-weight: 660;
+    letter-spacing: -0.6px;
+    line-height: 1.35;
   }
   html[data-theme="blue"] #symbionHost .studio-total small {
+    display: block;
     color: #8b919a;
     font-size: 13px;
-    font-weight: 500;
-    letter-spacing: 0;
+    font-weight: 430;
+    line-height: 1.5;
   }
   html[data-theme="blue"] #symbionHost .studio-stat {
     display: flex;
     justify-content: space-between;
-    gap: 8px;
+    gap: 7px;
   }
   html[data-theme="blue"] #symbionHost .studio-stat span {
     color: #8b919a;
@@ -14380,7 +14400,7 @@
     margin-top: 4px;
     color: #1d1d1f;
     font-size: 15px;
-    font-weight: 650;
+    font-weight: 660;
     font-variant-numeric: tabular-nums;
   }
   html[data-theme="blue"] #symbionHost .studio-hero {
@@ -35630,7 +35650,7 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     if (role) role.textContent = studioAvatarId === 'citta' ? 'Public service' : 'Private assistant';
     if (dash) {
       dash.hidden = false;
-      dash.innerHTML = '<div class="studio-dash"><section><div class="studio-dash-top"><b>Earnings</b><button type="button" class="studio-dash-link" data-studio-price>Set Price</button></div><div class="studio-total">348M <small>Token</small></div><div class="studio-stat"><span>Lectures<b>240M</b></span><span>Subscriptions<b>72M</b></span><span>Calls<b>36M</b></span></div></section><section><div class="studio-dash-top"><b>Activities</b><button type="button" class="studio-dash-link" data-studio-audience>Audience Chats</button></div><div class="studio-total">128 <small>Today</small></div><div class="studio-stat"><span>Lectures<b>6</b></span><span>Questions answered<b>104</b></span><span>Skill calls<b>18</b></span></div></section></div>';
+      dash.innerHTML = '<div class="studio-dash"><section><div class="studio-dash-top"><b>Earnings</b><button type="button" class="studio-dash-link" data-studio-price>Set Price</button></div><div class="studio-total"><strong>348M</strong><small>Token</small></div><div class="studio-stat"><span>Lectures<b>240M</b></span><span>Subscriptions<b>72M</b></span><span>Calls<b>36M</b></span></div></section><section><div class="studio-dash-top"><b>Activities</b><button type="button" class="studio-dash-link" data-studio-audience>Audience Chats</button></div><div class="studio-total"><strong>128</strong><small>Today</small></div><div class="studio-stat"><span>Lectures<b>6</b></span><span>Questions answered<b>104</b></span><span>Skill calls<b>18</b></span></div></section></div>';
     }
     if (profile) {
       const voiceLabel = studioVoiceMode === 'custom' ? 'Custom' : 'Standard';
