@@ -1613,7 +1613,7 @@
   html[data-theme="blue"] #symbionHost .me-look b { display: block; font-size: 16px; font-weight: 650; }
   html[data-theme="blue"] #symbionHost .me-look p { margin: 4px 0 0; color: #656d76; font-size: 13px; }
   html[data-theme="blue"] #symbionHost.is-portal .me-tabs { display: none; }
-  html[data-theme="blue"] #symbionHost .set-bar { position: relative; z-index: 6; gap: 10px; height: 66px; padding: 0 50px; }
+  html[data-theme="blue"] #symbionHost .set-bar { position: relative; z-index: 6; gap: 10px; height: 66px; padding: 0 50px; background: #fff; border-bottom: 1px solid #e9eaf0; }
   html[data-theme="blue"] #symbionHost .set-bar h2 { margin: 0; font-size: 18px; font-weight: 660; letter-spacing: -0.024em; line-height: 1.3; color: #1d1d1f; }
   html[data-theme="blue"] #symbionHost .studio-switch-wrap { position: relative; margin-left: 0; }
   html[data-theme="blue"] #symbionHost .studio-switch,
@@ -14114,13 +14114,22 @@
   }
   html[data-theme="blue"] #symbionHost .me-scroll { padding: 20px 28px 40px; }
   #symbionHost .studio-shell { display: contents; }
+  #symbionHost .studio-main { display: contents; }
   #symbionHost .studio-kicker { display: none; }
-  html[data-theme="blue"] #symbionHost { background: #f6f7f8; }
+  html[data-theme="blue"] #symbionHost { background: #fff; }
   html[data-theme="blue"] #symbionHost .studio-shell {
     display: flex;
     flex: 1;
     min-width: 0;
     min-height: 0;
+  }
+  html[data-theme="blue"] #symbionHost .studio-main {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+    background: #fff;
   }
   html[data-theme="blue"] #symbionHost .me-tabs {
     display: flex;
@@ -14130,8 +14139,8 @@
     width: 277px;
     flex: none;
     padding: 20px 12px 18px;
-    background: #fff;
-    border-right: 1px solid #e6e8ec;
+    background: #f7f8fb;
+    border-right: 1px solid #e9eaf0;
     border-bottom: 0;
     overflow: auto;
   }
@@ -14166,7 +14175,7 @@
     line-height: 1;
     cursor: pointer;
   }
-  html[data-theme="blue"] #symbionHost .studio-side-add:hover { background: #f6f7f8; color: #1d1d1f; }
+  html[data-theme="blue"] #symbionHost .studio-side-add:hover { background: #eceef4; color: #1d1d1f; }
   html[data-theme="blue"] #symbionHost .studio-side-av {
     display: flex;
     align-items: center;
@@ -14178,7 +14187,7 @@
     border: 0;
     border-radius: 11px;
     background: transparent;
-    color: #1d1d1f;
+    color: #343744;
     font: inherit;
     text-align: left;
     cursor: pointer;
@@ -14199,17 +14208,22 @@
   html[data-theme="blue"] #symbionHost .studio-side-av small {
     display: block;
     margin-top: 3px;
-    color: #656d76;
+    color: #707381;
     font-size: 13px;
     line-height: 1.35;
   }
-  html[data-theme="blue"] #symbionHost .studio-side-av:hover,
-  html[data-theme="blue"] #symbionHost .studio-side-av[aria-current="true"] { background: #f6f7f8; }
+  html[data-theme="blue"] #symbionHost .studio-side-av:hover { background: #eceef4; }
+  html[data-theme="blue"] #symbionHost .studio-side-av[aria-current="true"] {
+    background: #ebf5fa;
+    color: #3c7a94;
+  }
+  html[data-theme="blue"] #symbionHost .studio-side-av[aria-current="true"] strong,
+  html[data-theme="blue"] #symbionHost .studio-side-av[aria-current="true"] small { color: #3c7a94; }
   html[data-theme="blue"] #symbionHost .studio-kicker {
     display: flex;
     align-items: center;
     margin: 23px 8px 10px;
-    color: #71777d;
+    color: #777b8b;
     font-size: 13px;
     font-weight: 590;
     letter-spacing: 0;
@@ -14234,7 +14248,7 @@
     margin: 2px 0;
     padding: 10px 11px;
     border-radius: 11px;
-    color: #1d1d1f;
+    color: #343744;
     font-size: 15px;
     font-weight: 560;
     line-height: 1.4;
@@ -14245,17 +14259,17 @@
     width: 16px;
     height: 16px;
     flex: none;
-    color: #71777d;
+    color: #686d81;
   }
-  html[data-theme="blue"] #symbionHost .me-tab.on svg { color: #1d1d1f; }
+  html[data-theme="blue"] #symbionHost .me-tab.on svg { color: #3c7a94; }
   html[data-theme="blue"] #symbionHost .me-tab + .me-tab { margin-top: 2px; }
   html[data-theme="blue"] #symbionHost .me-tab { gap: 11px; }
   html[data-theme="blue"] #symbionHost .me-tab svg { width: 18px; height: 18px; }
-  html[data-theme="blue"] #symbionHost .me-tab:hover { background: #f6f7f8; color: #1d1d1f; }
+  html[data-theme="blue"] #symbionHost .me-tab:hover { background: #eceef4; color: #343744; }
   html[data-theme="blue"] #symbionHost .me-tab.on,
   html[data-theme="blue"] #symbionHost .me-tab.on:hover {
-    background: #f6f7f8;
-    color: #1d1d1f;
+    background: #ebf5fa;
+    color: #3c7a94;
     font-weight: 650;
     box-shadow: none;
   }
@@ -14266,7 +14280,7 @@
     flex-direction: column;
     align-items: center;
     padding: 32px 50px 52px;
-    background: #f6f7f8;
+    background: #fff;
   }
   html[data-theme="blue"] #symbionHost .me-scroll > .studio-switch-wrap,
   html[data-theme="blue"] #symbionHost .me-scroll > .studio-main-tabs,
@@ -14278,7 +14292,7 @@
     align-items: stretch;
     justify-content: space-between;
     margin: 20px 0 18px;
-    border-bottom: 1px solid #e6e8ec;
+    border-bottom: 1px solid #e9eaf0;
   }
   html[data-theme="blue"] #symbionHost .studio-main-tabs button {
     flex: 1;
@@ -14294,7 +14308,7 @@
     cursor: pointer;
   }
   html[data-theme="blue"] #symbionHost .studio-main-tabs button[aria-selected="true"] {
-    color: #1d1d1f;
+    color: #3c7a94;
     font-weight: 650;
     box-shadow: inset 0 -3px 0 #3c7a94;
   }
@@ -14439,7 +14453,7 @@
     margin: 0;
     padding: 16px 19px;
     background: #fff;
-    border: 1px solid #e6e8ec;
+    border: 1px solid #e4e5ec;
     border-radius: 16px;
   }
   html[data-theme="blue"] #symbionHost .studio-dash-top {
@@ -14487,7 +14501,7 @@
   }
   html[data-theme="blue"] #symbionHost .studio-total small {
     display: block;
-    color: #8b919a;
+    color: #707381;
     font-size: 13px;
     font-weight: 430;
     line-height: 1.5;
@@ -14498,7 +14512,7 @@
     gap: 7px;
   }
   html[data-theme="blue"] #symbionHost .studio-stat span {
-    color: #8b919a;
+    color: #707381;
     font-size: 13px;
     line-height: 1.3;
   }
@@ -21332,11 +21346,6 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
           <section id="noteHost" aria-label="Notifications" hidden><div class="note-body"><h2>Notifications</h2><div id="railNotes" class="rail-notes"></div></div></section>
           <section id="editHost" aria-label="Editor" hidden><div class="edit-body"><h2 id="editTitle">Doc</h2><button type="button" class="edit-new" id="editNew"><i aria-hidden="true">+</i><span id="editNewLabel">New Doc</span></button><p class="edit-k">Recent</p><div id="editRecent"></div><div class="edit-sheet" id="editSheet" hidden><h3 id="editSheetName"></h3><div class="edit-page"></div></div></div></section>
           <section id="symbionHost" aria-label="Symbion Studio" hidden>
-            <header class="set-bar">
-              <h2 id="symbionTitle">Symbion Studio</h2>
-              <button type="button" class="studio-page" id="studioCosmoPage" hidden>Cosmo Page</button>
-              <button type="button" class="set-close" id="symbionClose" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.25 3.25 12.75 12.75M12.75 3.25 3.25 12.75" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
-            </header>
             <div class="studio-shell">
             <div class="me-tabs" aria-label="Symbion Studio">
               <div class="studio-side-head" id="studioSideHead" hidden>
@@ -21363,6 +21372,12 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
               </button>
               </div>
             </div>
+            <div class="studio-main">
+            <header class="set-bar">
+              <h2 id="symbionTitle">Symbion Studio</h2>
+              <button type="button" class="studio-page" id="studioCosmoPage" hidden>Cosmo Page</button>
+              <button type="button" class="set-close" id="symbionClose" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.25 3.25 12.75 12.75M12.75 3.25 3.25 12.75" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+            </header>
             <div class="me-scroll">
               <div class="studio-switch-wrap" id="studioAvatarWrap" hidden>
                 <button type="button" class="studio-id" id="studioAvatar" aria-label="Switch Avatar" aria-haspopup="menu" aria-expanded="false" aria-controls="studioAvatarMenu">
@@ -21537,6 +21552,7 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
                 <p class="lead">Your SI. This is the face people see when it speaks for you.</p>
                 <div id="meLook"></div>
               </div>
+            </div>
             </div>
             </div>
           </section>
