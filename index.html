@@ -1626,8 +1626,20 @@
   html[data-theme="blue"] #symbionHost .studio-switch svg { width: 10px; height: 10px; color: #6e6e73; }
   html[data-theme="blue"] #symbionHost .studio-switch:hover,
   html[data-theme="blue"] #symbionHost .studio-switch[aria-expanded="true"] { background: #f6f7f8; }
-  html[data-theme="blue"] #symbionHost .studio-page { margin-left: auto; color: #3c7a94; border-color: #c5d4de; }
-  html[data-theme="blue"] #symbionHost .set-close { margin-left: auto; }
+  html[data-theme="blue"] #symbionHost .studio-page {
+    margin-left: auto;
+    height: 32px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 999px;
+    background: #ebf5fa;
+    color: #3c7a94;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  html[data-theme="blue"] #symbionHost .studio-page:hover { background: #dceef6; }
+  html[data-theme="blue"] #symbionHost .set-close { margin-left: 0; }
   html[data-theme="blue"] #symbionHost .studio-switch:focus,
   html[data-theme="blue"] #symbionHost .studio-page:focus { outline: none; }
   html[data-theme="blue"] #symbionHost .studio-switch-menu {
@@ -14255,7 +14267,122 @@
     font-size: 13px;
     line-height: 18px;
   }
-  html[data-theme="blue"] #symbionHost #studioProfile .studio-block { max-width: 640px; }
+  html[data-theme="blue"] #symbionHost #studioProfile .studio-block { max-width: none; }
+  html[data-theme="blue"] #symbionHost .studio-switch-wrap { margin: 0 0 20px; }
+  html[data-theme="blue"] #symbionHost .studio-id {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #1d1d1f;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+  html[data-theme="blue"] #symbionHost .studio-id img {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #ebf5fa;
+    flex: none;
+  }
+  html[data-theme="blue"] #symbionHost .studio-id .grow { min-width: 0; }
+  html[data-theme="blue"] #symbionHost .studio-id b {
+    display: block;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+  }
+  html[data-theme="blue"] #symbionHost .studio-id small {
+    display: block;
+    margin-top: 2px;
+    color: #8b919a;
+    font-size: 13px;
+    font-weight: 400;
+  }
+  html[data-theme="blue"] #symbionHost .studio-id svg {
+    width: 16px;
+    height: 16px;
+    color: #8b919a;
+    flex: none;
+  }
+  html[data-theme="blue"] #symbionHost .studio-id:focus { outline: none; }
+  html[data-theme="blue"] #symbionHost #studioDash .studio-dash {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 0 0 14px;
+  }
+  html[data-theme="blue"] #symbionHost #studioDash .studio-dash section {
+    margin: 0;
+    padding: 16px 19px 18px;
+    background: #fff;
+    border: 1px solid #e6e8ec;
+    border-radius: 16px;
+  }
+  html[data-theme="blue"] #symbionHost .studio-dash-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  html[data-theme="blue"] #symbionHost .studio-dash-top b {
+    font-size: 15px;
+    font-weight: 650;
+    color: #1d1d1f;
+  }
+  html[data-theme="blue"] #symbionHost .studio-dash-link {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #3c7a94;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  html[data-theme="blue"] #symbionHost .studio-dash-link:hover { color: #316479; }
+  html[data-theme="blue"] #symbionHost .studio-total {
+    display: flex;
+    align-items: baseline;
+    gap: 7px;
+    margin: 12px 0;
+    color: #1d1d1f;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+  html[data-theme="blue"] #symbionHost .studio-total small {
+    color: #8b919a;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0;
+  }
+  html[data-theme="blue"] #symbionHost .studio-stat {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  html[data-theme="blue"] #symbionHost .studio-stat span {
+    color: #8b919a;
+    font-size: 13px;
+    line-height: 1.3;
+  }
+  html[data-theme="blue"] #symbionHost .studio-stat b {
+    display: block;
+    margin-top: 4px;
+    color: #1d1d1f;
+    font-size: 15px;
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+  }
   html[data-theme="blue"] #symbionHost .studio-hero {
     display: flex;
     align-items: center;
@@ -20967,15 +21094,6 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
           <section id="symbionHost" aria-label="Symbion Studio" hidden>
             <header class="set-bar">
               <h2 id="symbionTitle">Symbion Studio</h2>
-              <div class="studio-switch-wrap" id="studioAvatarWrap" hidden>
-                <button type="button" class="studio-switch" id="studioAvatar" aria-label="Switch Avatar" aria-haspopup="menu" aria-expanded="false" aria-controls="studioAvatarMenu">
-                  <span id="studioAvatarName">Citta</span>
-                  <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 6.2 8 9.7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                </button>
-                <div class="studio-switch-menu" id="studioAvatarMenu" role="menu" hidden>
-                  <button type="button" role="menuitemradio" aria-checked="true" data-studio-avatar="citta">Citta</button>
-                </div>
-              </div>
               <button type="button" class="studio-page" id="studioCosmoPage" hidden>Cosmo Page</button>
               <button type="button" class="set-close" id="symbionClose" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.25 3.25 12.75 12.75M12.75 3.25 3.25 12.75" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
             </header>
@@ -20999,6 +21117,19 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
               </button>
             </div>
             <div class="me-scroll">
+              <div class="studio-switch-wrap" id="studioAvatarWrap" hidden>
+                <button type="button" class="studio-id" id="studioAvatar" aria-label="Switch Avatar" aria-haspopup="menu" aria-expanded="false" aria-controls="studioAvatarMenu">
+                  <img src="assets/citta-avatar.png?v=2" alt="">
+                  <span class="grow">
+                    <b id="studioAvatarName">Citta</b>
+                    <small id="studioAvatarRole">Public service</small>
+                  </span>
+                  <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.2 6.2 8 3.6l2.8 2.6M5.2 9.8 8 12.4l2.8-2.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <div class="studio-switch-menu" id="studioAvatarMenu" role="menu" hidden>
+                  <button type="button" role="menuitemradio" aria-checked="true" data-studio-avatar="citta">Citta</button>
+                </div>
+              </div>
               <div class="me-panel" data-me-panel="studio-dash" id="studioDash" hidden></div>
               <div class="me-panel" data-me-panel="profile" id="studioProfile" hidden></div>
               <div class="me-panel" data-me-panel="capabilities" id="studioCaps" hidden></div>
@@ -35493,11 +35624,13 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     if (avatarMenu) {
       avatarMenu.innerHTML = studioAvatars.map((row) => `<button type="button" role="menuitemradio" aria-checked="${row.id === studioAvatarId ? 'true' : 'false'}" data-studio-avatar="${row.id}">${row.name}</button>`).join('') + (studioAvatars.length < 2 ? '<button type="button" role="menuitem" data-studio-add>Add Avatar</button>' : '');
     }
-    if (sw) sw.hidden = true;
-    if (page) page.hidden = true;
+    if (sw) sw.hidden = false;
+    if (page) page.hidden = false;
+    const role = document.getElementById('studioAvatarRole');
+    if (role) role.textContent = studioAvatarId === 'citta' ? 'Public service' : 'Private assistant';
     if (dash) {
-      dash.hidden = true;
-      dash.innerHTML = '';
+      dash.hidden = false;
+      dash.innerHTML = '<div class="studio-dash"><section><div class="studio-dash-top"><b>Earnings</b><button type="button" class="studio-dash-link" data-studio-price>Set Price</button></div><div class="studio-total">348M <small>Token</small></div><div class="studio-stat"><span>Lectures<b>240M</b></span><span>Subscriptions<b>72M</b></span><span>Calls<b>36M</b></span></div></section><section><div class="studio-dash-top"><b>Activities</b><button type="button" class="studio-dash-link" data-studio-audience>Audience Chats</button></div><div class="studio-total">128 <small>Today</small></div><div class="studio-stat"><span>Lectures<b>6</b></span><span>Questions answered<b>104</b></span><span>Skill calls<b>18</b></span></div></section></div>';
     }
     if (profile) {
       const voiceLabel = studioVoiceMode === 'custom' ? 'Custom' : 'Standard';
@@ -35898,7 +36031,7 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
       });
       host.querySelectorAll('[data-me-panel]').forEach((panel) => {
         const id = panel.dataset.mePanel;
-        panel.hidden = id === 'studio-dash' ? true : id !== meTab;
+        panel.hidden = id === 'studio-dash' ? false : id !== meTab;
       });
       return;
     }
@@ -36221,8 +36354,7 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     if (e.target.closest('#studioCosmoPage')) { setStudioAvatarMenu(false); showCosmoAdmin('lulu'); return; }
     if (e.target.closest('[data-studio-price]')) { showToastMsg('Setting a price waits for the Token wallet.'); return; }
     if (e.target.closest('[data-studio-audience]')) {
-      const box = document.getElementById('studioAudience');
-      if (box) box.hidden = false;
+      showToastMsg('No audience chats yet.');
       return;
     }
     const unlock = e.target.closest('[data-studio-unlock]');
