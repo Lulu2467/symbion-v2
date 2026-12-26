@@ -313,6 +313,13 @@
   html[data-theme="blue"] .osbar .logo .logo-mark { width: 24px; height: 16px; }
   html[data-theme="blue"] .osbar .logo .logo-word { font-size: 14px; letter-spacing: 0.16em; }
   html[data-theme="blue"] .logo-row:not(:has(.search-wrap)) { display: none; }
+  html[data-theme="blue"] .logo-row,
+  html[data-theme="blue"] .search-wrap,
+  html[data-theme="blue"] .osbar > #railFold,
+  html[data-theme="blue"] .osbar-nav,
+  html[data-theme="blue"] .osbar-folder,
+  html[data-theme="blue"] .osbar-tabs,
+  html[data-theme="blue"] .osbar-tabs:not(:empty) { display: none !important; }
   html[data-theme="blue"] .frame {
     background:
       radial-gradient(880px 240px at 0 0, rgba(186, 206, 218, .55), transparent 68%),
@@ -20342,26 +20349,12 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
             try {
               if (document.documentElement.dataset.theme === 'blue') {
                 var bar = document.querySelector('.osbar');
-                var search = document.querySelector('.search-wrap');
-                var nav = bar && bar.querySelector('.osbar-nav');
                 var logo = document.querySelector('.logo');
                 var plus = bar && (bar.querySelector('.osbar-plus-wrap') || bar.querySelector('.osbar-plus'));
-                var tabs = bar && bar.querySelector('.osbar-tabs');
                 var sp = bar && bar.querySelector(':scope > .sp');
                 if (bar && logo && bar.firstElementChild !== logo) bar.prepend(logo);
-                var cosmo = bar && bar.querySelector('.osbar-cosmo');
-                if (cosmo && logo && cosmo.previousElementSibling !== logo) logo.after(cosmo);
-                var folder = bar && bar.querySelector('.osbar-folder');
-                var homeBtn = nav && nav.querySelector('[data-osbar="home"]');
-                var reloadBtn = nav && nav.querySelector('[data-osbar="reload"]');
-                if (homeBtn && folder && homeBtn.previousElementSibling !== folder) homeBtn.after(folder);
-                if (reloadBtn && homeBtn && reloadBtn.previousElementSibling !== folder) folder.after(reloadBtn);
-                if (bar && search && nav && search.previousElementSibling !== nav) nav.after(search);
-                if (tabs && search && tabs.previousElementSibling !== search) search.after(tabs);
-                if (plus && tabs && plus.previousElementSibling !== tabs) tabs.after(plus);
+                if (plus && logo && plus.previousElementSibling !== logo) logo.after(plus);
                 if (sp && plus && sp.previousElementSibling !== plus) plus.after(sp);
-                var mine = bar && bar.querySelector('.osbar-mine-wrap');
-                if (mine && sp && mine.previousElementSibling !== sp) sp.after(mine);
               }
             } catch (e) {}
           </script>
@@ -29262,34 +29255,24 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     const search = document.querySelector('.search-wrap');
     const bar = document.querySelector('.osbar');
     const row = document.querySelector('.logo-row');
-    if (!search || !bar || !row) return;
+    if (!bar || !row) return;
     const plus = bar.querySelector('.osbar-plus-wrap') || bar.querySelector('.osbar-plus');
-    const tabs = bar.querySelector('.osbar-tabs');
-    const sp = bar.querySelector(':scope > .sp');
-    const folder = bar.querySelector('.osbar-folder');
     const logo = document.querySelector('.logo');
     if (document.documentElement.dataset.theme === 'blue') {
-      const nav = bar.querySelector('.osbar-nav');
-      const homeBtn = nav && nav.querySelector('[data-osbar="home"]');
-      const reloadBtn = nav && nav.querySelector('[data-osbar="reload"]');
+      const sp = bar.querySelector(':scope > .sp');
       if (logo && bar.firstElementChild !== logo) bar.prepend(logo);
-      const cosmo = bar.querySelector('.osbar-cosmo');
-      if (cosmo && logo && cosmo.previousElementSibling !== logo) logo.after(cosmo);
-      if (homeBtn && folder && homeBtn.previousElementSibling !== folder) homeBtn.after(folder);
-      if (reloadBtn && homeBtn && reloadBtn.previousElementSibling !== folder) folder.after(reloadBtn);
-      if (nav && search.previousElementSibling !== nav) nav.after(search);
-      if (tabs && tabs.previousElementSibling !== search) search.after(tabs);
-      if (plus && tabs && plus.previousElementSibling !== tabs) tabs.after(plus);
+      if (plus && logo && plus.previousElementSibling !== logo) logo.after(plus);
       if (sp && plus && sp.previousElementSibling !== plus) plus.after(sp);
-      const mine = bar.querySelector('.osbar-mine-wrap');
-      if (mine && sp && mine.previousElementSibling !== sp) sp.after(mine);
-    } else {
-      if (logo && logo.parentElement !== row) row.prepend(logo);
-      if (search.parentElement !== row) row.appendChild(search);
-      const cosmo = bar.querySelector('.osbar-cosmo');
-      if (folder && cosmo && folder.previousElementSibling !== cosmo) cosmo.after(folder);
-      if (sp && folder && sp.previousElementSibling !== folder) folder.after(sp);
+      return;
     }
+    if (!search) return;
+    const sp = bar.querySelector(':scope > .sp');
+    const folder = bar.querySelector('.osbar-folder');
+    if (logo && logo.parentElement !== row) row.prepend(logo);
+    if (search.parentElement !== row) row.appendChild(search);
+    const cosmo = bar.querySelector('.osbar-cosmo');
+    if (folder && cosmo && folder.previousElementSibling !== cosmo) cosmo.after(folder);
+    if (sp && folder && sp.previousElementSibling !== folder) folder.after(sp);
   }
   function placeCourseBanner() {
     [
@@ -36963,7 +36946,7 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
 
   function initHeaderSearch() {
     const input = $('headerSearch');
-    if (!input) return;
+    if (!input || document.documentElement.dataset.theme === 'blue') return;
     input.addEventListener('keydown', (e) => {
       if (e.key !== 'Enter') return;
       e.preventDefault();
