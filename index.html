@@ -8400,8 +8400,6 @@
   .seg button[aria-pressed="true"] { background: var(--green); color: #fff; }
   .presenter .theme-seg [data-theme-pick] { background: transparent; color: var(--muted); }
   .presenter .theme-seg [data-theme-pick]:hover { background: rgba(20, 24, 28, .06); color: var(--ink); }
-  .presenter .theme-seg [data-theme-pick="green"][aria-pressed="true"],
-  .presenter .theme-seg [data-theme-pick="green"][aria-pressed="true"]:hover { background: #077649; color: #fff; box-shadow: none; }
   .presenter .theme-seg [data-theme-pick="blue"][aria-pressed="true"],
   .presenter .theme-seg [data-theme-pick="blue"][aria-pressed="true"]:hover { background: #3c7a94; color: #fff; box-shadow: none; }
   .presenter .hint { font-size: 12px; color: var(--faint); }
@@ -19639,7 +19637,6 @@
   </div>
   <span class="theme-label">Theme</span>
   <div class="seg theme-seg" role="group" aria-label="Theme color">
-    <button type="button" data-theme-pick="green" aria-pressed="false">Green</button>
     <button type="button" data-theme-pick="blue" aria-pressed="true">Blue</button>
   </div>
 </div>
@@ -20188,8 +20185,7 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
           </div>
         </div>
         <div class="seg theme-seg" role="group" aria-label="Theme color">
-          <button type="button" data-theme-pick="green" aria-pressed="true">Green</button>
-          <button type="button" data-theme-pick="blue" aria-pressed="false">Blue</button>
+          <button type="button" data-theme-pick="blue" aria-pressed="true">Blue</button>
         </div>
         <button type="button" class="osbar-app" aria-label="Symbion" data-osbar="symbion"><span class="av-s" aria-hidden="true">S</span><span>Symbion</span></button>
       </div>
@@ -29585,9 +29581,7 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
   }
   function applyTheme(theme) {
     setBookmarkFolder(false);
-    const palette = theme === 'green' || theme === 'blue'
-      ? theme
-      : (document.documentElement.dataset.palette === 'green' ? 'green' : 'blue');
+    const palette = 'blue';
     const next = 'blue';
     const root = document.documentElement;
     root.classList.add('theme-swap');
@@ -29653,7 +29647,7 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     const scenario = (screen === 'tutorial' || screen === 'welcome' || screen === 'handoff' || screen === 'home') ? screen : 'home';
     pressScenario(scenario);
   }
-  applyTheme(document.documentElement.dataset.theme === 'blue' ? 'blue' : 'green');
+  applyTheme('blue');
   document.querySelectorAll('[data-theme-pick]').forEach((b) => b.addEventListener('click', () => applyTheme(b.dataset.themePick)));
 
   document.querySelectorAll('.presenter [data-screen]').forEach((b) => b.addEventListener('click', () => {
