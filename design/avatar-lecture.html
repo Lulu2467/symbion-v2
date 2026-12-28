@@ -333,13 +333,12 @@
     <p class="caption" id="caption"></p>
     <p class="note num" id="pNote" aria-live="polite"></p>
     <div class="ask-row" id="askRow" hidden>
-      <input id="handAsk" autocomplete="off" placeholder="Ask the Avatar" aria-label="Ask the Avatar">
+      <input id="handAsk" autocomplete="off" placeholder="Type your answer" aria-label="Type your answer">
       <button type="button" class="icon-btn" id="handMic" aria-label="Speak" title="Speak"></button>
       <button type="button" class="main-btn" id="handSend" disabled>Send</button>
     </div>
     <div class="player">
       <button type="button" class="icon-btn" id="pPlay" aria-label="Play lecture" title="Play lecture"></button>
-      <button type="button" class="quiet" id="raise">Raise hand</button>
       <div class="segs" id="segs"></div>
       <span class="time num" id="pTime"></span>
     </div>
@@ -758,11 +757,11 @@ $("confirmBtn").addEventListener("click", () => {
 });
 
 /* Preview */
-let pAt = 0, assess = null, raised = false, previewMic = null;
+let pAt = 0, assess = null, previewMic = null;
 const MIC = '<svg class="i" viewBox="0 0 16 16"><rect x="6" y="2" width="4" height="7" rx="2"/><path d="M4 8a4 4 0 0 0 8 0M8 12v2"/></svg>';
 $("handMic").innerHTML = MIC;
 const starts = () => pages.reduce((a, p) => (a.push(a[a.length - 1] + seconds(p.script)), a), [0]);
-function busy() { return !!(run || assess || raised); }
+function busy() { return !!(run || assess); }
 function openPreview() {
   $("segs").innerHTML = pages.map((p, i) => `<button type="button" data-seg="${i}" style="flex:${seconds(p.script)} 1 0" aria-label="Page ${i + 1}, ${KIND[p.kind]}" title="${i + 1}. ${p.title}"><span><i></i></span></button>`).join("");
   $("pNote").textContent = "";
@@ -778,7 +777,6 @@ function paintPreview(k, redraw = true) {
   }
   [...$("segs").children].forEach((b, i) => { b.querySelector("i").style.width = i < pAt ? "100%" : i === pAt ? k * 100 + "%" : "0"; });
   $("pTime").textContent = clock(s[pAt] + k * (s[pAt + 1] - s[pAt])) + " / " + clock(s[pages.length]);
-  $("raise").disabled = isAssess(p) || raised;
 }
 function hideAsk() {
   stopPreviewMic();
@@ -787,14 +785,11 @@ function hideAsk() {
   $("handSend").disabled = true;
 }
 function stopPreview() {
-  halt(); assess = null; raised = false; hideAsk();
+  halt(); assess = null; hideAsk();
   $("pPlay").innerHTML = PLAY; $("pPlay").setAttribute("aria-label", "Play lecture"); $("pPlay").title = "Play lecture";
-  $("raise").textContent = "Raise hand";
-  if (pages[pAt]) $("raise").disabled = isAssess(pages[pAt]);
 }
 function playFrom() {
-  raised = false; hideAsk();
-  $("raise").textContent = "Raise hand";
+  hideAsk();
   $("pPlay").innerHTML = PAUSE; $("pPlay").setAttribute("aria-label", "Pause"); $("pPlay").title = "Pause";
   $("pNote").textContent = "";
   paintPreview(0);
@@ -813,7 +808,6 @@ function avatarSay(text, done) {
 }
 function startAssess() {
   assess = { tries: 0, wait: true };
-  $("raise").disabled = true;
   $("pPlay").innerHTML = PAUSE; $("pPlay").setAttribute("aria-label", "Pause"); $("pPlay").title = "Pause";
   $("caption").textContent = pages[pAt].oral ? "Answer out loud." : "Choose an answer.";
   $("pNote").textContent = "";
@@ -875,13 +869,9 @@ function stopPreviewMic(note) {
   $("handMic").setAttribute("aria-label", "Speak"); $("handMic").title = "Speak";
   if (note) $("pNote").textContent = note;
 }
-function listenPreview(intoAsk) {
+function listenPreview() {
   const Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if (!Rec) {
-    if (!intoAsk) oralTypeFallback("No voice input in this browser. Please type.");
-    else stopPreviewMic("No voice input in this browser. Please type.");
-    return;
-  }
+  if (!Rec) return oralTypeFallback("No voice input in this browser. Please type.");
   if (previewMic) return stopPreviewMic();
   const me = previewMic = new Rec();
   me.lang = "en-US"; me.interimResults = false; me.continuous = false;
@@ -889,8 +879,7 @@ function listenPreview(intoAsk) {
     if (previewMic !== me) return;
     const said = [...e.results].map((r) => r[0].transcript).join(" ").trim();
     stopPreviewMic();
-    if (intoAsk) { $("handAsk").value = said; $("handSend").disabled = !said; }
-    else judgeOral(said);
+    judgeOral(said);
   };
   me.onerror = () => { if (previewMic === me) oralTypeFallback("Microphone unavailable. Please type."); };
   me.onend = () => { if (previewMic === me) stopPreviewMic(); };
@@ -909,35 +898,18 @@ function oralTypeFallback(note) {
 }
 wire($("pStage"), onQuiz, () => {
   if (!assess || !assess.wait) return;
-  listenPreview(false);
+  listenPreview();
 });
 $("pPlay").addEventListener("click", () => { if (busy()) { stopPreview(); $("pNote").textContent = ""; paintPreview(0); } else playFrom(); });
-$("raise").addEventListener("click", () => {
-  if (isAssess(pages[pAt])) return;
-  if (raised) { stopPreview(); paintPreview(0); return; }
-  halt(); raised = true;
-  $("pPlay").innerHTML = PLAY; $("pPlay").setAttribute("aria-label", "Play lecture"); $("pPlay").title = "Play lecture";
-  $("raise").textContent = "Lower hand";
-  $("raise").disabled = false;
-  $("caption").textContent = "The lecture is paused.";
-  $("askRow").hidden = false;
-  $("handAsk").placeholder = "Ask the Avatar";
-  $("handAsk").setAttribute("aria-label", "Ask the Avatar");
-  $("handAsk").focus();
-});
 $("handAsk").addEventListener("input", () => { $("handSend").disabled = !$("handAsk").value.trim(); });
 $("handAsk").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); $("handSend").click(); } });
 $("handSend").addEventListener("click", () => {
   const text = $("handAsk").value.trim();
-  if (!text) return;
-  if (assess && assess.wait && pages[pAt].oral) { hideAsk(); judgeOral(text); return; }
-  if (!raised) return;
+  if (!text || !assess || !assess.wait || !pages[pAt].oral) return;
   hideAsk();
-  avatarSay("Let’s stay with this page. What do you already know from the last step?", () => {
-    if (view === "preview" && raised) $("caption").innerHTML = `<span class="who">Avatar</span>Let’s stay with this page. What do you already know from the last step?`;
-  });
+  judgeOral(text);
 });
-$("handMic").addEventListener("click", () => listenPreview(true));
+$("handMic").addEventListener("click", () => listenPreview());
 $("segs").addEventListener("click", (e) => {
   const b = e.target.closest("[data-seg]");
   if (!b) return;
