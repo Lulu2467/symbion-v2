@@ -411,6 +411,7 @@ const pages = [
 const isAssess = (p) => p.kind === "assessment";
 const isOral = (p) => !!p.oral;
 const kindLabel = (p) => p.oral ? "Assessment, oral" : p.quiz ? "Assessment, quiz" : KIND[p.kind];
+const ORAL_PROMPT = "Avatar Q&A has started. Please say your answer.";
 let oral = null;
 pages.forEach((p) => { p.original = p.script; });
 function reset() {
@@ -429,9 +430,9 @@ function assessNotes(p) {
 }
 function draw(p, face = "check") {
   if (p.quiz) return `<div class="s assess"><h2>${p.title}</h2><div class="opts">${p.quiz.map((q, i) => `<button type="button" data-opt="${i}"><span>${q}</span>${i === p.answer ? "<em>Answer</em>" : ""}</button>`).join("")}</div>${assessNotes(p)}</div>`;
-  if (p.oral && face === "ask") return `<div class="s oral ask"><h2>${p.title}</h2><p class="say">Answer out loud.</p><button type="button" class="tap" data-oral${face === "ask" && oral && !oral.waiting ? " disabled" : ""}>${oral && oral.listening ? "Listening" : "Speak your answer"}</button></div>`;
-  if (p.oral && face === "play") return `<div class="s oral ask"><h2>${p.title}</h2><p class="say">Answer out loud.</p></div>`;
-  if (p.oral) return `<div class="s oral"><h2>${p.title}</h2><p class="say">Students answer out loud. The Avatar judges whether they have mastered it.</p><p class="key">${p.key}</p>${assessNotes(p)}</div>`;
+  if (p.oral && face === "ask") return `<div class="s oral ask"><h2>${p.title}</h2><p class="say">${ORAL_PROMPT}</p><button type="button" class="tap" data-oral${face === "ask" && oral && !oral.waiting ? " disabled" : ""}>${oral && oral.listening ? "Listening" : "Speak your answer"}</button></div>`;
+  if (p.oral && face === "play") return `<div class="s oral ask"><h2>${p.title}</h2><p class="say">${ORAL_PROMPT}</p></div>`;
+  if (p.oral) return `<div class="s oral"><h2>${p.title}</h2><p class="say">${ORAL_PROMPT}</p><p class="say">Students answer out loud. The Avatar judges whether they have mastered it.</p><p class="key">${p.key}</p>${assessNotes(p)}</div>`;
   const text = p.text ? `<p>${p.text}${p.extra ? "<br><br>" + p.extra : ""}</p>` : "";
   return p.big ? `<div class="s big"><h2>${p.title}</h2>${text}</div>` : `<div class="s split"><h2>${p.title}</h2>${text}${p.fig()}</div>`;
 }
@@ -819,7 +820,7 @@ function startOral() {
   oral = { tries: 0, waiting: true, listening: false, mic: null };
   $("pPlay").innerHTML = PAUSE; $("pPlay").setAttribute("aria-label", "Pause"); $("pPlay").title = "Pause";
   paintOralAsk();
-  $("caption").textContent = "Answer out loud.";
+  $("caption").textContent = ORAL_PROMPT;
   $("pNote").textContent = "";
   showOralType("");
 }
@@ -882,7 +883,7 @@ function listenOral() {
   me.onend = () => {
     if (!oral || oral.mic !== me) return;
     oral.mic = null; oral.listening = false;
-    if (heard.trim()) judgeOral(heard); else { paintOralAsk(); $("caption").textContent = oral.tries ? "Try once more." : "Answer out loud."; }
+    if (heard.trim()) judgeOral(heard); else { paintOralAsk(); $("caption").textContent = oral.tries ? "Try once more." : ORAL_PROMPT; }
   };
   paintOralAsk();
   $("pNote").textContent = "Listening";
