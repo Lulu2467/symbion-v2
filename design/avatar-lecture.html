@@ -31,7 +31,7 @@
   h1, h2, p { margin: 0; }
   button, textarea, input, select { font: inherit; color: inherit; }
   button { cursor: pointer; border: 0; background: none; padding: 0; }
-  button:focus-visible, .file:focus-within { outline: 2px solid var(--capsule-hover); outline-offset: 2px; }
+  button:focus-visible { outline: 2px solid var(--capsule-hover); outline-offset: 2px; }
   input:focus, textarea:focus, select:focus { outline: none; }
   * { scrollbar-width: thin; scrollbar-color: #d5d8dc transparent; }
 
@@ -78,13 +78,16 @@
   .opt { color: var(--muted); font-weight: 400; }
   .box { height: 40px; width: 100%; border: 1px solid var(--line); border-radius: 10px; padding: 0 12px; background: #fff; }
   .box::placeholder, .composer textarea::placeholder { color: #6b737c; opacity: 1; }
-  .file { position: relative; display: flex; align-items: center; gap: 10px; min-height: 40px; border: 1px solid var(--line); border-radius: 10px; padding: 0 4px 0 12px; color: var(--muted); }
-  .file.big { min-height: 88px; }
-  .file:hover { background: var(--wash); }
-  .file input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
-  .file .name { min-width: 0; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  select.box { appearance: none; padding-right: 36px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23656d76' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E") no-repeat right 12px center / 16px; }
+  .file { position: relative; display: grid; justify-items: center; align-content: center; gap: 8px; height: 104px; padding: 0 44px; border: 1px solid var(--line); border-radius: 10px; color: var(--muted); transition: background-color .15s; }
+  .file:hover, .file.over, .file:has(input:focus-visible) { background: var(--wash); }
+  .file input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+  .file .glyph { height: 24px; color: var(--accent); }
+  .file .glyph svg { width: 24px; height: 24px; stroke-width: 1.2; }
+  .file .name { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .file.has .name { color: var(--ink); }
-  .file .icon-btn { position: relative; z-index: 1; }
+  .file .icon-btn { position: absolute; top: 4px; right: 4px; z-index: 1; }
+  .file .icon-btn:hover { background: #eceef0; }
   .form-foot { display: flex; align-items: center; gap: 8px; padding-top: 8px; }
 
   /* Working */
@@ -237,12 +240,12 @@
       </div>
       <div class="field">
         <span class="lab">Slides</span>
-        <div class="file big" id="pptBox"><span class="name">Choose a PowerPoint file</span><input type="file" id="ppt" accept=".ppt,.pptx" aria-label="Choose a PowerPoint file"></div>
+        <div class="file" id="pptBox"><span class="glyph" aria-hidden="true"><svg class="i" viewBox="0 0 16 16"><path d="M8 2.5v11M2.5 8h11"/></svg></span><span class="name" aria-live="polite">PowerPoint</span><input type="file" id="ppt" accept=".ppt,.pptx" aria-label="Choose a PowerPoint file"></div>
         <small>Your slides are rebuilt as new interactive pages, not copied one by one. 8 slides can become 18 pages.</small>
       </div>
       <div class="field">
         <span class="lab">Reference script or recording <span class="opt">Optional</span></span>
-        <div class="file" id="refBox"><span class="name">Choose a document, audio or video</span><input type="file" id="ref" accept=".doc,.docx,.txt,.pdf,audio/*,video/*" aria-label="Choose a reference script or recording"></div>
+        <div class="file" id="refBox"><span class="glyph" aria-hidden="true"><svg class="i" viewBox="0 0 16 16"><path d="M8 2.5v11M2.5 8h11"/></svg></span><span class="name">Document, audio or video</span><input type="file" id="ref" accept=".doc,.docx,.txt,.pdf,audio/*,video/*" aria-label="Choose a reference script or recording"></div>
       </div>
       <div class="field">
         <label for="len">Length <span class="opt">Optional</span></label>
@@ -314,6 +317,8 @@ const $ = (id) => document.getElementById(id);
 const PLAY = '<svg class="i" viewBox="0 0 16 16"><path d="M5 3.2v9.6L12.6 8z" fill="currentColor"/></svg>';
 const PAUSE = '<svg class="i" viewBox="0 0 16 16"><path d="M5.5 3.5v9M10.5 3.5v9" stroke-width="2.2"/></svg>';
 const CHECK = '<svg class="i" viewBox="0 0 16 16"><path d="m3.5 8.5 3 3 6-7"/></svg>';
+const PLUS = '<svg class="i" viewBox="0 0 16 16"><path d="M8 2.5v11M2.5 8h11"/></svg>';
+const FILE = '<svg class="i" viewBox="0 0 16 16"><path d="M9 1.75H4.5a1 1 0 0 0-1 1v10.5a1 1 0 0 0 1 1h7a1 1 0 0 0 1-1v-8zM9 1.75v3.5h3.5"/></svg>';
 const CLOSE = '<svg class="i" viewBox="0 0 16 16"><path d="m4 4 8 8M12 4l-8 8"/></svg>';
 
 /* ---------- Drawings for the sample lecture ---------- */
@@ -482,6 +487,7 @@ function setFile(key, name) {
   label.textContent = name || label.dataset.empty;
   label.title = name;
   box.classList.toggle("has", !!name);
+  box.querySelector(".glyph").innerHTML = name ? FILE : PLUS;
   box.querySelector(".icon-btn")?.remove();
   if (name) {
     const x = document.createElement("button");
@@ -493,7 +499,18 @@ function setFile(key, name) {
   ready();
 }
 function ready() { $("createBtn").disabled = !($("title").value.trim() && files.ppt); }
-["ppt", "ref"].forEach((k) => $(k).addEventListener("change", () => { if ($(k).files[0]) setFile(k, $(k).files[0].name); }));
+["ppt", "ref"].forEach((k) => {
+  const box = $(k + "Box");
+  $(k).addEventListener("change", () => {
+    const file = $(k).files[0];
+    if (!file) return;
+    if (k === "ppt" && !/\.pptx?$/i.test(file.name)) { $(k).value = ""; setFile(k, ""); box.querySelector(".name").textContent = "Only .ppt or .pptx files work here"; return; }
+    if (k === "ppt" && !$("title").value.trim()) $("title").value = file.name.replace(/\.pptx?$/i, "");
+    setFile(k, file.name);
+  });
+  box.addEventListener("dragover", () => box.classList.add("over"));
+  ["dragleave", "drop"].forEach((e) => box.addEventListener(e, () => box.classList.remove("over")));
+});
 $("title").addEventListener("input", ready);
 $("sampleBtn").addEventListener("click", () => { $("title").value = "The hunt for the gluon"; setFile("ppt", "The_hunt_for_the_gluon_v2.pptx"); });
 $("form").addEventListener("submit", (e) => {
