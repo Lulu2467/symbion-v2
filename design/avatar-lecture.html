@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avatar lecture review</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #000;
+    --muted: #656d76;
+    --label: #71777d;
+    --line: #e6e8ec;
+    --page: #fff;
+    --wash: #f6f7f8;
+    --accent: #3c7a94;
+    --accent-press: #316479;
+    --soft: #ebf5fa;
+    --hover: #f4f8fa;
+    --capsule: #c5d4de;
+    --capsule-hover: #9eb8c6;
+    --font: Inter, "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    font-family: var(--font);
+    color: var(--ink);
+    background: #eef1f3;
+    -webkit-font-smoothing: antialiased;
+  }
+  button, textarea, input { font: inherit; }
+  button { cursor: pointer; border: 0; background: none; color: inherit; }
+  button:focus-visible, textarea:focus-visible, input:focus-visible {
+    outline: 2px solid #9eb8c6;
+    outline-offset: 2px;
+  }
+  .app {
+    height: 100%;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    background: var(--page);
+  }
+  .top {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-height: 64px;
+    padding: 12px 20px;
+    border-bottom: 1px solid var(--line);
+  }
+  .who { min-width: 0; }
+  .who h1 { margin: 0; font-size: 15px; font-weight: 650; }
+  .who p { margin: 2px 0 0; font-size: 13px; color: var(--muted); }
+  .rule {
+    margin-left: auto;
+    max-width: 420px;
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--muted);
+    text-align: right;
+  }
+  .rule b { color: var(--ink); font-weight: 600; }
+  .stage {
+    min-height: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 360px;
+  }
+  .demo-col {
+    min-width: 0;
+    min-height: 0;
+    display: grid;
+    grid-template-rows: auto auto 1fr;
+    border-right: 1px solid var(--line);
+  }
+  .demo-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--line);
+  }
+  .demo-bar .pos { font-size: 13px; color: var(--muted); }
+  .demo-bar .pos b { color: var(--ink); font-weight: 600; }
+  .grow { flex: 1; }
+  .cap {
+    height: 32px;
+    padding: 1px 16px 0;
+    border-radius: 999px;
+    border: 1px solid var(--capsule);
+    background: #fff;
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+  }
+  .cap:hover { background: var(--soft); border-color: var(--capsule-hover); }
+  .cap:active { background: #e3f0f6; }
+  .cap:disabled { color: #6e7378; background: #f4f7f8; border-color: #e3e6e8; cursor: default; }
+  .text-btn {
+    height: 32px;
+    padding: 0 10px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+  }
+  .text-btn:hover { background: var(--hover); }
+  .demo {
+    min-height: 0;
+    overflow: auto;
+    padding: 28px 36px 32px;
+    background: #fff;
+  }
+  .kicker { margin: 0 0 8px; font-size: 13px; color: var(--label); }
+  .demo h2 { margin: 0 0 12px; font-size: 28px; line-height: 1.2; font-weight: 650; letter-spacing: -0.02em; }
+  .demo .lead { margin: 0 0 20px; font-size: 16px; line-height: 1.5; max-width: 62ch; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 8px 0 18px; }
+  .pair div {
+    padding: 16px;
+    border-radius: 12px;
+    background: var(--wash);
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .pair div span { display: block; margin-top: 4px; font-size: 13px; font-weight: 400; color: var(--muted); }
+  .note {
+    margin: 16px 0 0;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--muted);
+    max-width: 62ch;
+  }
+  .side {
+    min-height: 0;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .script, .chat {
+    min-height: 0;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+  }
+  .script { border-bottom: 1px solid var(--line); }
+  .side h2 {
+    margin: 0;
+    padding: 12px 16px 8px;
+    font-size: 13px;
+    font-weight: 650;
+  }
+  .script textarea {
+    width: 100%;
+    height: 100%;
+    resize: none;
+    border: 0;
+    padding: 0 16px 12px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--ink);
+    background: #fff;
+  }
+  .script textarea:focus, .chat textarea:focus, .quiz-win input:focus {
+    outline: none;
+    border-color: inherit;
+    background: #fff;
+    box-shadow: none;
+  }
+  .side-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px 12px;
+  }
+  .play-state { font-size: 13px; color: var(--muted); }
+  .thread {
+    min-height: 0;
+    overflow: auto;
+    padding: 0 16px 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .msg { font-size: 13px; line-height: 1.45; }
+  .msg b { display: block; font-size: 12px; font-weight: 600; color: var(--label); margin-bottom: 2px; }
+  .msg.you { align-self: flex-end; max-width: 92%; text-align: right; }
+  .empty { margin: 0; font-size: 13px; color: var(--muted); }
+  .composer { padding: 8px 16px 12px; }
+  .composer textarea {
+    width: 100%;
+    min-height: 64px;
+    resize: none;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 8px 10px;
+    font-size: 13px;
+    line-height: 1.4;
+    background: #fff;
+  }
+  .composer .row { display: flex; gap: 8px; margin-top: 8px; }
+  .film {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 10px 16px 12px;
+    border-top: 1px solid var(--line);
+    background: #fff;
+  }
+  .confirm-note {
+    margin: 0;
+    min-height: 28px;
+    padding: 0 16px 10px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .film button {
+    flex: none;
+    width: 40px;
+    height: 32px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #fff;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .film button:hover { background: var(--hover); }
+  .film button[aria-current="true"] {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--soft);
+    font-weight: 650;
+  }
+  .quiz-layer {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 28, .28);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+  .quiz-layer.on { display: flex; }
+  .quiz-win {
+    width: 440px;
+    height: 520px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    box-shadow: 0 16px 40px rgba(15, 23, 28, .16);
+  }
+  .quiz-win header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--line);
+  }
+  .quiz-win h2 { margin: 0; font-size: 15px; font-weight: 650; }
+  .quiz-win .body { min-height: 0; overflow: auto; padding: 16px; }
+  .quiz-win p { margin: 0 0 12px; font-size: 14px; line-height: 1.45; }
+  .choice {
+    display: block;
+    width: 100%;
+    text-align: left;
+    margin: 0 0 8px;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: #fff;
+    font-size: 13px;
+  }
+  .choice:hover { background: var(--hover); }
+  .choice[aria-pressed="true"] { border-color: var(--accent); background: var(--soft); }
+  .quiz-win footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 12px 16px;
+    border-top: 1px solid var(--line);
+  }
+  .status { margin: 12px 0 0; font-size: 13px; color: var(--muted); }
+  @media (max-width: 980px) {
+    .stage { grid-template-columns: 1fr; grid-template-rows: minmax(280px, 1fr) 420px; }
+    .demo-col { border-right: 0; border-bottom: 1px solid var(--line); }
+    .rule { display: none; }
+    .quiz-win { width: min(440px, 100%); }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="who">
+      <h1>The hunt for the gluon</h1>
+      <p>Prof. Gunther Roland · Avatar lecture review</p>
+    </div>
+    <p class="rule"><b>8 slides</b> became <b>18 demo pages</b>. Sample lecture.</p>
+  </header>
+
+  <div class="stage">
+    <section class="demo-col" aria-label="Demo page">
+      <div class="demo-bar">
+        <button type="button" class="cap" id="backBtn">Back</button>
+        <button type="button" class="cap" id="nextBtn">Next</button>
+        <p class="pos" id="pos"></p>
+        <span class="grow"></span>
+        <button type="button" class="text-btn" id="quizBtn" hidden>Quiz</button>
+        <button type="button" class="cap" id="confirmBtn">Confirm and generate</button>
+      </div>
+      <p class="confirm-note" id="confirmNote"></p>
+      <article class="demo" id="demo"></article>
+    </section>
+
+    <aside class="side">
+      <section class="script" aria-label="Script">
+        <h2>Script</h2>
+        <textarea id="script" spellcheck="false"></textarea>
+        <div class="side-actions">
+          <button type="button" class="cap" id="playBtn">Play</button>
+          <span class="play-state" id="playState"></span>
+        </div>
+      </section>
+      <section class="chat" aria-label="Revise this page">
+        <h2>Revise this page</h2>
+        <div class="thread" id="thread"></div>
+        <div class="composer">
+          <textarea id="ask" placeholder="Say what to change on this page"></textarea>
+          <div class="row">
+            <button type="button" class="cap" id="speakBtn">Speak</button>
+            <span class="grow"></span>
+            <button type="button" class="cap" id="sendBtn">Send</button>
+          </div>
+        </div>
+      </section>
+    </aside>
+  </div>
+
+  <nav class="film" id="film" aria-label="Demo pages"></nav>
+</div>
+
+<div class="quiz-layer" id="quizLayer">
+  <div class="quiz-win" role="dialog" aria-modal="true" aria-labelledby="quizTitle">
+    <header>
+      <h2 id="quizTitle">Quiz</h2>
+      <span class="grow"></span>
+      <button type="button" class="text-btn" id="quizClose">Close</button>
+    </header>
+    <div class="body" id="quizBody"></div>
+    <footer>
+      <button type="button" class="cap" id="quizClose2">Done</button>
+    </footer>
+  </div>
+</div>
+
+<script>
+const pages = [
+  { from: 1, title: "The hunt for the gluon", lead: "A short lecture on the missing half of the proton’s momentum.", body: "<p class='lead'>Prof. Gunther Roland. Heavy-ion Physics.</p>" },
+  { from: 2, title: "What holds a proton together", lead: "Quarks sit inside the proton. Something else has to carry the rest of the push.", body: "<div class='pair'><div>Quarks<span>The parts we already name</span></div><div>The rest<span>Still unnamed on this page</span></div></div>" },
+  { from: 3, title: "Quarks carry about half", lead: "Add the momentum of the quarks. The sum is about half of a fast proton.", body: "<div class='pair'><div>Quarks: about half<span>Measured from the quark momenta</span></div><div>The other half<span>Not carried by the quarks</span></div></div>" },
+  { from: 3, title: "The other half was missing", lead: "If quarks carry only half, the lecture has to say where the rest went.", body: "<p class='lead'>The quark sum stops at half. The lecture now has to find the rest.</p>" },
+  { from: 4, title: "An old puzzle", lead: "Where is the other half?", body: "<p class='lead'>Add up the momentum of all quarks: only half of the proton.</p>" },
+  { from: 4, title: "Who carries the momentum of a fast proton?", lead: "The question the lecture is built to answer.", body: "<p class='lead'>Say the puzzle before the gluon is named.</p>" },
+  { from: 4, title: "Check the puzzle", lead: "After adding the quark momenta, how much of a fast proton’s momentum is left?", quiz: { q: "After adding the quark momenta, how much of a fast proton’s momentum is left?", choices: ["Almost none", "About half", "All of it"], answer: 1 }, body: "<div class='pair'><div>Almost none</div><div>About half</div></div><div class='pair'><div>All of it</div></div>" },
+  { from: 5, title: "Electrons bounce off electric charge", lead: "An electron probe sees charge. It does not see everything in the proton.", body: "<div class='pair'><div>Electron<span>Sees electric charge</span></div><div>Quark<span>Carries charge</span></div></div>" },
+  { from: 5, title: "Gluons have no electric charge", lead: "A gluon can carry momentum and still stay invisible to the electron.", body: "<div class='pair'><div>Quark<span>Charge, so the electron notices</span></div><div>Gluon<span>No charge, so the electron misses it</span></div></div>" },
+  { from: 5, title: "Why the electron misses the gluon", lead: "Electrons bounce off electric charge only, so they miss the gluons.", body: "<p class='lead'>Gluons: about half of the proton’s momentum, no electric charge.</p>" },
+  { from: 6, title: "Deep inelastic scattering", lead: "The same measurement, read for the momentum the quarks do not carry.", body: "<p class='lead'>The electron sees the quarks. The missing momentum is still in the proton.</p>" },
+  { from: 6, title: "What the measurement can say", lead: "Quarks carry only about half. The rest is inferred, then checked another way.", body: "<p class='lead'>Half is a measurement. The other half still needs a name.</p>" },
+  { from: 7, title: "A third jet", lead: "Some collisions throw a third spray of particles. That spray is the gluon showing itself.", body: "<div class='pair'><div>Two jets<span>Quark and antiquark</span></div><div>Third jet<span>The gluon</span></div></div>" },
+  { from: 7, title: "Check the third jet", lead: "What does a third jet in the event show?", quiz: { q: "What does a third jet in the event show?", choices: ["A second proton", "A gluon", "Only the detector noise"], answer: 1 }, body: "<div class='pair'><div>A second proton</div><div>A gluon</div></div><div class='pair'><div>Only the detector noise</div></div>" },
+  { from: 7, title: "Reading the event picture", lead: "Look at the picture, then say which track is the gluon.", body: "<p class='lead'>Two jets leave together. The third jet is the one to name.</p>" },
+  { from: 8, title: "What to leave with", lead: "Quarks carry about half. Gluons carry the other half, and they have no electric charge.", body: "<div class='pair'><div>Quarks<span>About half</span></div><div>Gluons<span>The other half, no electric charge</span></div></div>" },
+  { from: 8, title: "Where the course goes next", lead: "The next lecture uses this half-and-half split.", body: "<p class='lead'>Keep the two sentences. The next lecture starts from them.</p>" },
+  { from: 8, title: "Close", lead: "The hunt for the gluon.", body: "<p class='lead'>Quarks about half. Gluons the other half.</p>" }
+];
+
+const scripts = [
+  "This lecture is the hunt for the gluon. We start from a proton moving fast, and we ask what carries its momentum.",
+  "A proton is not only quarks. If we stop at the quarks, the momentum does not add up.",
+  "When we add the momentum of the quarks, we get about half of the proton. Hold that number.",
+  "The other half is missing from the quark sum. That gap is the reason for this lecture.",
+  "Here is the old puzzle. Add up the momentum of all quarks: only half of the proton.",
+  "Ask the room: who carries the momentum of a fast proton? Let them try before we name the gluon.",
+  "Pause here. The quiz asks how much momentum is left after the quark sum. The answer is about half.",
+  "Now the probe. Electrons bounce off electric charge. That is all this probe can see.",
+  "Gluons carry momentum and have no electric charge. The electron can miss them.",
+  "Say it plainly: electrons bounce off electric charge only, so they miss the gluons.",
+  "Deep inelastic scattering is the measurement behind the half. We read it for what the quarks do not carry.",
+  "The measurement can say the quarks carry about half. The rest has to be checked another way.",
+  "In some collisions we see a third jet. That third spray is the gluon showing itself.",
+  "Pause for the quiz. A third jet shows a gluon, not a second proton and not detector noise.",
+  "Let students read the event picture, then name the gluon track.",
+  "Leave with two sentences. Quarks carry about half. Gluons carry the other half, and they have no electric charge.",
+  "The next lecture uses this split. Do not reopen the puzzle unless someone asks.",
+  "That is the hunt for the gluon. Eighteen demo pages, from eight slides and the reference script."
+];
+
+let index = 0;
+const threads = pages.map(() => []);
+const scriptBox = document.getElementById("script");
+const demo = document.getElementById("demo");
+const film = document.getElementById("film");
+const thread = document.getElementById("thread");
+const playState = document.getElementById("playState");
+
+pages.forEach((page, i) => {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.textContent = String(i + 1);
+  b.addEventListener("click", () => show(i));
+  film.appendChild(b);
+});
+
+function show(next) {
+  stopPlay();
+  index = Math.max(0, Math.min(pages.length - 1, next));
+  const page = pages[index];
+  document.getElementById("pos").innerHTML = "<b>Page " + (index + 1) + " of 18</b> · from slide " + page.from;
+  demo.innerHTML = "<p class='kicker'>Demo page " + (index + 1) + " · source slide " + page.from + "</p><h2>" + page.title + "</h2><p class='lead'>" + page.lead + "</p>" + page.body;
+  scriptBox.value = scripts[index];
+  document.getElementById("backBtn").disabled = index === 0;
+  document.getElementById("nextBtn").disabled = index === pages.length - 1;
+  document.getElementById("quizBtn").hidden = !page.quiz;
+  [...film.children].forEach((b, i) => b.setAttribute("aria-current", i === index ? "true" : "false"));
+  paintThread();
+}
+
+function paintThread() {
+  const items = threads[index];
+  if (!items.length) {
+    thread.innerHTML = "<p class='empty'>No revision asked on this page yet.</p>";
+    return;
+  }
+  thread.innerHTML = items.map((item) => "<p class='msg" + (item.who === "You" ? " you" : "") + "'><b>" + item.who + "</b>" + item.text + "</p>").join("");
+  thread.scrollTop = thread.scrollHeight;
+}
+
+function stopPlay() {
+  if (window.speechSynthesis) window.speechSynthesis.cancel();
+  playState.textContent = "";
+  document.getElementById("playBtn").textContent = "Play";
+}
+
+document.getElementById("backBtn").addEventListener("click", () => show(index - 1));
+document.getElementById("nextBtn").addEventListener("click", () => show(index + 1));
+scriptBox.addEventListener("input", () => { scripts[index] = scriptBox.value; });
+
+document.getElementById("playBtn").addEventListener("click", () => {
+  if (!window.speechSynthesis) {
+    playState.textContent = "This browser cannot play the script.";
+    return;
+  }
+  if (window.speechSynthesis.speaking) {
+    stopPlay();
+    return;
+  }
+  const utter = new SpeechSynthesisUtterance(scriptBox.value);
+  utter.onend = () => { playState.textContent = ""; document.getElementById("playBtn").textContent = "Play"; };
+  playState.textContent = "Playing";
+  document.getElementById("playBtn").textContent = "Stop";
+  window.speechSynthesis.speak(utter);
+});
+
+document.getElementById("sendBtn").addEventListener("click", () => {
+  const ask = document.getElementById("ask");
+  const text = ask.value.trim();
+  if (!text) return;
+  threads[index].push({ who: "You", text });
+  threads[index].push({ who: "Lecture", text: "This design page cannot revise the lecture. In the course, the page and the script would be updated together." });
+  ask.value = "";
+  paintThread();
+});
+
+document.getElementById("speakBtn").addEventListener("click", () => {
+  const Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!Rec) {
+    threads[index].push({ who: "Lecture", text: "Speaking is not available in this browser. Type the change instead." });
+    paintThread();
+    return;
+  }
+  const rec = new Rec();
+  rec.lang = "en-US";
+  rec.onresult = (event) => {
+    document.getElementById("ask").value = event.results[0][0].transcript;
+  };
+  rec.onerror = () => {
+    threads[index].push({ who: "Lecture", text: "The microphone did not start. Type the change instead." });
+    paintThread();
+  };
+  rec.start();
+});
+
+document.getElementById("confirmBtn").addEventListener("click", () => {
+  document.getElementById("confirmNote").textContent = "The next step synthesizes the lecture audio. This design page does not do that.";
+});
+
+function openQuiz() {
+  const quiz = pages[index].quiz;
+  if (!quiz) return;
+  const body = document.getElementById("quizBody");
+  body.innerHTML = "<p>" + quiz.q + "</p>" + quiz.choices.map((choice, i) => "<button type='button' class='choice' data-choice='" + i + "'>" + choice + "</button>").join("") + "<p class='status' id='quizStatus'>In the course, the answer is saved to the course record. This page does not keep the grade.</p>";
+  body.querySelectorAll(".choice").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      body.querySelectorAll(".choice").forEach((el) => el.setAttribute("aria-pressed", "false"));
+      btn.setAttribute("aria-pressed", "true");
+      const ok = Number(btn.dataset.choice) === quiz.answer;
+      document.getElementById("quizStatus").textContent = (ok ? "Correct. " : "Not yet. ") + "In the course, the answer is saved to the course record. This page does not keep the grade.";
+    });
+  });
+  document.getElementById("quizLayer").classList.add("on");
+}
+function closeQuiz() { document.getElementById("quizLayer").classList.remove("on"); }
+document.getElementById("quizBtn").addEventListener("click", openQuiz);
+document.getElementById("quizClose").addEventListener("click", closeQuiz);
+document.getElementById("quizClose2").addEventListener("click", closeQuiz);
+document.getElementById("quizLayer").addEventListener("click", (event) => {
+  if (event.target.id === "quizLayer") closeQuiz();
+});
+
+show(0);
+</script>
+</body>
+</html>
