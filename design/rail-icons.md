@@ -1,7 +1,5 @@
 # Cosmo 和 Chats 的图标
 
-从 `index.html` 左侧导航原样抄出。颜色跟 `currentColor`。选中时图标不变。
-
 ## 颜色
 
 线上左侧栏，蓝色主题，侧栏收起。
