@@ -131,6 +131,19 @@
   .thumb .mark { position: absolute; right: 4px; bottom: 4px; width: 16px; height: 16px; border-radius: 50%; display: none; place-items: center; background: var(--accent); color: #fff; }
   .thumb .mark svg { width: 10px; height: 10px; stroke-width: 2.4; }
   .thumb.ok .mark { display: grid; }
+  .sorter { display: none; overflow: auto; padding: 24px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px 16px; align-content: start; }
+  .left.list { grid-template-rows: minmax(0, 1fr) 52px; }
+  .left.list .fit, .left.list .thumbs { display: none; }
+  .left.list .sorter { display: grid; }
+  .sorter button { display: grid; gap: 8px; justify-items: center; padding: 0; background: none; }
+  .sorter .card { width: 100%; aspect-ratio: 16 / 9; background: #fff; border-radius: 8px; overflow: hidden; container-type: inline-size; box-shadow: 0 0 0 1px var(--line); }
+  .sorter button:hover .card { box-shadow: 0 0 0 1px var(--capsule-hover); }
+  .sorter button[aria-current="true"] .card { box-shadow: 0 0 0 2px var(--accent); }
+  .sorter .n { color: var(--muted); font-variant-numeric: tabular-nums; }
+  .sorter button[aria-current="true"] .n { color: var(--accent-press); font-weight: 600; }
+  .sorter .s { pointer-events: none; }
+  #pptBtn[aria-pressed="true"] { background: var(--soft); border-color: var(--capsule-hover); color: var(--accent-press); }
+  #pptBtn .i { display: none; }
 
   .right { display: grid; grid-template-rows: minmax(0, 2fr) minmax(0, 3fr); min-height: 0; border-left: 1px solid var(--line); }
   .pane { min-height: 0; display: grid; }
@@ -237,9 +250,15 @@
     .top .proto { display: none; }
     .review { grid-template-columns: minmax(0, 1fr); }
     .left { grid-template-rows: auto 52px 86px; }
+    .left.list { grid-template-rows: minmax(280px, 52vh) 52px; }
     .fit { container-type: inline-size; margin: 16px 16px 0; }
     .slide { width: 100%; }
-    .pager, .thumbs { padding-left: 16px; padding-right: 16px; }
+    .pager, .thumbs, .sorter { padding-left: 16px; padding-right: 16px; }
+    .sorter { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-top: 16px; padding-bottom: 16px; }
+    #pptBtn { width: 32px; height: 32px; padding: 0; border-radius: 8px; }
+    #pptBtn .i { display: block; }
+    #pptBtn .ppt-lab { display: none; }
+    #approve { padding: 0 12px; }
     .right { grid-template-rows: 260px 380px; border-left: 0; border-top: 1px solid var(--line); }
     .preview { grid-template-rows: auto auto auto auto auto; align-content: start; }
     .player { flex-wrap: wrap; height: auto; padding: 12px 16px; }
@@ -298,11 +317,13 @@
   <main class="review" id="view-review" hidden>
     <section class="left" aria-label="Lecture page">
       <div class="fit"><div class="slide" id="stage"></div></div>
+      <div class="sorter" id="sorter" hidden></div>
       <div class="pager">
         <button type="button" class="icon-btn" id="prev" aria-label="Previous page" title="Previous page"><svg class="i" viewBox="0 0 16 16"><path d="M10 3 5 8l5 5"/></svg></button>
         <button type="button" class="icon-btn" id="next" aria-label="Next page" title="Next page"><svg class="i" viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></button>
         <span class="where num" id="where"></span>
         <span class="grow"></span>
+        <button type="button" class="quiet" id="pptBtn" aria-pressed="false" aria-label="Preview PPT" title="Preview PPT"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 2.5h4.5v4.5H2.5zM9 2.5h4.5v4.5H9zM2.5 9h4.5v4.5H2.5zM9 9h4.5v4.5H9z"/></svg><span class="ppt-lab">Preview PPT</span></button>
         <button type="button" class="main-btn" id="approve"></button>
       </div>
       <nav class="thumbs" id="thumbs" aria-label="All pages"></nav>
@@ -408,6 +429,17 @@ const pages = [
   { from: 8, kind: "presentation", big: 1, title: "Next lecture: what the gluons do when nuclei collide", text: "", script: "Next time, we take these gluons into collisions of heavy nuclei." },
   { from: 8, kind: "presentation", big: 1, title: "Found.", text: "The hunt for the gluon ends in a third jet.", script: "That was the hunt for the gluon. Thank you." }
 ];
+/* Sample original slides, for Preview PPT. The prototype does not open the uploaded file. */
+const slides = [
+  { big: 1, title: "The hunt for the gluon", text: "Prof. Gunther Roland" },
+  { title: "What holds a proton together", text: "Three quarks sit inside the proton.", fig: () => fig(proton("none"), "") },
+  { title: "Quark momentum", text: "Add up the quarks: about half of the proton.", fig: () => `<div class="bars">${bar("?")}</div>` },
+  { title: "Where is the other half?", text: "The quarks do not carry all of the momentum.", fig: () => fig(proton("none"), "") },
+  { title: "Electrons as a probe", text: "A charged quark deflects the electron.", fig: () => fig(probe(false), "") },
+  { title: "Deep inelastic scattering", text: "Hard electron scattering sees single quarks.", fig: () => fig(scatter, "") },
+  { title: "A third jet", text: "Some collisions show a third spray of particles.", fig: () => fig(jets("", ""), "") },
+  { title: "What to remember", text: "Gluons carry about half the momentum, with no electric charge.", fig: () => `<div class="bars">${bar("g")}</div>` }
+];
 const isAssess = (p) => p.kind === "assessment";
 const isOral = (p) => !!p.oral;
 const kindLabel = (p) => p.oral ? "Assessment, oral" : p.quiz ? "Assessment, quiz" : KIND[p.kind];
@@ -434,7 +466,14 @@ function draw(p, face = "check") {
   if (p.oral && face === "play") return `<div class="s oral ask"><h2>${p.title}</h2><p class="say">${ORAL_PROMPT}</p></div>`;
   if (p.oral) return `<div class="s oral"><h2>${p.title}</h2><p class="say">${ORAL_PROMPT}</p><p class="say">Students answer out loud. The Avatar judges whether they have mastered it.</p><p class="key">${p.key}</p>${assessNotes(p)}</div>`;
   const text = p.text ? `<p>${p.text}${p.extra ? "<br><br>" + p.extra : ""}</p>` : "";
-  return p.big ? `<div class="s big"><h2>${p.title}</h2>${text}</div>` : `<div class="s split"><h2>${p.title}</h2>${text}${p.fig()}</div>`;
+  return p.big ? `<div class="s big"><h2>${p.title}</h2>${text}</div>` : `<div class="s split"><h2>${p.title}</h2>${text}${p.fig ? p.fig() : ""}</div>`;
+}
+function drawSlide(s) {
+  const text = s.text ? `<p>${s.text}</p>` : "";
+  return s.big ? `<div class="s big"><h2>${s.title}</h2>${text}</div>` : `<div class="s split"><h2>${s.title}</h2>${text}${s.fig ? s.fig() : ""}</div>`;
+}
+function mini(html) {
+  return `<div inert aria-hidden="true" style="height:100%">${html.replace(/<(\/?)button/g, "<$1span")}</div>`;
 }
 function playFig(root) {
   const f = root.querySelector("[data-fig]");
@@ -519,7 +558,7 @@ function go(next) {
   });
   $("confirmBtn").hidden = $("checked").hidden = next !== "review";
   $("publishBtn").hidden = next !== "preview";
-  if (next === "review") { if (from === "preview") at = pAt; show(at); }
+  if (next === "review") { if (from === "preview") at = pAt; setPptList(false); show(at); }
   if (next === "preview") { if (from === "review") pAt = at; openPreview(); }
 }
 document.querySelectorAll("[data-go]").forEach((b) => b.addEventListener("click", () => { if (b.dataset.go !== view) go(b.dataset.go); }));
@@ -631,10 +670,25 @@ pages.forEach((p, i) => {
 });
 function thumb(i) {
   const b = $("thumbs").children[i], p = pages[i];
-  b.innerHTML = `<div inert aria-hidden="true" style="height:100%">${draw(p).replace(/<(\/?)button/g, "<$1span").replace(/<(\/?)h2/g, "<$1h2")}</div><span class="mark">${CHECK}</span>`;
+  b.innerHTML = `${mini(draw(p))}<span class="mark">${CHECK}</span>`;
   b.classList.toggle("ok", p.ok);
   b.setAttribute("aria-label", "Page " + (i + 1) + ", " + kindLabel(p) + (p.ok ? ", approved" : ""));
   b.title = p.title;
+}
+let pptList = false;
+function paintSorter() {
+  const box = $("sorter"), from = pages[at].from;
+  box.innerHTML = slides.map((s, i) => `<button type="button" data-slide="${i}" aria-current="${i + 1 === from}" aria-label="Slide ${i + 1}, ${s.title}"><span class="card">${mini(drawSlide(s))}</span><span class="n">${i + 1}</span></button>`).join("");
+}
+function setPptList(on) {
+  pptList = on;
+  $("view-review").querySelector(".left").classList.toggle("list", on);
+  $("sorter").hidden = !on;
+  $("pptBtn").setAttribute("aria-pressed", String(on));
+  $("pptBtn").querySelector(".ppt-lab").textContent = on ? "Lecture pages" : "Preview PPT";
+  $("pptBtn").setAttribute("aria-label", on ? "Lecture pages" : "Preview PPT");
+  $("pptBtn").title = on ? "Lecture pages" : "Preview PPT";
+  if (on) paintSorter();
 }
 function show(i) {
   stopReview(); stopMic();
@@ -650,6 +704,7 @@ function show(i) {
   [...$("thumbs").children].forEach((b, n) => b.setAttribute("aria-current", String(n === at)));
   const t = $("thumbs").children[at], box = $("thumbs");
   box.scrollLeft = t.offsetLeft - box.offsetLeft - (box.clientWidth - t.offsetWidth) / 2;
+  if (pptList) paintSorter();
   status(); paintThread(); scriptState();
 }
 function status() {
@@ -670,6 +725,15 @@ function stopReview() { halt(); $("play").innerHTML = PLAY; $("play").setAttribu
 wire($("stage"));
 $("prev").addEventListener("click", () => show(at - 1));
 $("next").addEventListener("click", () => show(at + 1));
+$("pptBtn").addEventListener("click", () => setPptList(!pptList));
+$("sorter").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-slide]");
+  if (!b) return;
+  const from = Number(b.dataset.slide) + 1;
+  const i = pages.findIndex((p) => p.from === from);
+  setPptList(false);
+  if (i >= 0) show(i);
+});
 $("approve").addEventListener("click", () => {
   const p = pages[at];
   p.ok = !p.ok;
