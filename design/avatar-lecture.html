@@ -114,8 +114,8 @@
   @keyframes spin { to { transform: rotate(1turn); } }
 
   /* 2 Review */
-  .review { display: grid; grid-template-columns: 320px minmax(0, 1fr) 360px; min-height: 0; }
-  .left { display: grid; grid-template-rows: minmax(0, 1fr) 52px 86px; min-width: 0; min-height: 0; background: var(--wash); }
+  .review { display: grid; grid-template-columns: minmax(0, 1fr) 360px; min-height: 0; }
+  .left { display: grid; grid-template-rows: minmax(0, 1fr) 52px 86px auto; min-width: 0; min-height: 0; background: var(--wash); }
   .fit { container-type: size; margin: 24px 24px 0; display: grid; place-items: center; min-height: 0; }
   .slide { width: min(100cqw, 177.777cqh); aspect-ratio: 16 / 9; background: #fff; border-radius: 10px; overflow: hidden; container-type: inline-size; box-shadow: 0 1px 2px rgba(20, 32, 40, .05), 0 6px 20px rgba(20, 32, 40, .06); }
   .pager { display: flex; align-items: center; gap: 4px; padding: 0 24px; }
@@ -132,7 +132,7 @@
   .thumb .mark svg { width: 10px; height: 10px; stroke-width: 2.4; }
   .thumb.ok .mark { display: grid; }
   .sorter { display: none; overflow: auto; padding: 24px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px 16px; align-content: start; }
-  .left.list { grid-template-rows: minmax(0, 1fr) 52px; }
+  .left.list { grid-template-rows: minmax(0, 1fr) 52px auto; }
   .left.list .fit, .left.list .thumbs { display: none; }
   .left.list .sorter { display: grid; }
   .sorter button { display: grid; gap: 8px; justify-items: center; padding: 0; background: none; }
@@ -145,17 +145,17 @@
   #pptBtn[aria-pressed="true"] { background: var(--soft); border-color: var(--capsule-hover); color: var(--accent-press); }
   #pptBtn .i { display: none; }
 
-  .right { display: grid; grid-template-rows: minmax(0, 1fr); min-height: 0; border-left: 1px solid var(--line); }
+  .right { display: grid; grid-template-rows: minmax(0, 2fr) minmax(0, 3fr); min-height: 0; border-left: 1px solid var(--line); background: #fff; }
   .pane { min-height: 0; display: grid; }
   .pane-head { display: flex; align-items: center; gap: 8px; height: 48px; padding: 0 12px 0 20px; }
   .pane-head h2 { font-size: 13px; font-weight: 600; }
-  .script { grid-template-rows: 48px 2px minmax(0, 1fr) auto; }
+  .script { grid-template-rows: 48px 2px minmax(0, 1fr) auto; border-bottom: 1px solid var(--line); }
   .script .track { margin: 0 20px; border-radius: 2px; overflow: hidden; }
   .script .track i { display: block; height: 100%; width: 0; background: var(--accent); }
-  .script textarea { border: 0; resize: none; padding: 10px 20px; font-size: 14px; line-height: 1.6; background: none; width: 100%; height: 100%; }
-  .script .foot { height: 56px; padding: 0 20px 12px; color: var(--muted); display: flex; align-items: flex-end; }
+  .script textarea { border: 0; resize: none; padding: 10px 20px; font-size: 14px; line-height: 1.6; background: none; width: 100%; height: 100%; overflow: auto; }
+  .script .foot { height: 96px; padding: 4px 20px 12px; color: var(--muted); display: flex; align-items: flex-start; overflow: auto; }
   .time { color: var(--muted); }
-  .chat { grid-template-rows: 48px minmax(0, 1fr) auto; border-right: 1px solid var(--line); background: #fff; }
+  .chat { grid-template-rows: 48px minmax(0, 1fr); }
   .thread { overflow: auto; padding: 0 20px 8px; display: flex; flex-direction: column; gap: 14px; }
   .empty { color: var(--muted); }
   .msg { overflow-wrap: anywhere; }
@@ -163,7 +163,7 @@
   .msg .add { display: block; margin-top: 8px; color: var(--accent-press); }
   .msg .row { display: flex; align-items: center; gap: 8px; margin-top: 10px; min-height: 32px; }
   /* Same composer as the rest of Symbion. No attach button: this box only asks for changes. */
-  .composer { margin: 4px 16px 16px; border: 1px solid var(--line); border-radius: 20px; padding: 14px 10px 10px 16px; }
+  .composer { margin: 4px 24px 16px; border: 1px solid var(--line); border-radius: 20px; padding: 14px 10px 10px 16px; background: #fff; }
   .composer textarea { display: block; width: 100%; height: 40px; border: 0; padding: 0; resize: none; background: none; font-size: 14px; line-height: 20px; }
   .composer .row { display: flex; align-items: center; gap: 8px; margin-top: 4px; color: var(--muted); }
   .round { width: 32px; height: 32px; border-radius: 50%; display: inline-grid; place-items: center; flex: none; color: #1f2328; transition: background-color .15s; }
@@ -249,11 +249,10 @@
     .steps { grid-row: 2; grid-column: 1 / -1; }
     .top .proto { display: none; }
     .review { grid-template-columns: minmax(0, 1fr); }
-    .chat { order: 3; min-height: 380px; border-right: 0; border-top: 1px solid var(--line); }
-    .left { order: 1; }
-    .right { order: 2; }
-    .left { grid-template-rows: auto 52px 86px; }
-    .left.list { grid-template-rows: minmax(280px, 52vh) 52px; }
+    .left { grid-template-rows: auto 52px 86px auto; }
+    .left.list { grid-template-rows: minmax(280px, 52vh) 52px auto; }
+    .composer { margin-left: 16px; margin-right: 16px; }
+    .right { grid-template-rows: 260px 320px; border-left: 0; border-top: 1px solid var(--line); }
     .fit { container-type: inline-size; margin: 16px 16px 0; }
     .slide { width: 100%; }
     .pager, .thumbs, .sorter { padding-left: 16px; padding-right: 16px; }
@@ -262,7 +261,6 @@
     #pptBtn .i { display: block; }
     #pptBtn .ppt-lab { display: none; }
     #approve { padding: 0 12px; }
-    .right { grid-template-rows: 280px; border-left: 0; border-top: 1px solid var(--line); }
     .preview { grid-template-rows: auto auto auto auto auto; align-content: start; }
     .player { flex-wrap: wrap; height: auto; padding: 12px 16px; }
   }
@@ -318,16 +316,6 @@
   <main class="working" id="view-working" aria-live="polite" hidden><ol id="work"></ol></main>
 
   <main class="review" id="view-review" hidden>
-    <section class="pane chat" aria-label="Change this page">
-      <div class="pane-head"><h2>Change this page</h2></div>
-      <div class="thread" id="thread" aria-live="polite"></div>
-      <div class="composer">
-        <textarea id="ask" aria-label="What to change on this page" placeholder="Say or type what to change"></textarea>
-        <div class="row"><span id="micNote" aria-live="polite"></span><span class="grow"></span>
-          <button type="button" class="round" id="mic" aria-label="Speak" title="Speak"><svg viewBox="0 0 1024 1024" aria-hidden="true"><path fill="currentColor" d="M512 702.836364c-104.727273 0-190.836364-86.109091-190.836364-190.836364V190.836364C321.163636 86.109091 407.272727 0 512 0s190.836364 86.109091 190.836364 190.836364V512c0 104.727273-86.109091 190.836364-190.836364 190.836364z m0-642.327273c-72.145455 0-130.327273 58.181818-130.327273 130.327273V512c0 72.145455 58.181818 130.327273 130.327273 130.327273s130.327273-58.181818 130.327273-130.327273V190.836364c0-72.145455-58.181818-130.327273-130.327273-130.327273z"/><path fill="currentColor" d="M404.945455 1024c-16.290909 0-30.254545-13.963636-30.254546-30.254545 0-16.290909 13.963636-30.254545 30.254546-30.254546h76.8V861.090909c-86.109091-6.981818-167.563636-46.545455-225.745455-111.709091-62.836364-62.836364-95.418182-148.945455-95.418182-237.381818 0-16.290909 13.963636-30.254545 30.254546-30.254545s30.254545 13.963636 30.254545 30.254545c0 160.581818 130.327273 290.909091 290.909091 290.909091S802.909091 672.581818 802.909091 512c0-16.290909 13.963636-30.254545 30.254545-30.254545s30.254545 13.963636 30.254546 30.254545c0 88.436364-32.581818 174.545455-95.418182 239.709091-60.509091 65.163636-139.636364 102.4-225.745455 111.709091v100.072727h76.8c16.290909 0 30.254545 13.963636 30.254546 30.254546 0 16.290909-13.963636 30.254545-30.254546 30.254545h-214.10909z"/></svg></button>
-          <button type="button" class="round" id="send" aria-label="Send" title="Send" disabled><svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M510.06 112h-0.578a37.81 37.81 0 0 0-21.442 7.042l-0.364 0.263 0.105-0.067a45.582 45.582 0 0 0-6.93 5.486l-0.598 0.587-270.946 270.62c-17.743 17.721-17.743 46.456 0 64.178l0.536 0.526c17.78 17.19 46.142 17.015 63.705-0.526l198.597-198.36v612.384c0 20.914 16.974 37.867 37.908 37.867h5.309c20.645-0.34 37.28-17.162 37.28-37.867V261.748l198.598 198.36c17.74 17.72 46.5 17.72 64.241 0 17.743-17.72 17.744-46.455 0.002-64.177L544.515 125.289l-0.575-0.564a45.577 45.577 0 0 0-6.257-5.045l-0.569-0.375 0.104 0.076A37.78 37.78 0 0 0 514.731 112h-4.671z" fill="currentColor"/></svg></button></div>
-      </div>
-    </section>
     <section class="left" aria-label="Lecture page">
       <div class="fit"><div class="slide" id="stage"></div></div>
       <div class="sorter" id="sorter" hidden></div>
@@ -340,6 +328,12 @@
         <button type="button" class="main-btn" id="approve"></button>
       </div>
       <nav class="thumbs" id="thumbs" aria-label="All pages"></nav>
+      <div class="composer">
+        <textarea id="ask" aria-label="What to change on this page" placeholder="Say or type what to change"></textarea>
+        <div class="row"><span id="micNote" aria-live="polite"></span><span class="grow"></span>
+          <button type="button" class="round" id="mic" aria-label="Speak" title="Speak"><svg viewBox="0 0 1024 1024" aria-hidden="true"><path fill="currentColor" d="M512 702.836364c-104.727273 0-190.836364-86.109091-190.836364-190.836364V190.836364C321.163636 86.109091 407.272727 0 512 0s190.836364 86.109091 190.836364 190.836364V512c0 104.727273-86.109091 190.836364-190.836364 190.836364z m0-642.327273c-72.145455 0-130.327273 58.181818-130.327273 130.327273V512c0 72.145455 58.181818 130.327273 130.327273 130.327273s130.327273-58.181818 130.327273-130.327273V190.836364c0-72.145455-58.181818-130.327273-130.327273-130.327273z"/><path fill="currentColor" d="M404.945455 1024c-16.290909 0-30.254545-13.963636-30.254546-30.254545 0-16.290909 13.963636-30.254545 30.254546-30.254546h76.8V861.090909c-86.109091-6.981818-167.563636-46.545455-225.745455-111.709091-62.836364-62.836364-95.418182-148.945455-95.418182-237.381818 0-16.290909 13.963636-30.254545 30.254546-30.254545s30.254545 13.963636 30.254545 30.254545c0 160.581818 130.327273 290.909091 290.909091 290.909091S802.909091 672.581818 802.909091 512c0-16.290909 13.963636-30.254545 30.254545-30.254545s30.254545 13.963636 30.254546 30.254545c0 88.436364-32.581818 174.545455-95.418182 239.709091-60.509091 65.163636-139.636364 102.4-225.745455 111.709091v100.072727h76.8c16.290909 0 30.254545 13.963636 30.254546 30.254546 0 16.290909-13.963636 30.254545-30.254546 30.254545h-214.10909z"/></svg></button>
+          <button type="button" class="round" id="send" aria-label="Send" title="Send" disabled><svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M510.06 112h-0.578a37.81 37.81 0 0 0-21.442 7.042l-0.364 0.263 0.105-0.067a45.582 45.582 0 0 0-6.93 5.486l-0.598 0.587-270.946 270.62c-17.743 17.721-17.743 46.456 0 64.178l0.536 0.526c17.78 17.19 46.142 17.015 63.705-0.526l198.597-198.36v612.384c0 20.914 16.974 37.867 37.908 37.867h5.309c20.645-0.34 37.28-17.162 37.28-37.867V261.748l198.598 198.36c17.74 17.72 46.5 17.72 64.241 0 17.743-17.72 17.744-46.455 0.002-64.177L544.515 125.289l-0.575-0.564a45.577 45.577 0 0 0-6.257-5.045l-0.569-0.375 0.104 0.076A37.78 37.78 0 0 0 514.731 112h-4.671z" fill="currentColor"/></svg></button></div>
+      </div>
     </section>
     <aside class="right">
       <section class="pane script" aria-label="Script">
@@ -348,6 +342,10 @@
         <div class="track"><i id="bar"></i></div>
         <textarea id="script" aria-label="Script for this page" spellcheck="false"></textarea>
         <div class="foot"><span id="scriptNote" aria-live="polite"></span></div>
+      </section>
+      <section class="pane chat" aria-label="Change this page">
+        <div class="pane-head"><h2>Change this page</h2></div>
+        <div class="thread" id="thread" aria-live="polite"></div>
       </section>
     </aside>
   </main>
