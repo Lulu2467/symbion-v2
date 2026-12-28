@@ -165,12 +165,7 @@
   /* 3 Preview */
   .preview { display: grid; grid-template-rows: minmax(0, 1fr) auto auto 56px; background: var(--wash); min-height: 0; }
   .caption { text-align: center; padding: 14px 24px 0; font-size: 15px; max-width: 76ch; justify-self: center; text-wrap: pretty; min-height: 64px; }
-  .caption .who { color: var(--accent-press); font-weight: 600; margin-right: 6px; }
   .player { display: flex; align-items: center; gap: 12px; padding: 0 24px; background: #fff; border-top: 1px solid var(--line); }
-  .ask-row { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 0 24px 8px; }
-  .ask-row input { height: 36px; width: min(420px, 100%); border: 1px solid var(--line); border-radius: 10px; padding: 0 12px; background: #fff; }
-  .ask-row input:focus { outline: none; }
-  .ask-row input::placeholder { color: #6b737c; opacity: 1; }
   .segs { flex: 1; display: flex; gap: 2px; min-width: 0; }
   .segs button { height: 24px; min-width: 4px; display: grid; align-items: center; }
   .segs span { display: block; height: 4px; border-radius: 2px; background: #dfe3e7; overflow: hidden; }
@@ -216,13 +211,11 @@
   .opts button:hover { background: var(--wash); }
   .opts button.pick { border-color: var(--accent); background: var(--soft); }
   .opts em { font-style: normal; font-weight: 600; color: var(--accent-press); }
-  .preview .opts em { display: none; }
-  .opts button:disabled { cursor: default; }
-  .s.oral { align-content: center; grid-template: auto auto auto / 1fr; }
-  .s.oral .say, .s.oral .key { color: #3d444b; }
-  .s.oral .key { font-size: 1.8cqw; color: var(--muted); }
-  .preview .oral .key { display: none; }
-  .s.oral .tap { justify-self: start; margin-top: 1.2cqw; }
+  .s.oral, .s.assess { align-content: center; }
+  .s.oral { grid-template: auto auto auto auto / 1fr; }
+  .s.assess { grid-template: auto 1fr auto / 1fr; }
+  .s .key, .s .rule { color: #3d444b; }
+  .s .rule { font-size: 1.8cqw; color: var(--muted); }
   .hide { opacity: 0; transition: opacity .3s; }
   .on .hide { opacity: 1; }
   .fly { stroke-dasharray: 520; stroke-dashoffset: 0; }
@@ -332,11 +325,6 @@
     <div class="fit"><div class="slide" id="pStage"></div></div>
     <p class="caption" id="caption"></p>
     <p class="note num" id="pNote" aria-live="polite"></p>
-    <div class="ask-row" id="askRow" hidden>
-      <input id="handAsk" autocomplete="off" placeholder="Type your answer" aria-label="Type your answer">
-      <button type="button" class="icon-btn" id="handMic" aria-label="Speak" title="Speak"></button>
-      <button type="button" class="main-btn" id="handSend" disabled>Send</button>
-    </div>
     <div class="player">
       <button type="button" class="icon-btn" id="pPlay" aria-label="Play lecture" title="Play lecture"></button>
       <div class="segs" id="segs"></div>
@@ -422,12 +410,12 @@ function reset() {
 reset();
 
 const esc = (t) => { const d = document.createElement("div"); d.textContent = t; return d.innerHTML; };
-function draw(p, mode) {
-  if (p.quiz) return `<div class="s"><h2>${p.title}</h2><div class="opts">${p.quiz.map((q, i) => `<button type="button" data-opt="${i}"><span>${q}</span>${mode !== "preview" && i === p.answer ? "<em>Answer</em>" : ""}</button>`).join("")}</div></div>`;
-  if (p.oral) {
-    const key = mode === "preview" ? `<p class="say">Answer out loud.</p>` : `<p class="key">${p.key}</p>`;
-    return `<div class="s oral"><h2>${p.title}</h2>${key}</div>`;
-  }
+function assessNotes(p) {
+  return `<p class="rule">Hint: ${p.hint}</p><p class="rule">If still wrong: ${p.reexplain}</p>`;
+}
+function draw(p) {
+  if (p.quiz) return `<div class="s assess"><h2>${p.title}</h2><div class="opts">${p.quiz.map((q, i) => `<button type="button" data-opt="${i}"><span>${q}</span>${i === p.answer ? "<em>Answer</em>" : ""}</button>`).join("")}</div>${assessNotes(p)}</div>`;
+  if (p.oral) return `<div class="s oral"><h2>${p.title}</h2><p class="key">${p.key}</p>${assessNotes(p)}</div>`;
   const text = p.text ? `<p>${p.text}${p.extra ? "<br><br>" + p.extra : ""}</p>` : "";
   return p.big ? `<div class="s big"><h2>${p.title}</h2>${text}</div>` : `<div class="s split"><h2>${p.title}</h2>${text}${p.fig()}</div>`;
 }
@@ -436,15 +424,11 @@ function playFig(root) {
   if (!f) return;
   if (f.querySelector("[data-act='go']")) { f.classList.remove("go"); void f.offsetWidth; f.classList.add("go"); }
 }
-function wire(root, onPick, onOral) {
+function wire(root) {
   root.addEventListener("click", (e) => {
-    const oral = e.target.closest("[data-oral]");
-    if (oral) { if (onOral) onOral(); return; }
     const opt = e.target.closest("[data-opt]");
     if (opt) {
-      if (opt.disabled) return;
       root.querySelectorAll("[data-opt]").forEach((o) => o.classList.toggle("pick", o === opt));
-      if (onPick) onPick();
       return;
     }
     const btn = e.target.closest("[data-act]");
@@ -506,6 +490,7 @@ function ask({ title, text, back, go, onBack, onGo }) {
 let view = "upload", reached = 0, at = 0;
 const order = ["upload", "review", "preview"];
 function go(next) {
+  const from = view;
   stopReview(); stopPreview(); stopMic();
   view = next;
   ["upload", "working", "review", "preview"].forEach((v) => { $("view-" + v).hidden = v !== next; });
@@ -517,8 +502,8 @@ function go(next) {
   });
   $("confirmBtn").hidden = $("checked").hidden = next !== "review";
   $("publishBtn").hidden = next !== "preview";
-  if (next === "review") show(at);
-  if (next === "preview") openPreview();
+  if (next === "review") { if (from === "preview") at = pAt; show(at); }
+  if (next === "preview") { if (from === "review") pAt = at; openPreview(); }
 }
 document.querySelectorAll("[data-go]").forEach((b) => b.addEventListener("click", () => { if (b.dataset.go !== view) go(b.dataset.go); }));
 
@@ -662,7 +647,7 @@ function scriptState() {
   const p = pages[at];
   $("restore").hidden = p.script === p.original;
   $("time").textContent = clock(seconds(p.script));
-  $("scriptNote").textContent = isAssess(p) ? "The question plays first. Then the Avatar checks the answer: one hint, one retry, one re-explanation. Scores go to the course." : "";
+  $("scriptNote").textContent = isAssess(p) ? "In class the question plays first. Then the Avatar checks the answer: one hint, one retry, one re-explanation. Scores go to the course." : "";
 }
 function stopReview() { halt(); $("play").innerHTML = PLAY; $("play").setAttribute("aria-label", "Play script"); $("play").title = "Play script"; $("bar").style.width = "0"; if (view === "review") scriptState(); }
 wire($("stage"));
@@ -757,166 +742,47 @@ $("confirmBtn").addEventListener("click", () => {
 });
 
 /* Preview */
-let pAt = 0, assess = null, previewMic = null;
-const MIC = '<svg class="i" viewBox="0 0 16 16"><rect x="6" y="2" width="4" height="7" rx="2"/><path d="M4 8a4 4 0 0 0 8 0M8 12v2"/></svg>';
-$("handMic").innerHTML = MIC;
+let pAt = 0;
 const starts = () => pages.reduce((a, p) => (a.push(a[a.length - 1] + seconds(p.script)), a), [0]);
-function busy() { return !!(run || assess); }
 function openPreview() {
   $("segs").innerHTML = pages.map((p, i) => `<button type="button" data-seg="${i}" style="flex:${seconds(p.script)} 1 0" aria-label="Page ${i + 1}, ${KIND[p.kind]}" title="${i + 1}. ${p.title}"><span><i></i></span></button>`).join("");
-  $("pNote").textContent = "";
-  hideAsk();
+  $("pNote").textContent = isAssess(pages[pAt]) ? "In class the student answers after this question." : "";
   paintPreview(0);
 }
 function paintPreview(k, redraw = true) {
   const s = starts(), p = pages[pAt];
   if (redraw) {
-    $("pStage").innerHTML = draw(p, "preview");
+    $("pStage").innerHTML = draw(p);
     $("caption").textContent = p.script;
     if (p.kind === "animation") playFig($("pStage"));
   }
   [...$("segs").children].forEach((b, i) => { b.querySelector("i").style.width = i < pAt ? "100%" : i === pAt ? k * 100 + "%" : "0"; });
   $("pTime").textContent = clock(s[pAt] + k * (s[pAt + 1] - s[pAt])) + " / " + clock(s[pages.length]);
 }
-function hideAsk() {
-  stopPreviewMic();
-  $("askRow").hidden = true;
-  $("handAsk").value = "";
-  $("handSend").disabled = true;
-}
 function stopPreview() {
-  halt(); assess = null; hideAsk();
+  halt();
   $("pPlay").innerHTML = PLAY; $("pPlay").setAttribute("aria-label", "Play lecture"); $("pPlay").title = "Play lecture";
 }
 function playFrom() {
-  hideAsk();
   $("pPlay").innerHTML = PAUSE; $("pPlay").setAttribute("aria-label", "Pause"); $("pPlay").title = "Pause";
-  $("pNote").textContent = "";
+  $("pNote").textContent = isAssess(pages[pAt]) ? "In class the student answers after this question." : "";
   paintPreview(0);
-  read(pages[pAt].script, { tick: (k) => paintPreview(k, false), done: () => (isAssess(pages[pAt]) ? startAssess() : advance()), silent: () => { $("pNote").textContent = NO_VOICE; } });
+  read(pages[pAt].script, { tick: (k) => paintPreview(k, false), done: advance, silent: () => { $("pNote").textContent = NO_VOICE; } });
 }
 function advance() {
-  assess = null;
   if (pAt === pages.length - 1) { stopPreview(); paintPreview(1, false); pAt = 0; $("pNote").textContent = "End of the lecture."; return; }
   pAt++;
   playFrom();
 }
-function avatarSay(text, done) {
-  $("caption").innerHTML = `<span class="who">Avatar</span>${esc(text)}`;
-  $("pNote").textContent = "";
-  read(text, { tick: () => {}, done: done || (() => {}), silent: () => {} });
-}
-function startAssess() {
-  assess = { tries: 0, wait: true };
-  $("pPlay").innerHTML = PAUSE; $("pPlay").setAttribute("aria-label", "Pause"); $("pPlay").title = "Pause";
-  $("caption").textContent = pages[pAt].oral ? "Answer out loud." : "Choose an answer.";
-  $("pNote").textContent = "";
-  if (pages[pAt].oral) showOralSpeak();
-}
-function showOralSpeak() {
-  const say = $("pStage").querySelector(".say");
-  if (!say) return;
-  let b = $("pStage").querySelector("[data-oral]");
-  if (!b) {
-    b = document.createElement("button");
-    b.type = "button"; b.className = "tap"; b.dataset.oral = "";
-    b.textContent = "Speak your answer";
-    say.after(b);
-  }
-  b.disabled = false;
-}
-function lockAssess() {
-  $("pStage").querySelectorAll("[data-opt], [data-oral]").forEach((el) => { el.disabled = true; });
-}
-function finishAssess(text) {
-  assess.wait = false;
-  lockAssess();
-  avatarSay(text, () => { if (view === "preview" && assess) advance(); });
-}
-function missAssess() {
-  const p = pages[pAt];
-  assess.tries++;
-  assess.wait = false;
-  if (assess.tries === 1) {
-    avatarSay(p.wrong + " " + p.hint, () => {
-      if (view !== "preview" || !assess) return;
-      assess.wait = true;
-      $("pStage").querySelectorAll("[data-opt]").forEach((o) => o.classList.remove("pick"));
-      if (p.oral) showOralSpeak();
-      $("caption").textContent = p.oral ? "Try once more." : "Choose again.";
-    });
-    return;
-  }
-  finishAssess(p.reexplain);
-}
-function onQuiz() {
-  if (!assess || !assess.wait || view !== "preview") return;
-  const pick = $("pStage").querySelector(".pick");
-  if (!pick) return;
-  const p = pages[pAt];
-  if (Number(pick.dataset.opt) === p.answer) finishAssess(p.right);
-  else missAssess();
-}
-function judgeOral(text) {
-  if (!assess || !assess.wait || view !== "preview") return;
-  const said = (text || "").toLowerCase();
-  if (pages[pAt].expect.some((w) => said.includes(w))) finishAssess(pages[pAt].right);
-  else missAssess();
-}
-function stopPreviewMic(note) {
-  if (previewMic) { const m = previewMic; previewMic = null; m.abort(); }
-  $("handMic").classList.remove("is-on");
-  $("handMic").setAttribute("aria-label", "Speak"); $("handMic").title = "Speak";
-  if (note) $("pNote").textContent = note;
-}
-function listenPreview() {
-  const Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if (!Rec) return oralTypeFallback("No voice input in this browser. Please type.");
-  if (previewMic) return stopPreviewMic();
-  const me = previewMic = new Rec();
-  me.lang = "en-US"; me.interimResults = false; me.continuous = false;
-  me.onresult = (e) => {
-    if (previewMic !== me) return;
-    const said = [...e.results].map((r) => r[0].transcript).join(" ").trim();
-    stopPreviewMic();
-    judgeOral(said);
-  };
-  me.onerror = () => { if (previewMic === me) oralTypeFallback("Microphone unavailable. Please type."); };
-  me.onend = () => { if (previewMic === me) stopPreviewMic(); };
-  $("handMic").classList.add("is-on");
-  $("handMic").setAttribute("aria-label", "Stop listening"); $("handMic").title = "Stop listening";
-  try { me.start(); } catch (err) { oralTypeFallback("Microphone unavailable. Please type."); }
-}
-function oralTypeFallback(note) {
-  stopPreviewMic(note);
-  if (assess && assess.wait && pages[pAt].oral) {
-    $("askRow").hidden = false;
-    $("handAsk").placeholder = "Type your answer";
-    $("handAsk").setAttribute("aria-label", "Type your answer");
-    $("handAsk").focus();
-  }
-}
-wire($("pStage"), onQuiz, () => {
-  if (!assess || !assess.wait) return;
-  listenPreview();
-});
-$("pPlay").addEventListener("click", () => { if (busy()) { stopPreview(); $("pNote").textContent = ""; paintPreview(0); } else playFrom(); });
-$("handAsk").addEventListener("input", () => { $("handSend").disabled = !$("handAsk").value.trim(); });
-$("handAsk").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); $("handSend").click(); } });
-$("handSend").addEventListener("click", () => {
-  const text = $("handAsk").value.trim();
-  if (!text || !assess || !assess.wait || !pages[pAt].oral) return;
-  hideAsk();
-  judgeOral(text);
-});
-$("handMic").addEventListener("click", () => listenPreview());
+wire($("pStage"));
+$("pPlay").addEventListener("click", () => { if (run) { stopPreview(); $("pNote").textContent = ""; paintPreview(0); } else playFrom(); });
 $("segs").addEventListener("click", (e) => {
   const b = e.target.closest("[data-seg]");
   if (!b) return;
-  const playing = busy();
+  const playing = !!run;
   stopPreview();
   pAt = Number(b.dataset.seg);
-  if (playing) playFrom(); else { $("pNote").textContent = ""; paintPreview(0); }
+  if (playing) playFrom(); else { $("pNote").textContent = isAssess(pages[pAt]) ? "In class the student answers after this question." : ""; paintPreview(0); }
 });
 $("publishBtn").addEventListener("click", () => { stopPreview(); $("pNote").textContent = ""; ask({ title: "The prototype ends here", text: "Nothing was published. In the product, this opens the lecture to students, and you can still edit it afterwards.", go: "Close" }); });
 
