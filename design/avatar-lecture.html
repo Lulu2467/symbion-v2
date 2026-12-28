@@ -29,10 +29,10 @@
   body { font-family: var(--font); font-size: 13px; line-height: 1.5; color: var(--ink); background: #fff; -webkit-font-smoothing: antialiased; }
   ::selection { background: #d5e8f0; }
   h1, h2, p { margin: 0; }
-  button, textarea, input, select { font: inherit; color: inherit; }
+  button, textarea, input { font: inherit; color: inherit; }
   button { cursor: pointer; border: 0; background: none; padding: 0; }
   button:focus-visible { outline: 2px solid var(--capsule-hover); outline-offset: 2px; }
-  input:focus, textarea:focus, select:focus { outline: none; }
+  input:focus, textarea:focus { outline: none; }
   * { scrollbar-width: thin; scrollbar-color: #d5d8dc transparent; }
 
   /* Controls: one outlined action per screen, everything else is quiet. */
@@ -78,7 +78,16 @@
   .opt { color: var(--muted); font-weight: 400; }
   .box { height: 40px; width: 100%; border: 1px solid var(--line); border-radius: 10px; padding: 0 12px; background: #fff; }
   .box::placeholder, .composer textarea::placeholder { color: #6b737c; opacity: 1; }
-  select.box { appearance: none; padding-right: 36px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23656d76' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E") no-repeat right 12px center / 16px; }
+  .pick-btn { display: flex; align-items: center; justify-content: space-between; text-align: left; }
+  .pick-btn:hover, .pick-btn:focus-visible, .pick-btn[aria-expanded="true"] { background: var(--wash); outline: none; }
+  .pick-btn svg { color: var(--muted); }
+  /* Same menu as the calendar's time picker. */
+  .menu { position: fixed; z-index: 20; overflow: auto; margin: 0; padding: 6px; list-style: none; display: flex; flex-direction: column; gap: 4px; background: #fff; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 8px 24px rgba(20, 25, 26, .12); }
+  .menu li { flex: none; display: flex; align-items: center; justify-content: space-between; min-height: 32px; padding: 6px; border-radius: 8px; line-height: 1.4; cursor: pointer; }
+  .menu li.at { background: var(--wash); }
+  .menu li svg { display: none; color: var(--accent); }
+  .menu li[aria-selected="true"] { font-weight: 600; }
+  .menu li[aria-selected="true"] svg { display: block; }
   .file { position: relative; display: grid; justify-items: center; align-content: center; gap: 8px; height: 104px; padding: 0 44px; border: 1px solid var(--line); border-radius: 10px; color: var(--muted); transition: background-color .15s; }
   .file:hover, .file.over, .file:has(input:focus-visible) { background: var(--wash); }
   .file input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
@@ -249,7 +258,8 @@
       </div>
       <div class="field">
         <label for="len">Length <span class="opt">Optional</span></label>
-        <select class="box" id="len"><option>Decide from the slides</option><option>15 minutes</option><option>30 minutes</option><option>45 minutes</option><option>60 minutes</option><option>75 minutes</option><option>90 minutes</option></select>
+        <button type="button" class="box pick-btn" id="len" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="lenMenu"><span></span><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button>
+        <ul class="menu" id="lenMenu" role="listbox" aria-label="Length" hidden></ul>
       </div>
       <div class="form-foot">
         <span class="note">Creating uses your Tokens.</span><span class="grow"></span>
@@ -512,6 +522,42 @@ function ready() { $("createBtn").disabled = !($("title").value.trim() && files.
   ["dragleave", "drop"].forEach((e) => box.addEventListener(e, () => box.classList.remove("over")));
 });
 $("title").addEventListener("input", ready);
+
+/* Length menu */
+const lengths = ["Decide from the slides", ...[15, 30, 45, 60, 75, 90].map((n) => n + " minutes")];
+let len = 0, lenAt = 0;
+$("lenMenu").innerHTML = lengths.map((l, i) => `<li role="option" id="len-${i}">${l}${CHECK}</li>`).join("");
+const lenItems = [...$("lenMenu").children];
+function setLen(i) { len = i; $("len").firstElementChild.textContent = lengths[i]; lenItems.forEach((li, n) => li.setAttribute("aria-selected", String(n === i))); }
+function lenMove(i) { lenAt = Math.max(0, Math.min(lengths.length - 1, i)); lenItems.forEach((li, n) => li.classList.toggle("at", n === lenAt)); lenItems[lenAt].scrollIntoView({ block: "nearest" }); $("len").setAttribute("aria-activedescendant", "len-" + lenAt); }
+function lenClose() { $("lenMenu").hidden = true; $("len").setAttribute("aria-expanded", "false"); $("len").removeAttribute("aria-activedescendant"); }
+function lenOpen() {
+  const m = $("lenMenu"), r = $("len").getBoundingClientRect();
+  m.hidden = false; m.style.maxHeight = "none";
+  const want = m.offsetHeight, below = innerHeight - r.bottom - 24, above = r.top - 24;
+  const up = want > below && above > below, h = Math.min(want, up ? above : below);
+  Object.assign(m.style, { left: r.left + "px", width: r.width + "px", maxHeight: h + "px", top: (up ? r.top - 8 - h : r.bottom + 8) + "px" });
+  $("len").setAttribute("aria-expanded", "true");
+  lenMove(len);
+}
+$("len").addEventListener("click", () => { if ($("lenMenu").hidden) lenOpen(); else lenClose(); });
+$("len").addEventListener("blur", lenClose);
+$("len").addEventListener("keydown", (e) => {
+  const open = !$("lenMenu").hidden, k = e.key;
+  if (!open) { if (k === "ArrowDown" || k === "ArrowUp") { e.preventDefault(); lenOpen(); } return; }
+  const to = { ArrowDown: lenAt + 1, ArrowUp: lenAt - 1, Home: 0, End: lengths.length - 1 }[k];
+  if (to !== undefined) { e.preventDefault(); lenMove(to); }
+  else if (k === "Enter" || k === " ") { e.preventDefault(); setLen(lenAt); lenClose(); }
+  else if (k === "Escape") { e.preventDefault(); lenClose(); }
+  else if (k.length === 1) { const i = lengths.findIndex((l) => l.toLowerCase().startsWith(k.toLowerCase())); if (i >= 0) lenMove(i); }
+});
+$("lenMenu").addEventListener("pointerdown", (e) => e.preventDefault());
+$("lenMenu").addEventListener("mousedown", (e) => e.preventDefault());
+$("lenMenu").addEventListener("pointermove", (e) => { const i = lenItems.indexOf(e.target.closest("li")); if (i >= 0 && i !== lenAt) lenMove(i); });
+$("lenMenu").addEventListener("click", (e) => { const i = lenItems.indexOf(e.target.closest("li")); if (i >= 0) { setLen(i); lenClose(); } });
+addEventListener("scroll", (e) => { if (e.target !== $("lenMenu")) lenClose(); }, true);
+addEventListener("resize", lenClose);
+setLen(0);
 $("sampleBtn").addEventListener("click", () => { $("title").value = "The hunt for the gluon"; setFile("ppt", "The_hunt_for_the_gluon_v2.pptx"); });
 $("form").addEventListener("submit", (e) => {
   e.preventDefault();
@@ -595,7 +641,7 @@ $("play").addEventListener("click", () => {
   });
 });
 document.addEventListener("keydown", (e) => {
-  if (view !== "review" || $("dlg").open || e.target.matches("input, textarea, select")) return;
+  if (view !== "review" || $("dlg").open || e.target.matches("input, textarea")) return;
   if (e.key === "ArrowLeft") show(at - 1);
   if (e.key === "ArrowRight") show(at + 1);
 });
