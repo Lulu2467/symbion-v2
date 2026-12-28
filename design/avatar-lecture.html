@@ -148,6 +148,9 @@
   .sorter .s { pointer-events: none; }
   #pptBtn svg { width: 16px; height: 16px; display: block; }
   #pptBtn[aria-pressed="true"] { background: var(--soft); color: var(--accent-press); }
+  .review.ppt { grid-template-columns: 360px minmax(0, 1fr); }
+  .review.ppt .rail { display: none; }
+  .pager #pptBtn { margin-right: 4px; }
 
   .side { display: grid; grid-template-rows: minmax(0, 3fr) minmax(0, 2fr); min-width: 0; min-height: 0; border-right: 1px solid var(--line); background: #fff; }
   .pane { min-height: 0; display: grid; }
@@ -253,9 +256,11 @@
     .steps { grid-row: 2; grid-column: 1 / -1; }
     .top .proto { display: none; }
     .review { grid-template-columns: minmax(0, 1fr) 112px; grid-template-rows: minmax(280px, 1fr) auto; min-height: 0; overflow: auto; }
+    .review.ppt { grid-template-columns: minmax(0, 1fr); grid-template-rows: 420px auto; }
     .rail { grid-column: 2; grid-row: 1; min-height: 0; }
     .left { grid-column: 1; grid-row: 1; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(160px, 1fr) 52px; min-width: 0; }
-    .left.list { grid-template-rows: minmax(280px, 52vh) 52px; }
+    .review.ppt .left { grid-column: 1; min-height: 0; }
+    .left.list { grid-template-rows: minmax(0, 1fr) 52px; }
     .thumb { width: 88px; height: 49.5px; }
     .side { grid-column: 1 / -1; grid-row: 2; grid-template-rows: 280px 320px; border-right: 0; border-top: 1px solid var(--line); }
     .fit { container-type: inline-size; margin: 16px 16px 0; }
@@ -344,7 +349,7 @@
     <section class="left" aria-label="Lecture page">
       <div class="fit"><div class="slide" id="stage"></div></div>
       <div class="sorter" id="sorter" hidden></div>
-      <div class="pager">
+      <div class="pager" id="pager">
         <button type="button" class="icon-btn" id="prev" aria-label="Previous page" title="Previous page"><svg class="i" viewBox="0 0 16 16"><path d="M10 3 5 8l5 5"/></svg></button>
         <button type="button" class="icon-btn" id="next" aria-label="Next page" title="Next page"><svg class="i" viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></button>
         <span class="kind" id="kind"></span>
@@ -353,7 +358,7 @@
       </div>
     </section>
     <aside class="rail" aria-label="Pages">
-      <div class="rail-head">
+      <div class="rail-head" id="railHead">
         <span class="where num" id="where"></span>
         <span class="grow"></span>
         <button type="button" class="icon-btn" id="pptBtn" aria-pressed="false" aria-label="Preview PPT" title="Preview PPT"><svg viewBox="0 0 1024 1024" aria-hidden="true"><path fill="currentColor" d="M405.333333 533.333333a85.333333 85.333333 0 0 1 85.333334 85.333334V810.666667a85.333333 85.333333 0 0 1-76.629334 84.906666L405.333333 896H213.333333l-8.704-0.426667a85.333333 85.333333 0 0 1-76.16-76.202666L128 810.666667v-192a85.333333 85.333333 0 0 1 85.333333-85.333334h192zM213.333333 610.133333a8.533333 8.533333 0 0 0-8.533333 8.533334V810.666667c0 4.693333 3.84 8.533333 8.533333 8.533333h192a8.533333 8.533333 0 0 0 8.533334-8.533333v-192a8.533333 8.533333 0 0 0-8.533334-8.533334H213.333333zM810.666667 533.333333a85.333333 85.333333 0 0 1 85.333333 85.333334V810.666667a85.333333 85.333333 0 0 1-76.629333 84.906666L810.666667 896h-192l-8.704-0.426667a85.333333 85.333333 0 0 1-76.16-76.202666L533.333333 810.666667v-192a85.333333 85.333333 0 0 1 85.333334-85.333334H810.666667z m-192 76.8a8.533333 8.533333 0 0 0-8.533334 8.533334V810.666667c0 4.693333 3.84 8.533333 8.533334 8.533333H810.666667a8.533333 8.533333 0 0 0 8.533333-8.533333v-192a8.533333 8.533333 0 0 0-8.533333-8.533334h-192zM405.333333 128a85.333333 85.333333 0 0 1 85.333334 85.333333v192a85.333333 85.333333 0 0 1-76.629334 84.906667l-8.704 0.426667H213.333333l-8.704-0.426667A85.333333 85.333333 0 0 1 128.426667 413.994667L128 405.333333V213.333333a85.333333 85.333333 0 0 1 85.333333-85.333333h192zM213.333333 204.8a8.533333 8.533333 0 0 0-8.533333 8.533333v192c0 4.693333 3.84 8.533333 8.533333 8.533334h192a8.533333 8.533333 0 0 0 8.533334-8.533334V213.333333a8.533333 8.533333 0 0 0-8.533334-8.533333H213.333333zM810.666667 128a85.333333 85.333333 0 0 1 85.333333 85.333333v192a85.333333 85.333333 0 0 1-76.629333 84.906667L810.666667 490.666667h-192l-8.704-0.426667a85.333333 85.333333 0 0 1-76.16-76.202667L533.333333 405.333333V213.333333a85.333333 85.333333 0 0 1 85.333334-85.333333H810.666667z m-192 76.8a8.533333 8.533333 0 0 0-8.533334 8.533333v192c0 4.693333 3.84 8.533333 8.533334 8.533334H810.666667a8.533333 8.533333 0 0 0 8.533333-8.533334V213.333333a8.533333 8.533333 0 0 0-8.533333-8.533333h-192z"/></svg></button>
@@ -695,11 +700,14 @@ function paintSorter() {
 }
 function setPptList(on) {
   pptList = on;
+  $("view-review").classList.toggle("ppt", on);
   $("view-review").querySelector(".left").classList.toggle("list", on);
   $("sorter").hidden = !on;
   $("pptBtn").setAttribute("aria-pressed", String(on));
   $("pptBtn").setAttribute("aria-label", on ? "Lecture pages" : "Preview PPT");
   $("pptBtn").title = on ? "Lecture pages" : "Preview PPT";
+  if (on) $("pager").insertBefore($("pptBtn"), $("approve"));
+  else $("railHead").appendChild($("pptBtn"));
   if (on) paintSorter();
 }
 function show(i) {
