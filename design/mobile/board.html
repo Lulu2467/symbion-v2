@@ -1781,33 +1781,58 @@
   .cs-acts button.cs-follow-btn { background: #111; color: #fff; border-color: #111; }
   .cs-acts button.cs-follow-btn.is-on { background: #fff; color: #111; border-color: #e6e6e6; }
   .cs-groups {
-    position: absolute; inset: 0; z-index: 8; background: rgba(0,0,0,.28);
-    display: flex; align-items: center; justify-content: center; padding: 28px 24px;
+    position: absolute; left: 0; right: 0; top: 54px; bottom: 0;
+    z-index: 24; background: #fff;
+    display: flex; flex-direction: column;
   }
   .cs-groups[hidden] { display: none; }
-  .cs-groups-sheet {
-    width: 100%; max-width: 300px; background: #fff; border-radius: 16px;
-    padding: 16px 16px 10px; max-height: 62%; overflow-y: auto; scrollbar-width: none;
-    box-shadow: 0 16px 40px rgba(0,0,0,.16);
+  .cs-groups-scroll {
+    flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none;
+    padding: 0 0 28px;
   }
-  .cs-groups-sheet::-webkit-scrollbar { display: none; }
-  .cs-groups-sheet h2 { margin: 0 0 8px; font-size: 17px; line-height: 22px; }
-  .cs-groups-empty { margin: 8px 0 12px; color: #656d76; font-size: 14px; line-height: 20px; }
-  .cs-groups-sheet button.cs-group {
-    display: flex; align-items: center; gap: 10px; width: 100%;
-    min-height: 52px; padding: 8px 0; border: 0; background: transparent;
-    font: inherit; text-align: left; color: #1a1d21;
+  .cs-groups-scroll::-webkit-scrollbar { display: none; }
+  .cs-groups-bar {
+    position: sticky; top: 0; z-index: 6;
+    display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px;
+    align-items: center; min-height: 48px; padding: 0 8px;
+    background: #fff;
+    transition: transform 180ms ease-out;
   }
-  .cs-groups-sheet button.cs-group + button.cs-group { box-shadow: inset 0 1px 0 #f0f1f3; }
+  .cs-groups-bar b {
+    text-align: center; font-size: 17px; line-height: 22px; font-weight: 700; color: #111;
+  }
+  .cs-groups-back {
+    width: 44px; height: 44px; border: 0; background: transparent; color: #111;
+    display: grid; place-items: center; padding: 0;
+  }
+  .cs-groups-empty { margin: 28px 16px 0; color: #656d76; font-size: 15px; line-height: 21px; }
+  .cs-group {
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: 14px 16px;
+  }
+  .cs-group + .cs-group { box-shadow: inset 0 1px 0 #f0f1f3; }
   .cs-group .av {
-    width: 36px; height: 36px; border-radius: 18px; background: #eef2f4;
-    display: grid; place-items: center; font-size: 11px; font-weight: 700; flex: none;
+    width: 44px; height: 44px; border-radius: 22px; background: #eef2f4; color: #1a1d21;
+    display: grid; place-items: center; font-size: 12px; font-weight: 700; flex: none;
   }
-  .cs-group .cs-group-name { flex: 1; min-width: 0; }
-  .cs-group b { font-size: 15px; line-height: 20px; font-weight: 650; }
-  .cs-group .cs-group-count { margin-left: 6px; color: #656d76; font-size: 13px; font-weight: 500; }
-  .cs-group .cs-group-join { flex: none; color: #3c7a94; font-size: 13px; font-weight: 600; }
-  .cs-group.is-joined .cs-group-join, .cs-group.is-locked .cs-group-join { color: #8b9198; }
+  .cs-group .cs-group-name { flex: 1; min-width: 0; padding-top: 1px; }
+  .cs-group b {
+    display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    font-size: 16px; line-height: 22px; font-weight: 650; color: #111;
+  }
+  .cs-group .cs-group-count { display: block; margin-top: 2px; color: #656d76; font-size: 13px; line-height: 18px; font-weight: 500; }
+  .cs-group .cs-group-about { display: block; margin-top: 4px; color: #3d434a; font-size: 14px; line-height: 20px; }
+  .cs-group-act {
+    flex: none; height: 32px; margin-top: 6px; padding: 0 14px; border: 0; border-radius: 16px;
+    background: #3c7a94; color: #fff; font: inherit; font-size: 13px; font-weight: 600;
+  }
+  .cs-group-act.is-open { background: #111; }
+  .cs-group-act:active { transform: scale(0.96); }
+  .cs-group-state { flex: none; margin-top: 12px; color: #656d76; font-size: 13px; line-height: 18px; font-weight: 600; }
+  @media (prefers-reduced-motion: reduce) {
+    .cs-group-act:active { transform: none; }
+    .cs-groups-bar { transition: none; }
+  }
   .cs-tabs {
     display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr);
     padding: 4px 0 0; border-bottom: 1px solid #f0f1f3;
@@ -2226,6 +2251,7 @@
   .phone.chrome-away .onboard-bar,
   .cs-post-page.chrome-away .cs-post-bar,
   .cs-find-sheet.chrome-away .cs-find-bar,
+  .cs-groups.chrome-away .cs-groups-bar,
   .gi-page.chrome-away .navline {
     transform: translateY(calc(-100% - 16px));
     pointer-events: none;
@@ -3758,8 +3784,11 @@
         <div class="cs-pane" data-pane="mall" hidden><p class="cs-mall">Token Mall waits for the Token wallet.</p></div>
       </div>
       <div class="cs-groups" hidden>
-        <div class="cs-groups-sheet" role="dialog" aria-modal="true" aria-label="Groups">
-          <h2>Groups</h2>
+        <div class="cs-groups-scroll">
+          <div class="cs-groups-bar">
+            <button class="cs-groups-back" type="button" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 6L9 12l6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <b>Groups</b>
+          </div>
           <div class="cs-group-list"></div>
         </div>
       </div>
@@ -3849,8 +3878,11 @@
         <div class="cs-pane" data-pane="mall" hidden><p class="cs-mall">Token Mall waits for the Token wallet.</p></div>
       </div>
       <div class="cs-groups" hidden>
-        <div class="cs-groups-sheet" role="dialog" aria-modal="true" aria-label="Groups">
-          <h2>Groups</h2>
+        <div class="cs-groups-scroll">
+          <div class="cs-groups-bar">
+            <button class="cs-groups-back" type="button" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 6L9 12l6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <b>Groups</b>
+          </div>
           <div class="cs-group-list"></div>
         </div>
       </div>
@@ -4183,7 +4215,7 @@ function slideBar(bar, to, startX) {
 function show(name) {
   if (name === "home") name = "cosmo-home";
   if (name === "cosmo-entry") name = "cosmo";
-  document.querySelectorAll(".cs-reply-sheet, .cs-post-page").forEach((node) => { node.hidden = true; });
+  document.querySelectorAll(".cs-reply-sheet, .cs-post-page, .cs-groups").forEach((node) => { node.hidden = true; });
   const chatsMenu = document.querySelector(".phone.chats .chats-plus-menu");
   const chatsPlusBtn = document.querySelector(".phone.chats .icon-btn");
   if (chatsMenu) chatsMenu.hidden = true;
@@ -5865,7 +5897,7 @@ if (sim) {
       const last = Number(scroll.dataset.chromeY || 0);
       const dy = y - last;
       scroll.dataset.chromeY = String(y);
-      const host = scroll.closest(".cs-post-page, .cs-find-sheet, .gi-page") || phone;
+      const host = scroll.closest(".cs-post-page, .cs-find-sheet, .cs-groups, .gi-page") || phone;
       if (y <= 4) host.classList.remove("chrome-away");
       else if (dy > 6) host.classList.add("chrome-away");
       else if (dy < -6) host.classList.remove("chrome-away");
@@ -7300,13 +7332,13 @@ if (sim) {
 
   const COSMO_GROUPS = {
     roland: [
-      { id: "hip", name: "Heavy-ion Physics", members: 8, joined: true, locked: false },
-      { id: "notes", name: "Section notes", members: 5, joined: true, locked: false },
-      { id: "qgp", name: "QGP reading group", members: 3, joined: true, locked: false },
-      { id: "lab", name: "sPHENIX lab", members: 4, joined: true, locked: false },
-      { id: "office", name: "Office hours", members: 2, joined: false, locked: true },
-      { id: "board", name: "Open QGP board", members: 1, joined: false, locked: false },
-      { id: "seminar", name: "Heavy seminar", members: 1, joined: false, locked: false }
+      { id: "hip", name: "Heavy-ion Physics", members: 8, joined: true, locked: false, about: "Lecture group for Heavy-ion Physics." },
+      { id: "notes", name: "Section notes", members: 5, joined: true, locked: false, about: "Shared notes for the section." },
+      { id: "qgp", name: "QGP reading group", members: 3, joined: true, locked: false, about: "Reading group for the QGP notes." },
+      { id: "lab", name: "sPHENIX lab", members: 4, joined: true, locked: false, about: "Lab plots and sample files." },
+      { id: "office", name: "Office hours", members: 2, joined: false, locked: true, about: "TA hours for Heavy-ion Physics." },
+      { id: "board", name: "Open QGP board", members: 1, joined: false, locked: false, about: "Anyone in the course can join." },
+      { id: "seminar", name: "Heavy seminar", members: 1, joined: false, locked: false, about: "Weekly seminar for Heavy-ion Physics." }
     ],
     luo: []
   };
@@ -7450,28 +7482,55 @@ if (sim) {
       }
       rows.forEach((group) => {
         const joined = group.joined || cosmoGroupJoined.has(group.id);
-        const row = document.createElement("button");
+        const count = group.members + (joined && !group.joined ? 1 : 0);
+        const row = document.createElement("div");
         row.className = "cs-group" + (joined ? " is-joined" : "") + (group.locked && !joined ? " is-locked" : "");
-        row.type = "button";
-        row.innerHTML = '<span class="av"></span><span class="cs-group-name"><b></b><span class="cs-group-count"></span></span><span class="cs-group-join"></span>';
-        row.querySelector(".av").textContent = group.name.slice(0, 2).toUpperCase();
-        row.querySelector("b").textContent = group.name;
-        row.querySelector(".cs-group-count").textContent = String(group.members + (joined && !group.joined ? 1 : 0));
-        row.querySelector(".cs-group-join").textContent = group.locked && !joined ? "Locked" : (joined ? "Joined" : "Join");
-        row.addEventListener("click", () => {
-          if (group.locked && !joined) return;
-          if (!joined) {
-            cosmoGroupJoined.add(group.id);
-            paintGroupRows();
-            return;
-          }
-          if (group.id === "hip") {
+        const av = document.createElement("span");
+        av.className = "av";
+        av.textContent = group.name.slice(0, 2).toUpperCase();
+        const copy = document.createElement("span");
+        copy.className = "cs-group-name";
+        const title = document.createElement("b");
+        title.textContent = group.name;
+        const meta = document.createElement("span");
+        meta.className = "cs-group-count";
+        meta.textContent = count === 1 ? "1 member" : count + " members";
+        copy.append(title, meta);
+        if (group.about) {
+          const about = document.createElement("span");
+          about.className = "cs-group-about";
+          about.textContent = group.about;
+          copy.appendChild(about);
+        }
+        row.append(av, copy);
+        if (joined && group.id === "hip") {
+          const open = document.createElement("button");
+          open.className = "cs-group-act is-open";
+          open.type = "button";
+          open.textContent = "Open";
+          open.addEventListener("click", () => {
             closeGroups();
             openListedChat("hip");
             threadPhone.dataset.back = back;
             show("thread");
-          }
-        });
+          });
+          row.appendChild(open);
+        } else if (!joined && !group.locked) {
+          const join = document.createElement("button");
+          join.className = "cs-group-act";
+          join.type = "button";
+          join.textContent = "Join";
+          join.addEventListener("click", () => {
+            cosmoGroupJoined.add(group.id);
+            paintGroupRows();
+          });
+          row.appendChild(join);
+        } else {
+          const state = document.createElement("span");
+          state.className = "cs-group-state";
+          state.textContent = group.locked && !joined ? "Invite only" : "Joined";
+          row.appendChild(state);
+        }
         list.appendChild(row);
       });
     };
@@ -7501,9 +7560,9 @@ if (sim) {
       paintGroupRows();
       sheet.hidden = false;
     });
-    if (sheet) sheet.addEventListener("click", (event) => {
-      if (event.target === sheet) closeGroups();
-    });
+    const groupsBack = phone.querySelector(".cs-groups-back");
+    if (groupsBack) groupsBack.addEventListener("click", closeGroups);
+    if (sheet) bindChromeScroll(phone, sheet.querySelector(".cs-groups-scroll"));
   });
 
 
