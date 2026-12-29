@@ -9885,11 +9885,15 @@ if (sim) {
       const { imgs, step, max } = metrics();
       if (imgs.length < 2) return;
       const x = gallery.scrollLeft;
-      const shrink = Math.min(1, Math.max(0, x / step));
       const progress = max ? (x / max) * (imgs.length - 1) : 0;
       if (avatar) {
-        const scale = reduce ? (shrink >= 0.5 ? 0.72 : 1) : (1 - 0.28 * shrink);
-        avatar.style.transform = "scale(" + scale + ")";
+        avatar.style.transform = "";
+        const avatarBox = avatar.getBoundingClientRect();
+        const leadLeft = Math.min(...imgs.map((img) => img.getBoundingClientRect().left));
+        const overlap = avatarBox.right - leadLeft;
+        const shrink = Math.min(1, Math.max(0, overlap / Math.max(1, avatarBox.width)));
+        const scale = shrink === 0 ? 1 : (reduce ? (shrink >= 0.5 ? 0.72 : 1) : (1 - 0.28 * shrink));
+        avatar.style.transform = scale === 1 ? "" : "scale(" + scale + ")";
       }
       dashes.forEach((dash, i) => {
         const on = Math.max(0, 1 - Math.abs(i - progress));
