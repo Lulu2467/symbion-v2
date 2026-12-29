@@ -2083,12 +2083,24 @@
   .cs-miss[hidden], .cs-pane[hidden] { display: none; }
 
   .phone.cosmo-home { background: #fff; }
-  .phone.cosmo-home .scroll { height: 790px; padding: 2px 0 118px; overflow-y: auto; scrollbar-width: none; }
+  .phone.cosmo-home .scroll { height: 790px; padding: 0 0 118px; overflow-y: auto; scrollbar-width: none; }
   .phone.cosmo-home .scroll::-webkit-scrollbar { display: none; }
   .phone.cosmo-home .head { margin-bottom: 8px; padding: 0 20px; }
   .phone.cosmo-home .ch-top {
-    position: relative; display: flex; align-items: center; justify-content: center;
-    min-height: 48px; padding: 0 16px;
+    position: sticky; top: 0; z-index: 6;
+    display: flex; align-items: center; justify-content: center;
+    min-height: 48px; padding: 0 16px; background: #fff;
+    transition: transform 180ms ease-out;
+  }
+  .phone.cosmo-home .tab-dock { transition: transform 180ms ease-out; }
+  .phone.cosmo-home.chrome-away .ch-top { transform: translateY(calc(-100% - 8px)); }
+  .phone.cosmo-home.chrome-away .tab-dock {
+    transform: translateY(calc(100% + 28px));
+    pointer-events: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .phone.cosmo-home .ch-top,
+    .phone.cosmo-home .tab-dock { transition: none; }
   }
   .phone.cosmo-home .ch-tabs { display: flex; align-items: center; gap: 8px; }
   .phone.cosmo-home .ch-tabs button {
@@ -4057,6 +4069,12 @@ function show(name) {
     if (meMoreNow) meMoreNow.setAttribute("aria-expanded", "false");
   }
   if (name === "me" && typeof window.paintMeFollows === "function") window.paintMeFollows();
+  if (name === "cosmo-home") {
+    const home = document.querySelector(".phone.cosmo-home");
+    const homeScroll = home && home.querySelector(".scroll");
+    home?.classList.remove("chrome-away");
+    if (homeScroll) homeScroll.dataset.chromeY = String(homeScroll.scrollTop);
+  }
   if (tabFor[name] === undefined) return;
   const next = tabFor[name];
   tabIndex = next;
@@ -5653,6 +5671,17 @@ if (sim) {
     show(document.querySelector(".phone.roland").dataset.back || "cosmo-home");
   });
   const cosmoHome = document.querySelector(".phone.cosmo-home");
+  const cosmoFeedScroll = cosmoHome.querySelector(".scroll");
+  cosmoFeedScroll.dataset.chromeY = "0";
+  cosmoFeedScroll.addEventListener("scroll", () => {
+    const y = cosmoFeedScroll.scrollTop;
+    const last = Number(cosmoFeedScroll.dataset.chromeY || 0);
+    const dy = y - last;
+    cosmoFeedScroll.dataset.chromeY = String(y);
+    if (y <= 4) cosmoHome.classList.remove("chrome-away");
+    else if (dy > 6) cosmoHome.classList.add("chrome-away");
+    else if (dy < -6) cosmoHome.classList.remove("chrome-away");
+  }, { passive: true });
   const cosmoQuery = cosmoHome.querySelector("input");
   const cosmoMiss = cosmoHome.querySelector(".cosmo-miss");
   const cosmoClear = cosmoHome.querySelector(".search-clear");
