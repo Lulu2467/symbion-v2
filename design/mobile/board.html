@@ -2835,6 +2835,7 @@
   }
   .me-quick button:active { background: #eceff2; }
   .me-quick svg, .me-quick img { width: 22px; height: 22px; display: block; object-fit: contain; }
+  .me-quick button[data-me-go="cosmo"] svg { color: #1a1d21; }
   .me-rows { margin: 8px 16px 0; }
   .me-rows button {
     display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 52px; padding: 0;
@@ -2851,7 +2852,7 @@
   .me-post-list .cs-post > :not(.cs-post-who) { margin-left: 36px; }
   .me-post-list .cs-actions { width: calc(100% - 36px); }
   .me-cosmo { margin: 16px; padding: 20px 16px; border-radius: 16px; background: #f5f8fa; text-align: center; }
-  .me-cosmo img { width: 36px; height: 36px; }
+  .me-cosmo img, .me-cosmo svg { width: 36px; height: 36px; color: #1a1d21; }
   .me-cosmo b { display: block; margin-top: 10px; font-size: 16px; line-height: 22px; }
   .me-cosmo p { margin: 6px 0 0; color: #656d76; font-size: 14px; line-height: 20px; }
   .me-saved-row {
@@ -4230,7 +4231,7 @@
           <button class="me-follows" type="button"><b>0</b> Following</button>
         </div>
         <div class="me-quick">
-          <button type="button" data-me-go="cosmo"><img src="cosmo-mark.png" alt=""><span>My Cosmo</span></button>
+          <button type="button" data-me-go="cosmo"><svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M13.4926 7.10399C13.7389 7.68677 13.875 8.32738 13.875 8.9998C13.875 11.6922 11.6924 13.8748 9 13.8748C8.32758 13.8748 7.68694 13.7387 7.10417 13.4924M5.3664 12.2499C4.59442 11.3874 4.125 10.2485 4.125 8.9998C4.125 7.11339 5.19648 5.47721 6.76405 4.66669" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.55397 11.1003C3.65457 12.5533 3.32574 13.7278 3.79987 14.2011C4.63417 15.0339 7.63875 13.3804 10.5108 10.508C13.3828 7.63549 15.0348 4.63175 14.2004 3.79892C14.0542 3.65294 13.8413 3.58335 13.5741 3.58331" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.3542 4.09113V4.93748M10.3542 4.93748V5.78383M10.3542 4.93748H9.67708M10.3542 4.93748H11.0312M11.7083 4.93748L11.1209 4.74168C10.8514 4.65182 10.6398 4.44029 10.55 4.17071L10.3542 3.58331L10.1584 4.17071C10.0685 4.44029 9.85697 4.65182 9.58738 4.74168L9 4.93748L9.58738 5.13328C9.85697 5.22314 10.0685 5.43467 10.1584 5.70425L10.3542 6.29165L10.55 5.70425C10.6398 5.43467 10.8514 5.22314 11.1209 5.13328L11.7083 4.93748Z" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/></svg><span>My Cosmo</span></button>
           <button type="button" data-me-go="posts"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7.5 3.5h6.2L18.5 8.3V20a1.5 1.5 0 0 1-1.5 1.5h-9.5A1.5 1.5 0 0 1 6 20V5A1.5 1.5 0 0 1 7.5 3.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M13.5 3.5V8H18M9.5 13h5M9.5 16.5h3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>My posts</span></button>
           <button type="button" data-me-go="saved"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 5.5A2.5 2.5 0 0 1 8.5 3h7A2.5 2.5 0 0 1 18 5.5V21l-6-3.5L6 21V5.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><span>Saved</span></button>
         </div>
@@ -7175,7 +7176,7 @@ if (sim) {
   mePostsSub.list.className = "me-post-list";
   const meCosmoSub = makeMeSub("cosmo", "My Cosmo");
   meCosmoSub.empty.hidden = true;
-  meCosmoSub.list.innerHTML = '<div class="me-cosmo"><img src="cosmo-mark.png" alt=""><b>You don\'t have a Cosmo yet</b><p>Create and manage your Cosmo in Symbion Studio.</p></div>';
+  meCosmoSub.list.innerHTML = '<div class="me-cosmo"><svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M13.4926 7.10399C13.7389 7.68677 13.875 8.32738 13.875 8.9998C13.875 11.6922 11.6924 13.8748 9 13.8748C8.32758 13.8748 7.68694 13.7387 7.10417 13.4924M5.3664 12.2499C4.59442 11.3874 4.125 10.2485 4.125 8.9998C4.125 7.11339 5.19648 5.47721 6.76405 4.66669" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.55397 11.1003C3.65457 12.5533 3.32574 13.7278 3.79987 14.2011C4.63417 15.0339 7.63875 13.3804 10.5108 10.508C13.3828 7.63549 15.0348 4.63175 14.2004 3.79892C14.0542 3.65294 13.8413 3.58335 13.5741 3.58331" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.3542 4.09113V4.93748M10.3542 4.93748V5.78383M10.3542 4.93748H9.67708M10.3542 4.93748H11.0312M11.7083 4.93748L11.1209 4.74168C10.8514 4.65182 10.6398 4.44029 10.55 4.17071L10.3542 3.58331L10.1584 4.17071C10.0685 4.44029 9.85697 4.65182 9.58738 4.74168L9 4.93748L9.58738 5.13328C9.85697 5.22314 10.0685 5.43467 10.1584 5.70425L10.3542 6.29165L10.55 5.70425C10.6398 5.43467 10.8514 5.22314 11.1209 5.13328L11.7083 4.93748Z" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/></svg><b>You don\'t have a Cosmo yet</b><p>Create and manage your Cosmo in Symbion Studio.</p></div>';
   mePhone.querySelectorAll("[data-me-go]").forEach((btn) => {
     btn.addEventListener("click", () => {
       paintMeSaved();
