@@ -231,8 +231,8 @@
     display: flex; align-items: center; gap: 8px;
   }
   .tabbar {
-    position: relative; width: 320px; height: 56px;
-    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+    position: relative; width: 240px; height: 56px;
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
     background: #fff; border-radius: 28px;
     box-shadow: inset 0 0 0 1px rgba(0,0,0,.1), 0 8px 22px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.04);
   }
@@ -245,7 +245,7 @@
   .tabbar.no-move .tab { transition: none; }
   .tabbar[data-i="1"] .lens { transform: translateX(80px); }
   .tabbar[data-i="2"] .lens { transform: translateX(160px); }
-  .tabbar[data-i="3"] .lens { transform: translateX(240px); }
+  .col:has(.phone.home) { display: none; }
   .tab .ico .cosmo-on { display: none; }
   .tab.on .ico .cosmo-off { display: none; }
   .tab.on .ico .cosmo-on { display: block; }
@@ -2459,11 +2459,10 @@
         </div>
       </div>
       <div class="tab-dock">
-      <nav class="tabbar" data-i="0" aria-label="Primary">
+      <nav class="tabbar" data-i="1" aria-label="Primary">
         <span class="lens" aria-hidden="true"></span>
-        <button class="tab on" type="button"><span class="ico"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.9896V14.5C3 17.7998 3 19.4497 4.02513 20.4749C5.05025 21.5 6.70017 21.5 10 21.5H14C17.2998 21.5 18.9497 21.5 19.9749 20.4749C21 19.4497 21 17.7998 21 14.5V11.9896C21 10.3083 21 9.46773 20.6441 8.74005C20.2882 8.01237 19.6247 7.49628 18.2976 6.46411L16.2976 4.90855C14.2331 3.30285 13.2009 2.5 12 2.5C10.7991 2.5 9.76689 3.30285 7.70242 4.90855L5.70241 6.46411C4.37533 7.49628 3.71179 8.01237 3.3559 8.74005C3 9.46773 3 10.3083 3 11.9896Z"/><path class="slot" d="M16 17H8"/></svg></span></button>
         <button class="tab" type="button"><span class="ico"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21.9598 12.9919C21.6856 17.2342 18.3536 20.6134 14.1706 20.8915C13.4574 20.9389 12.7285 21.001 12 21.001C10.4054 21.001 8.95127 20.8637 7.44544 20.2902C7.44544 20.2902 5.56108 21.7589 3.69962 21.4587C3.31009 21.3959 3.11532 21.3644 3.00091 21.1343C2.8865 20.9042 3.00788 20.6756 3.25063 20.2185C3.65964 19.4483 3.92248 18.6737 3.80076 17.8306C3.73703 17.3892 3.50433 16.9974 3.27644 16.6136L3.26529 16.5948C2.62637 15.5188 2.12462 14.2975 2.04024 12.9919C1.98659 12.1617 1.98659 11.3019 2.04024 10.4717C2.31441 6.22935 5.64639 2.85011 9.8294 2.57205C11.2536 2.47738 12.7435 2.47719 14.1706 2.57205C18.3536 2.85011 21.6856 6.22935 21.9598 10.4717C22.0134 11.3019 22.0134 12.1617 21.9598 12.9919Z"/><path class="lines" d="M8.75 14.501H15.25M8.75 9.50098H12.25"/></svg></span></button>
-        <button class="tab" type="button"><span class="ico"><svg class="cosmo-off" viewBox="0 0 18 18" aria-hidden="true"><use href="#i-cosmo"/></svg><svg class="cosmo-on" viewBox="0 0 18 18" aria-hidden="true"><use href="#i-cosmo-on"/></svg></span></button>
+        <button class="tab on" type="button"><span class="ico"><svg class="cosmo-off" viewBox="0 0 18 18" aria-hidden="true"><use href="#i-cosmo"/></svg><svg class="cosmo-on" viewBox="0 0 18 18" aria-hidden="true"><use href="#i-cosmo-on"/></svg></span></button>
         <button class="tab" type="button"><span class="ico"><svg class="person" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="4"/><path d="M12 14C7 14 4 16.5 4 19C4 20.1046 4.89543 21 6 21H18C19.1046 21 20 20.1046 20 19C20 16.5 17 14 12 14Z"/></svg></span></button>
       </nav>
       </div>
@@ -2614,9 +2613,8 @@
       </div>
       
       <div class="tab-dock">
-      <nav class="tabbar" data-i="1" aria-label="Primary">
+      <nav class="tabbar" data-i="0" aria-label="Primary">
         <span class="lens" aria-hidden="true"></span>
-        <button class="tab" type="button"><span class="ico"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.9896V14.5C3 17.7998 3 19.4497 4.02513 20.4749C5.05025 21.5 6.70017 21.5 10 21.5H14C17.2998 21.5 18.9497 21.5 19.9749 20.4749C21 19.4497 21 17.7998 21 14.5V11.9896C21 10.3083 21 9.46773 20.6441 8.74005C20.2882 8.01237 19.6247 7.49628 18.2976 6.46411L16.2976 4.90855C14.2331 3.30285 13.2009 2.5 12 2.5C10.7991 2.5 9.76689 3.30285 7.70242 4.90855L5.70241 6.46411C4.37533 7.49628 3.71179 8.01237 3.3559 8.74005C3 9.46773 3 10.3083 3 11.9896Z"/><path class="slot" d="M16 17H8"/></svg></span></button>
         <button class="tab on" type="button"><span class="ico"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21.9598 12.9919C21.6856 17.2342 18.3536 20.6134 14.1706 20.8915C13.4574 20.9389 12.7285 21.001 12 21.001C10.4054 21.001 8.95127 20.8637 7.44544 20.2902C7.44544 20.2902 5.56108 21.7589 3.69962 21.4587C3.31009 21.3959 3.11532 21.3644 3.00091 21.1343C2.8865 20.9042 3.00788 20.6756 3.25063 20.2185C3.65964 19.4483 3.92248 18.6737 3.80076 17.8306C3.73703 17.3892 3.50433 16.9974 3.27644 16.6136L3.26529 16.5948C2.62637 15.5188 2.12462 14.2975 2.04024 12.9919C1.98659 12.1617 1.98659 11.3019 2.04024 10.4717C2.31441 6.22935 5.64639 2.85011 9.8294 2.57205C11.2536 2.47738 12.7435 2.47719 14.1706 2.57205C18.3536 2.85011 21.6856 6.22935 21.9598 10.4717C22.0134 11.3019 22.0134 12.1617 21.9598 12.9919Z"/><path class="lines" d="M8.75 14.501H15.25M8.75 9.50098H12.25"/></svg></span></button>
         <button class="tab" type="button"><span class="ico"><svg class="cosmo-off" viewBox="0 0 18 18" aria-hidden="true"><use href="#i-cosmo"/></svg><svg class="cosmo-on" viewBox="0 0 18 18" aria-hidden="true"><use href="#i-cosmo-on"/></svg></span></button>
         <button class="tab" type="button"><span class="ico"><svg class="person" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="4"/><path d="M12 14C7 14 4 16.5 4 19C4 20.1046 4.89543 21 6 21H18C19.1046 21 20 20.1046 20 19C20 16.5 17 14 12 14Z"/></svg></span></button>
@@ -2778,9 +2776,8 @@
         <p class="cosmo-miss" hidden>No avatars match.</p>
       </div>
       <div class="tab-dock">
-      <nav class="tabbar" data-i="2" aria-label="Primary">
+      <nav class="tabbar" data-i="1" aria-label="Primary">
         <span class="lens" aria-hidden="true"></span>
-        <button class="tab" type="button"><span class="ico"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.9896V14.5C3 17.7998 3 19.4497 4.02513 20.4749C5.05025 21.5 6.70017 21.5 10 21.5H14C17.2998 21.5 18.9497 21.5 19.9749 20.4749C21 19.4497 21 17.7998 21 14.5V11.9896C21 10.3083 21 9.46773 20.6441 8.74005C20.2882 8.01237 19.6247 7.49628 18.2976 6.46411L16.2976 4.90855C14.2331 3.30285 13.2009 2.5 12 2.5C10.7991 2.5 9.76689 3.30285 7.70242 4.90855L5.70241 6.46411C4.37533 7.49628 3.71179 8.01237 3.3559 8.74005C3 9.46773 3 10.3083 3 11.9896Z"/><path class="slot" d="M16 17H8"/></svg></span></button>
         <button class="tab" type="button"><span class="ico"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21.9598 12.9919C21.6856 17.2342 18.3536 20.6134 14.1706 20.8915C13.4574 20.9389 12.7285 21.001 12 21.001C10.4054 21.001 8.95127 20.8637 7.44544 20.2902C7.44544 20.2902 5.56108 21.7589 3.69962 21.4587C3.31009 21.3959 3.11532 21.3644 3.00091 21.1343C2.8865 20.9042 3.00788 20.6756 3.25063 20.2185C3.65964 19.4483 3.92248 18.6737 3.80076 17.8306C3.73703 17.3892 3.50433 16.9974 3.27644 16.6136L3.26529 16.5948C2.62637 15.5188 2.12462 14.2975 2.04024 12.9919C1.98659 12.1617 1.98659 11.3019 2.04024 10.4717C2.31441 6.22935 5.64639 2.85011 9.8294 2.57205C11.2536 2.47738 12.7435 2.47719 14.1706 2.57205C18.3536 2.85011 21.6856 6.22935 21.9598 10.4717C22.0134 11.3019 22.0134 12.1617 21.9598 12.9919Z"/><path class="lines" d="M8.75 14.501H15.25M8.75 9.50098H12.25"/></svg></span></button>
         <button class="tab on" type="button"><span class="ico"><svg class="cosmo-off" viewBox="0 0 18 18" aria-hidden="true"><use href="#i-cosmo"/></svg><svg class="cosmo-on" viewBox="0 0 18 18" aria-hidden="true"><use href="#i-cosmo-on"/></svg></span></button>
         <button class="tab" type="button"><span class="ico"><svg class="person" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="4"/><path d="M12 14C7 14 4 16.5 4 19C4 20.1046 4.89543 21 6 21H18C19.1046 21 20 20.1046 20 19C20 16.5 17 14 12 14Z"/></svg></span></button>
@@ -3139,9 +3136,8 @@
         </button>
       </div>
       <div class="tab-dock">
-      <nav class="tabbar" data-i="3" aria-label="Primary">
+      <nav class="tabbar" data-i="2" aria-label="Primary">
         <span class="lens" aria-hidden="true"></span>
-        <button class="tab" type="button"><span class="ico"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.9896V14.5C3 17.7998 3 19.4497 4.02513 20.4749C5.05025 21.5 6.70017 21.5 10 21.5H14C17.2998 21.5 18.9497 21.5 19.9749 20.4749C21 19.4497 21 17.7998 21 14.5V11.9896C21 10.3083 21 9.46773 20.6441 8.74005C20.2882 8.01237 19.6247 7.49628 18.2976 6.46411L16.2976 4.90855C14.2331 3.30285 13.2009 2.5 12 2.5C10.7991 2.5 9.76689 3.30285 7.70242 4.90855L5.70241 6.46411C4.37533 7.49628 3.71179 8.01237 3.3559 8.74005C3 9.46773 3 10.3083 3 11.9896Z"/><path class="slot" d="M16 17H8"/></svg></span></button>
         <button class="tab" type="button"><span class="ico"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21.9598 12.9919C21.6856 17.2342 18.3536 20.6134 14.1706 20.8915C13.4574 20.9389 12.7285 21.001 12 21.001C10.4054 21.001 8.95127 20.8637 7.44544 20.2902C7.44544 20.2902 5.56108 21.7589 3.69962 21.4587C3.31009 21.3959 3.11532 21.3644 3.00091 21.1343C2.8865 20.9042 3.00788 20.6756 3.25063 20.2185C3.65964 19.4483 3.92248 18.6737 3.80076 17.8306C3.73703 17.3892 3.50433 16.9974 3.27644 16.6136L3.26529 16.5948C2.62637 15.5188 2.12462 14.2975 2.04024 12.9919C1.98659 12.1617 1.98659 11.3019 2.04024 10.4717C2.31441 6.22935 5.64639 2.85011 9.8294 2.57205C11.2536 2.47738 12.7435 2.47719 14.1706 2.57205C18.3536 2.85011 21.6856 6.22935 21.9598 10.4717C22.0134 11.3019 22.0134 12.1617 21.9598 12.9919Z"/><path class="lines" d="M8.75 14.501H15.25M8.75 9.50098H12.25"/></svg></span></button>
         <button class="tab" type="button"><span class="ico"><svg class="cosmo-off" viewBox="0 0 18 18" aria-hidden="true"><use href="#i-cosmo"/></svg><svg class="cosmo-on" viewBox="0 0 18 18" aria-hidden="true"><use href="#i-cosmo-on"/></svg></span></button>
         <button class="tab on" type="button"><span class="ico"><svg class="person" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="4"/><path d="M12 14C7 14 4 16.5 4 19C4 20.1046 4.89543 21 6 21H18C19.1046 21 20 20.1046 20 19C20 16.5 17 14 12 14Z"/></svg></span></button>
@@ -3331,7 +3327,7 @@
 </div>
 <script>
 const params = new URLSearchParams(location.search);
-const shot = params.get("s");
+const shot = params.get("s") === "home" ? "cosmo-home" : params.get("s");
 const sim = !shot && !params.has("board");
 if (shot) document.body.dataset.shot = shot;
 if (shot === "history") document.querySelector(".phone.history .models").hidden = false;
@@ -3367,8 +3363,8 @@ const screenOf = {
   login: "login",
   onboarding: "onboard",
 };
-const tabFor = { home: 0, chats: 1, "cosmo-home": 2, me: 3 };
-let tabIndex = 0;
+const tabFor = { chats: 0, "cosmo-home": 1, me: 2 };
+let tabIndex = 1;
 function syncThreadDock() {
   const phone = document.querySelector(".phone.thread");
   if (!phone) return;
@@ -3430,6 +3426,7 @@ function slideBar(bar, to, startX) {
   });
 }
 function show(name) {
+  if (name === "home") name = "cosmo-home";
   const chatsMenu = document.querySelector(".phone.chats .chats-plus-menu");
   const chatsPlusBtn = document.querySelector(".phone.chats .icon-btn");
   if (chatsMenu) chatsMenu.hidden = true;
@@ -4264,12 +4261,12 @@ if (!sim) restoreAddedFriends();
 if (sim) {
   fit();
   window.addEventListener("resize", fit);
-  show("home");
+  show("cosmo-home");
 }
 
 document.querySelectorAll(".tabbar").forEach((bar) => {
-  const names = ["Home", "Chats", "Cosmo", "Me"];
-  const screens = ["home", "chats", "cosmo-home", "me"];
+  const names = ["Chats", "Cosmo", "Me"];
+  const screens = ["chats", "cosmo-home", "me"];
   [...bar.querySelectorAll(".tab")].forEach((tab, i) => {
     tab.setAttribute("aria-label", names[i]);
     tab.addEventListener("click", () => {
@@ -4342,8 +4339,8 @@ if (sim) {
     "add-person": "chats",
     "create-group": "chats",
     added: "add-avatar",
-    history: "home",
-    schedule: "home",
+    history: "cosmo-home",
+    schedule: "cosmo-home",
     mail: "me",
     "mail-detail": "mail",
     profile: "me",
@@ -5058,7 +5055,7 @@ if (sim) {
     });
   })();
   document.querySelector(".phone.roland .back").addEventListener("click", () => {
-    show(document.querySelector(".phone.roland").dataset.back || "home");
+    show(document.querySelector(".phone.roland").dataset.back || "cosmo-home");
   });
   const cosmoHome = document.querySelector(".phone.cosmo-home");
   const cosmoQuery = cosmoHome.querySelector("input");
@@ -5152,7 +5149,7 @@ if (sim) {
   });
   page.querySelector(".new-chat").addEventListener("click", () => {
     resetChat();
-    show("home");
+    show("cosmo-home");
   });
   page.querySelectorAll(".models button").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -6325,14 +6322,14 @@ if (sim) {
   }
   const paintCittaThread = (liveLast) => {
     const model = modelName();
-    threadPhone.dataset.back = "home";
+    threadPhone.dataset.back = "cosmo-home";
     threadPhone.dataset.chat = "citta";
     threadPhone.dataset.model = model;
     threadPhone.classList.remove("is-roland");
     threadPhone.classList.remove("is-group");
     threadPhone.classList.remove("hide-names");
     threadPhone.querySelector(".navline").innerHTML = '<button class="back" type="button" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M15 6L9 12l6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="model-pill"><b>' + escapeChat(model) + "</b></span>";
-    threadPhone.querySelector(".back").addEventListener("click", () => show(threadPhone.dataset.back || "home"));
+    threadPhone.querySelector(".back").addEventListener("click", () => show(threadPhone.dataset.back || "cosmo-home"));
     [...threadScroll.children].filter((node) => !node.classList.contains("navline")).forEach((node) => node.remove());
     threadScroll.insertAdjacentHTML("beforeend", '<p class="chat-day">Today</p>');
     const rows = aiLogs[model] || [];
@@ -6611,7 +6608,7 @@ if (sim) {
   const enterAfterLogin = () => {
     let done = false;
     try { done = sessionStorage.getItem(ONBOARD_KEY) === "1"; } catch (_) {}
-    if (done) show("home");
+    if (done) show("cosmo-home");
     else startOnboarding();
   };
   const hideOnboardGuides = () => {
@@ -6621,7 +6618,7 @@ if (sim) {
     try { sessionStorage.setItem(ONBOARD_KEY, "1"); } catch (_) {}
     document.body.dataset.onboard = "";
     hideOnboardGuides();
-    show("home");
+    show("cosmo-home");
   };
   function syncOnboardGuide() {
     hideOnboardGuides();
@@ -6819,7 +6816,7 @@ if (sim) {
   page.querySelectorAll(".hist").forEach((btn) => {
     btn.addEventListener("click", () => {
       page.querySelectorAll(".hist").forEach((item) => item.classList.toggle("on", item === btn));
-      show("home");
+      show("cosmo-home");
     });
   });
 }
