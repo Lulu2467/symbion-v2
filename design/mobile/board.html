@@ -2299,7 +2299,7 @@
 
   .phone.cosmo-home { background: #fff; }
   .phone.cosmo-home .status { margin-bottom: -1px; }
-  .phone.cosmo-home .scroll { height: 790px; padding: 0 0 158px; overflow-y: auto; scrollbar-width: none; }
+  .phone.cosmo-home .scroll { height: 790px; padding: 0 0 158px; overflow-x: hidden; overflow-y: auto; scrollbar-width: none; }
   .phone.cosmo-home .scroll::-webkit-scrollbar { display: none; }
   .phone.cosmo-home .head { margin-bottom: 8px; padding: 0 20px; }
   .phone.cosmo-home .ch-top {
@@ -2395,16 +2395,35 @@
     .cs-post-bar,
     .cs-find-bar { transition: none; }
   }
-  .phone.cosmo-home .ch-tabs { display: flex; align-items: center; gap: 8px; }
+  .phone.cosmo-home .ch-tabs { position: relative; display: flex; align-items: center; gap: 8px; }
   .phone.cosmo-home .ch-tabs button {
     position: relative; min-width: 44px; min-height: 44px; padding: 0 10px 8px;
     border: 0; background: transparent; color: #656d76;
     font: inherit; font-size: 16px; line-height: 22px; font-weight: 500;
+    transition: color 220ms ease;
   }
   .phone.cosmo-home .ch-tabs button.on { color: #111; font-weight: 650; }
-  .phone.cosmo-home .ch-tabs button.on::after {
-    content: ""; position: absolute; left: 50%; bottom: 8px;
-    width: 20px; height: 2px; margin-left: -10px; border-radius: 1px; background: #111;
+  .phone.cosmo-home .ch-tab-ink {
+    position: absolute; left: 0; bottom: 8px; width: 20px; height: 2px;
+    border-radius: 1px; background: #111; pointer-events: none;
+    transition: transform 320ms cubic-bezier(.22, .8, .28, 1);
+  }
+  .phone.cosmo-home .ch-feed-stage { position: relative; }
+  .phone.cosmo-home .ch-feed,
+  .phone.cosmo-home .ch-feed-out,
+  .phone.cosmo-home .ch-feed-stage > .cosmo-miss {
+    transition: transform 320ms cubic-bezier(.22, .8, .28, 1);
+  }
+  .phone.cosmo-home .ch-feed-out {
+    position: absolute; left: 0; right: 0; top: 0;
+    pointer-events: none; background: #fff;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .phone.cosmo-home .ch-tabs button,
+    .phone.cosmo-home .ch-tab-ink,
+    .phone.cosmo-home .ch-feed,
+    .phone.cosmo-home .ch-feed-out,
+    .phone.cosmo-home .ch-feed-stage > .cosmo-miss { transition: none; }
   }
   .phone.cosmo-home .ch-find {
     position: absolute; right: 8px; top: 50%; width: 44px; height: 44px; margin-top: -22px;
@@ -3472,9 +3491,11 @@
           <div class="ch-tabs" role="tablist" aria-label="Cosmo feed">
             <button type="button" role="tab" data-feed="follow" aria-selected="false">Following</button>
             <button class="on" type="button" role="tab" data-feed="discover" aria-selected="true">Discover</button>
+            <i class="ch-tab-ink" aria-hidden="true"></i>
           </div>
           <button class="ch-find" type="button" aria-label="Search" aria-expanded="false"><svg width="22" height="22"><use href="#i-search"/></svg></button>
         </div>
+        <div class="ch-feed-stage">
         <div class="ch-feed">
           <div class="cs-composer" hidden>
             <textarea rows="3" placeholder="Write a post" aria-label="Write a post"></textarea>
@@ -3712,6 +3733,7 @@
         </article>
         </div>
         <p class="cosmo-miss" hidden>No posts match.</p>
+        </div>
       </div>
       <button class="cs-post-btn" type="button" aria-label="Post"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.001 4.00101V20.001"></path><path d="M20.001 12.001L4.00098 12.001"></path></svg></button>
       <div class="cs-find-sheet" hidden>
@@ -6557,16 +6579,72 @@ if (sim) {
     filterCosmo();
     cosmoQuery.focus();
   });
-  cosmoHome.querySelectorAll(".ch-tabs button").forEach((tab) => {
-    tab.addEventListener("click", () => {
-      cosmoFeed = tab.dataset.feed;
-      cosmoHome.querySelectorAll(".ch-tabs button").forEach((item) => {
-        const on = item === tab;
-        item.classList.toggle("on", on);
-        item.setAttribute("aria-selected", on ? "true" : "false");
-      });
-      filterCosmo();
+  const feedTabs = cosmoHome.querySelector(".ch-tabs");
+  const feedInk = cosmoHome.querySelector(".ch-tab-ink");
+  const feedStage = cosmoHome.querySelector(".ch-feed-stage");
+  const feedScroll = cosmoHome.querySelector(".scroll");
+  let feedSlideTimer = 0;
+  const placeFeedInk = () => {
+    const on = feedTabs.querySelector("button.on");
+    if (!on || !feedInk) return;
+    feedInk.style.transform = "translateX(" + (on.offsetLeft + (on.offsetWidth - 20) / 2) + "px)";
+  };
+  const paintFeedTabs = (tab) => {
+    cosmoFeed = tab.dataset.feed;
+    feedTabs.querySelectorAll("button").forEach((item) => {
+      const on = item === tab;
+      item.classList.toggle("on", on);
+      item.setAttribute("aria-selected", on ? "true" : "false");
     });
+    placeFeedInk();
+  };
+  const clearFeedSlide = () => {
+    clearTimeout(feedSlideTimer);
+    feedStage.querySelectorAll(".ch-feed-out").forEach((node) => node.remove());
+    feedStage.style.minHeight = "";
+    feedStage.querySelector(".ch-feed").style.transform = "";
+    cosmoMiss.style.transform = "";
+  };
+  const switchCosmoFeed = (tab) => {
+    if (tab.dataset.feed === cosmoFeed) return;
+    const dir = tab.dataset.feed === "discover" ? 1 : -1;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    clearFeedSlide();
+    if (reduce) {
+      paintFeedTabs(tab);
+      filterCosmo();
+      return;
+    }
+    const outgoing = document.createElement("div");
+    outgoing.className = "ch-feed-out";
+    outgoing.appendChild(feedStage.querySelector(".ch-feed").cloneNode(true));
+    if (!cosmoMiss.hidden) {
+      const miss = cosmoMiss.cloneNode(true);
+      outgoing.appendChild(miss);
+    }
+    feedStage.style.minHeight = feedStage.offsetHeight + "px";
+    feedStage.appendChild(outgoing);
+    paintFeedTabs(tab);
+    filterCosmo();
+    const incoming = feedStage.querySelector(".ch-feed");
+    incoming.style.transition = "none";
+    cosmoMiss.style.transition = "none";
+    outgoing.style.transition = "none";
+    incoming.style.transform = "translateX(" + (dir * 100) + "%)";
+    cosmoMiss.style.transform = "translateX(" + (dir * 100) + "%)";
+    outgoing.style.transform = "translateX(0)";
+    incoming.getBoundingClientRect();
+    incoming.style.transition = "";
+    cosmoMiss.style.transition = "";
+    outgoing.style.transition = "";
+    incoming.style.transform = "translateX(0)";
+    cosmoMiss.style.transform = "translateX(0)";
+    outgoing.style.transform = "translateX(" + (dir * -100) + "%)";
+    feedSlideTimer = setTimeout(clearFeedSlide, 340);
+  };
+  placeFeedInk();
+  feedTabs.querySelectorAll("button").forEach((tab) => {
+    tab.addEventListener("click", () => switchCosmoFeed(tab));
   });
   cosmoFind.addEventListener("click", () => {
     cosmoFindSheet.hidden = false;
