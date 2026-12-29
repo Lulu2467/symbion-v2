@@ -1914,17 +1914,7 @@
     .cs-pane-view .cs-pane { transition: none; }
   }
   .cs-tabs svg { width: 16px; height: 16px; flex: none; }
-  .cs-search svg { width: 16px; height: 16px; flex: none; }
   .cs-actions svg { width: 18px; height: 18px; display: block; }
-  .cs-toolbar { display: flex; align-items: center; gap: 8px; margin: 12px 16px 4px; }
-  .cs-search {
-    flex: 1; min-width: 0; height: 40px; border-radius: 20px; background: #fff;
-    border: 1px solid #e6e8eb;
-    display: flex; align-items: center; gap: 8px; padding: 0 12px; color: #9aa1a9;
-  }
-  .cs-search input, .cs-search input:focus, .cs-search input:focus-visible {
-    border: 0; background: transparent; outline: none; box-shadow: none; width: 100%; font: inherit; font-size: 14px; color: #111;
-  }
   .cs-post-btn {
     position: absolute; right: 14px; bottom: 26px; z-index: 3;
     width: 48px; height: 48px; border: 0; border-radius: 24px;
@@ -3919,9 +3909,6 @@
           <button type="button" data-pane="mall" aria-label="Token Mall"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3.324 13.011c.35-3.002.862-5.253 1.337-6.852c.389-1.312.584-1.968 1.382-2.563S7.657 3 9.289 3h5.422c1.632 0 2.448 0 3.246.596c.798.595.993 1.251 1.382 2.563c.475 1.599.987 3.85 1.338 6.852c.413 3.539.619 5.308-.574 6.648C18.909 21 16.976 21 13.108 21h-2.216c-3.868 0-5.801 0-6.995-1.34s-.986-3.11-.573-6.649"/><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 7a3 3 0 1 0 6 0"/></svg><span class="cs-tab-lab">Token Mall</span></button>
         </div>
         <div class="cs-pane" data-pane="threads">
-          <div class="cs-toolbar">
-            <label class="cs-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="6.25"/><path d="M16 16.5 20 20.5" stroke-linecap="round"/></svg><input type="search" placeholder="Search threads" aria-label="Search threads" autocomplete="off"></label>
-          </div>
           <article class="cs-post" data-find="skincare starts with this close-up">
           <div class="cs-post-who"><img src="../../assets/luo-wangyu.png" alt=""><b>骆王宇</b><span class="cs-verified" aria-hidden="true"><svg viewBox="0 0 1024 1024" aria-hidden="true"><path fill="#5396FF" d="M956.672 459.776L862.72 397.568c-16.64-11.008-24.832-30.976-20.992-50.688l22.272-110.592c4.096-20.736-2.304-42.24-17.152-57.344-15.104-15.104-36.352-21.504-57.344-17.152l-110.592 22.272c-19.712 4.096-39.424-4.352-50.688-20.992L565.76 69.12c-11.776-17.664-31.488-28.16-52.736-28.16s-40.96 10.496-52.736 28.16l-62.464 93.952c-11.008 16.64-30.976 24.832-50.688 20.992l-110.592-22.272c-20.736-4.096-42.24 2.304-57.344 17.152-15.104 15.104-21.504 36.352-17.152 57.344l22.272 110.592c3.84 19.712-4.352 39.424-20.992 50.688l-93.952 62.464c-17.664 11.776-28.16 31.488-28.16 52.736s10.496 40.96 28.16 52.736l93.952 62.464c16.64 11.008 24.832 30.976 20.992 50.688l-22.272 110.592c-4.096 20.736 2.304 42.24 17.152 57.344 15.104 15.104 36.352 21.504 57.344 17.152l110.592-22.272c19.712-4.096 39.424 4.352 50.688 20.992l62.464 93.952c11.776 17.664 31.488 28.16 52.736 28.16s40.96-10.496 52.736-28.16l62.464-93.952c11.008-16.64 30.976-24.832 50.688-20.992l110.592 22.272c20.736 4.096 42.24-2.304 57.344-17.152 15.104-15.104 21.504-36.352 17.152-57.344l-22.272-110.592c-3.84-19.712 4.352-39.424 20.992-50.688l93.952-62.464c17.664-11.776 28.16-31.488 28.16-52.736s-10.496-41.216-28.16-52.992z m-249.344-22.016l-211.456 215.04c-5.888 6.144-13.824 9.216-22.016 9.216-7.168 0-14.592-2.56-20.224-7.68l-138.24-122.112c-12.8-11.264-13.824-30.72-2.816-43.264 11.264-12.8 30.72-13.824 43.264-2.816l116.48 102.912 190.976-194.304c11.776-12.032 31.232-12.288 43.52-0.256 12.288 11.52 12.288 30.976 0.512 43.264z"/></svg></span></div>
           <p>Skincare starts with this close-up</p>
@@ -4006,7 +3993,7 @@
             <button class="like" type="button" aria-label="Like" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 8.69444C2 13.0348 7.58942 17.858 10.4107 19.9677C11.3601 20.6776 12.6399 20.6776 13.5893 19.9677C16.4106 17.858 22 13.0348 22 8.69444C22 5.82563 19.8947 3.5 17 3.5C15.5 3.5 14 4 12 6C10 4 8.5 3.5 7 3.5C4.10526 3.5 2 5.82563 2 8.69444Z"/></svg><span>190</span></button>
           </div>
         </article>
-          <p class="cs-miss" hidden>No threads match.</p>
+          <p class="cs-miss" hidden>No posts yet.</p>
         </div>
         <div class="cs-pane" data-pane="archive" hidden>
           <div class="luo-pane">
@@ -4169,9 +4156,6 @@
           <button type="button" data-pane="mall" aria-label="Token Mall"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3.324 13.011c.35-3.002.862-5.253 1.337-6.852c.389-1.312.584-1.968 1.382-2.563S7.657 3 9.289 3h5.422c1.632 0 2.448 0 3.246.596c.798.595.993 1.251 1.382 2.563c.475 1.599.987 3.85 1.338 6.852c.413 3.539.619 5.308-.574 6.648C18.909 21 16.976 21 13.108 21h-2.216c-3.868 0-5.801 0-6.995-1.34s-.986-3.11-.573-6.649"/><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 7a3 3 0 1 0 6 0"/></svg><span class="cs-tab-lab">Token Mall</span></button>
         </div>
         <div class="cs-pane" data-pane="threads">
-          <div class="cs-toolbar">
-            <label class="cs-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="6.25"/><path d="M16 16.5 20 20.5" stroke-linecap="round"/></svg><input type="search" placeholder="Search threads" aria-label="Search threads" autocomplete="off"></label>
-          </div>
           <article class="cs-post" data-find="i'll start heavy-ion class from this figure">
           <div class="cs-post-who"><img src="../../assets/gunther-roland-illustrated.jpg" alt=""><b>Prof. Roland</b><span class="cs-verified" aria-hidden="true"><svg viewBox="0 0 1024 1024" aria-hidden="true"><path fill="#5396FF" d="M956.672 459.776L862.72 397.568c-16.64-11.008-24.832-30.976-20.992-50.688l22.272-110.592c4.096-20.736-2.304-42.24-17.152-57.344-15.104-15.104-36.352-21.504-57.344-17.152l-110.592 22.272c-19.712 4.096-39.424-4.352-50.688-20.992L565.76 69.12c-11.776-17.664-31.488-28.16-52.736-28.16s-40.96 10.496-52.736 28.16l-62.464 93.952c-11.008 16.64-30.976 24.832-50.688 20.992l-110.592-22.272c-20.736-4.096-42.24 2.304-57.344 17.152-15.104 15.104-21.504 36.352-17.152 57.344l22.272 110.592c3.84 19.712-4.352 39.424-20.992 50.688l-93.952 62.464c-17.664 11.776-28.16 31.488-28.16 52.736s10.496 40.96 28.16 52.736l93.952 62.464c16.64 11.008 24.832 30.976 20.992 50.688l-22.272 110.592c-4.096 20.736 2.304 42.24 17.152 57.344 15.104 15.104 36.352 21.504 57.344 17.152l110.592-22.272c19.712-4.096 39.424 4.352 50.688 20.992l62.464 93.952c11.776 17.664 31.488 28.16 52.736 28.16s40.96-10.496 52.736-28.16l62.464-93.952c11.008-16.64 30.976-24.832 50.688-20.992l110.592 22.272c20.736 4.096 42.24-2.304 57.344-17.152 15.104-15.104 21.504-36.352 17.152-57.344l-22.272-110.592c-3.84-19.712 4.352-39.424 20.992-50.688l93.952-62.464c17.664-11.776 28.16-31.488 28.16-52.736s-10.496-41.216-28.16-52.992z m-249.344-22.016l-211.456 215.04c-5.888 6.144-13.824 9.216-22.016 9.216-7.168 0-14.592-2.56-20.224-7.68l-138.24-122.112c-12.8-11.264-13.824-30.72-2.816-43.264 11.264-12.8 30.72-13.824 43.264-2.816l116.48 102.912 190.976-194.304c11.776-12.032 31.232-12.288 43.52-0.256 12.288 11.52 12.288 30.976 0.512 43.264z"/></svg></span></div>
           <p>I'll start heavy-ion class from this figure</p>
@@ -4205,7 +4189,7 @@
             <button class="like" type="button" aria-label="Like" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 8.69444C2 13.0348 7.58942 17.858 10.4107 19.9677C11.3601 20.6776 12.6399 20.6776 13.5893 19.9677C16.4106 17.858 22 13.0348 22 8.69444C22 5.82563 19.8947 3.5 17 3.5C15.5 3.5 14 4 12 6C10 4 8.5 3.5 7 3.5C4.10526 3.5 2 5.82563 2 8.69444Z"/></svg><span>51</span></button>
           </div>
         </article>
-          <p class="cs-miss" hidden>No threads match.</p>
+          <p class="cs-miss" hidden>No posts yet.</p>
         </div>
         <div class="cs-pane" data-pane="courses" hidden>
           <div class="cs-courses">
@@ -4272,9 +4256,6 @@
           <button class="on" type="button" data-pane="threads" aria-label="Threads"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 13.001h8m-8-5h4"/><path stroke="currentColor" stroke-linecap="square" stroke-linejoin="round" stroke-width="1.5" d="M12 18.001h3c3.3 0 4.95 0 5.975-1.025S22 14.301 22 11.001v-1.5c0-3.3 0-4.95-1.025-5.975S18.3 2.501 15 2.501H9c-3.3 0-4.95 0-5.975 1.025S2 6.201 2 9.501v4.5c0 .465 0 .697.022.892a3.5 3.5 0 0 0 3.086 3.086c.195.022.428.022.892.022v2.08c0 .823 0 1.235.264 1.376s.606-.087 1.29-.543z"/></svg><span class="cs-tab-lab">Threads</span></button>
         </div>
         <div class="cs-pane" data-pane="threads">
-          <div class="cs-toolbar">
-            <label class="cs-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="6.25"/><path d="M16 16.5 20 20.5" stroke-linecap="round"/></svg><input type="search" placeholder="Search threads" aria-label="Search threads" autocomplete="off"></label>
-          </div>
           <div class="cs-person-posts"></div>
           <p class="cs-miss" hidden>No posts yet.</p>
         </div>
@@ -6110,10 +6091,8 @@ if (sim) {
     cosmoPeople.querySelectorAll('.ch-feed > .cs-post[data-who="' + id + '"]').forEach((post) => {
       personPosts.appendChild(paintPersonPost(post));
     });
-    const search = personPage.querySelector(".cs-search input");
-    search.value = "";
     const miss = personPage.querySelector(".cs-miss");
-    miss.textContent = personPosts.childElementCount ? "No threads match." : "No posts yet.";
+    miss.textContent = "No posts yet.";
     miss.hidden = personPosts.childElementCount !== 0;
     personPage.querySelectorAll(".cs-post").forEach((post) => {
       bindPostOpen(post);
@@ -8857,19 +8836,6 @@ if (sim) {
         });
       });
     }
-    const search = page.querySelector(".cs-search input");
-    const miss = page.querySelector(".cs-miss");
-    const filter = () => {
-      const q = search.value.trim().toLowerCase();
-      let shown = 0;
-      page.querySelectorAll(".cs-post").forEach((post) => {
-        const hit = !q || (post.dataset.find || "").includes(q) || post.textContent.toLowerCase().includes(q);
-        post.hidden = !hit;
-        if (hit) shown += 1;
-      });
-      miss.hidden = shown !== 0;
-    };
-    search.addEventListener("input", filter);
     const bindLike = (btn) => {
       btn.addEventListener("click", () => {
         const n = btn.querySelector("span");
@@ -8903,8 +8869,6 @@ if (sim) {
       paintCosmoStats(page);
       placeHomePost(buildHomePost(text, urls));
       rememberMePost(text, urls);
-      search.value = "";
-      filter();
       article.scrollIntoView({ block: "nearest" });
     });
     phone.querySelector(".cs-post-btn").addEventListener("click", () => {
