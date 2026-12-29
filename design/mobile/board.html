@@ -2303,6 +2303,14 @@
   .phone.cosmo .cs-post > :not(.cs-post-who),
   .phone.roland .cs-post > :not(.cs-post-who),
   .phone.person .cs-post > :not(.cs-post-who) { margin-left: 36px; }
+  .cosmo-show .cs-pane[data-pane="threads"] .ch-cmts { display: block; margin-top: 8px; }
+  .cosmo-show .cs-pane[data-pane="threads"] .ch-cmt { display: flex; align-items: flex-start; gap: 8px; }
+  .cosmo-show .cs-pane[data-pane="threads"] .ch-cmt + .ch-cmt { margin-top: 6px; }
+  .cosmo-show .cs-pane[data-pane="threads"] .ch-cmt img,
+  .cosmo-show .cs-pane[data-pane="threads"] .ch-cmt .cs-me { width: 20px; height: 20px; border-radius: 10px; object-fit: cover; flex: none; font-size: 9px; }
+  .cosmo-show .cs-pane[data-pane="threads"] .ch-cmt p { margin: 0; min-width: 0; color: #3d434a; font-size: 13px; line-height: 18px; font-weight: 400; }
+  .cosmo-show .cs-pane[data-pane="threads"] .ch-cmt b { margin-right: 4px; font-weight: 650; color: #1a1d21; }
+  .cosmo-show .cs-pane[data-pane="threads"] .ch-cmt .cs-me { display: grid; place-items: center; }
   .phone.cosmo .cs-post.has-gallery > .cs-gallery,
   .phone.roland .cs-post.has-gallery > .cs-gallery,
   .phone.person .cs-post.has-gallery > .cs-gallery {
@@ -3942,12 +3950,13 @@
           <button class="cs-follow-btn" type="button">Follow</button>
         </div>
         <div class="cs-tabs">
-          <button class="on" type="button" data-pane="threads" aria-label="Threads"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 13.001h8m-8-5h4"/><path stroke="currentColor" stroke-linecap="square" stroke-linejoin="round" stroke-width="1.5" d="M12 18.001h3c3.3 0 4.95 0 5.975-1.025S22 14.301 22 11.001v-1.5c0-3.3 0-4.95-1.025-5.975S18.3 2.501 15 2.501H9c-3.3 0-4.95 0-5.975 1.025S2 6.201 2 9.501v4.5c0 .465 0 .697.022.892a3.5 3.5 0 0 0 3.086 3.086c.195.022.428.022.892.022v2.08c0 .823 0 1.235.264 1.376s.606-.087 1.29-.543z"/></svg><span class="cs-tab-lab">Threads</span></button>
+          <button class="on" type="button" data-pane="posts" aria-label="Posts"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7.5 3.5h6.2L18.5 8.3V20a1.5 1.5 0 0 1-1.5 1.5h-9.5A1.5 1.5 0 0 1 6 20V5A1.5 1.5 0 0 1 7.5 3.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M13.5 3.5V8H18" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 12h6M9 16h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span class="cs-tab-lab">Posts</span></button>
+          <button type="button" data-pane="threads" aria-label="Threads"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 13.001h8m-8-5h4"/><path stroke="currentColor" stroke-linecap="square" stroke-linejoin="round" stroke-width="1.5" d="M12 18.001h3c3.3 0 4.95 0 5.975-1.025S22 14.301 22 11.001v-1.5c0-3.3 0-4.95-1.025-5.975S18.3 2.501 15 2.501H9c-3.3 0-4.95 0-5.975 1.025S2 6.201 2 9.501v4.5c0 .465 0 .697.022.892a3.5 3.5 0 0 0 3.086 3.086c.195.022.428.022.892.022v2.08c0 .823 0 1.235.264 1.376s.606-.087 1.29-.543z"/></svg><span class="cs-tab-lab">Threads</span></button>
           <button type="button" data-pane="archive" aria-label="Archive"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 7L16 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 11L12 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 21.5V21C13 18.1716 13 16.7574 13.8787 15.8787C14.7574 15 16.1716 15 19 15H19.5M20 13.3431V10C20 6.22876 20 4.34315 18.8284 3.17157C17.6569 2 15.7712 2 12 2C8.22877 2 6.34315 2 5.17157 3.17157C4 4.34314 4 6.22876 4 10L4 14.5442C4 17.7892 4 19.4117 4.88607 20.5107C5.06508 20.7327 5.26731 20.9349 5.48933 21.1139C6.58831 22 8.21082 22 11.4558 22C12.1614 22 12.5141 22 12.8372 21.886C12.9044 21.8623 12.9702 21.835 13.0345 21.8043C13.3436 21.6564 13.593 21.407 14.0919 20.9081L18.8284 16.1716C19.4065 15.5935 19.6955 15.3045 19.8478 14.9369C20 14.5694 20 14.1606 20 13.3431Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="cs-tab-lab">Archive</span></button>
           <button type="button" data-pane="vanity" aria-label="Vanity"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M11 6L21 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M11 12L21 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M11 18L21 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M3 7.39286C3 7.39286 4 8.04466 4.5 9C4.5 9 6 5.25 8 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 18.3929C3 18.3929 4 19.0447 4.5 20C4.5 20 6 16.25 8 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="cs-tab-lab">Vanity</span></button>
           <button type="button" data-pane="mall" aria-label="Token Mall"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3.324 13.011c.35-3.002.862-5.253 1.337-6.852c.389-1.312.584-1.968 1.382-2.563S7.657 3 9.289 3h5.422c1.632 0 2.448 0 3.246.596c.798.595.993 1.251 1.382 2.563c.475 1.599.987 3.85 1.338 6.852c.413 3.539.619 5.308-.574 6.648C18.909 21 16.976 21 13.108 21h-2.216c-3.868 0-5.801 0-6.995-1.34s-.986-3.11-.573-6.649"/><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 7a3 3 0 1 0 6 0"/></svg><span class="cs-tab-lab">Token Mall</span></button>
         </div>
-        <div class="cs-pane" data-pane="threads">
+        <div class="cs-pane" data-pane="posts">
           <article class="cs-post" data-find="skincare starts with this close-up">
           <div class="cs-post-who"><img src="../../assets/luo-wangyu.png" alt=""><b>骆王宇</b><span class="cs-verified" aria-hidden="true"><svg viewBox="0 0 1024 1024" aria-hidden="true"><path fill="#5396FF" d="M956.672 459.776L862.72 397.568c-16.64-11.008-24.832-30.976-20.992-50.688l22.272-110.592c4.096-20.736-2.304-42.24-17.152-57.344-15.104-15.104-36.352-21.504-57.344-17.152l-110.592 22.272c-19.712 4.096-39.424-4.352-50.688-20.992L565.76 69.12c-11.776-17.664-31.488-28.16-52.736-28.16s-40.96 10.496-52.736 28.16l-62.464 93.952c-11.008 16.64-30.976 24.832-50.688 20.992l-110.592-22.272c-20.736-4.096-42.24 2.304-57.344 17.152-15.104 15.104-21.504 36.352-17.152 57.344l22.272 110.592c3.84 19.712-4.352 39.424-20.992 50.688l-93.952 62.464c-17.664 11.776-28.16 31.488-28.16 52.736s10.496 40.96 28.16 52.736l93.952 62.464c16.64 11.008 24.832 30.976 20.992 50.688l-22.272 110.592c-4.096 20.736 2.304 42.24 17.152 57.344 15.104 15.104 36.352 21.504 57.344 17.152l110.592-22.272c19.712-4.096 39.424 4.352 50.688 20.992l62.464 93.952c11.776 17.664 31.488 28.16 52.736 28.16s40.96-10.496 52.736-28.16l62.464-93.952c11.008-16.64 30.976-24.832 50.688-20.992l110.592 22.272c20.736 4.096 42.24-2.304 57.344-17.152 15.104-15.104 21.504-36.352 17.152-57.344l-22.272-110.592c-3.84-19.712 4.352-39.424 20.992-50.688l93.952-62.464c17.664-11.776 28.16-31.488 28.16-52.736s-10.496-41.216-28.16-52.992z m-249.344-22.016l-211.456 215.04c-5.888 6.144-13.824 9.216-22.016 9.216-7.168 0-14.592-2.56-20.224-7.68l-138.24-122.112c-12.8-11.264-13.824-30.72-2.816-43.264 11.264-12.8 30.72-13.824 43.264-2.816l116.48 102.912 190.976-194.304c11.776-12.032 31.232-12.288 43.52-0.256 12.288 11.52 12.288 30.976 0.512 43.264z"/></svg></span></div>
           <p>Skincare starts with this close-up</p>
@@ -4033,6 +4042,10 @@
           </div>
         </article>
           <p class="cs-miss" hidden>No posts yet.</p>
+        </div>
+        <div class="cs-pane" data-pane="threads" hidden>
+          <div class="cs-thread-posts"></div>
+          <p class="cs-miss" hidden>No threads yet.</p>
         </div>
         <div class="cs-pane" data-pane="archive" hidden>
           <div class="luo-pane">
@@ -4200,11 +4213,12 @@
           <button class="cs-follow-btn" type="button">Follow</button>
         </div>
         <div class="cs-tabs">
-          <button class="on" type="button" data-pane="threads" aria-label="Threads"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 13.001h8m-8-5h4"/><path stroke="currentColor" stroke-linecap="square" stroke-linejoin="round" stroke-width="1.5" d="M12 18.001h3c3.3 0 4.95 0 5.975-1.025S22 14.301 22 11.001v-1.5c0-3.3 0-4.95-1.025-5.975S18.3 2.501 15 2.501H9c-3.3 0-4.95 0-5.975 1.025S2 6.201 2 9.501v4.5c0 .465 0 .697.022.892a3.5 3.5 0 0 0 3.086 3.086c.195.022.428.022.892.022v2.08c0 .823 0 1.235.264 1.376s.606-.087 1.29-.543z"/></svg><span class="cs-tab-lab">Threads</span></button>
+          <button class="on" type="button" data-pane="posts" aria-label="Posts"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7.5 3.5h6.2L18.5 8.3V20a1.5 1.5 0 0 1-1.5 1.5h-9.5A1.5 1.5 0 0 1 6 20V5A1.5 1.5 0 0 1 7.5 3.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M13.5 3.5V8H18" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 12h6M9 16h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span class="cs-tab-lab">Posts</span></button>
+          <button type="button" data-pane="threads" aria-label="Threads"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 13.001h8m-8-5h4"/><path stroke="currentColor" stroke-linecap="square" stroke-linejoin="round" stroke-width="1.5" d="M12 18.001h3c3.3 0 4.95 0 5.975-1.025S22 14.301 22 11.001v-1.5c0-3.3 0-4.95-1.025-5.975S18.3 2.501 15 2.501H9c-3.3 0-4.95 0-5.975 1.025S2 6.201 2 9.501v4.5c0 .465 0 .697.022.892a3.5 3.5 0 0 0 3.086 3.086c.195.022.428.022.892.022v2.08c0 .823 0 1.235.264 1.376s.606-.087 1.29-.543z"/></svg><span class="cs-tab-lab">Threads</span></button>
           <button type="button" data-pane="courses" aria-label="Courses"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M1.998 8c0 1.341 8.096 5 9.988 5s9.987-3.659 9.987-5c0-1.343-8.096-5.001-9.987-5.001s-9.988 3.658-9.988 5"/><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="m5.992 11 1.251 5.8c.086.398.284.769.614 1.005c2.222 1.595 6.034 1.595 8.256 0c.33-.236.527-.607.613-1.005l1.251-5.8m2.5-1.5v7m0 0c-.79 1.447-1.14 2.222-1.496 3.501c-.077.455-.016.684.298.888c.127.083.28.112.431.112h1.519a.8.8 0 0 0 .457-.125c.291-.201.366-.422.287-.875c-.311-1.187-.708-2-1.496-3.5"/></svg><span class="cs-tab-lab">Courses</span></button>
           <button type="button" data-pane="mall" aria-label="Token Mall"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3.324 13.011c.35-3.002.862-5.253 1.337-6.852c.389-1.312.584-1.968 1.382-2.563S7.657 3 9.289 3h5.422c1.632 0 2.448 0 3.246.596c.798.595.993 1.251 1.382 2.563c.475 1.599.987 3.85 1.338 6.852c.413 3.539.619 5.308-.574 6.648C18.909 21 16.976 21 13.108 21h-2.216c-3.868 0-5.801 0-6.995-1.34s-.986-3.11-.573-6.649"/><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 7a3 3 0 1 0 6 0"/></svg><span class="cs-tab-lab">Token Mall</span></button>
         </div>
-        <div class="cs-pane" data-pane="threads">
+        <div class="cs-pane" data-pane="posts">
           <article class="cs-post" data-find="i'll start heavy-ion class from this figure">
           <div class="cs-post-who"><img src="../../assets/gunther-roland-illustrated.jpg" alt=""><b>Prof. Roland</b><span class="cs-verified" aria-hidden="true"><svg viewBox="0 0 1024 1024" aria-hidden="true"><path fill="#5396FF" d="M956.672 459.776L862.72 397.568c-16.64-11.008-24.832-30.976-20.992-50.688l22.272-110.592c4.096-20.736-2.304-42.24-17.152-57.344-15.104-15.104-36.352-21.504-57.344-17.152l-110.592 22.272c-19.712 4.096-39.424-4.352-50.688-20.992L565.76 69.12c-11.776-17.664-31.488-28.16-52.736-28.16s-40.96 10.496-52.736 28.16l-62.464 93.952c-11.008 16.64-30.976 24.832-50.688 20.992l-110.592-22.272c-20.736-4.096-42.24 2.304-57.344 17.152-15.104 15.104-21.504 36.352-17.152 57.344l22.272 110.592c3.84 19.712-4.352 39.424-20.992 50.688l-93.952 62.464c-17.664 11.776-28.16 31.488-28.16 52.736s10.496 40.96 28.16 52.736l93.952 62.464c16.64 11.008 24.832 30.976 20.992 50.688l-22.272 110.592c-4.096 20.736 2.304 42.24 17.152 57.344 15.104 15.104 36.352 21.504 57.344 17.152l110.592-22.272c19.712-4.096 39.424 4.352 50.688 20.992l62.464 93.952c11.776 17.664 31.488 28.16 52.736 28.16s40.96-10.496 52.736-28.16l62.464-93.952c11.008-16.64 30.976-24.832 50.688-20.992l110.592 22.272c20.736 4.096 42.24-2.304 57.344-17.152 15.104-15.104 21.504-36.352 17.152-57.344l-22.272-110.592c-3.84-19.712 4.352-39.424 20.992-50.688l93.952-62.464c17.664-11.776 28.16-31.488 28.16-52.736s-10.496-41.216-28.16-52.992z m-249.344-22.016l-211.456 215.04c-5.888 6.144-13.824 9.216-22.016 9.216-7.168 0-14.592-2.56-20.224-7.68l-138.24-122.112c-12.8-11.264-13.824-30.72-2.816-43.264 11.264-12.8 30.72-13.824 43.264-2.816l116.48 102.912 190.976-194.304c11.776-12.032 31.232-12.288 43.52-0.256 12.288 11.52 12.288 30.976 0.512 43.264z"/></svg></span></div>
           <p>I'll start heavy-ion class from this figure</p>
@@ -4239,6 +4253,10 @@
           </div>
         </article>
           <p class="cs-miss" hidden>No posts yet.</p>
+        </div>
+        <div class="cs-pane" data-pane="threads" hidden>
+          <div class="cs-thread-posts"></div>
+          <p class="cs-miss" hidden>No threads yet.</p>
         </div>
         <div class="cs-pane" data-pane="courses" hidden>
           <div class="cs-courses">
@@ -4312,11 +4330,16 @@
           <button class="cs-follow-btn" type="button">Follow</button>
         </div>
         <div class="cs-tabs">
-          <button class="on" type="button" data-pane="threads" aria-label="Threads"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 13.001h8m-8-5h4"/><path stroke="currentColor" stroke-linecap="square" stroke-linejoin="round" stroke-width="1.5" d="M12 18.001h3c3.3 0 4.95 0 5.975-1.025S22 14.301 22 11.001v-1.5c0-3.3 0-4.95-1.025-5.975S18.3 2.501 15 2.501H9c-3.3 0-4.95 0-5.975 1.025S2 6.201 2 9.501v4.5c0 .465 0 .697.022.892a3.5 3.5 0 0 0 3.086 3.086c.195.022.428.022.892.022v2.08c0 .823 0 1.235.264 1.376s.606-.087 1.29-.543z"/></svg><span class="cs-tab-lab">Threads</span></button>
+          <button class="on" type="button" data-pane="posts" aria-label="Posts"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7.5 3.5h6.2L18.5 8.3V20a1.5 1.5 0 0 1-1.5 1.5h-9.5A1.5 1.5 0 0 1 6 20V5A1.5 1.5 0 0 1 7.5 3.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M13.5 3.5V8H18" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 12h6M9 16h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span class="cs-tab-lab">Posts</span></button>
+          <button type="button" data-pane="threads" aria-label="Threads"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 13.001h8m-8-5h4"/><path stroke="currentColor" stroke-linecap="square" stroke-linejoin="round" stroke-width="1.5" d="M12 18.001h3c3.3 0 4.95 0 5.975-1.025S22 14.301 22 11.001v-1.5c0-3.3 0-4.95-1.025-5.975S18.3 2.501 15 2.501H9c-3.3 0-4.95 0-5.975 1.025S2 6.201 2 9.501v4.5c0 .465 0 .697.022.892a3.5 3.5 0 0 0 3.086 3.086c.195.022.428.022.892.022v2.08c0 .823 0 1.235.264 1.376s.606-.087 1.29-.543z"/></svg><span class="cs-tab-lab">Threads</span></button>
         </div>
-        <div class="cs-pane" data-pane="threads">
+        <div class="cs-pane" data-pane="posts">
           <div class="cs-person-posts"></div>
           <p class="cs-miss" hidden>No posts yet.</p>
+        </div>
+        <div class="cs-pane" data-pane="threads" hidden>
+          <div class="cs-thread-posts"></div>
+          <p class="cs-miss" hidden>No threads yet.</p>
         </div>
       </div>
       <button class="cs-post-btn" type="button" aria-label="Post"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.001 4.00101V20.001"></path><path d="M20.001 12.001L4.00098 12.001"></path></svg></button>
@@ -6122,7 +6145,7 @@ if (sim) {
     if (name && name === (me.name || "Lulu")) return "me";
     return "";
   };
-  const paintPersonPost = (source) => {
+  const paintPersonPost = (source, withComments) => {
     const article = document.createElement("article");
     article.className = "cs-post" + (source.classList.contains("has-gallery") ? " has-gallery" : "");
     article.dataset.who = source.dataset.who || "";
@@ -6140,9 +6163,45 @@ if (sim) {
     source.querySelectorAll(":scope > p, :scope > img.cs-pic, :scope > .cs-gallery, :scope > .cs-pager").forEach((node) => {
       article.appendChild(node.cloneNode(true));
     });
+    if (withComments) {
+      const comments = source.querySelector(".ch-cmts");
+      if (comments) article.appendChild(comments.cloneNode(true));
+    }
     const actions = source.querySelector(".cs-actions");
     if (actions) article.appendChild(actions.cloneNode(true));
     return article;
+  };
+  const bindShowPost = (page, post) => {
+    bindPostOpen(post);
+    const like = post.querySelector(".like");
+    if (like && like.dataset.bound !== "1") {
+      like.dataset.bound = "1";
+      like.addEventListener("click", () => {
+        const n = like.querySelector("span");
+        const on = like.classList.toggle("on");
+        like.setAttribute("aria-pressed", on ? "true" : "false");
+        n.textContent = String(Number(n.textContent) + (on ? 1 : -1));
+        paintCosmoStats(page);
+      });
+    }
+    const save = post.querySelector(".save");
+    if (save) bindSave(save);
+    if (post.classList.contains("has-gallery")) bindGallery(post);
+  };
+  const threadBelongs = (post, id) => Boolean(post && id && post.dataset.who === id);
+  const paintShowThreads = (page) => {
+    const host = page.querySelector(".cs-thread-posts");
+    if (!host) return;
+    const id = page.dataset.who;
+    host.replaceChildren();
+    cosmoPeople.querySelectorAll(".ch-feed > .cs-post").forEach((post) => {
+      if (!threadBelongs(post, id)) return;
+      const article = paintPersonPost(post, true);
+      host.appendChild(article);
+      bindShowPost(page, article);
+    });
+    const miss = page.querySelector('.cs-pane[data-pane="threads"] .cs-miss');
+    if (miss) miss.hidden = host.childElementCount !== 0;
   };
   const paintPerson = (id) => {
     const person = meFollowPeople[id];
@@ -6160,30 +6219,15 @@ if (sim) {
     cosmoPeople.querySelectorAll('.ch-feed > .cs-post[data-who="' + id + '"]').forEach((post) => {
       personPosts.appendChild(paintPersonPost(post));
     });
-    const miss = personPage.querySelector(".cs-miss");
+    const miss = personPage.querySelector('.cs-pane[data-pane="posts"] .cs-miss');
     miss.textContent = "No posts yet.";
     miss.hidden = personPosts.childElementCount !== 0;
-    personPage.querySelectorAll(".cs-post").forEach((post) => {
-      bindPostOpen(post);
-      const like = post.querySelector(".like");
-      if (like && like.dataset.bound !== "1") {
-        like.dataset.bound = "1";
-        like.addEventListener("click", () => {
-          const n = like.querySelector("span");
-          const on = like.classList.toggle("on");
-          like.setAttribute("aria-pressed", on ? "true" : "false");
-          n.textContent = String(Number(n.textContent) + (on ? 1 : -1));
-          paintCosmoStats(personPage);
-        });
-      }
-      const save = post.querySelector(".save");
-      if (save) bindSave(save);
-      if (post.classList.contains("has-gallery")) bindGallery(post);
-    });
+    personPage.querySelectorAll('.cs-pane[data-pane="posts"] .cs-post').forEach((post) => bindShowPost(personPage, post));
+    paintShowThreads(personPage);
     paintShowFollow(personPage);
     paintCosmoStats(personPage);
     const pane = personPage.querySelector(".cs-pane-view");
-    const openPane = personPage.querySelector('.cs-pane[data-pane="threads"]');
+    const openPane = personPage.querySelector('.cs-pane[data-pane="posts"]');
     if (pane && openPane) pane.style.height = openPane.offsetHeight + "px";
     personPage.scrollTop = 0;
   };
@@ -8807,7 +8851,8 @@ if (sim) {
   const cosmoGroupJoined = new Set();
   const paintCosmoStats = (page) => {
     if (!page) return;
-    const posts = [...page.querySelectorAll(".cs-post")];
+    const postPane = page.querySelector('.cs-pane[data-pane="posts"]');
+    const posts = [...(postPane || page).querySelectorAll(".cs-post")];
     const likes = posts.reduce((sum, post) => sum + Number(post.querySelector(".like span")?.textContent || "0"), 0);
     const stats = page.querySelectorAll(".cs-stats b");
     if (stats[1]) stats[1].textContent = followedCosmo.has(page.dataset.who) ? "1" : "0";
@@ -8999,7 +9044,7 @@ if (sim) {
       const threadsTab = page.querySelector('.cs-tabs button[data-pane="threads"]');
       if (threadsTab && !threadsTab.classList.contains("on")) threadsTab.click();
       const article = buildShowPost(text, urls);
-      const host = page.querySelector(".cs-person-posts") || page.querySelector('.cs-pane[data-pane="threads"]');
+      const host = page.querySelector(".cs-thread-posts") || page.querySelector('.cs-pane[data-pane="threads"]');
       const first = host.querySelector(".cs-post");
       if (first) first.before(article);
       else host.appendChild(article);
@@ -9007,7 +9052,7 @@ if (sim) {
       bindSave(article.querySelector(".save"));
       bindReply(article);
       if (article.classList.contains("has-gallery")) bindGallery(article);
-      const miss = page.querySelector(".cs-miss");
+      const miss = page.querySelector('.cs-pane[data-pane="threads"] .cs-miss');
       if (miss) miss.hidden = true;
       paintCosmoStats(page);
       placeHomePost(buildHomePost(text, urls));
@@ -9797,6 +9842,9 @@ if (sim) {
       gallery.scrollTo({ left, behavior: reduce ? "auto" : "smooth" });
     });
   };
+  document.querySelectorAll(".cosmo-show").forEach((page) => {
+    if (page.dataset.who) paintShowThreads(page);
+  });
   document.querySelectorAll(".cs-post.has-gallery").forEach(bindGallery);
   paintLoginReady();
   if (params.has("login")) {
