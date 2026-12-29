@@ -1728,7 +1728,7 @@
   .phone.roland, .phone.cosmo { background: #fff; }
   .phone.roland .scroll.cosmo-show,
   .phone.cosmo .scroll.cosmo-show {
-    height: 790px; padding: 0 0 28px; overflow-y: auto; scrollbar-width: none; background: #fff;
+    height: 790px; padding: 0 0 108px; overflow-y: auto; scrollbar-width: none; background: #fff;
   }
   .phone.roland .scroll.cosmo-show::-webkit-scrollbar,
   .phone.cosmo .scroll.cosmo-show::-webkit-scrollbar { display: none; }
@@ -1829,11 +1829,19 @@
     border: 0; background: transparent; outline: none; box-shadow: none; width: 100%; font: inherit; font-size: 14px; color: #111;
   }
   .cs-post-btn {
-    flex: none; height: 40px; padding: 0 12px; border: 1px solid #e6e8eb; border-radius: 20px;
-    background: #fff; color: #3d6f86; font: inherit; font-size: 14px; font-weight: 600;
-    display: inline-flex; align-items: center; gap: 4px;
+    position: absolute; right: 16px; bottom: 32px; z-index: 3;
+    width: 56px; height: 56px; border: 0; border-radius: 28px;
+    background: #3c7a94; color: #fff;
+    display: none; place-items: center;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, .16), 0 1px 2px rgba(0, 0, 0, .08);
   }
-  .cs-post-btn svg { width: 14px; height: 14px; display: block; }
+  .phone.cosmo:has(.cs-pane[data-pane="threads"]:not([hidden])) .cs-post-btn,
+  .phone.roland:has(.cs-pane[data-pane="threads"]:not([hidden])) .cs-post-btn { display: grid; }
+  .cs-post-btn:active { transform: scale(0.96); background: #316479; }
+  .cs-post-btn svg { width: 24px; height: 24px; display: block; }
+  @media (prefers-reduced-motion: reduce) {
+    .cs-post-btn:active { transform: none; }
+  }
   .cs-composer { margin: 8px 16px 4px; padding: 10px; border: 1px solid #e6e8eb; border-radius: 14px; background: #fff; }
   .cs-composer[hidden] { display: none; }
   .cs-composer textarea, .cs-composer textarea:focus, .cs-composer textarea:focus-visible {
@@ -3068,7 +3076,6 @@
         <div class="cs-pane" data-pane="threads">
           <div class="cs-toolbar">
             <label class="cs-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="6.25"/><path d="M16 16.5 20 20.5" stroke-linecap="round"/></svg><input type="search" placeholder="Search threads" aria-label="Search threads" autocomplete="off"></label>
-            <button class="cs-post-btn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.001 4.00101V20.001"></path><path d="M20.001 12.001L4.00098 12.001"></path></svg><span>Post</span></button>
           </div>
           <div class="cs-composer" hidden>
             <textarea rows="3" placeholder="Write a post" aria-label="Write a post"></textarea>
@@ -3261,6 +3268,7 @@
           <div class="cs-group-list"></div>
         </div>
       </div>
+      <button class="cs-post-btn" type="button" aria-label="Post"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.001 4.00101V20.001"></path><path d="M20.001 12.001L4.00098 12.001"></path></svg></button>
       <div class="indicator" aria-hidden="true"></div>
     </section>
   </div>
@@ -3290,7 +3298,6 @@
         <div class="cs-pane" data-pane="threads">
           <div class="cs-toolbar">
             <label class="cs-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="6.25"/><path d="M16 16.5 20 20.5" stroke-linecap="round"/></svg><input type="search" placeholder="Search threads" aria-label="Search threads" autocomplete="off"></label>
-            <button class="cs-post-btn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.001 4.00101V20.001"></path><path d="M20.001 12.001L4.00098 12.001"></path></svg><span>Post</span></button>
           </div>
           <div class="cs-composer" hidden>
             <textarea rows="3" placeholder="Write a post" aria-label="Write a post"></textarea>
@@ -3351,6 +3358,7 @@
           <div class="cs-group-list"></div>
         </div>
       </div>
+      <button class="cs-post-btn" type="button" aria-label="Post"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.001 4.00101V20.001"></path><path d="M20.001 12.001L4.00098 12.001"></path></svg></button>
       <div class="indicator" aria-hidden="true"></div>
     </section>
   </div>
@@ -6373,7 +6381,7 @@ if (sim) {
     page.querySelectorAll(".cs-actions .like").forEach(bindLike);
     page.querySelectorAll(".cs-post").forEach(bindReply);
     const composer = page.querySelector(".cs-composer");
-    const postBtn = page.querySelector(".cs-post-btn");
+    const postBtn = page.closest(".phone").querySelector(".cs-post-btn");
     const draft = composer.querySelector("textarea");
     const sendPost = composer.querySelector(".cs-send");
     const closeComposer = () => {
