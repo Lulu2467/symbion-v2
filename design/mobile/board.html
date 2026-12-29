@@ -2222,7 +2222,7 @@
   .luo-detail[hidden] { display: none; }
   .luo-detail .luo-head b { font-size: 16px; color: #14305a; }
   .luo-fold { border: 0; background: transparent; color: #5c7394; font: inherit; font-size: 13px; }
-  .luo-line { display: grid; grid-template-columns: 62px 1fr; gap: 8px; padding: 9px 0 0; font-size: 13.5px; line-height: 1.6; color: #243a58; }
+  .luo-line { display: grid; grid-template-columns: 108px 1fr; gap: 8px; padding: 9px 0 0; font-size: 13.5px; line-height: 1.6; color: #243a58; }
   .luo-line strong { font-size: 12.5px; color: #4f6a8f; font-weight: 600; }
   .luo-prod { display: flex; gap: 9px; align-items: center; background: #fff; border-radius: 12px; padding: 7px 8px; margin-bottom: 6px; }
   .luo-prod:last-child { margin-bottom: 0; }
@@ -2238,7 +2238,7 @@
   .luo-step h3 { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
   .luo-step h3 small { font-size: 11.5px; font-weight: 500; color: #6d819e; background: #f1f5fb; border-radius: 7px; padding: 1px 7px; }
   .luo-step .luo-prod { background: #f6f9fd; }
-  .luo-meta { display: grid; grid-template-columns: 36px 1fr; gap: 8px; margin-top: 8px; font-size: 13px; line-height: 1.6; color: #2a3f5c; }
+  .luo-meta { display: grid; grid-template-columns: 52px 1fr; gap: 8px; margin-top: 8px; font-size: 13px; line-height: 1.6; color: #2a3f5c; }
   .luo-meta strong { font-size: 12px; color: #5a7394; padding-top: 1px; }
   .luo-meta.is-dose span { font-weight: 600; color: #1d4fae; }
   .luo-notes ul { margin: 8px 0 0; padding-left: 18px; font-size: 13px; line-height: 1.7; color: #3a4f6c; }
@@ -2592,7 +2592,7 @@
   .phone.cosmo-home .ch-more svg { width: 18px; height: 18px; display: block; }
   .phone.cosmo-home .ch-more:active { transform: scale(0.96); }
   .phone.cosmo-home .ch-more-card {
-    position: absolute; z-index: 18; min-width: 148px;
+    position: absolute; z-index: 18; min-width: 168px; width: max-content;
     padding: 6px; border-radius: 12px; background: #fff;
     box-shadow: 0 8px 24px rgba(15, 20, 25, .12), 0 0 0 1px rgba(15, 20, 25, .06);
   }
@@ -2601,7 +2601,7 @@
     width: 100%; min-height: 40px; padding: 0 10px;
     border: 0; border-radius: 8px; background: transparent;
     display: flex; align-items: center; gap: 8px;
-    color: #0f1419; font: inherit; font-size: 14px; line-height: 20px; text-align: left;
+    color: #0f1419; font: inherit; font-size: 14px; line-height: 20px; text-align: left; white-space: nowrap;
   }
   .phone.cosmo-home .ch-more-card button svg { width: 18px; height: 18px; flex: none; color: #536471; }
   .phone.cosmo-home .ch-more-card button:active { background: #f3f4f6; }
@@ -3365,8 +3365,8 @@
       <div class="scroll">
         <div class="ch-top">
           <div class="ch-tabs" role="tablist" aria-label="Cosmo feed">
-            <button type="button" role="tab" data-feed="follow" aria-selected="false">关注</button>
-            <button class="on" type="button" role="tab" data-feed="discover" aria-selected="true">发现</button>
+            <button type="button" role="tab" data-feed="follow" aria-selected="false">Following</button>
+            <button class="on" type="button" role="tab" data-feed="discover" aria-selected="true">Discover</button>
           </div>
           <button class="ch-find" type="button" aria-label="Search" aria-expanded="false"><svg width="22" height="22"><use href="#i-search"/></svg></button>
         </div>
@@ -3667,8 +3667,8 @@
         </div>
         <div class="cs-tabs">
           <button class="on" type="button" data-pane="threads" aria-label="Threads"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 13.001h8m-8-5h4"/><path stroke="currentColor" stroke-linecap="square" stroke-linejoin="round" stroke-width="1.5" d="M12 18.001h3c3.3 0 4.95 0 5.975-1.025S22 14.301 22 11.001v-1.5c0-3.3 0-4.95-1.025-5.975S18.3 2.501 15 2.501H9c-3.3 0-4.95 0-5.975 1.025S2 6.201 2 9.501v4.5c0 .465 0 .697.022.892a3.5 3.5 0 0 0 3.086 3.086c.195.022.428.022.892.022v2.08c0 .823 0 1.235.264 1.376s.606-.087 1.29-.543z"/></svg><span class="cs-tab-lab">Threads</span></button>
-          <button type="button" data-pane="archive" aria-label="档案"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 7L16 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 11L12 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 21.5V21C13 18.1716 13 16.7574 13.8787 15.8787C14.7574 15 16.1716 15 19 15H19.5M20 13.3431V10C20 6.22876 20 4.34315 18.8284 3.17157C17.6569 2 15.7712 2 12 2C8.22877 2 6.34315 2 5.17157 3.17157C4 4.34314 4 6.22876 4 10L4 14.5442C4 17.7892 4 19.4117 4.88607 20.5107C5.06508 20.7327 5.26731 20.9349 5.48933 21.1139C6.58831 22 8.21082 22 11.4558 22C12.1614 22 12.5141 22 12.8372 21.886C12.9044 21.8623 12.9702 21.835 13.0345 21.8043C13.3436 21.6564 13.593 21.407 14.0919 20.9081L18.8284 16.1716C19.4065 15.5935 19.6955 15.3045 19.8478 14.9369C20 14.5694 20 14.1606 20 13.3431Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="cs-tab-lab">档案</span></button>
-          <button type="button" data-pane="vanity" aria-label="化妆台"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M11 6L21 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M11 12L21 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M11 18L21 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M3 7.39286C3 7.39286 4 8.04466 4.5 9C4.5 9 6 5.25 8 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 18.3929C3 18.3929 4 19.0447 4.5 20C4.5 20 6 16.25 8 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="cs-tab-lab">化妆台</span></button>
+          <button type="button" data-pane="archive" aria-label="Archive"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 7L16 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 11L12 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 21.5V21C13 18.1716 13 16.7574 13.8787 15.8787C14.7574 15 16.1716 15 19 15H19.5M20 13.3431V10C20 6.22876 20 4.34315 18.8284 3.17157C17.6569 2 15.7712 2 12 2C8.22877 2 6.34315 2 5.17157 3.17157C4 4.34314 4 6.22876 4 10L4 14.5442C4 17.7892 4 19.4117 4.88607 20.5107C5.06508 20.7327 5.26731 20.9349 5.48933 21.1139C6.58831 22 8.21082 22 11.4558 22C12.1614 22 12.5141 22 12.8372 21.886C12.9044 21.8623 12.9702 21.835 13.0345 21.8043C13.3436 21.6564 13.593 21.407 14.0919 20.9081L18.8284 16.1716C19.4065 15.5935 19.6955 15.3045 19.8478 14.9369C20 14.5694 20 14.1606 20 13.3431Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="cs-tab-lab">Archive</span></button>
+          <button type="button" data-pane="vanity" aria-label="Vanity"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M11 6L21 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M11 12L21 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M11 18L21 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M3 7.39286C3 7.39286 4 8.04466 4.5 9C4.5 9 6 5.25 8 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 18.3929C3 18.3929 4 19.0447 4.5 20C4.5 20 6 16.25 8 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="cs-tab-lab">Vanity</span></button>
           <button type="button" data-pane="mall" aria-label="Token Mall"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3.324 13.011c.35-3.002.862-5.253 1.337-6.852c.389-1.312.584-1.968 1.382-2.563S7.657 3 9.289 3h5.422c1.632 0 2.448 0 3.246.596c.798.595.993 1.251 1.382 2.563c.475 1.599.987 3.85 1.338 6.852c.413 3.539.619 5.308-.574 6.648C18.909 21 16.976 21 13.108 21h-2.216c-3.868 0-5.801 0-6.995-1.34s-.986-3.11-.573-6.649"/><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 7a3 3 0 1 0 6 0"/></svg><span class="cs-tab-lab">Token Mall</span></button>
         </div>
         <div class="cs-pane" data-pane="threads">
@@ -3766,66 +3766,66 @@
             <div class="luo-box">
               <div class="luo-head">
                 <div>
-                  <div class="luo-kick">肤质档案 · 偏干</div>
-                  <h2>干敏方案<span class="luo-pill">简易版</span></h2>
-                  <p class="luo-sub" style="margin-top:0">屏障受损，用什么都容易红</p>
+                  <div class="luo-kick">Skin archive · Dry</div>
+                  <h2>Dry and sensitive<span class="luo-pill">Simple</span></h2>
+                  <p class="luo-sub" style="margin-top:0">The barrier is damaged, and products easily cause redness.</p>
                 </div>
-                <button class="luo-adjust" type="button">调整方案</button>
+                <button class="luo-adjust" type="button">Adjust plan</button>
               </div>
-              <div class="luo-traits"><span>经常干、紧，换产品容易红</span><span>皮肤偏干，容易出现不舒服的感觉</span></div>
-              <p class="luo-sub">目标：稳定优先于改善，先舒服、再变好。</p>
+              <div class="luo-traits"><span>Often dry and tight, redness when switching products</span><span>Skin runs dry and easily feels uncomfortable</span></div>
+              <p class="luo-sub">Goal: stability before improvement. Comfort first, then better skin.</p>
             </div>
             <div class="luo-box">
-              <h3>我的护肤金字塔</h3>
-              <div class="luo-pyr" role="group" aria-label="护肤金字塔">
-                <div class="luo-lv luo-l3"><em>改善层</em><div class="luo-cells"><button class="luo-cell is-empty" type="button" data-slot="更新重塑"><b>更新重塑</b><span>未安排</span></button></div></div>
-                <div class="luo-lv luo-l2"><em>稳定层</em><div class="luo-cells"><button class="luo-cell" type="button" data-slot="抗氧"><b>抗氧</b><span>艾培科 EGCG</span></button><button class="luo-cell" type="button" data-slot="修护"><b>修护</b><span>芯丝翠胶水 等2件</span></button></div></div>
-                <div class="luo-lv luo-l1"><em>基础层</em><div class="luo-cells"><button class="luo-cell" type="button" data-slot="清洁"><b>清洁</b><span>三式洁面</span></button><button class="luo-cell is-on" type="button" data-slot="保湿"><b>保湿</b><span>理肤泉 B5 等2件</span></button><button class="luo-cell" type="button" data-slot="防晒"><b>防晒</b><span>珀莱雅蓝管</span></button></div></div>
+              <h3>My skincare pyramid</h3>
+              <div class="luo-pyr" role="group" aria-label="Skincare pyramid">
+                <div class="luo-lv luo-l3"><em>Improve</em><div class="luo-cells"><button class="luo-cell is-empty" type="button" data-slot="renew"><b>Renew</b><span>Not set</span></button></div></div>
+                <div class="luo-lv luo-l2"><em>Stabilize</em><div class="luo-cells"><button class="luo-cell" type="button" data-slot="antioxidant"><b>Antioxidant</b><span>EGCG</span></button><button class="luo-cell" type="button" data-slot="repair"><b>Repair</b><span>Neostrata +1</span></button></div></div>
+                <div class="luo-lv luo-l1"><em>Base</em><div class="luo-cells"><button class="luo-cell" type="button" data-slot="cleanse"><b>Cleanse</b><span>SANSHI</span></button><button class="luo-cell is-on" type="button" data-slot="moisturize"><b>Moisturize</b><span>B5 +1</span></button><button class="luo-cell" type="button" data-slot="sunscreen"><b>Sunscreen</b><span>Proya</span></button></div></div>
               </div>
-              <div class="luo-detail" data-detail="保湿">
-                <div class="luo-head"><b>保湿<span class="luo-pill">基础层</span></b><button class="luo-fold" type="button">收起</button></div>
-                <div class="luo-line"><strong>护肤目标</strong><span>补足水分和脂质，让皮肤保持舒服。</span></div>
-                <div class="luo-line"><strong>对应产品</strong><div>
-                  <div class="luo-prod"><img src="cosmo/luo-prod-12.webp" alt=""><div><b>理肤泉B5水</b><small>早间 · 水油同补</small></div></div>
-                  <div class="luo-prod"><img src="cosmo/luo-prod-144.webp" alt=""><div><b>Biossance角鲨烷油</b><small>早间 · 水油同补</small></div></div>
-                  <div class="luo-prod"><img src="cosmo/luo-prod-12.webp" alt=""><div><b>理肤泉B5水</b><small>晚间 · 保湿</small></div></div>
+              <div class="luo-detail" data-detail="moisturize">
+                <div class="luo-head"><b>Moisturize<span class="luo-pill">Base</span></b><button class="luo-fold" type="button">Collapse</button></div>
+                <div class="luo-line"><strong>Goal</strong><span>Restore water and lipids so skin stays comfortable.</span></div>
+                <div class="luo-line"><strong>Products</strong><div>
+                  <div class="luo-prod"><img src="cosmo/luo-prod-12.webp" alt=""><div><b>La Roche-Posay Cicaplast B5</b><small>Morning · Water and oil</small></div></div>
+                  <div class="luo-prod"><img src="cosmo/luo-prod-144.webp" alt=""><div><b>Biossance Squalane Oil</b><small>Morning · Water and oil</small></div></div>
+                  <div class="luo-prod"><img src="cosmo/luo-prod-12.webp" alt=""><div><b>La Roche-Posay Cicaplast B5</b><small>Evening · Moisturize</small></div></div>
                 </div></div>
-                <div class="luo-line"><strong>搭配理由</strong><span>这是干敏方案的核心，水分、润肤和屏障支持一起考虑。</span></div>
+                <div class="luo-line"><strong>Why this pairing</strong><span>This is the core of the dry-sensitive plan: water, emollients, and barrier support together.</span></div>
               </div>
-              <div class="luo-detail" data-detail="清洁" hidden>
-                <div class="luo-head"><b>清洁<span class="luo-pill">基础层</span></b><button class="luo-fold" type="button">收起</button></div>
-                <div class="luo-line"><strong>护肤目标</strong><span>适度洗净，去掉多余油脂和残留，洗后不紧绷。</span></div>
-                <div class="luo-line"><strong>对应产品</strong><div><div class="luo-prod"><img src="cosmo/luo-prod-9.webp" alt=""><div><b>三式洁面</b><small>晚间 · 清洁</small></div></div></div></div>
-                <div class="luo-line"><strong>搭配理由</strong><span>能少做一步就不多做，早上按实际状态降低清洁强度。</span></div>
+              <div class="luo-detail" data-detail="cleanse" hidden>
+                <div class="luo-head"><b>Cleanse<span class="luo-pill">Base</span></b><button class="luo-fold" type="button">Collapse</button></div>
+                <div class="luo-line"><strong>Goal</strong><span>Cleanse gently, remove extra oil and residue, and do not leave skin tight.</span></div>
+                <div class="luo-line"><strong>Products</strong><div><div class="luo-prod"><img src="cosmo/luo-prod-9.webp" alt=""><div><b>SANSHI Clarify</b><small>Evening · Cleanse</small></div></div></div></div>
+                <div class="luo-line"><strong>Why this pairing</strong><span>Skip a step when you can. In the morning, cleanse more lightly based on how skin feels.</span></div>
               </div>
-              <div class="luo-detail" data-detail="防晒" hidden>
-                <div class="luo-head"><b>防晒<span class="luo-pill">基础层</span></b><button class="luo-fold" type="button">收起</button></div>
-                <div class="luo-line"><strong>护肤目标</strong><span>减少紫外线带来的光损伤和色沉。</span></div>
-                <div class="luo-line"><strong>对应产品</strong><div><div class="luo-prod"><img src="cosmo/luo-prod-2.webp" alt=""><div><b>珀莱雅蓝管</b><small>早间 · 防晒</small></div></div></div></div>
-                <div class="luo-line"><strong>搭配理由</strong><span>防护和耐受同等重要，选不明显拔干、不刺激的。</span></div>
+              <div class="luo-detail" data-detail="sunscreen" hidden>
+                <div class="luo-head"><b>Sunscreen<span class="luo-pill">Base</span></b><button class="luo-fold" type="button">Collapse</button></div>
+                <div class="luo-line"><strong>Goal</strong><span>Reduce UV damage and darkening.</span></div>
+                <div class="luo-line"><strong>Products</strong><div><div class="luo-prod"><img src="cosmo/luo-prod-2.webp" alt=""><div><b>Proya sunscreen</b><small>Morning · Sunscreen</small></div></div></div></div>
+                <div class="luo-line"><strong>Why this pairing</strong><span>Protection and tolerance matter equally. Choose one that does not dry or sting.</span></div>
               </div>
-              <div class="luo-detail" data-detail="抗氧" hidden>
-                <div class="luo-head"><b>抗氧<span class="luo-pill">稳定层</span></b><button class="luo-fold" type="button">收起</button></div>
-                <div class="luo-line"><strong>护肤目标</strong><span>减少日间氧化损伤。</span></div>
-                <div class="luo-line"><strong>对应产品</strong><div><div class="luo-prod"><img src="cosmo/luo-prod-27.webp" alt=""><div><b>艾培科EGCG精华</b><small>早间 · 抗氧</small></div></div></div></div>
-                <div class="luo-line"><strong>搭配理由</strong><span>优先低刺激、能长期坚持的抗氧。</span></div>
+              <div class="luo-detail" data-detail="antioxidant" hidden>
+                <div class="luo-head"><b>Antioxidant<span class="luo-pill">Stabilize</span></b><button class="luo-fold" type="button">Collapse</button></div>
+                <div class="luo-line"><strong>Goal</strong><span>Reduce daytime oxidative damage.</span></div>
+                <div class="luo-line"><strong>Products</strong><div><div class="luo-prod"><img src="cosmo/luo-prod-27.webp" alt=""><div><b>EGCG Serum</b><small>Morning · Antioxidant</small></div></div></div></div>
+                <div class="luo-line"><strong>Why this pairing</strong><span>Prefer a low-irritation antioxidant you can keep using.</span></div>
               </div>
-              <div class="luo-detail" data-detail="修护" hidden>
-                <div class="luo-head"><b>修护<span class="luo-pill">稳定层</span></b><button class="luo-fold" type="button">收起</button></div>
-                <div class="luo-line"><strong>护肤目标</strong><span>稳定屏障，帮皮肤扛住日常护理。</span></div>
-                <div class="luo-line"><strong>对应产品</strong><div>
-                  <div class="luo-prod"><img src="cosmo/luo-prod-34.webp" alt=""><div><b>芯丝翠胶水精华</b><small>晚间 · 舒缓修护</small></div></div>
-                  <div class="luo-prod"><img src="cosmo/luo-prod-40.webp" alt=""><div><b>优色林舒安霜</b><small>晚间 · 舒缓修护</small></div></div>
+              <div class="luo-detail" data-detail="repair" hidden>
+                <div class="luo-head"><b>Repair<span class="luo-pill">Stabilize</span></b><button class="luo-fold" type="button">Collapse</button></div>
+                <div class="luo-line"><strong>Goal</strong><span>Stabilize the barrier so skin can handle daily care.</span></div>
+                <div class="luo-line"><strong>Products</strong><div>
+                  <div class="luo-prod"><img src="cosmo/luo-prod-34.webp" alt=""><div><b>Neostrata Bionic Face Serum</b><small>Evening · Calm and repair</small></div></div>
+                  <div class="luo-prod"><img src="cosmo/luo-prod-40.webp" alt=""><div><b>Eucerin cream</b><small>Evening · Calm and repair</small></div></div>
                 </div></div>
-                <div class="luo-line"><strong>搭配理由</strong><span>稳定优先，先降低刺激、补足屏障支持。</span></div>
+                <div class="luo-line"><strong>Why this pairing</strong><span>Stability first: lower irritation and support the barrier.</span></div>
               </div>
-              <div class="luo-detail" data-detail="更新重塑" hidden>
-                <div class="luo-head"><b>更新重塑<span class="luo-pill">改善层</span></b><button class="luo-fold" type="button">收起</button></div>
-                <div class="luo-line"><strong>护肤目标</strong><span>改善粗糙、堵塞、暗沉或细纹。</span></div>
-                <div class="luo-line"><strong>对应产品</strong><span>未安排</span></div>
-                <div class="luo-line"><strong>搭配理由</strong><span>先把皮肤养稳，连续稳定后再考虑温和更新。</span></div>
+              <div class="luo-detail" data-detail="renew" hidden>
+                <div class="luo-head"><b>Renew<span class="luo-pill">Improve</span></b><button class="luo-fold" type="button">Collapse</button></div>
+                <div class="luo-line"><strong>Goal</strong><span>Improve roughness, clogging, dullness, or fine lines.</span></div>
+                <div class="luo-line"><strong>Products</strong><span>Not set</span></div>
+                <div class="luo-line"><strong>Why this pairing</strong><span>Settle the skin first. Consider gentle renewal only after it stays stable.</span></div>
               </div>
-              <p class="luo-hint" hidden>点任意一格，看护肤目标、产品和搭配理由</p>
+              <p class="luo-hint" hidden>Tap a cell to see the goal, products, and why they are paired</p>
             </div>
           </div>
         </div>
@@ -3834,33 +3834,33 @@
             <div class="luo-box">
               <div class="luo-head">
                 <div>
-                  <div class="luo-kick">当前方案</div>
-                  <h3 style="margin-top:2px">干敏方案<span class="luo-pill">简易版</span></h3>
+                  <div class="luo-kick">Current plan</div>
+                  <h3 style="margin-top:2px">Dry and sensitive<span class="luo-pill">Simple</span></h3>
                 </div>
-                <button class="luo-adjust" type="button">调整方案</button>
+                <button class="luo-adjust" type="button">Adjust plan</button>
               </div>
             </div>
             <div class="luo-ampm">
-              <button type="button" data-when="am">早间</button>
-              <button class="is-on" type="button" data-when="pm">晚间</button>
+              <button type="button" data-when="am">Morning</button>
+              <button class="is-on" type="button" data-when="pm">Evening</button>
             </div>
             <div class="luo-when" data-when="am" hidden>
-              <div class="luo-step"><span class="luo-num">1</span><div class="luo-box"><h3>抗氧<small>稳定层</small></h3><div class="luo-prod"><img src="cosmo/luo-prod-27.webp" alt=""><div><b>艾培科EGCG精华</b></div></div><div class="luo-meta is-dose"><strong>用量</strong><span>2 泵</span></div><div class="luo-meta"><strong>注意</strong><span>低刺激抗氧；早上不用洁面，温水洗脸后直接用</span></div></div></div>
-              <div class="luo-step"><span class="luo-num">2</span><div class="luo-box"><h3>水油同补<small>基础层</small></h3><div class="luo-prod"><img src="cosmo/luo-prod-12.webp" alt=""><div><b>理肤泉B5水</b><small>搭配使用</small></div></div><div class="luo-prod"><img src="cosmo/luo-prod-144.webp" alt=""><div><b>Biossance角鲨烷油</b><small>搭配使用</small></div></div><div class="luo-meta is-dose"><strong>用量</strong><span>B5 水 1 硬币量；角鲨烷油 2–3 滴起</span></div><div class="luo-meta"><strong>注意</strong><span>水油混合好再上脸；油的用量看干燥程度调整，太油反而可能闷痘</span></div></div></div>
-              <div class="luo-step"><span class="luo-num">3</span><div class="luo-box"><h3>防晒<small>基础层</small></h3><div class="luo-prod"><img src="cosmo/luo-prod-2.webp" alt=""><div><b>珀莱雅蓝管防晒</b></div></div><div class="luo-meta is-dose"><strong>用量</strong><span>1 硬币量</span></div><div class="luo-meta"><strong>注意</strong><span>早上护肤最后一步，全脸涂抹均匀；三式洁面可卸除</span></div></div></div>
+              <div class="luo-step"><span class="luo-num">1</span><div class="luo-box"><h3>Antioxidant<small>Stabilize</small></h3><div class="luo-prod"><img src="cosmo/luo-prod-27.webp" alt=""><div><b>EGCG Serum</b></div></div><div class="luo-meta is-dose"><strong>Amount</strong><span>2 pumps</span></div><div class="luo-meta"><strong>Note</strong><span>Low-irritation antioxidant. Skip cleanser in the morning and apply after washing with warm water.</span></div></div></div>
+              <div class="luo-step"><span class="luo-num">2</span><div class="luo-box"><h3>Water and oil<small>Base</small></h3><div class="luo-prod"><img src="cosmo/luo-prod-12.webp" alt=""><div><b>La Roche-Posay Cicaplast B5</b><small>Use together</small></div></div><div class="luo-prod"><img src="cosmo/luo-prod-144.webp" alt=""><div><b>Biossance Squalane Oil</b><small>Use together</small></div></div><div class="luo-meta is-dose"><strong>Amount</strong><span>B5: a coin-sized amount. Squalane oil: start with 2–3 drops</span></div><div class="luo-meta"><strong>Note</strong><span>Mix water and oil before applying. Adjust oil to how dry skin is. Too much oil can clog pores.</span></div></div></div>
+              <div class="luo-step"><span class="luo-num">3</span><div class="luo-box"><h3>Sunscreen<small>Base</small></h3><div class="luo-prod"><img src="cosmo/luo-prod-2.webp" alt=""><div><b>Proya sunscreen</b></div></div><div class="luo-meta is-dose"><strong>Amount</strong><span>A coin-sized amount</span></div><div class="luo-meta"><strong>Note</strong><span>Last morning step. Spread evenly over the face. SANSHI Clarify can remove it.</span></div></div></div>
             </div>
             <div class="luo-when" data-when="pm">
-              <div class="luo-step"><span class="luo-num">1</span><div class="luo-box"><h3>清洁<small>基础层</small></h3><div class="luo-prod"><img src="cosmo/luo-prod-9.webp" alt=""><div><b>三式洁面</b></div></div><div class="luo-meta is-dose"><strong>用量</strong><span>1 指节量</span></div><div class="luo-meta"><strong>注意</strong><span>日常清洁湿手湿脸；卸通勤防晒时湿手干脸</span></div></div></div>
-              <div class="luo-step"><span class="luo-num">2</span><div class="luo-box"><h3>保湿<small>基础层</small></h3><div class="luo-prod"><img src="cosmo/luo-prod-12.webp" alt=""><div><b>理肤泉B5水</b></div></div><div class="luo-meta is-dose"><strong>用量</strong><span>1 硬币量</span></div><div class="luo-meta"><strong>注意</strong><span>B5 水用量可根据干燥程度调整</span></div></div></div>
-              <div class="luo-step"><span class="luo-num">3</span><div class="luo-box"><h3>舒缓修护<small>稳定层</small></h3><div class="luo-prod"><img src="cosmo/luo-prod-34.webp" alt=""><div><b>芯丝翠胶水精华</b><small>隔天交替使用</small></div></div><div class="luo-prod"><img src="cosmo/luo-prod-40.webp" alt=""><div><b>优色林舒安霜</b><small>与上一件隔天交替</small></div></div><div class="luo-meta is-dose"><strong>用量</strong><span>胶水精华 1 泵起；舒安霜 2–3 泵</span></div><div class="luo-meta"><strong>注意</strong><span>隔天交替；胶水精华在 B5 水半干时上脸；敏感加重时每天用舒安霜</span></div></div></div>
+              <div class="luo-step"><span class="luo-num">1</span><div class="luo-box"><h3>Cleanse<small>Base</small></h3><div class="luo-prod"><img src="cosmo/luo-prod-9.webp" alt=""><div><b>SANSHI Clarify</b></div></div><div class="luo-meta is-dose"><strong>Amount</strong><span>A finger-joint amount</span></div><div class="luo-meta"><strong>Note</strong><span>For daily cleansing, wet hands and face. To remove commute sunscreen, wet hands and keep the face dry.</span></div></div></div>
+              <div class="luo-step"><span class="luo-num">2</span><div class="luo-box"><h3>Moisturize<small>Base</small></h3><div class="luo-prod"><img src="cosmo/luo-prod-12.webp" alt=""><div><b>La Roche-Posay Cicaplast B5</b></div></div><div class="luo-meta is-dose"><strong>Amount</strong><span>A coin-sized amount</span></div><div class="luo-meta"><strong>Note</strong><span>Adjust the B5 amount to how dry skin is.</span></div></div></div>
+              <div class="luo-step"><span class="luo-num">3</span><div class="luo-box"><h3>Calm and repair<small>Stabilize</small></h3><div class="luo-prod"><img src="cosmo/luo-prod-34.webp" alt=""><div><b>Neostrata Bionic Face Serum</b><small>Alternate days</small></div></div><div class="luo-prod"><img src="cosmo/luo-prod-40.webp" alt=""><div><b>Eucerin cream</b><small>Alternate days with the previous product</small></div></div><div class="luo-meta is-dose"><strong>Amount</strong><span>Serum: start with 1 pump. Cream: 2–3 pumps</span></div><div class="luo-meta"><strong>Note</strong><span>Alternate days. Apply the serum when B5 is half dry. If sensitivity worsens, use the cream every day.</span></div></div></div>
             </div>
             <div class="luo-box luo-notes">
-              <h3>注意事项</h3>
+              <h3>Notes</h3>
               <ul>
-                <li>泛红发痒时，所有功效产品全停，敏感加重时每天只用舒安霜。</li>
-                <li>一次只加一个新产品，先在耳后或下颌线小范围试 3 天。</li>
-                <li>面膜每周不超过 1–2 次，避免过热的水和过度清洁。</li>
-                <li>持续泛红、刺痛、发烫时停用产品，严重的及时看皮肤科。</li>
+                <li>If skin turns red or itchy, stop all treatment products. If sensitivity worsens, use only the cream every day.</li>
+                <li>Add one new product at a time. Patch test behind the ear or on the jaw for 3 days.</li>
+                <li>Masks no more than 1–2 times a week. Avoid very hot water and over-cleansing.</li>
+                <li>Stop products if redness, stinging, or heat continues. See a dermatologist if it is severe.</li>
               </ul>
             </div>
           </div>
@@ -6538,7 +6538,7 @@ if (sim) {
   moreCard.className = "ch-more-card";
   moreCard.hidden = true;
   moreCard.setAttribute("role", "menu");
-  moreCard.innerHTML = '<button type="button" role="menuitem"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 3l18 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M10.6 10.6A2 2 0 0 0 12 14a2 2 0 0 0 1.4-.6M9.9 5.1A9.8 9.8 0 0 1 12 5c5 0 8.5 4.5 9.5 7-.4 1-1.2 2.3-2.3 3.5M6.1 6.1C4.2 7.5 2.9 9.4 2.5 12c1 2.5 4.5 7 9.5 7 1.4 0 2.7-.3 3.9-.9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>不感兴趣</button><button type="button" role="menuitem"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 21V4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M5 5h11l-1.6 3.2L16 11.5H5" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>举报</button>';
+  moreCard.innerHTML = '<button type="button" role="menuitem"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 3l18 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M10.6 10.6A2 2 0 0 0 12 14a2 2 0 0 0 1.4-.6M9.9 5.1A9.8 9.8 0 0 1 12 5c5 0 8.5 4.5 9.5 7-.4 1-1.2 2.3-2.3 3.5M6.1 6.1C4.2 7.5 2.9 9.4 2.5 12c1 2.5 4.5 7 9.5 7 1.4 0 2.7-.3 3.9-.9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Not interested</button><button type="button" role="menuitem"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 21V4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M5 5h11l-1.6 3.2L16 11.5H5" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>Report</button>';
   cosmoHome.appendChild(moreCard);
   let moreAnchor = null;
   const closeMoreCard = () => {
@@ -8523,11 +8523,11 @@ if (sim) {
 }
 const formatPostAge = (agoMinutes) => {
   const minutes = Math.max(0, Math.floor(agoMinutes));
-  if (minutes < 60) return (minutes < 1 ? 1 : minutes) + "分钟";
+  if (minutes < 60) return (minutes < 1 ? 1 : minutes) + "m";
   const hours = Math.floor(minutes / 60);
-  if (hours < 24) return hours + "小时";
+  if (hours < 24) return hours + "h";
   const days = Math.floor(hours / 24);
-  if (days < 365) return days === 1 ? "一天" : days + "天";
+  if (days < 365) return days + "d";
   const posted = new Date(Date.now() - minutes * 60000);
   return posted.getFullYear() + "/" + (posted.getMonth() + 1) + "/" + posted.getDate();
 };
