@@ -2038,9 +2038,51 @@
     border: 0; border-radius: 20px; background: #f2f3f5; color: #656d76;
     font: inherit; font-size: 15px; line-height: 20px; text-align: left;
   }
+  .cs-post-compose {
+    flex: none; padding: 8px 16px 16px;
+    background: #fff; border-top: 1px solid #f0f1f3;
+  }
+  .cs-post-compose[hidden] { display: none; }
+  .cs-post-compose-to {
+    margin: 0 0 8px; color: #536471; font-size: 13px; line-height: 18px;
+  }
+  .cs-post-compose-to b { color: #3c7a94; font-weight: 500; }
+  .cs-post-compose-field {
+    display: flex; align-items: flex-end; gap: 4px;
+    min-height: 40px; padding: 8px 6px 8px 14px;
+    border-radius: 12px; background: #f2f3f5;
+  }
+  .cs-post-compose textarea,
+  .cs-post-compose textarea:focus,
+  .cs-post-compose textarea:focus-visible {
+    flex: 1; min-width: 0; min-height: 22px; max-height: 88px;
+    border: 0; resize: none; padding: 0;
+    background: transparent; outline: none; box-shadow: none;
+    color: #0f1419; font: inherit; font-size: 15px; line-height: 22px;
+  }
+  .cs-post-compose textarea::placeholder { color: #656d76; }
+  .cs-post-compose.is-tall textarea { min-height: 88px; }
+  .cs-post-expand {
+    width: 32px; height: 32px; border: 0; background: transparent; color: #536471;
+    display: grid; place-items: center; padding: 0; flex: none;
+  }
+  .cs-post-expand svg { width: 16px; height: 16px; display: block; }
+  .cs-post-compose-bar {
+    display: flex; justify-content: flex-end; margin-top: 8px;
+  }
+  .cs-post-compose-send {
+    height: 32px; min-width: 64px; padding: 0 16px; border: 0; border-radius: 16px;
+    background: #1a1d21; color: #fff; font: inherit; font-size: 14px; font-weight: 650;
+  }
+  .cs-post-compose-send:disabled { background: #c8cdd2; color: #fff; opacity: 1; }
   .phone.cosmo-home .cs-post-page { bottom: 0; }
   .phone.cosmo-home .tab-dock { z-index: 23; }
   .phone.cosmo-home .cs-post-replybar { margin-bottom: 86px; }
+  .phone.cosmo-home.composing .tab-dock {
+    transform: translateY(calc(100% + 28px));
+    pointer-events: none;
+  }
+  .phone.cosmo-home.composing .cs-post-compose { padding-bottom: 22px; }
   .phone.cosmo-home .cs-post, .phone.cosmo .cs-post, .phone.roland .cs-post { cursor: pointer; }
   .cs-post { padding: 14px 16px 12px; border-bottom: 1px solid #f3f4f6; }
   .cs-post[hidden] { display: none; }
@@ -6103,9 +6145,41 @@ if (sim) {
     sheet.querySelector(".cs-reply-send").disabled = true;
     replySheets.delete(phone);
   };
+  const closePostCompose = (phone) => {
+    const page = phone.querySelector(".cs-post-page");
+    phone.classList.remove("composing");
+    if (!page) return;
+    const compose = page.querySelector(".cs-post-compose");
+    const bar = page.querySelector(".cs-post-replybar");
+    if (compose) {
+      compose.hidden = true;
+      compose.classList.remove("is-tall");
+      const field = compose.querySelector("textarea");
+      if (field) field.value = "";
+      const send = compose.querySelector(".cs-post-compose-send");
+      if (send) send.disabled = true;
+    }
+    if (bar) bar.hidden = false;
+  };
+  const openPostCompose = (phone) => {
+    const page = phone.querySelector(".cs-post-page");
+    const post = postPages.get(phone);
+    if (!page || !post) return;
+    const name = (post.querySelector(".ch-copy b, .cs-post-who b") || {}).textContent || "";
+    page.querySelector(".cs-post-compose-to b").textContent = name;
+    page.querySelector(".cs-post-replybar").hidden = true;
+    const compose = page.querySelector(".cs-post-compose");
+    compose.hidden = false;
+    phone.classList.add("composing");
+    const field = compose.querySelector("textarea");
+    field.value = "";
+    compose.querySelector(".cs-post-compose-send").disabled = true;
+    field.focus();
+  };
   const closePostPage = (phone) => {
     const page = phone.querySelector(".cs-post-page");
     if (!page) return;
+    closePostCompose(phone);
     page.hidden = true;
     postPages.delete(phone);
   };
@@ -6315,7 +6389,7 @@ if (sim) {
         const copy = btn.cloneNode(true);
         copy.addEventListener("click", (event) => {
           event.stopPropagation();
-          if (btn.getAttribute("aria-label") === "Comments") openReplySheet(post);
+          if (btn.getAttribute("aria-label") === "Comments") openPostCompose(phone);
           else btn.click();
           if (btn.classList.contains("like")) {
             copy.className = btn.className;
@@ -6352,13 +6426,34 @@ if (sim) {
     page = document.createElement("div");
     page.className = "cs-post-page";
     page.hidden = true;
-    page.innerHTML = '<div class="cs-post-scroll"><div class="cs-post-bar"><button class="cs-post-back" type="button" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button><b>Post</b><span></span></div><div class="cs-post-author"><span class="cs-post-author-face"></span><div class="cs-post-author-copy"><b></b><small></small></div><button class="cs-post-follow" type="button" hidden>Follow</button></div><p class="cs-post-body"></p><p class="cs-post-quote" hidden></p><div class="cs-post-media" hidden></div><p class="cs-post-time"></p><div class="cs-actions"></div><div class="cs-post-replies"></div></div><button class="cs-post-replybar" type="button">Post your reply</button>';
+    page.innerHTML = '<div class="cs-post-scroll"><div class="cs-post-bar"><button class="cs-post-back" type="button" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button><b>Post</b><span></span></div><div class="cs-post-author"><span class="cs-post-author-face"></span><div class="cs-post-author-copy"><b></b><small></small></div><button class="cs-post-follow" type="button" hidden>Follow</button></div><p class="cs-post-body"></p><p class="cs-post-quote" hidden></p><div class="cs-post-media" hidden></div><p class="cs-post-time"></p><div class="cs-actions"></div><div class="cs-post-replies"></div></div><button class="cs-post-replybar" type="button">Post your reply</button><div class="cs-post-compose" hidden><p class="cs-post-compose-to">Replying to <b></b></p><div class="cs-post-compose-field"><textarea rows="1" placeholder="Post your reply" aria-label="Post your reply"></textarea><button class="cs-post-expand" type="button" aria-label="Expand reply" aria-pressed="false"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M9.5 2.5H13.5V6.5M6.5 13.5H2.5V9.5M13.5 2.5L9 7M2.5 13.5L7 9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div class="cs-post-compose-bar"><button class="cs-post-compose-send" type="button" disabled>Post</button></div></div>';
     phone.appendChild(page);
     bindChromeScroll(phone, page.querySelector(".cs-post-scroll"));
-    page.querySelector(".cs-post-back").addEventListener("click", () => closePostPage(phone));
-    page.querySelector(".cs-post-replybar").addEventListener("click", () => {
+    page.querySelector(".cs-post-back").addEventListener("click", () => {
+      if (phone.classList.contains("composing")) closePostCompose(phone);
+      else closePostPage(phone);
+    });
+    page.querySelector(".cs-post-replybar").addEventListener("click", () => openPostCompose(phone));
+    const composeField = page.querySelector(".cs-post-compose textarea");
+    const composeSend = page.querySelector(".cs-post-compose-send");
+    composeField.addEventListener("input", () => {
+      composeSend.disabled = composeField.value.trim().length === 0;
+    });
+    page.querySelector(".cs-post-expand").addEventListener("click", () => {
+      const compose = page.querySelector(".cs-post-compose");
+      const tall = compose.classList.toggle("is-tall");
+      page.querySelector(".cs-post-expand").setAttribute("aria-pressed", tall ? "true" : "false");
+      composeField.focus();
+    });
+    composeSend.addEventListener("click", () => {
       const post = postPages.get(phone);
-      if (post) openReplySheet(post);
+      const text = composeField.value.trim();
+      if (!post || !text) return;
+      storeReply(post, text);
+      closePostCompose(phone);
+      paintPostPage(phone, post);
+      const last = page.querySelector(".cs-post-reply:last-child");
+      if (last) last.scrollIntoView({ block: "nearest" });
     });
     page.querySelector(".cs-post-follow").addEventListener("click", () => {
       const post = postPages.get(phone);
@@ -6375,6 +6470,7 @@ if (sim) {
   const openPostPage = (post) => {
     const phone = post.closest(".phone");
     const page = ensurePostPage(phone);
+    closePostCompose(phone);
     paintPostPage(phone, post);
     page.hidden = false;
     page.classList.remove("chrome-away");
