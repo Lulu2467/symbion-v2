@@ -2185,57 +2185,113 @@
   .note img { width: 100%; height: 156px; object-fit: cover; object-position: center 12%; display: block; }
   .note p { margin: 0; padding: 12px 14px 14px; font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: -0.02em; }
   .note.quote p { font-weight: 500; line-height: 22px; }
-  .phone.me .scroll { overflow-y: auto; scrollbar-width: none; padding-left: 16px; padding-right: 16px; }
+  .phone.me { background: #fff; }
+  .phone.me .scroll { overflow-y: auto; scrollbar-width: none; padding: 0 0 118px; }
   .phone.me .scroll::-webkit-scrollbar { display: none; }
-  .me-hero {
-    display: flex; flex-direction: column; align-items: center;
-    padding: 32px 8px 0; text-align: center;
+  .me-cover {
+    position: relative; height: 168px;
+    background: linear-gradient(180deg, #d9eef6 0%, #eef6f9 72%, #f7fbfc 100%);
+  }
+  .me-more {
+    position: absolute; left: 12px; top: 10px;
+    width: 32px; height: 32px; border: 0; border-radius: 16px;
+    background: rgba(255,255,255,.88); color: #1a1d21;
+    display: grid; place-items: center; padding: 0;
+  }
+  .me-more::before { content: ""; position: absolute; inset: -6px; }
+  .me-more svg { width: 18px; height: 18px; display: block; }
+  .me-more:hover { background: #fff; }
+  .me-more:active { transform: scale(0.96); }
+  .me-head {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    gap: 12px; padding: 0 16px; margin-top: -36px; position: relative;
   }
   .me-av {
-    width: 80px; height: 80px; border-radius: 40px; background: #fff; color: #1a1d21;
+    width: 80px; height: 80px; border-radius: 40px;
+    background: #eef2f4; color: #1a1d21;
     display: grid; place-items: center; flex: none;
     font-size: 22px; font-weight: 650; letter-spacing: -0.03em;
-    box-shadow: 0 10px 28px rgba(0,0,0,.08);
+    box-shadow: 0 0 0 4px #fff;
     outline: 1px solid oklch(0 0 0 / 0.1); outline-offset: -1px;
   }
   .me-av img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 40px; }
+  .me-edit {
+    margin-bottom: 4px; height: 36px; padding: 0 16px;
+    border: 1px solid #e6e6e6; border-radius: 18px;
+    background: #fff; color: #111;
+    font: inherit; font-size: 13px; font-weight: 650;
+  }
+  .me-edit:hover { background: #f7f8f9; }
+  .me-edit:active { background: #f4f5f6; transform: scale(0.96); }
+  .me-hero {
+    display: flex; flex-direction: column; align-items: flex-start;
+    padding: 12px 16px 0; text-align: left;
+  }
   .me-name {
-    margin: 16px 0 0; width: 100%; min-width: 0; color: #1a1d21;
-    font-size: 20px; line-height: 26px; font-weight: 650; letter-spacing: -0.03em;
+    margin: 0; width: 100%; min-width: 0; color: #1a1d21;
+    font-size: 22px; line-height: 28px; font-weight: 700; letter-spacing: -0.03em;
     overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   }
   .me-mail {
-    margin: 8px 0 0; width: 100%; min-width: 0; color: #656d76;
-    font-size: 13px; line-height: 18px;
+    margin: 4px 0 0; width: 100%; min-width: 0; color: #656d76;
+    font-size: 14px; line-height: 20px;
     overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   }
-  .me-card {
-    display: flex; align-items: center; gap: 12px; width: 100%;
-    min-height: 52px; margin-top: 40px; padding: 0 18px;
-    border: 0; border-radius: 16px; background: #fff; color: #1a1d21;
-    font: inherit; text-align: left;
-    box-shadow: 0 8px 20px rgba(0,0,0,.04), 0 1px 2px rgba(0,0,0,.03);
-    transition-property: background-color;
-    transition-duration: 150ms; transition-timing-function: ease-out;
+  .me-follows {
+    margin: 12px 0 0; color: #656d76; font-size: 14px; line-height: 20px;
+    font-variant-numeric: tabular-nums;
   }
-  .me-card + .me-card { margin-top: 12px; }
-  .me-card:hover { background: #f7f8f9; }
-  .me-card:active { background: #f4f5f6; }
-  .me-card .lab {
-    flex: 1; min-width: 0;
-    font-size: 16px; line-height: 22px; font-weight: 650; letter-spacing: -0.02em;
+  .me-follows b { color: #1a1d21; font-weight: 700; margin-right: 4px; }
+  .me-posts { margin-top: 18px; }
+  .me-posts b {
+    display: inline-flex; align-items: center; min-height: 44px;
+    margin: 0 16px; padding: 10px 4px 8px;
+    color: #111; font-size: 15px; line-height: 20px; font-weight: 650;
+    box-shadow: inset 0 -2px 0 #111;
   }
-  .me-ico {
-    width: 22px; height: 22px; flex: none;
-    display: grid; place-items: center; color: #1a1d21;
+  .me-posts p {
+    margin: 0; padding: 18px 16px 0;
+    border-top: 1px solid #f0f1f3;
+    color: #656d76; font-size: 14px; line-height: 20px;
   }
-  .me-ico svg { width: 22px; height: 22px; display: block; }
-  .me-go {
-    width: 16px; height: 16px; flex: none;
+  .me-drawer { position: absolute; inset: 0; z-index: 26; }
+  .me-drawer[hidden] { display: none; }
+  .me-drawer-scrim {
+    position: absolute; inset: 0; border: 0; padding: 0;
+    background: rgba(17, 17, 17, .36);
+  }
+  .me-drawer-panel {
+    position: absolute; left: 0; top: 0; bottom: 0; width: 312px;
+    background: #fff; display: flex; flex-direction: column;
+    padding: 62px 0 28px;
+    box-shadow: 8px 0 28px rgba(0,0,0,.08);
+  }
+  .me-drawer-list { display: flex; flex-direction: column; padding: 8px 0; }
+  .me-drawer-list button {
+    display: flex; align-items: center; gap: 12px;
+    min-height: 52px; padding: 0 20px; border: 0; background: transparent;
+    color: #1a1d21; font: inherit; font-size: 16px; line-height: 22px; text-align: left;
+  }
+  .me-drawer-list button:hover { background: #f7f8f9; }
+  .me-drawer-list button:active { background: #f4f5f6; }
+  .me-drawer-foot {
+    margin-top: auto; display: flex; justify-content: flex-start; padding: 12px 20px 0;
+  }
+  .me-drawer-foot button {
+    width: 72px; border: 0; background: transparent; color: #1a1d21;
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+    font: inherit; font-size: 12px; line-height: 16px; padding: 0;
+  }
+  .me-drawer-foot span {
+    width: 48px; height: 48px; border-radius: 24px; background: #f3f4f6;
     display: grid; place-items: center;
-    background: transparent; color: #1a1d21;
   }
-  .me-go svg { width: 16px; height: 16px; display: block; }
+  .me-drawer-foot button:hover span { background: #eceef0; }
+  .me-drawer-foot button:active span { background: #e4e7ea; }
+  .me-drawer-foot svg, .me-drawer-list svg { width: 22px; height: 22px; display: block; }
+  @media (prefers-reduced-motion: reduce) {
+    .me-more:active, .me-edit:active { transform: none; }
+  }
   .phone.cosmo-home .ch-feed { margin-top: 8px; }
   .phone.cosmo-home .cs-post { padding-left: 20px; padding-right: 20px; }
   .phone.cosmo-home .cs-post > :not(.ch-head) { margin-left: 44px; }
@@ -3609,21 +3665,33 @@
     <section class="phone me">
       <div class="status"><span>9:41</span><span class="status-r" aria-hidden="true"><svg class="sig" width="17" height="12" viewBox="0 0 17 12"><rect x="0" y="7" width="3" height="5" rx="0.6" fill="#000"/><rect x="4.5" y="5" width="3" height="7" rx="0.6" fill="#000"/><rect x="9" y="2.5" width="3" height="9.5" rx="0.6" fill="#000"/><rect x="13.5" y="0" width="3" height="12" rx="0.6" fill="#000"/></svg><svg class="bat" width="25" height="12" viewBox="0 0 25 12"><rect x="0.5" y="0.5" width="21" height="11" rx="2.5" fill="none" stroke="#000"/><rect x="2" y="2" width="16" height="8" rx="1.2" fill="#000"/><path d="M22.6 4h1.2a.8.8 0 0 1 .8.8v2.4a.8.8 0 0 1-.8.8h-1.2V4z" fill="#000"/></svg></span></div>
       <div class="scroll">
-        <div class="me-hero">
+        <div class="me-cover">
+          <button class="me-more" type="button" aria-label="More" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg></button>
+        </div>
+        <div class="me-head">
           <div class="me-av" aria-hidden="true">LU</div>
+          <button class="me-edit" type="button" data-me="name">Edit profile</button>
+        </div>
+        <div class="me-hero">
           <p class="me-name">Lulu</p>
           <p class="me-mail">2849182439@qq.com</p>
+          <p class="me-follows"><b>0</b> Following</p>
         </div>
-        <button class="me-card" type="button" data-me="name">
-          <span class="me-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4H9C5.70017 4 4.05025 4 3.02513 5.02513C2 6.05025 2 7.70017 2 11V13C2 16.2998 2 17.9497 3.02513 18.9749C4.05025 20 5.70017 20 9 20H15C18.2998 20 19.9497 20 20.9749 18.9749C22 17.9497 22 16.2998 22 13V11C22 7.70017 22 6.05025 20.9749 5.02513C19.9497 4 18.2998 4 15 4Z"></path><path d="M8 12C8.94281 12 9.41421 12 9.70711 11.7071C10 11.4142 10 10.9428 10 10C10 9.05719 10 8.58579 9.70711 8.29289C9.41421 8 8.94281 8 8 8C7.05719 8 6.58579 8 6.29289 8.29289C6 8.58579 6 9.05719 6 10C6 10.9428 6 11.4142 6.29289 11.7071C6.58579 12 7.05719 12 8 12Z"></path><path d="M14 8H18M14 12H18M14 16H18"></path><path d="M6 16H9.99072"></path></svg></span>
-          <span class="lab">Profile</span>
-          <span class="me-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        </button>
-        <button class="me-card" type="button" data-me="settings">
-          <span class="me-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15.5 12C15.5 13.933 13.933 15.5 12 15.5C10.067 15.5 8.5 13.933 8.5 12C8.5 10.067 10.067 8.5 12 8.5C13.933 8.5 15.5 10.067 15.5 12Z"></path><path d="M21.011 14.0965C21.5329 13.9558 21.7939 13.8854 21.8969 13.7508C22 13.6163 22 13.3998 22 12.9669V11.0332C22 10.6003 22 10.3838 21.8969 10.2493C21.7938 10.1147 21.5329 10.0443 21.011 9.90358C19.0606 9.37759 17.8399 7.33851 18.3433 5.40087C18.4817 4.86799 18.5509 4.60156 18.4848 4.44529C18.4187 4.28902 18.2291 4.18134 17.8497 3.96596L16.125 2.98673C15.7528 2.77539 15.5667 2.66972 15.3997 2.69222C15.2326 2.71472 15.0442 2.90273 14.6672 3.27873C13.208 4.73448 10.7936 4.73442 9.33434 3.27864C8.95743 2.90263 8.76898 2.71463 8.60193 2.69212C8.43489 2.66962 8.24877 2.77529 7.87653 2.98663L6.15184 3.96587C5.77253 4.18123 5.58287 4.28891 5.51678 4.44515C5.45068 4.6014 5.51987 4.86787 5.65825 5.4008C6.16137 7.3385 4.93972 9.37763 2.98902 9.9036C2.46712 10.0443 2.20617 10.1147 2.10308 10.2492C2 10.3838 2 10.6003 2 11.0332V12.9669C2 13.3998 2 13.6163 2.10308 13.7508C2.20615 13.8854 2.46711 13.9558 2.98902 14.0965C4.9394 14.6225 6.16008 16.6616 5.65672 18.5992C5.51829 19.1321 5.44907 19.3985 5.51516 19.5548C5.58126 19.7111 5.77092 19.8188 6.15025 20.0341L7.87495 21.0134C8.24721 21.2247 8.43334 21.3304 8.6004 21.3079C8.76746 21.2854 8.95588 21.0973 9.33271 20.7213C10.7927 19.2644 13.2088 19.2643 14.6689 20.7212C15.0457 21.0973 15.2341 21.2853 15.4012 21.3078C15.5682 21.3303 15.7544 21.2246 16.1266 21.0133L17.8513 20.034C18.2307 19.8187 18.4204 19.711 18.4864 19.5547C18.5525 19.3984 18.4833 19.132 18.3448 18.5991C17.8412 16.6616 19.0609 14.6226 21.011 14.0965Z" stroke-linecap="round"></path></svg></span>
-          <span class="lab">Settings</span>
-          <span class="me-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        </button>
+        <div class="me-posts">
+          <b>Posts</b>
+          <p>No posts yet.</p>
+        </div>
+      </div>
+      <div class="me-drawer" hidden>
+        <button class="me-drawer-scrim" type="button" aria-label="Close"></button>
+        <div class="me-drawer-panel" role="dialog" aria-modal="true" aria-label="More">
+          <div class="me-drawer-list">
+            <button type="button" data-me="name"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="3.25" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 19c.8-3.2 3.3-5 6.5-5s5.7 1.8 6.5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Profile</button>
+          </div>
+          <div class="me-drawer-foot">
+            <button type="button" data-me="settings"><span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15.5 12C15.5 13.933 13.933 15.5 12 15.5C10.067 15.5 8.5 13.933 8.5 12C8.5 10.067 10.067 8.5 12 8.5C13.933 8.5 15.5 10.067 15.5 12Z" stroke="currentColor" stroke-width="1.5"/><path d="M21.011 14.0965C21.5329 13.9558 21.7939 13.8854 21.8969 13.7508C22 13.6163 22 13.3998 22 12.9669V11.0332C22 10.6003 22 10.3838 21.8969 10.2493C21.7938 10.1147 21.5329 10.0443 21.011 9.90358C19.0606 9.37759 17.8399 7.33851 18.3433 5.40087C18.4817 4.86799 18.5509 4.60156 18.4848 4.44529C18.4187 4.28902 18.2291 4.18134 17.8497 3.96596L16.125 2.98673C15.7528 2.77539 15.5667 2.66972 15.3997 2.69222C15.2326 2.71472 15.0442 2.90273 14.6672 3.27873C13.208 4.73448 10.7936 4.73442 9.33434 3.27864C8.95743 2.90263 8.76898 2.71463 8.60193 2.69212C8.43489 2.66962 8.24877 2.77529 7.87653 2.98663L6.15184 3.96587C5.77253 4.18123 5.58287 4.28891 5.51678 4.44515C5.45068 4.6014 5.51987 4.86787 5.65825 5.4008C6.16137 7.3385 4.93972 9.37763 2.98902 9.9036C2.46712 10.0443 2.20617 10.1147 2.10308 10.2492C2 10.3838 2 10.6003 2 11.0332V12.9669C2 13.3998 2 13.6163 2.10308 13.7508C2.20615 13.8854 2.46711 13.9558 2.98902 14.0965C4.9394 14.6225 6.16008 16.6616 5.65672 18.5992C5.51829 19.1321 5.44907 19.3985 5.51516 19.5548C5.58126 19.7111 5.77092 19.8188 6.15025 20.0341L7.87495 21.0134C8.24721 21.2247 8.43334 21.3304 8.6004 21.3079C8.76746 21.2854 8.95588 21.0973 9.33271 20.7213C10.7927 19.2644 13.2088 19.2643 14.6689 20.7212C15.0457 21.0973 15.2341 21.2853 15.4012 21.3078C15.5682 21.3303 15.7544 21.2246 16.1266 21.0133L17.8513 20.034C18.2307 19.8187 18.4204 19.711 18.4864 19.5547C18.5525 19.3984 18.4833 19.132 18.3448 18.5991C17.8412 16.6616 19.0609 14.6226 21.011 14.0965Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>Settings</button>
+          </div>
+        </div>
       </div>
       <div class="tab-dock">
       <nav class="tabbar" data-i="2" aria-label="Primary">
@@ -3969,6 +4037,13 @@ function show(name) {
     const threadScrollNow = document.querySelector(".phone.thread .scroll");
     if (threadScrollNow) threadScrollNow.scrollTop = threadScrollNow.scrollHeight;
   }
+  if (name !== "me") {
+    const meDrawerNow = document.querySelector(".phone.me .me-drawer");
+    const meMoreNow = document.querySelector(".phone.me .me-more");
+    if (meDrawerNow) meDrawerNow.hidden = true;
+    if (meMoreNow) meMoreNow.setAttribute("aria-expanded", "false");
+  }
+  if (name === "me" && typeof window.paintMeFollows === "function") window.paintMeFollows();
   if (tabFor[name] === undefined) return;
   const next = tabFor[name];
   tabIndex = next;
@@ -4535,7 +4610,24 @@ const takeAvatarFile = (input) => {
   };
   reader.readAsDataURL(file);
 };
-mePhone.querySelector('[data-me="name"]').addEventListener("click", openProfile);
+const meDrawer = mePhone.querySelector(".me-drawer");
+const meMore = mePhone.querySelector(".me-more");
+const closeMeDrawer = () => {
+  meDrawer.hidden = true;
+  meMore.setAttribute("aria-expanded", "false");
+};
+const openMeDrawer = () => {
+  meDrawer.hidden = false;
+  meMore.setAttribute("aria-expanded", "true");
+};
+meMore.addEventListener("click", openMeDrawer);
+meDrawer.querySelector(".me-drawer-scrim").addEventListener("click", closeMeDrawer);
+mePhone.querySelectorAll('[data-me="name"]').forEach((btn) => {
+  btn.addEventListener("click", () => {
+    closeMeDrawer();
+    openProfile();
+  });
+});
 const settingsPhone = document.querySelector(".phone.settings");
 const settingsSheet = settingsPhone.querySelector(".settings-sheet");
 const settingsSheetCopy = settingsPhone.querySelector(".settings-sheet-copy");
@@ -4550,7 +4642,12 @@ const openSettings = () => {
   paintMe();
   show("settings");
 };
-mePhone.querySelector('[data-me="settings"]').addEventListener("click", openSettings);
+mePhone.querySelectorAll('[data-me="settings"]').forEach((btn) => {
+  btn.addEventListener("click", () => {
+    closeMeDrawer();
+    openSettings();
+  });
+});
 settingsPhone.querySelector(".back").addEventListener("click", () => {
   closeSettingsSheet();
   show("me");
@@ -5307,8 +5404,13 @@ if (sim) {
     btn.addEventListener("click", () => openLuoEntry("cosmo-home"));
   });
   const followedCosmo = new Set();
+  window.paintMeFollows = () => {
+    const node = mePhone.querySelector(".me-follows b");
+    if (node) node.textContent = String(followedCosmo.size);
+  };
   const paintHomeFollows = () => {
     if (typeof filterCosmo === "function") filterCosmo();
+    paintMeFollows();
   };
   const markAvatarFollowed = (id) => {
     followedCosmo.add(id);
@@ -5320,6 +5422,7 @@ if (sim) {
     paintHomeFollows();
   };
   if (friendAdded.has("luo")) followedCosmo.add("luo");
+  paintMeFollows();
   (function paintWhoCardSmoothCorners() {
     if (CSS.supports("corner-shape", "superellipse(1.7863)")) return;
     const radius = 30;
