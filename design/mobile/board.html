@@ -1757,7 +1757,7 @@
     border: 3px solid #fff; background: #fff; flex: none;
   }
   .phone.person .cs-cover { background: #eef1f4; }
-  .phone.person .cs-av.cs-me { display: grid; place-items: center; font-size: 22px; font-weight: 700; color: #1a1d21; }
+  .phone.person .cs-av.cs-me { width: 72px; height: 72px; border-radius: 36px; display: grid; place-items: center; font-size: 22px; font-weight: 700; color: #1a1d21; }
   .phone.person .cs-av.mint { background: #e5f4ee; }
   .phone.person .cs-av.sky { background: #e7f2fa; }
   .phone.person .cs-av.sand { background: #f3eee6; }
@@ -2320,6 +2320,33 @@
     scroll-padding-left: 52px;
     scroll-padding-right: 16px;
   }
+  .cs-channel {
+    position: relative; display: flex; align-items: center; gap: 6px;
+    width: fit-content; max-width: calc(100% - 44px); height: 26px; margin-top: 10px; padding: 0 8px 0 4px;
+    border: 0; border-radius: 8px; background: #f3f4f6; color: #3d434a;
+    font: inherit; font-size: 12px; line-height: 16px; font-weight: 600; cursor: pointer;
+  }
+  .cs-channel::before { content: ""; position: absolute; inset: -6px -4px; }
+  .cs-channel:active { background: #e6e8eb; }
+  .cs-channel img { width: 18px; height: 18px; border-radius: 5px; object-fit: cover; flex: none; }
+  .cs-channel span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .cs-channel svg { width: 12px; height: 12px; flex: none; color: #8a929b; }
+  .cs-post-page .cs-channel { max-width: 100%; margin-top: 12px; }
+  .cs-post-who[data-cosmo] { cursor: pointer; width: fit-content; max-width: 100%; }
+  .cs-write-channels { flex: none; padding: 10px 16px 12px; border-top: 1px solid #f0f1f3; background: #fff; }
+  .cs-write-channels p { margin: 0 0 8px; color: #656d76; font-size: 13px; line-height: 18px; font-weight: 500; }
+  .cs-write-channels.is-needed p { color: #1a1d21; }
+  .cs-write-channel-list { display: flex; flex-wrap: wrap; gap: 8px; }
+  .cs-write-channel-list button {
+    display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px 0 5px;
+    border: 1px solid #e4e7eb; border-radius: 17px; background: #fff; color: #1a1d21;
+    font: inherit; font-size: 13px; line-height: 18px; font-weight: 600;
+  }
+  .cs-write-channel-list button img { width: 24px; height: 24px; border-radius: 12px; object-fit: cover; flex: none; }
+  .cs-write-channel-list button[aria-checked="true"] { border-color: #1a1d21; background: #1a1d21; color: #fff; }
+  .cosmo-show .cs-me.mint { background: #e5f4ee; }
+  .cosmo-show .cs-me.sky { background: #e7f2fa; }
+  .cosmo-show .cs-me.sand { background: #f3eee6; }
   .cs-actions { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; color: #536471; font-size: 13px; font-variant-numeric: tabular-nums; }
   .phone.cosmo-home .cs-actions { width: calc(100% - 44px); }
   .phone.cosmo .cs-actions, .phone.roland .cs-actions, .phone.person .cs-actions { width: calc(100% - 36px); }
@@ -2774,13 +2801,13 @@
   .me-follows-empty { margin: 28px 16px 0; color: #656d76; font-size: 15px; line-height: 21px; }
   .me-follows-empty[hidden] { display: none; }
   .me-posts { margin-top: 18px; }
-  .me-posts b {
+  .me-posts > b {
     display: inline-flex; align-items: center; min-height: 44px;
     margin: 0 16px; padding: 10px 4px 8px;
     color: #111; font-size: 15px; line-height: 20px; font-weight: 650;
     box-shadow: inset 0 -2px 0 #111;
   }
-  .me-posts p {
+  .me-posts > p {
     margin: 0; padding: 18px 16px 0;
     border-top: 1px solid #f0f1f3;
     color: #656d76; font-size: 14px; line-height: 20px;
@@ -3657,7 +3684,7 @@
         </div>
         <div class="ch-feed-stage">
         <div class="ch-feed">
-          <article class="cs-post" data-who="luo" data-find="skincare starts with this close-up  骆王宇 wangyu luo ">
+          <article class="cs-post" data-who="luo" data-channel="luo" data-find="skincare starts with this close-up  骆王宇 wangyu luo ">
 <div class="ch-head"><button class="ch-who" type="button" data-open="luo" aria-label="骆王宇"><img src="../../assets/luo-wangyu.png" alt=""><span class="ch-copy"><b>骆王宇</b><span class="cs-verified" aria-hidden="true"><svg viewBox="0 0 1024 1024" aria-hidden="true"><path fill="#5396FF" d="M956.672 459.776L862.72 397.568c-16.64-11.008-24.832-30.976-20.992-50.688l22.272-110.592c4.096-20.736-2.304-42.24-17.152-57.344-15.104-15.104-36.352-21.504-57.344-17.152l-110.592 22.272c-19.712 4.096-39.424-4.352-50.688-20.992L565.76 69.12c-11.776-17.664-31.488-28.16-52.736-28.16s-40.96 10.496-52.736 28.16l-62.464 93.952c-11.008 16.64-30.976 24.832-50.688 20.992l-110.592-22.272c-20.736-4.096-42.24 2.304-57.344 17.152-15.104 15.104-21.504 36.352-17.152 57.344l22.272 110.592c3.84 19.712-4.352 39.424-20.992 50.688l-93.952 62.464c-17.664 11.776-28.16 31.488-28.16 52.736s10.496 40.96 28.16 52.736l93.952 62.464c16.64 11.008 24.832 30.976 20.992 50.688l-22.272 110.592c-4.096 20.736 2.304 42.24 17.152 57.344 15.104 15.104 36.352 21.504 57.344 17.152l110.592-22.272c19.712-4.096 39.424 4.352 50.688 20.992l62.464 93.952c11.776 17.664 31.488 28.16 52.736 28.16s40.96-10.496 52.736-28.16l62.464-93.952c11.008-16.64 30.976-24.832 50.688-20.992l110.592 22.272c20.736 4.096 42.24-2.304 57.344-17.152 15.104-15.104 21.504-36.352 17.152-57.344l-22.272-110.592c-3.84-19.712 4.352-39.424 20.992-50.688l93.952-62.464c17.664-11.776 28.16-31.488 28.16-52.736s-10.496-41.216-28.16-52.992z m-249.344-22.016l-211.456 215.04c-5.888 6.144-13.824 9.216-22.016 9.216-7.168 0-14.592-2.56-20.224-7.68l-138.24-122.112c-12.8-11.264-13.824-30.72-2.816-43.264 11.264-12.8 30.72-13.824 43.264-2.816l116.48 102.912 190.976-194.304c11.776-12.032 31.232-12.288 43.52-0.256 12.288 11.52 12.288 30.976 0.512 43.264z"/></svg></span><small data-ago="420"></small></span></button></div>
           <p>Skincare starts with this close-up</p>
           <img class="cs-pic" src="../../luo/assets/luo-portrait.png" alt="">
@@ -3667,7 +3694,7 @@
 </div>
           <div class="cs-actions"><button type="button" aria-label="Comments"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 13.0012H16M8 8.00122H12"/><path stroke="currentColor" stroke-linecap="square" stroke-linejoin="round" stroke-width="1.5" d="M12 18.0012H15C18.2998 18.0012 19.9497 18.0012 20.9749 16.9761C22 15.951 22 14.3011 22 11.0012V9.50122C22 6.20139 22 4.55147 20.9749 3.52635C19.9497 2.50122 18.2998 2.50122 15 2.50122H9C5.70017 2.50122 4.05025 2.50122 3.02513 3.52635C2 4.55147 2 6.20139 2 9.50122V14.0012C2 14.4656 2 14.6978 2.02201 14.8931C2.20484 16.5158 3.48545 17.7964 5.10812 17.9792C5.30344 18.0012 5.53563 18.0012 6 18.0012V20.0819C6 20.9044 6 21.3157 6.26407 21.457C6.52814 21.5983 6.87033 21.3702 7.5547 20.914L12 18.0012Z"/></svg>9</button><button type="button" aria-label="Share"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10.0017 3C7.05534 3.03208 5.41096 3.21929 4.31838 4.31188C2.99988 5.63037 2.99988 7.75248 2.99988 11.9966C2.99988 16.2409 2.99988 18.363 4.31838 19.6815C5.63688 21 7.75899 21 12.0032 21C16.2474 21 18.3695 21 19.688 19.6815C20.7808 18.5887 20.9678 16.9438 20.9999 13.9963"/><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14 3H18C19.4142 3 20.1213 3 20.5607 3.43934C21 3.87868 21 4.58579 21 6V10M20 4L11 13"/></svg></button><button class="save" type="button" aria-label="Save" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 17.9808V9.70753C4 6.07416 4 4.25748 5.17157 3.12874C6.34315 2 8.22876 2 12 2C15.7712 2 17.6569 2 18.8284 3.12874C20 4.25748 20 6.07416 20 9.70753V17.9808C20 20.2867 20 21.4396 19.2272 21.8523C17.7305 22.6514 14.9232 19.9852 13.59 19.1824C12.8168 18.7168 12.4302 18.484 12 18.484C11.5698 18.484 11.1832 18.7168 10.41 19.1824C9.0768 19.9852 6.26947 22.6514 4.77285 21.8523C4 21.4396 4 20.2867 4 17.9808Z"/><path stroke="currentColor" stroke-width="1.5" d="M4 7H20"/></svg></button><button class="like" type="button" aria-label="Like" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 8.69444C2 13.0348 7.58942 17.858 10.4107 19.9677C11.3601 20.6776 12.6399 20.6776 13.5893 19.9677C16.4106 17.858 22 13.0348 22 8.69444C22 5.82563 19.8947 3.5 17 3.5C15.5 3.5 14 4 12 6C10 4 8.5 3.5 7 3.5C4.10526 3.5 2 5.82563 2 8.69444Z"/></svg><span>128</span></button></div>
         </article>
-          <article class="cs-post" data-who="jiaqi" data-find="today's product notes fold complex capability into a clearer work interface. jiaqi li  ">
+          <article class="cs-post" data-who="jiaqi" data-channel="roland" data-find="today's product notes fold complex capability into a clearer work interface. jiaqi li  ">
 <div class="ch-head"><div class="ch-who"><span class="cs-me mint">J</span><span class="ch-copy"><b>Jiaqi Li</b><small data-ago="1440"></small></span></div></div>
           <p>Today's product notes</p>
           <p class="ch-quote">Fold complex capability into a clearer work interface.</p>
@@ -3677,7 +3704,7 @@
 </div>
           <div class="cs-actions"><button type="button" aria-label="Comments"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 13.0012H16M8 8.00122H12"/><path stroke="currentColor" stroke-linecap="square" stroke-linejoin="round" stroke-width="1.5" d="M12 18.0012H15C18.2998 18.0012 19.9497 18.0012 20.9749 16.9761C22 15.951 22 14.3011 22 11.0012V9.50122C22 6.20139 22 4.55147 20.9749 3.52635C19.9497 2.50122 18.2998 2.50122 15 2.50122H9C5.70017 2.50122 4.05025 2.50122 3.02513 3.52635C2 4.55147 2 6.20139 2 9.50122V14.0012C2 14.4656 2 14.6978 2.02201 14.8931C2.20484 16.5158 3.48545 17.7964 5.10812 17.9792C5.30344 18.0012 5.53563 18.0012 6 18.0012V20.0819C6 20.9044 6 21.3157 6.26407 21.457C6.52814 21.5983 6.87033 21.3702 7.5547 20.914L12 18.0012Z"/></svg>9</button><button type="button" aria-label="Share"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10.0017 3C7.05534 3.03208 5.41096 3.21929 4.31838 4.31188C2.99988 5.63037 2.99988 7.75248 2.99988 11.9966C2.99988 16.2409 2.99988 18.363 4.31838 19.6815C5.63688 21 7.75899 21 12.0032 21C16.2474 21 18.3695 21 19.688 19.6815C20.7808 18.5887 20.9678 16.9438 20.9999 13.9963"/><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14 3H18C19.4142 3 20.1213 3 20.5607 3.43934C21 3.87868 21 4.58579 21 6V10M20 4L11 13"/></svg></button><button class="save" type="button" aria-label="Save" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 17.9808V9.70753C4 6.07416 4 4.25748 5.17157 3.12874C6.34315 2 8.22876 2 12 2C15.7712 2 17.6569 2 18.8284 3.12874C20 4.25748 20 6.07416 20 9.70753V17.9808C20 20.2867 20 21.4396 19.2272 21.8523C17.7305 22.6514 14.9232 19.9852 13.59 19.1824C12.8168 18.7168 12.4302 18.484 12 18.484C11.5698 18.484 11.1832 18.7168 10.41 19.1824C9.0768 19.9852 6.26947 22.6514 4.77285 21.8523C4 21.4396 4 20.2867 4 17.9808Z"/><path stroke="currentColor" stroke-width="1.5" d="M4 7H20"/></svg></button><button class="like" type="button" aria-label="Like" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 8.69444C2 13.0348 7.58942 17.858 10.4107 19.9677C11.3601 20.6776 12.6399 20.6776 13.5893 19.9677C16.4106 17.858 22 13.0348 22 8.69444C22 5.82563 19.8947 3.5 17 3.5C15.5 3.5 14 4 12 6C10 4 8.5 3.5 7 3.5C4.10526 3.5 2 5.82563 2 8.69444Z"/></svg><span>54</span></button></div>
         </article>
-          <article class="cs-post" data-who="doudou" data-find="the new skincare collection is updated.  doudou  ">
+          <article class="cs-post" data-who="doudou" data-channel="luo" data-find="the new skincare collection is updated.  doudou  ">
 <div class="ch-head"><div class="ch-who"><span class="cs-me sky">D</span><span class="ch-copy"><b>Doudou</b><small data-ago="90"></small></span></div></div>
           <p>The new skincare collection is updated.</p>
           <img class="cs-pic is-portrait" src="../../luo/assets/product-sunscreen.jpg" alt="">
@@ -3687,7 +3714,7 @@
 </div>
           <div class="cs-actions"><button type="button" aria-label="Comments"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 13.0012H16M8 8.00122H12"/><path stroke="currentColor" stroke-linecap="square" stroke-linejoin="round" stroke-width="1.5" d="M12 18.0012H15C18.2998 18.0012 19.9497 18.0012 20.9749 16.9761C22 15.951 22 14.3011 22 11.0012V9.50122C22 6.20139 22 4.55147 20.9749 3.52635C19.9497 2.50122 18.2998 2.50122 15 2.50122H9C5.70017 2.50122 4.05025 2.50122 3.02513 3.52635C2 4.55147 2 6.20139 2 9.50122V14.0012C2 14.4656 2 14.6978 2.02201 14.8931C2.20484 16.5158 3.48545 17.7964 5.10812 17.9792C5.30344 18.0012 5.53563 18.0012 6 18.0012V20.0819C6 20.9044 6 21.3157 6.26407 21.457C6.52814 21.5983 6.87033 21.3702 7.5547 20.914L12 18.0012Z"/></svg>9</button><button type="button" aria-label="Share"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10.0017 3C7.05534 3.03208 5.41096 3.21929 4.31838 4.31188C2.99988 5.63037 2.99988 7.75248 2.99988 11.9966C2.99988 16.2409 2.99988 18.363 4.31838 19.6815C5.63688 21 7.75899 21 12.0032 21C16.2474 21 18.3695 21 19.688 19.6815C20.7808 18.5887 20.9678 16.9438 20.9999 13.9963"/><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14 3H18C19.4142 3 20.1213 3 20.5607 3.43934C21 3.87868 21 4.58579 21 6V10M20 4L11 13"/></svg></button><button class="save" type="button" aria-label="Save" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 17.9808V9.70753C4 6.07416 4 4.25748 5.17157 3.12874C6.34315 2 8.22876 2 12 2C15.7712 2 17.6569 2 18.8284 3.12874C20 4.25748 20 6.07416 20 9.70753V17.9808C20 20.2867 20 21.4396 19.2272 21.8523C17.7305 22.6514 14.9232 19.9852 13.59 19.1824C12.8168 18.7168 12.4302 18.484 12 18.484C11.5698 18.484 11.1832 18.7168 10.41 19.1824C9.0768 19.9852 6.26947 22.6514 4.77285 21.8523C4 21.4396 4 20.2867 4 17.9808Z"/><path stroke="currentColor" stroke-width="1.5" d="M4 7H20"/></svg></button><button class="like" type="button" aria-label="Like" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 8.69444C2 13.0348 7.58942 17.858 10.4107 19.9677C11.3601 20.6776 12.6399 20.6776 13.5893 19.9677C16.4106 17.858 22 13.0348 22 8.69444C22 5.82563 19.8947 3.5 17 3.5C15.5 3.5 14 4 12 6C10 4 8.5 3.5 7 3.5C4.10526 3.5 2 5.82563 2 8.69444Z"/></svg><span>86</span></button></div>
         </article>
-          <article class="cs-post has-gallery" data-who="luo" data-find="cover for the new skincare collection  骆王宇 wangyu luo ">
+          <article class="cs-post has-gallery" data-who="luo" data-channel="luo" data-find="cover for the new skincare collection  骆王宇 wangyu luo ">
 <div class="ch-head"><button class="ch-who" type="button" data-open="luo" aria-label="骆王宇"><img src="../../assets/luo-wangyu.png" alt=""><span class="ch-copy"><b>骆王宇</b><span class="cs-verified" aria-hidden="true"><svg viewBox="0 0 1024 1024" aria-hidden="true"><path fill="#5396FF" d="M956.672 459.776L862.72 397.568c-16.64-11.008-24.832-30.976-20.992-50.688l22.272-110.592c4.096-20.736-2.304-42.24-17.152-57.344-15.104-15.104-36.352-21.504-57.344-17.152l-110.592 22.272c-19.712 4.096-39.424-4.352-50.688-20.992L565.76 69.12c-11.776-17.664-31.488-28.16-52.736-28.16s-40.96 10.496-52.736 28.16l-62.464 93.952c-11.008 16.64-30.976 24.832-50.688 20.992l-110.592-22.272c-20.736-4.096-42.24 2.304-57.344 17.152-15.104 15.104-21.504 36.352-17.152 57.344l22.272 110.592c3.84 19.712-4.352 39.424-20.992 50.688l-93.952 62.464c-17.664 11.776-28.16 31.488-28.16 52.736s10.496 40.96 28.16 52.736l93.952 62.464c16.64 11.008 24.832 30.976 20.992 50.688l-22.272 110.592c-4.096 20.736 2.304 42.24 17.152 57.344 15.104 15.104 36.352 21.504 57.344 17.152l110.592-22.272c19.712-4.096 39.424 4.352 50.688 20.992l62.464 93.952c11.776 17.664 31.488 28.16 52.736 28.16s40.96-10.496 52.736-28.16l62.464-93.952c11.008-16.64 30.976-24.832 50.688-20.992l110.592 22.272c20.736 4.096 42.24-2.304 57.344-17.152 15.104-15.104 21.504-36.352 17.152-57.344l-22.272-110.592c-3.84-19.712 4.352-39.424 20.992-50.688l93.952-62.464c17.664-11.776 28.16-31.488 28.16-52.736s-10.496-41.216-28.16-52.992z m-249.344-22.016l-211.456 215.04c-5.888 6.144-13.824 9.216-22.016 9.216-7.168 0-14.592-2.56-20.224-7.68l-138.24-122.112c-12.8-11.264-13.824-30.72-2.816-43.264 11.264-12.8 30.72-13.824 43.264-2.816l116.48 102.912 190.976-194.304c11.776-12.032 31.232-12.288 43.52-0.256 12.288 11.52 12.288 30.976 0.512 43.264z"/></svg></span><small data-ago="180"></small></span></button></div>
           <div class="cs-pager" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
           <p>Cover for the new skincare collection</p>
@@ -3704,7 +3731,7 @@
 </div>
           <div class="cs-actions"><button type="button" aria-label="Comments"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 13.0012H16M8 8.00122H12"/><path stroke="currentColor" stroke-linecap="square" stroke-linejoin="round" stroke-width="1.5" d="M12 18.0012H15C18.2998 18.0012 19.9497 18.0012 20.9749 16.9761C22 15.951 22 14.3011 22 11.0012V9.50122C22 6.20139 22 4.55147 20.9749 3.52635C19.9497 2.50122 18.2998 2.50122 15 2.50122H9C5.70017 2.50122 4.05025 2.50122 3.02513 3.52635C2 4.55147 2 6.20139 2 9.50122V14.0012C2 14.4656 2 14.6978 2.02201 14.8931C2.20484 16.5158 3.48545 17.7964 5.10812 17.9792C5.30344 18.0012 5.53563 18.0012 6 18.0012V20.0819C6 20.9044 6 21.3157 6.26407 21.457C6.52814 21.5983 6.87033 21.3702 7.5547 20.914L12 18.0012Z"/></svg>9</button><button type="button" aria-label="Share"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10.0017 3C7.05534 3.03208 5.41096 3.21929 4.31838 4.31188C2.99988 5.63037 2.99988 7.75248 2.99988 11.9966C2.99988 16.2409 2.99988 18.363 4.31838 19.6815C5.63688 21 7.75899 21 12.0032 21C16.2474 21 18.3695 21 19.688 19.6815C20.7808 18.5887 20.9678 16.9438 20.9999 13.9963"/><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14 3H18C19.4142 3 20.1213 3 20.5607 3.43934C21 3.87868 21 4.58579 21 6V10M20 4L11 13"/></svg></button><button class="save" type="button" aria-label="Save" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 17.9808V9.70753C4 6.07416 4 4.25748 5.17157 3.12874C6.34315 2 8.22876 2 12 2C15.7712 2 17.6569 2 18.8284 3.12874C20 4.25748 20 6.07416 20 9.70753V17.9808C20 20.2867 20 21.4396 19.2272 21.8523C17.7305 22.6514 14.9232 19.9852 13.59 19.1824C12.8168 18.7168 12.4302 18.484 12 18.484C11.5698 18.484 11.1832 18.7168 10.41 19.1824C9.0768 19.9852 6.26947 22.6514 4.77285 21.8523C4 21.4396 4 20.2867 4 17.9808Z"/><path stroke="currentColor" stroke-width="1.5" d="M4 7H20"/></svg></button><button class="like" type="button" aria-label="Like" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 8.69444C2 13.0348 7.58942 17.858 10.4107 19.9677C11.3601 20.6776 12.6399 20.6776 13.5893 19.9677C16.4106 17.858 22 13.0348 22 8.69444C22 5.82563 19.8947 3.5 17 3.5C15.5 3.5 14 4 12 6C10 4 8.5 3.5 7 3.5C4.10526 3.5 2 5.82563 2 8.69444Z"/></svg><span>203</span></button></div>
         </article>
-          <article class="cs-post" data-who="jiaqi" data-find="one line from the research brief agent memory should not rely on raw chat history. jiaqi li  ">
+          <article class="cs-post" data-who="jiaqi" data-channel="luo" data-find="one line from the research brief agent memory should not rely on raw chat history. jiaqi li  ">
 <div class="ch-head"><div class="ch-who"><span class="cs-me mint">J</span><span class="ch-copy"><b>Jiaqi Li</b><small data-ago="2880"></small></span></div></div>
           <p>One line from the research brief</p>
           <p class="ch-quote">Agent memory should not rely on raw chat history.</p>
@@ -3714,7 +3741,7 @@
 </div>
           <div class="cs-actions"><button type="button" aria-label="Comments"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 13.0012H16M8 8.00122H12"/><path stroke="currentColor" stroke-linecap="square" stroke-linejoin="round" stroke-width="1.5" d="M12 18.0012H15C18.2998 18.0012 19.9497 18.0012 20.9749 16.9761C22 15.951 22 14.3011 22 11.0012V9.50122C22 6.20139 22 4.55147 20.9749 3.52635C19.9497 2.50122 18.2998 2.50122 15 2.50122H9C5.70017 2.50122 4.05025 2.50122 3.02513 3.52635C2 4.55147 2 6.20139 2 9.50122V14.0012C2 14.4656 2 14.6978 2.02201 14.8931C2.20484 16.5158 3.48545 17.7964 5.10812 17.9792C5.30344 18.0012 5.53563 18.0012 6 18.0012V20.0819C6 20.9044 6 21.3157 6.26407 21.457C6.52814 21.5983 6.87033 21.3702 7.5547 20.914L12 18.0012Z"/></svg>9</button><button type="button" aria-label="Share"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10.0017 3C7.05534 3.03208 5.41096 3.21929 4.31838 4.31188C2.99988 5.63037 2.99988 7.75248 2.99988 11.9966C2.99988 16.2409 2.99988 18.363 4.31838 19.6815C5.63688 21 7.75899 21 12.0032 21C16.2474 21 18.3695 21 19.688 19.6815C20.7808 18.5887 20.9678 16.9438 20.9999 13.9963"/><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14 3H18C19.4142 3 20.1213 3 20.5607 3.43934C21 3.87868 21 4.58579 21 6V10M20 4L11 13"/></svg></button><button class="save" type="button" aria-label="Save" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 17.9808V9.70753C4 6.07416 4 4.25748 5.17157 3.12874C6.34315 2 8.22876 2 12 2C15.7712 2 17.6569 2 18.8284 3.12874C20 4.25748 20 6.07416 20 9.70753V17.9808C20 20.2867 20 21.4396 19.2272 21.8523C17.7305 22.6514 14.9232 19.9852 13.59 19.1824C12.8168 18.7168 12.4302 18.484 12 18.484C11.5698 18.484 11.1832 18.7168 10.41 19.1824C9.0768 19.9852 6.26947 22.6514 4.77285 21.8523C4 21.4396 4 20.2867 4 17.9808Z"/><path stroke="currentColor" stroke-width="1.5" d="M4 7H20"/></svg></button><button class="like" type="button" aria-label="Like" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 8.69444C2 13.0348 7.58942 17.858 10.4107 19.9677C11.3601 20.6776 12.6399 20.6776 13.5893 19.9677C16.4106 17.858 22 13.0348 22 8.69444C22 5.82563 19.8947 3.5 17 3.5C15.5 3.5 14 4 12 6C10 4 8.5 3.5 7 3.5C4.10526 3.5 2 5.82563 2 8.69444Z"/></svg><span>62</span></button></div>
         </article>
-          <article class="cs-post" data-who="doudou" data-find="this cleanser set stays in my daytime routine for combination skin  doudou  ">
+          <article class="cs-post" data-who="doudou" data-channel="luo" data-find="this cleanser set stays in my daytime routine for combination skin  doudou  ">
 <div class="ch-head"><div class="ch-who"><span class="cs-me sky">D</span><span class="ch-copy"><b>Doudou</b><small data-ago="1440"></small></span></div></div>
           <p>This cleanser set stays in my daytime routine for combination skin</p>
           <img class="cs-pic is-portrait" src="../../luo/assets/product-cetaphil.png" alt="">
@@ -3724,7 +3751,7 @@
 </div>
           <div class="cs-actions"><button type="button" aria-label="Comments"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 13.0012H16M8 8.00122H12"/><path stroke="currentColor" stroke-linecap="square" stroke-linejoin="round" stroke-width="1.5" d="M12 18.0012H15C18.2998 18.0012 19.9497 18.0012 20.9749 16.9761C22 15.951 22 14.3011 22 11.0012V9.50122C22 6.20139 22 4.55147 20.9749 3.52635C19.9497 2.50122 18.2998 2.50122 15 2.50122H9C5.70017 2.50122 4.05025 2.50122 3.02513 3.52635C2 4.55147 2 6.20139 2 9.50122V14.0012C2 14.4656 2 14.6978 2.02201 14.8931C2.20484 16.5158 3.48545 17.7964 5.10812 17.9792C5.30344 18.0012 5.53563 18.0012 6 18.0012V20.0819C6 20.9044 6 21.3157 6.26407 21.457C6.52814 21.5983 6.87033 21.3702 7.5547 20.914L12 18.0012Z"/></svg>9</button><button type="button" aria-label="Share"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10.0017 3C7.05534 3.03208 5.41096 3.21929 4.31838 4.31188C2.99988 5.63037 2.99988 7.75248 2.99988 11.9966C2.99988 16.2409 2.99988 18.363 4.31838 19.6815C5.63688 21 7.75899 21 12.0032 21C16.2474 21 18.3695 21 19.688 19.6815C20.7808 18.5887 20.9678 16.9438 20.9999 13.9963"/><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14 3H18C19.4142 3 20.1213 3 20.5607 3.43934C21 3.87868 21 4.58579 21 6V10M20 4L11 13"/></svg></button><button class="save" type="button" aria-label="Save" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 17.9808V9.70753C4 6.07416 4 4.25748 5.17157 3.12874C6.34315 2 8.22876 2 12 2C15.7712 2 17.6569 2 18.8284 3.12874C20 4.25748 20 6.07416 20 9.70753V17.9808C20 20.2867 20 21.4396 19.2272 21.8523C17.7305 22.6514 14.9232 19.9852 13.59 19.1824C12.8168 18.7168 12.4302 18.484 12 18.484C11.5698 18.484 11.1832 18.7168 10.41 19.1824C9.0768 19.9852 6.26947 22.6514 4.77285 21.8523C4 21.4396 4 20.2867 4 17.9808Z"/><path stroke="currentColor" stroke-width="1.5" d="M4 7H20"/></svg></button><button class="like" type="button" aria-label="Like" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 8.69444C2 13.0348 7.58942 17.858 10.4107 19.9677C11.3601 20.6776 12.6399 20.6776 13.5893 19.9677C16.4106 17.858 22 13.0348 22 8.69444C22 5.82563 19.8947 3.5 17 3.5C15.5 3.5 14 4 12 6C10 4 8.5 3.5 7 3.5C4.10526 3.5 2 5.82563 2 8.69444Z"/></svg><span>41</span></button></div>
         </article>
-          <article class="cs-post" data-who="roland" data-find="i'll start heavy-ion class from this figure  prof. roland  gunther roland">
+          <article class="cs-post" data-who="roland" data-channel="roland" data-find="i'll start heavy-ion class from this figure  prof. roland  gunther roland">
 <div class="ch-head"><button class="ch-who" type="button" data-open="roland" aria-label="Prof. Roland"><img src="../../assets/gunther-roland-illustrated.jpg" alt=""><span class="ch-copy"><b>Prof. Roland</b><span class="cs-verified" aria-hidden="true"><svg viewBox="0 0 1024 1024" aria-hidden="true"><path fill="#5396FF" d="M956.672 459.776L862.72 397.568c-16.64-11.008-24.832-30.976-20.992-50.688l22.272-110.592c4.096-20.736-2.304-42.24-17.152-57.344-15.104-15.104-36.352-21.504-57.344-17.152l-110.592 22.272c-19.712 4.096-39.424-4.352-50.688-20.992L565.76 69.12c-11.776-17.664-31.488-28.16-52.736-28.16s-40.96 10.496-52.736 28.16l-62.464 93.952c-11.008 16.64-30.976 24.832-50.688 20.992l-110.592-22.272c-20.736-4.096-42.24 2.304-57.344 17.152-15.104 15.104-21.504 36.352-17.152 57.344l22.272 110.592c3.84 19.712-4.352 39.424-20.992 50.688l-93.952 62.464c-17.664 11.776-28.16 31.488-28.16 52.736s10.496 40.96 28.16 52.736l93.952 62.464c16.64 11.008 24.832 30.976 20.992 50.688l-22.272 110.592c-4.096 20.736 2.304 42.24 17.152 57.344 15.104 15.104 36.352 21.504 57.344 17.152l110.592-22.272c19.712-4.096 39.424 4.352 50.688 20.992l62.464 93.952c11.776 17.664 31.488 28.16 52.736 28.16s40.96-10.496 52.736-28.16l62.464-93.952c11.008-16.64 30.976-24.832 50.688-20.992l110.592 22.272c20.736 4.096 42.24-2.304 57.344-17.152 15.104-15.104 21.504-36.352 17.152-57.344l-22.272-110.592c-3.84-19.712 4.352-39.424 20.992-50.688l93.952-62.464c17.664-11.776 28.16-31.488 28.16-52.736s-10.496-41.216-28.16-52.992z m-249.344-22.016l-211.456 215.04c-5.888 6.144-13.824 9.216-22.016 9.216-7.168 0-14.592-2.56-20.224-7.68l-138.24-122.112c-12.8-11.264-13.824-30.72-2.816-43.264 11.264-12.8 30.72-13.824 43.264-2.816l116.48 102.912 190.976-194.304c11.776-12.032 31.232-12.288 43.52-0.256 12.288 11.52 12.288 30.976 0.512 43.264z"/></svg></span><small data-ago="300"></small></span></button></div>
           <p>I'll start heavy-ion class from this figure</p>
           <img class="cs-pic" src="../../luo/assets/cosmo-roland.jpg" alt="">
@@ -3734,7 +3761,7 @@
 </div>
           <div class="cs-actions"><button type="button" aria-label="Comments"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 13.0012H16M8 8.00122H12"/><path stroke="currentColor" stroke-linecap="square" stroke-linejoin="round" stroke-width="1.5" d="M12 18.0012H15C18.2998 18.0012 19.9497 18.0012 20.9749 16.9761C22 15.951 22 14.3011 22 11.0012V9.50122C22 6.20139 22 4.55147 20.9749 3.52635C19.9497 2.50122 18.2998 2.50122 15 2.50122H9C5.70017 2.50122 4.05025 2.50122 3.02513 3.52635C2 4.55147 2 6.20139 2 9.50122V14.0012C2 14.4656 2 14.6978 2.02201 14.8931C2.20484 16.5158 3.48545 17.7964 5.10812 17.9792C5.30344 18.0012 5.53563 18.0012 6 18.0012V20.0819C6 20.9044 6 21.3157 6.26407 21.457C6.52814 21.5983 6.87033 21.3702 7.5547 20.914L12 18.0012Z"/></svg>9</button><button type="button" aria-label="Share"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10.0017 3C7.05534 3.03208 5.41096 3.21929 4.31838 4.31188C2.99988 5.63037 2.99988 7.75248 2.99988 11.9966C2.99988 16.2409 2.99988 18.363 4.31838 19.6815C5.63688 21 7.75899 21 12.0032 21C16.2474 21 18.3695 21 19.688 19.6815C20.7808 18.5887 20.9678 16.9438 20.9999 13.9963"/><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14 3H18C19.4142 3 20.1213 3 20.5607 3.43934C21 3.87868 21 4.58579 21 6V10M20 4L11 13"/></svg></button><button class="save" type="button" aria-label="Save" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 17.9808V9.70753C4 6.07416 4 4.25748 5.17157 3.12874C6.34315 2 8.22876 2 12 2C15.7712 2 17.6569 2 18.8284 3.12874C20 4.25748 20 6.07416 20 9.70753V17.9808C20 20.2867 20 21.4396 19.2272 21.8523C17.7305 22.6514 14.9232 19.9852 13.59 19.1824C12.8168 18.7168 12.4302 18.484 12 18.484C11.5698 18.484 11.1832 18.7168 10.41 19.1824C9.0768 19.9852 6.26947 22.6514 4.77285 21.8523C4 21.4396 4 20.2867 4 17.9808Z"/><path stroke="currentColor" stroke-width="1.5" d="M4 7H20"/></svg></button><button class="like" type="button" aria-label="Like" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 8.69444C2 13.0348 7.58942 17.858 10.4107 19.9677C11.3601 20.6776 12.6399 20.6776 13.5893 19.9677C16.4106 17.858 22 13.0348 22 8.69444C22 5.82563 19.8947 3.5 17 3.5C15.5 3.5 14 4 12 6C10 4 8.5 3.5 7 3.5C4.10526 3.5 2 5.82563 2 8.69444Z"/></svg><span>37</span></button></div>
         </article>
-          <article class="cs-post" data-who="doudou" data-find="after repair essence, wait before washing  doudou  ">
+          <article class="cs-post" data-who="doudou" data-channel="roland" data-find="after repair essence, wait before washing  doudou  ">
 <div class="ch-head"><div class="ch-who"><span class="cs-me sky">D</span><span class="ch-copy"><b>Doudou</b><small data-ago="360"></small></span></div></div>
           <p>After repair essence, wait before washing</p>
           <img class="cs-pic is-portrait" src="../../luo/assets/product-drwu.jpg" alt="">
@@ -3744,7 +3771,7 @@
 </div>
           <div class="cs-actions"><button type="button" aria-label="Comments"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 13.0012H16M8 8.00122H12"/><path stroke="currentColor" stroke-linecap="square" stroke-linejoin="round" stroke-width="1.5" d="M12 18.0012H15C18.2998 18.0012 19.9497 18.0012 20.9749 16.9761C22 15.951 22 14.3011 22 11.0012V9.50122C22 6.20139 22 4.55147 20.9749 3.52635C19.9497 2.50122 18.2998 2.50122 15 2.50122H9C5.70017 2.50122 4.05025 2.50122 3.02513 3.52635C2 4.55147 2 6.20139 2 9.50122V14.0012C2 14.4656 2 14.6978 2.02201 14.8931C2.20484 16.5158 3.48545 17.7964 5.10812 17.9792C5.30344 18.0012 5.53563 18.0012 6 18.0012V20.0819C6 20.9044 6 21.3157 6.26407 21.457C6.52814 21.5983 6.87033 21.3702 7.5547 20.914L12 18.0012Z"/></svg>9</button><button type="button" aria-label="Share"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10.0017 3C7.05534 3.03208 5.41096 3.21929 4.31838 4.31188C2.99988 5.63037 2.99988 7.75248 2.99988 11.9966C2.99988 16.2409 2.99988 18.363 4.31838 19.6815C5.63688 21 7.75899 21 12.0032 21C16.2474 21 18.3695 21 19.688 19.6815C20.7808 18.5887 20.9678 16.9438 20.9999 13.9963"/><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14 3H18C19.4142 3 20.1213 3 20.5607 3.43934C21 3.87868 21 4.58579 21 6V10M20 4L11 13"/></svg></button><button class="save" type="button" aria-label="Save" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 17.9808V9.70753C4 6.07416 4 4.25748 5.17157 3.12874C6.34315 2 8.22876 2 12 2C15.7712 2 17.6569 2 18.8284 3.12874C20 4.25748 20 6.07416 20 9.70753V17.9808C20 20.2867 20 21.4396 19.2272 21.8523C17.7305 22.6514 14.9232 19.9852 13.59 19.1824C12.8168 18.7168 12.4302 18.484 12 18.484C11.5698 18.484 11.1832 18.7168 10.41 19.1824C9.0768 19.9852 6.26947 22.6514 4.77285 21.8523C4 21.4396 4 20.2867 4 17.9808Z"/><path stroke="currentColor" stroke-width="1.5" d="M4 7H20"/></svg></button><button class="like" type="button" aria-label="Like" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 8.69444C2 13.0348 7.58942 17.858 10.4107 19.9677C11.3601 20.6776 12.6399 20.6776 13.5893 19.9677C16.4106 17.858 22 13.0348 22 8.69444C22 5.82563 19.8947 3.5 17 3.5C15.5 3.5 14 4 12 6C10 4 8.5 3.5 7 3.5C4.10526 3.5 2 5.82563 2 8.69444Z"/></svg><span>96</span></button></div>
         </article>
-          <article class="cs-post" data-who="roland" data-find="save this slide before class  prof. roland  gunther roland">
+          <article class="cs-post" data-who="roland" data-channel="roland" data-find="save this slide before class  prof. roland  gunther roland">
 <div class="ch-head"><button class="ch-who" type="button" data-open="roland" aria-label="Prof. Roland"><img src="../../assets/gunther-roland-illustrated.jpg" alt=""><span class="ch-copy"><b>Prof. Roland</b><span class="cs-verified" aria-hidden="true"><svg viewBox="0 0 1024 1024" aria-hidden="true"><path fill="#5396FF" d="M956.672 459.776L862.72 397.568c-16.64-11.008-24.832-30.976-20.992-50.688l22.272-110.592c4.096-20.736-2.304-42.24-17.152-57.344-15.104-15.104-36.352-21.504-57.344-17.152l-110.592 22.272c-19.712 4.096-39.424-4.352-50.688-20.992L565.76 69.12c-11.776-17.664-31.488-28.16-52.736-28.16s-40.96 10.496-52.736 28.16l-62.464 93.952c-11.008 16.64-30.976 24.832-50.688 20.992l-110.592-22.272c-20.736-4.096-42.24 2.304-57.344 17.152-15.104 15.104-21.504 36.352-17.152 57.344l22.272 110.592c3.84 19.712-4.352 39.424-20.992 50.688l-93.952 62.464c-17.664 11.776-28.16 31.488-28.16 52.736s10.496 40.96 28.16 52.736l93.952 62.464c16.64 11.008 24.832 30.976 20.992 50.688l-22.272 110.592c-4.096 20.736 2.304 42.24 17.152 57.344 15.104 15.104 36.352 21.504 57.344 17.152l110.592-22.272c19.712-4.096 39.424 4.352 50.688 20.992l62.464 93.952c11.776 17.664 31.488 28.16 52.736 28.16s40.96-10.496 52.736-28.16l62.464-93.952c11.008-16.64 30.976-24.832 50.688-20.992l110.592 22.272c20.736 4.096 42.24-2.304 57.344-17.152 15.104-15.104 21.504-36.352 17.152-57.344l-22.272-110.592c-3.84-19.712 4.352-39.424 20.992-50.688l93.952-62.464c17.664-11.776 28.16-31.488 28.16-52.736s-10.496-41.216-28.16-52.992z m-249.344-22.016l-211.456 215.04c-5.888 6.144-13.824 9.216-22.016 9.216-7.168 0-14.592-2.56-20.224-7.68l-138.24-122.112c-12.8-11.264-13.824-30.72-2.816-43.264 11.264-12.8 30.72-13.824 43.264-2.816l116.48 102.912 190.976-194.304c11.776-12.032 31.232-12.288 43.52-0.256 12.288 11.52 12.288 30.976 0.512 43.264z"/></svg></span><small data-ago="1440"></small></span></button></div>
           <p>Save this slide before class</p>
           <img class="cs-pic" src="../../luo/assets/cosmo-roland.jpg" alt="">
@@ -3754,7 +3781,7 @@
 </div>
           <div class="cs-actions"><button type="button" aria-label="Comments"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 13.0012H16M8 8.00122H12"/><path stroke="currentColor" stroke-linecap="square" stroke-linejoin="round" stroke-width="1.5" d="M12 18.0012H15C18.2998 18.0012 19.9497 18.0012 20.9749 16.9761C22 15.951 22 14.3011 22 11.0012V9.50122C22 6.20139 22 4.55147 20.9749 3.52635C19.9497 2.50122 18.2998 2.50122 15 2.50122H9C5.70017 2.50122 4.05025 2.50122 3.02513 3.52635C2 4.55147 2 6.20139 2 9.50122V14.0012C2 14.4656 2 14.6978 2.02201 14.8931C2.20484 16.5158 3.48545 17.7964 5.10812 17.9792C5.30344 18.0012 5.53563 18.0012 6 18.0012V20.0819C6 20.9044 6 21.3157 6.26407 21.457C6.52814 21.5983 6.87033 21.3702 7.5547 20.914L12 18.0012Z"/></svg>9</button><button type="button" aria-label="Share"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10.0017 3C7.05534 3.03208 5.41096 3.21929 4.31838 4.31188C2.99988 5.63037 2.99988 7.75248 2.99988 11.9966C2.99988 16.2409 2.99988 18.363 4.31838 19.6815C5.63688 21 7.75899 21 12.0032 21C16.2474 21 18.3695 21 19.688 19.6815C20.7808 18.5887 20.9678 16.9438 20.9999 13.9963"/><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14 3H18C19.4142 3 20.1213 3 20.5607 3.43934C21 3.87868 21 4.58579 21 6V10M20 4L11 13"/></svg></button><button class="save" type="button" aria-label="Save" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 17.9808V9.70753C4 6.07416 4 4.25748 5.17157 3.12874C6.34315 2 8.22876 2 12 2C15.7712 2 17.6569 2 18.8284 3.12874C20 4.25748 20 6.07416 20 9.70753V17.9808C20 20.2867 20 21.4396 19.2272 21.8523C17.7305 22.6514 14.9232 19.9852 13.59 19.1824C12.8168 18.7168 12.4302 18.484 12 18.484C11.5698 18.484 11.1832 18.7168 10.41 19.1824C9.0768 19.9852 6.26947 22.6514 4.77285 21.8523C4 21.4396 4 20.2867 4 17.9808Z"/><path stroke="currentColor" stroke-width="1.5" d="M4 7H20"/></svg></button><button class="like" type="button" aria-label="Like" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 8.69444C2 13.0348 7.58942 17.858 10.4107 19.9677C11.3601 20.6776 12.6399 20.6776 13.5893 19.9677C16.4106 17.858 22 13.0348 22 8.69444C22 5.82563 19.8947 3.5 17 3.5C15.5 3.5 14 4 12 6C10 4 8.5 3.5 7 3.5C4.10526 3.5 2 5.82563 2 8.69444Z"/></svg><span>44</span></button></div>
         </article>
-          <article class="cs-post" data-who="jiaqi" data-find="keep one line in the notes write the conclusion first, then attach evidence. jiaqi li  ">
+          <article class="cs-post" data-who="jiaqi" data-channel="roland" data-find="keep one line in the notes write the conclusion first, then attach evidence. jiaqi li  ">
 <div class="ch-head"><div class="ch-who"><span class="cs-me mint">J</span><span class="ch-copy"><b>Jiaqi Li</b><small data-ago="720"></small></span></div></div>
           <p>Keep one line in the notes</p>
           <p class="ch-quote">Write the conclusion first, then attach evidence.</p>
@@ -3764,7 +3791,7 @@
 </div>
           <div class="cs-actions"><button type="button" aria-label="Comments"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 13.0012H16M8 8.00122H12"/><path stroke="currentColor" stroke-linecap="square" stroke-linejoin="round" stroke-width="1.5" d="M12 18.0012H15C18.2998 18.0012 19.9497 18.0012 20.9749 16.9761C22 15.951 22 14.3011 22 11.0012V9.50122C22 6.20139 22 4.55147 20.9749 3.52635C19.9497 2.50122 18.2998 2.50122 15 2.50122H9C5.70017 2.50122 4.05025 2.50122 3.02513 3.52635C2 4.55147 2 6.20139 2 9.50122V14.0012C2 14.4656 2 14.6978 2.02201 14.8931C2.20484 16.5158 3.48545 17.7964 5.10812 17.9792C5.30344 18.0012 5.53563 18.0012 6 18.0012V20.0819C6 20.9044 6 21.3157 6.26407 21.457C6.52814 21.5983 6.87033 21.3702 7.5547 20.914L12 18.0012Z"/></svg>9</button><button type="button" aria-label="Share"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10.0017 3C7.05534 3.03208 5.41096 3.21929 4.31838 4.31188C2.99988 5.63037 2.99988 7.75248 2.99988 11.9966C2.99988 16.2409 2.99988 18.363 4.31838 19.6815C5.63688 21 7.75899 21 12.0032 21C16.2474 21 18.3695 21 19.688 19.6815C20.7808 18.5887 20.9678 16.9438 20.9999 13.9963"/><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14 3H18C19.4142 3 20.1213 3 20.5607 3.43934C21 3.87868 21 4.58579 21 6V10M20 4L11 13"/></svg></button><button class="save" type="button" aria-label="Save" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 17.9808V9.70753C4 6.07416 4 4.25748 5.17157 3.12874C6.34315 2 8.22876 2 12 2C15.7712 2 17.6569 2 18.8284 3.12874C20 4.25748 20 6.07416 20 9.70753V17.9808C20 20.2867 20 21.4396 19.2272 21.8523C17.7305 22.6514 14.9232 19.9852 13.59 19.1824C12.8168 18.7168 12.4302 18.484 12 18.484C11.5698 18.484 11.1832 18.7168 10.41 19.1824C9.0768 19.9852 6.26947 22.6514 4.77285 21.8523C4 21.4396 4 20.2867 4 17.9808Z"/><path stroke="currentColor" stroke-width="1.5" d="M4 7H20"/></svg></button><button class="like" type="button" aria-label="Like" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 8.69444C2 13.0348 7.58942 17.858 10.4107 19.9677C11.3601 20.6776 12.6399 20.6776 13.5893 19.9677C16.4106 17.858 22 13.0348 22 8.69444C22 5.82563 19.8947 3.5 17 3.5C15.5 3.5 14 4 12 6C10 4 8.5 3.5 7 3.5C4.10526 3.5 2 5.82563 2 8.69444Z"/></svg><span>73</span></button></div>
         </article>
-          <article class="cs-post" data-who="luo" data-find="one sunscreen is enough before heading out  骆王宇 wangyu luo ">
+          <article class="cs-post" data-who="luo" data-channel="luo" data-find="one sunscreen is enough before heading out  骆王宇 wangyu luo ">
 <div class="ch-head"><button class="ch-who" type="button" data-open="luo" aria-label="骆王宇"><img src="../../assets/luo-wangyu.png" alt=""><span class="ch-copy"><b>骆王宇</b><span class="cs-verified" aria-hidden="true"><svg viewBox="0 0 1024 1024" aria-hidden="true"><path fill="#5396FF" d="M956.672 459.776L862.72 397.568c-16.64-11.008-24.832-30.976-20.992-50.688l22.272-110.592c4.096-20.736-2.304-42.24-17.152-57.344-15.104-15.104-36.352-21.504-57.344-17.152l-110.592 22.272c-19.712 4.096-39.424-4.352-50.688-20.992L565.76 69.12c-11.776-17.664-31.488-28.16-52.736-28.16s-40.96 10.496-52.736 28.16l-62.464 93.952c-11.008 16.64-30.976 24.832-50.688 20.992l-110.592-22.272c-20.736-4.096-42.24 2.304-57.344 17.152-15.104 15.104-21.504 36.352-17.152 57.344l22.272 110.592c3.84 19.712-4.352 39.424-20.992 50.688l-93.952 62.464c-17.664 11.776-28.16 31.488-28.16 52.736s10.496 40.96 28.16 52.736l93.952 62.464c16.64 11.008 24.832 30.976 20.992 50.688l-22.272 110.592c-4.096 20.736 2.304 42.24 17.152 57.344 15.104 15.104 36.352 21.504 57.344 17.152l110.592-22.272c19.712-4.096 39.424 4.352 50.688 20.992l62.464 93.952c11.776 17.664 31.488 28.16 52.736 28.16s40.96-10.496 52.736-28.16l62.464-93.952c11.008-16.64 30.976-24.832 50.688-20.992l110.592 22.272c20.736 4.096 42.24-2.304 57.344-17.152 15.104-15.104 21.504-36.352 17.152-57.344l-22.272-110.592c-3.84-19.712 4.352-39.424 20.992-50.688l93.952-62.464c17.664-11.776 28.16-31.488 28.16-52.736s-10.496-41.216-28.16-52.992z m-249.344-22.016l-211.456 215.04c-5.888 6.144-13.824 9.216-22.016 9.216-7.168 0-14.592-2.56-20.224-7.68l-138.24-122.112c-12.8-11.264-13.824-30.72-2.816-43.264 11.264-12.8 30.72-13.824 43.264-2.816l116.48 102.912 190.976-194.304c11.776-12.032 31.232-12.288 43.52-0.256 12.288 11.52 12.288 30.976 0.512 43.264z"/></svg></span><small data-ago="5760"></small></span></button></div>
           <p>One sunscreen is enough before heading out</p>
           <img class="cs-pic is-portrait" src="../../luo/assets/product-sunscreen.jpg" alt="">
@@ -3774,7 +3801,7 @@
 </div>
           <div class="cs-actions"><button type="button" aria-label="Comments"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 13.0012H16M8 8.00122H12"/><path stroke="currentColor" stroke-linecap="square" stroke-linejoin="round" stroke-width="1.5" d="M12 18.0012H15C18.2998 18.0012 19.9497 18.0012 20.9749 16.9761C22 15.951 22 14.3011 22 11.0012V9.50122C22 6.20139 22 4.55147 20.9749 3.52635C19.9497 2.50122 18.2998 2.50122 15 2.50122H9C5.70017 2.50122 4.05025 2.50122 3.02513 3.52635C2 4.55147 2 6.20139 2 9.50122V14.0012C2 14.4656 2 14.6978 2.02201 14.8931C2.20484 16.5158 3.48545 17.7964 5.10812 17.9792C5.30344 18.0012 5.53563 18.0012 6 18.0012V20.0819C6 20.9044 6 21.3157 6.26407 21.457C6.52814 21.5983 6.87033 21.3702 7.5547 20.914L12 18.0012Z"/></svg>9</button><button type="button" aria-label="Share"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10.0017 3C7.05534 3.03208 5.41096 3.21929 4.31838 4.31188C2.99988 5.63037 2.99988 7.75248 2.99988 11.9966C2.99988 16.2409 2.99988 18.363 4.31838 19.6815C5.63688 21 7.75899 21 12.0032 21C16.2474 21 18.3695 21 19.688 19.6815C20.7808 18.5887 20.9678 16.9438 20.9999 13.9963"/><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14 3H18C19.4142 3 20.1213 3 20.5607 3.43934C21 3.87868 21 4.58579 21 6V10M20 4L11 13"/></svg></button><button class="save" type="button" aria-label="Save" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 17.9808V9.70753C4 6.07416 4 4.25748 5.17157 3.12874C6.34315 2 8.22876 2 12 2C15.7712 2 17.6569 2 18.8284 3.12874C20 4.25748 20 6.07416 20 9.70753V17.9808C20 20.2867 20 21.4396 19.2272 21.8523C17.7305 22.6514 14.9232 19.9852 13.59 19.1824C12.8168 18.7168 12.4302 18.484 12 18.484C11.5698 18.484 11.1832 18.7168 10.41 19.1824C9.0768 19.9852 6.26947 22.6514 4.77285 21.8523C4 21.4396 4 20.2867 4 17.9808Z"/><path stroke="currentColor" stroke-width="1.5" d="M4 7H20"/></svg></button><button class="like" type="button" aria-label="Like" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 8.69444C2 13.0348 7.58942 17.858 10.4107 19.9677C11.3601 20.6776 12.6399 20.6776 13.5893 19.9677C16.4106 17.858 22 13.0348 22 8.69444C22 5.82563 19.8947 3.5 17 3.5C15.5 3.5 14 4 12 6C10 4 8.5 3.5 7 3.5C4.10526 3.5 2 5.82563 2 8.69444Z"/></svg><span>151</span></button></div>
         </article>
-          <article class="cs-post" data-who="doudou" data-find="new cover, same collection  doudou  ">
+          <article class="cs-post" data-who="doudou" data-channel="luo" data-find="new cover, same collection  doudou  ">
 <div class="ch-head"><div class="ch-who"><span class="cs-me sky">D</span><span class="ch-copy"><b>Doudou</b><small data-ago="4320"></small></span></div></div>
           <p>New cover, same collection</p>
           <img class="cs-pic is-portrait" src="../../luo/assets/luo-hero.png" alt="">
@@ -3784,7 +3811,7 @@
 </div>
           <div class="cs-actions"><button type="button" aria-label="Comments"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 13.0012H16M8 8.00122H12"/><path stroke="currentColor" stroke-linecap="square" stroke-linejoin="round" stroke-width="1.5" d="M12 18.0012H15C18.2998 18.0012 19.9497 18.0012 20.9749 16.9761C22 15.951 22 14.3011 22 11.0012V9.50122C22 6.20139 22 4.55147 20.9749 3.52635C19.9497 2.50122 18.2998 2.50122 15 2.50122H9C5.70017 2.50122 4.05025 2.50122 3.02513 3.52635C2 4.55147 2 6.20139 2 9.50122V14.0012C2 14.4656 2 14.6978 2.02201 14.8931C2.20484 16.5158 3.48545 17.7964 5.10812 17.9792C5.30344 18.0012 5.53563 18.0012 6 18.0012V20.0819C6 20.9044 6 21.3157 6.26407 21.457C6.52814 21.5983 6.87033 21.3702 7.5547 20.914L12 18.0012Z"/></svg>9</button><button type="button" aria-label="Share"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10.0017 3C7.05534 3.03208 5.41096 3.21929 4.31838 4.31188C2.99988 5.63037 2.99988 7.75248 2.99988 11.9966C2.99988 16.2409 2.99988 18.363 4.31838 19.6815C5.63688 21 7.75899 21 12.0032 21C16.2474 21 18.3695 21 19.688 19.6815C20.7808 18.5887 20.9678 16.9438 20.9999 13.9963"/><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14 3H18C19.4142 3 20.1213 3 20.5607 3.43934C21 3.87868 21 4.58579 21 6V10M20 4L11 13"/></svg></button><button class="save" type="button" aria-label="Save" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 17.9808V9.70753C4 6.07416 4 4.25748 5.17157 3.12874C6.34315 2 8.22876 2 12 2C15.7712 2 17.6569 2 18.8284 3.12874C20 4.25748 20 6.07416 20 9.70753V17.9808C20 20.2867 20 21.4396 19.2272 21.8523C17.7305 22.6514 14.9232 19.9852 13.59 19.1824C12.8168 18.7168 12.4302 18.484 12 18.484C11.5698 18.484 11.1832 18.7168 10.41 19.1824C9.0768 19.9852 6.26947 22.6514 4.77285 21.8523C4 21.4396 4 20.2867 4 17.9808Z"/><path stroke="currentColor" stroke-width="1.5" d="M4 7H20"/></svg></button><button class="like" type="button" aria-label="Like" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 8.69444C2 13.0348 7.58942 17.858 10.4107 19.9677C11.3601 20.6776 12.6399 20.6776 13.5893 19.9677C16.4106 17.858 22 13.0348 22 8.69444C22 5.82563 19.8947 3.5 17 3.5C15.5 3.5 14 4 12 6C10 4 8.5 3.5 7 3.5C4.10526 3.5 2 5.82563 2 8.69444Z"/></svg><span>68</span></button></div>
         </article>
-          <article class="cs-post" data-who="doudou" data-find="daytime set — put it away at night  doudou  ">
+          <article class="cs-post" data-who="doudou" data-channel="luo" data-find="daytime set — put it away at night  doudou  ">
 <div class="ch-head"><div class="ch-who"><span class="cs-me sky">D</span><span class="ch-copy"><b>Doudou</b><small data-ago="240"></small></span></div></div>
           <p>Daytime set — put it away at night</p>
           <img class="cs-pic is-portrait" src="../../luo/assets/product-cetaphil.png" alt="">
@@ -3794,7 +3821,7 @@
 </div>
           <div class="cs-actions"><button type="button" aria-label="Comments"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 13.0012H16M8 8.00122H12"/><path stroke="currentColor" stroke-linecap="square" stroke-linejoin="round" stroke-width="1.5" d="M12 18.0012H15C18.2998 18.0012 19.9497 18.0012 20.9749 16.9761C22 15.951 22 14.3011 22 11.0012V9.50122C22 6.20139 22 4.55147 20.9749 3.52635C19.9497 2.50122 18.2998 2.50122 15 2.50122H9C5.70017 2.50122 4.05025 2.50122 3.02513 3.52635C2 4.55147 2 6.20139 2 9.50122V14.0012C2 14.4656 2 14.6978 2.02201 14.8931C2.20484 16.5158 3.48545 17.7964 5.10812 17.9792C5.30344 18.0012 5.53563 18.0012 6 18.0012V20.0819C6 20.9044 6 21.3157 6.26407 21.457C6.52814 21.5983 6.87033 21.3702 7.5547 20.914L12 18.0012Z"/></svg>9</button><button type="button" aria-label="Share"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10.0017 3C7.05534 3.03208 5.41096 3.21929 4.31838 4.31188C2.99988 5.63037 2.99988 7.75248 2.99988 11.9966C2.99988 16.2409 2.99988 18.363 4.31838 19.6815C5.63688 21 7.75899 21 12.0032 21C16.2474 21 18.3695 21 19.688 19.6815C20.7808 18.5887 20.9678 16.9438 20.9999 13.9963"/><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14 3H18C19.4142 3 20.1213 3 20.5607 3.43934C21 3.87868 21 4.58579 21 6V10M20 4L11 13"/></svg></button><button class="save" type="button" aria-label="Save" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 17.9808V9.70753C4 6.07416 4 4.25748 5.17157 3.12874C6.34315 2 8.22876 2 12 2C15.7712 2 17.6569 2 18.8284 3.12874C20 4.25748 20 6.07416 20 9.70753V17.9808C20 20.2867 20 21.4396 19.2272 21.8523C17.7305 22.6514 14.9232 19.9852 13.59 19.1824C12.8168 18.7168 12.4302 18.484 12 18.484C11.5698 18.484 11.1832 18.7168 10.41 19.1824C9.0768 19.9852 6.26947 22.6514 4.77285 21.8523C4 21.4396 4 20.2867 4 17.9808Z"/><path stroke="currentColor" stroke-width="1.5" d="M4 7H20"/></svg></button><button class="like" type="button" aria-label="Like" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 8.69444C2 13.0348 7.58942 17.858 10.4107 19.9677C11.3601 20.6776 12.6399 20.6776 13.5893 19.9677C16.4106 17.858 22 13.0348 22 8.69444C22 5.82563 19.8947 3.5 17 3.5C15.5 3.5 14 4 12 6C10 4 8.5 3.5 7 3.5C4.10526 3.5 2 5.82563 2 8.69444Z"/></svg><span>29</span></button></div>
         </article>
-          <article class="cs-post" data-who="luo" data-find="i marked the repair order in this section cleanse, then essence; sunscreen right before you leave. 骆王宇 wangyu luo ">
+          <article class="cs-post" data-who="luo" data-channel="luo" data-find="i marked the repair order in this section cleanse, then essence; sunscreen right before you leave. 骆王宇 wangyu luo ">
 <div class="ch-head"><button class="ch-who" type="button" data-open="luo" aria-label="骆王宇"><img src="../../assets/luo-wangyu.png" alt=""><span class="ch-copy"><b>骆王宇</b><span class="cs-verified" aria-hidden="true"><svg viewBox="0 0 1024 1024" aria-hidden="true"><path fill="#5396FF" d="M956.672 459.776L862.72 397.568c-16.64-11.008-24.832-30.976-20.992-50.688l22.272-110.592c4.096-20.736-2.304-42.24-17.152-57.344-15.104-15.104-36.352-21.504-57.344-17.152l-110.592 22.272c-19.712 4.096-39.424-4.352-50.688-20.992L565.76 69.12c-11.776-17.664-31.488-28.16-52.736-28.16s-40.96 10.496-52.736 28.16l-62.464 93.952c-11.008 16.64-30.976 24.832-50.688 20.992l-110.592-22.272c-20.736-4.096-42.24 2.304-57.344 17.152-15.104 15.104-21.504 36.352-17.152 57.344l22.272 110.592c3.84 19.712-4.352 39.424-20.992 50.688l-93.952 62.464c-17.664 11.776-28.16 31.488-28.16 52.736s10.496 40.96 28.16 52.736l93.952 62.464c16.64 11.008 24.832 30.976 20.992 50.688l-22.272 110.592c-4.096 20.736 2.304 42.24 17.152 57.344 15.104 15.104 36.352 21.504 57.344 17.152l110.592-22.272c19.712-4.096 39.424 4.352 50.688 20.992l62.464 93.952c11.776 17.664 31.488 28.16 52.736 28.16s40.96-10.496 52.736-28.16l62.464-93.952c11.008-16.64 30.976-24.832 50.688-20.992l110.592 22.272c20.736 4.096 42.24-2.304 57.344-17.152 15.104-15.104 21.504-36.352 17.152-57.344l-22.272-110.592c-3.84-19.712 4.352-39.424 20.992-50.688l93.952-62.464c17.664-11.776 28.16-31.488 28.16-52.736s-10.496-41.216-28.16-52.992z m-249.344-22.016l-211.456 215.04c-5.888 6.144-13.824 9.216-22.016 9.216-7.168 0-14.592-2.56-20.224-7.68l-138.24-122.112c-12.8-11.264-13.824-30.72-2.816-43.264 11.264-12.8 30.72-13.824 43.264-2.816l116.48 102.912 190.976-194.304c11.776-12.032 31.232-12.288 43.52-0.256 12.288 11.52 12.288 30.976 0.512 43.264z"/></svg></span><small data-ago="480"></small></span></button></div>
           <p>I marked the repair order in this section</p>
           <p class="ch-quote">Cleanse, then essence; sunscreen right before you leave.</p>
@@ -3804,7 +3831,7 @@
 </div>
           <div class="cs-actions"><button type="button" aria-label="Comments"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 13.0012H16M8 8.00122H12"/><path stroke="currentColor" stroke-linecap="square" stroke-linejoin="round" stroke-width="1.5" d="M12 18.0012H15C18.2998 18.0012 19.9497 18.0012 20.9749 16.9761C22 15.951 22 14.3011 22 11.0012V9.50122C22 6.20139 22 4.55147 20.9749 3.52635C19.9497 2.50122 18.2998 2.50122 15 2.50122H9C5.70017 2.50122 4.05025 2.50122 3.02513 3.52635C2 4.55147 2 6.20139 2 9.50122V14.0012C2 14.4656 2 14.6978 2.02201 14.8931C2.20484 16.5158 3.48545 17.7964 5.10812 17.9792C5.30344 18.0012 5.53563 18.0012 6 18.0012V20.0819C6 20.9044 6 21.3157 6.26407 21.457C6.52814 21.5983 6.87033 21.3702 7.5547 20.914L12 18.0012Z"/></svg>9</button><button type="button" aria-label="Share"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10.0017 3C7.05534 3.03208 5.41096 3.21929 4.31838 4.31188C2.99988 5.63037 2.99988 7.75248 2.99988 11.9966C2.99988 16.2409 2.99988 18.363 4.31838 19.6815C5.63688 21 7.75899 21 12.0032 21C16.2474 21 18.3695 21 19.688 19.6815C20.7808 18.5887 20.9678 16.9438 20.9999 13.9963"/><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14 3H18C19.4142 3 20.1213 3 20.5607 3.43934C21 3.87868 21 4.58579 21 6V10M20 4L11 13"/></svg></button><button class="save" type="button" aria-label="Save" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 17.9808V9.70753C4 6.07416 4 4.25748 5.17157 3.12874C6.34315 2 8.22876 2 12 2C15.7712 2 17.6569 2 18.8284 3.12874C20 4.25748 20 6.07416 20 9.70753V17.9808C20 20.2867 20 21.4396 19.2272 21.8523C17.7305 22.6514 14.9232 19.9852 13.59 19.1824C12.8168 18.7168 12.4302 18.484 12 18.484C11.5698 18.484 11.1832 18.7168 10.41 19.1824C9.0768 19.9852 6.26947 22.6514 4.77285 21.8523C4 21.4396 4 20.2867 4 17.9808Z"/><path stroke="currentColor" stroke-width="1.5" d="M4 7H20"/></svg></button><button class="like" type="button" aria-label="Like" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 8.69444C2 13.0348 7.58942 17.858 10.4107 19.9677C11.3601 20.6776 12.6399 20.6776 13.5893 19.9677C16.4106 17.858 22 13.0348 22 8.69444C22 5.82563 19.8947 3.5 17 3.5C15.5 3.5 14 4 12 6C10 4 8.5 3.5 7 3.5C4.10526 3.5 2 5.82563 2 8.69444Z"/></svg><span>88</span></button></div>
         </article>
-          <article class="cs-post" data-who="luo" data-find="a closer look at this shot  骆王宇 wangyu luo ">
+          <article class="cs-post" data-who="luo" data-channel="luo" data-find="a closer look at this shot  骆王宇 wangyu luo ">
 <div class="ch-head"><button class="ch-who" type="button" data-open="luo" aria-label="骆王宇"><img src="../../assets/luo-wangyu.png" alt=""><span class="ch-copy"><b>骆王宇</b><span class="cs-verified" aria-hidden="true"><svg viewBox="0 0 1024 1024" aria-hidden="true"><path fill="#5396FF" d="M956.672 459.776L862.72 397.568c-16.64-11.008-24.832-30.976-20.992-50.688l22.272-110.592c4.096-20.736-2.304-42.24-17.152-57.344-15.104-15.104-36.352-21.504-57.344-17.152l-110.592 22.272c-19.712 4.096-39.424-4.352-50.688-20.992L565.76 69.12c-11.776-17.664-31.488-28.16-52.736-28.16s-40.96 10.496-52.736 28.16l-62.464 93.952c-11.008 16.64-30.976 24.832-50.688 20.992l-110.592-22.272c-20.736-4.096-42.24 2.304-57.344 17.152-15.104 15.104-21.504 36.352-17.152 57.344l22.272 110.592c3.84 19.712-4.352 39.424-20.992 50.688l-93.952 62.464c-17.664 11.776-28.16 31.488-28.16 52.736s10.496 40.96 28.16 52.736l93.952 62.464c16.64 11.008 24.832 30.976 20.992 50.688l-22.272 110.592c-4.096 20.736 2.304 42.24 17.152 57.344 15.104 15.104 36.352 21.504 57.344 17.152l110.592-22.272c19.712-4.096 39.424 4.352 50.688 20.992l62.464 93.952c11.776 17.664 31.488 28.16 52.736 28.16s40.96-10.496 52.736-28.16l62.464-93.952c11.008-16.64 30.976-24.832 50.688-20.992l110.592 22.272c20.736 4.096 42.24-2.304 57.344-17.152 15.104-15.104 21.504-36.352 17.152-57.344l-22.272-110.592c-3.84-19.712 4.352-39.424 20.992-50.688l93.952-62.464c17.664-11.776 28.16-31.488 28.16-52.736s-10.496-41.216-28.16-52.992z m-249.344-22.016l-211.456 215.04c-5.888 6.144-13.824 9.216-22.016 9.216-7.168 0-14.592-2.56-20.224-7.68l-138.24-122.112c-12.8-11.264-13.824-30.72-2.816-43.264 11.264-12.8 30.72-13.824 43.264-2.816l116.48 102.912 190.976-194.304c11.776-12.032 31.232-12.288 43.52-0.256 12.288 11.52 12.288 30.976 0.512 43.264z"/></svg></span><small data-ago="8640"></small></span></button></div>
           <p>A closer look at this shot</p>
           <img class="cs-pic" src="../../luo/assets/luo-portrait.png" alt="">
@@ -3814,7 +3841,7 @@
 </div>
           <div class="cs-actions"><button type="button" aria-label="Comments"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 13.0012H16M8 8.00122H12"/><path stroke="currentColor" stroke-linecap="square" stroke-linejoin="round" stroke-width="1.5" d="M12 18.0012H15C18.2998 18.0012 19.9497 18.0012 20.9749 16.9761C22 15.951 22 14.3011 22 11.0012V9.50122C22 6.20139 22 4.55147 20.9749 3.52635C19.9497 2.50122 18.2998 2.50122 15 2.50122H9C5.70017 2.50122 4.05025 2.50122 3.02513 3.52635C2 4.55147 2 6.20139 2 9.50122V14.0012C2 14.4656 2 14.6978 2.02201 14.8931C2.20484 16.5158 3.48545 17.7964 5.10812 17.9792C5.30344 18.0012 5.53563 18.0012 6 18.0012V20.0819C6 20.9044 6 21.3157 6.26407 21.457C6.52814 21.5983 6.87033 21.3702 7.5547 20.914L12 18.0012Z"/></svg>9</button><button type="button" aria-label="Share"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10.0017 3C7.05534 3.03208 5.41096 3.21929 4.31838 4.31188C2.99988 5.63037 2.99988 7.75248 2.99988 11.9966C2.99988 16.2409 2.99988 18.363 4.31838 19.6815C5.63688 21 7.75899 21 12.0032 21C16.2474 21 18.3695 21 19.688 19.6815C20.7808 18.5887 20.9678 16.9438 20.9999 13.9963"/><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14 3H18C19.4142 3 20.1213 3 20.5607 3.43934C21 3.87868 21 4.58579 21 6V10M20 4L11 13"/></svg></button><button class="save" type="button" aria-label="Save" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 17.9808V9.70753C4 6.07416 4 4.25748 5.17157 3.12874C6.34315 2 8.22876 2 12 2C15.7712 2 17.6569 2 18.8284 3.12874C20 4.25748 20 6.07416 20 9.70753V17.9808C20 20.2867 20 21.4396 19.2272 21.8523C17.7305 22.6514 14.9232 19.9852 13.59 19.1824C12.8168 18.7168 12.4302 18.484 12 18.484C11.5698 18.484 11.1832 18.7168 10.41 19.1824C9.0768 19.9852 6.26947 22.6514 4.77285 21.8523C4 21.4396 4 20.2867 4 17.9808Z"/><path stroke="currentColor" stroke-width="1.5" d="M4 7H20"/></svg></button><button class="like" type="button" aria-label="Like" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 8.69444C2 13.0348 7.58942 17.858 10.4107 19.9677C11.3601 20.6776 12.6399 20.6776 13.5893 19.9677C16.4106 17.858 22 13.0348 22 8.69444C22 5.82563 19.8947 3.5 17 3.5C15.5 3.5 14 4 12 6C10 4 8.5 3.5 7 3.5C4.10526 3.5 2 5.82563 2 8.69444Z"/></svg><span>112</span></button></div>
         </article>
-          <article class="cs-post" data-who="roland" data-find="i usually linger on this lecture page  prof. roland  gunther roland">
+          <article class="cs-post" data-who="roland" data-channel="roland" data-find="i usually linger on this lecture page  prof. roland  gunther roland">
 <div class="ch-head"><button class="ch-who" type="button" data-open="roland" aria-label="Prof. Roland"><img src="../../assets/gunther-roland-illustrated.jpg" alt=""><span class="ch-copy"><b>Prof. Roland</b><span class="cs-verified" aria-hidden="true"><svg viewBox="0 0 1024 1024" aria-hidden="true"><path fill="#5396FF" d="M956.672 459.776L862.72 397.568c-16.64-11.008-24.832-30.976-20.992-50.688l22.272-110.592c4.096-20.736-2.304-42.24-17.152-57.344-15.104-15.104-36.352-21.504-57.344-17.152l-110.592 22.272c-19.712 4.096-39.424-4.352-50.688-20.992L565.76 69.12c-11.776-17.664-31.488-28.16-52.736-28.16s-40.96 10.496-52.736 28.16l-62.464 93.952c-11.008 16.64-30.976 24.832-50.688 20.992l-110.592-22.272c-20.736-4.096-42.24 2.304-57.344 17.152-15.104 15.104-21.504 36.352-17.152 57.344l22.272 110.592c3.84 19.712-4.352 39.424-20.992 50.688l-93.952 62.464c-17.664 11.776-28.16 31.488-28.16 52.736s10.496 40.96 28.16 52.736l93.952 62.464c16.64 11.008 24.832 30.976 20.992 50.688l-22.272 110.592c-4.096 20.736 2.304 42.24 17.152 57.344 15.104 15.104 36.352 21.504 57.344 17.152l110.592-22.272c19.712-4.096 39.424 4.352 50.688 20.992l62.464 93.952c11.776 17.664 31.488 28.16 52.736 28.16s40.96-10.496 52.736-28.16l62.464-93.952c11.008-16.64 30.976-24.832 50.688-20.992l110.592 22.272c20.736 4.096 42.24-2.304 57.344-17.152 15.104-15.104 21.504-36.352 17.152-57.344l-22.272-110.592c-3.84-19.712 4.352-39.424 20.992-50.688l93.952-62.464c17.664-11.776 28.16-31.488 28.16-52.736s-10.496-41.216-28.16-52.992z m-249.344-22.016l-211.456 215.04c-5.888 6.144-13.824 9.216-22.016 9.216-7.168 0-14.592-2.56-20.224-7.68l-138.24-122.112c-12.8-11.264-13.824-30.72-2.816-43.264 11.264-12.8 30.72-13.824 43.264-2.816l116.48 102.912 190.976-194.304c11.776-12.032 31.232-12.288 43.52-0.256 12.288 11.52 12.288 30.976 0.512 43.264z"/></svg></span><small data-ago="120"></small></span></button></div>
           <p>I usually linger on this lecture page</p>
           <img class="cs-pic" src="../../luo/assets/cosmo-roland.jpg" alt="">
@@ -3824,7 +3851,7 @@
 </div>
           <div class="cs-actions"><button type="button" aria-label="Comments"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 13.0012H16M8 8.00122H12"/><path stroke="currentColor" stroke-linecap="square" stroke-linejoin="round" stroke-width="1.5" d="M12 18.0012H15C18.2998 18.0012 19.9497 18.0012 20.9749 16.9761C22 15.951 22 14.3011 22 11.0012V9.50122C22 6.20139 22 4.55147 20.9749 3.52635C19.9497 2.50122 18.2998 2.50122 15 2.50122H9C5.70017 2.50122 4.05025 2.50122 3.02513 3.52635C2 4.55147 2 6.20139 2 9.50122V14.0012C2 14.4656 2 14.6978 2.02201 14.8931C2.20484 16.5158 3.48545 17.7964 5.10812 17.9792C5.30344 18.0012 5.53563 18.0012 6 18.0012V20.0819C6 20.9044 6 21.3157 6.26407 21.457C6.52814 21.5983 6.87033 21.3702 7.5547 20.914L12 18.0012Z"/></svg>9</button><button type="button" aria-label="Share"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10.0017 3C7.05534 3.03208 5.41096 3.21929 4.31838 4.31188C2.99988 5.63037 2.99988 7.75248 2.99988 11.9966C2.99988 16.2409 2.99988 18.363 4.31838 19.6815C5.63688 21 7.75899 21 12.0032 21C16.2474 21 18.3695 21 19.688 19.6815C20.7808 18.5887 20.9678 16.9438 20.9999 13.9963"/><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14 3H18C19.4142 3 20.1213 3 20.5607 3.43934C21 3.87868 21 4.58579 21 6V10M20 4L11 13"/></svg></button><button class="save" type="button" aria-label="Save" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 17.9808V9.70753C4 6.07416 4 4.25748 5.17157 3.12874C6.34315 2 8.22876 2 12 2C15.7712 2 17.6569 2 18.8284 3.12874C20 4.25748 20 6.07416 20 9.70753V17.9808C20 20.2867 20 21.4396 19.2272 21.8523C17.7305 22.6514 14.9232 19.9852 13.59 19.1824C12.8168 18.7168 12.4302 18.484 12 18.484C11.5698 18.484 11.1832 18.7168 10.41 19.1824C9.0768 19.9852 6.26947 22.6514 4.77285 21.8523C4 21.4396 4 20.2867 4 17.9808Z"/><path stroke="currentColor" stroke-width="1.5" d="M4 7H20"/></svg></button><button class="like" type="button" aria-label="Like" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 8.69444C2 13.0348 7.58942 17.858 10.4107 19.9677C11.3601 20.6776 12.6399 20.6776 13.5893 19.9677C16.4106 17.858 22 13.0348 22 8.69444C22 5.82563 19.8947 3.5 17 3.5C15.5 3.5 14 4 12 6C10 4 8.5 3.5 7 3.5C4.10526 3.5 2 5.82563 2 8.69444Z"/></svg><span>51</span></button></div>
         </article>
-          <article class="cs-post" data-who="doudou" data-find="wait two minutes after the mask, then check  doudou  ">
+          <article class="cs-post" data-who="doudou" data-channel="luo" data-find="wait two minutes after the mask, then check  doudou  ">
 <div class="ch-head"><div class="ch-who"><span class="cs-me sky">D</span><span class="ch-copy"><b>Doudou</b><small data-ago="2880"></small></span></div></div>
           <p>Wait two minutes after the mask, then check</p>
           <img class="cs-pic is-portrait" src="../../luo/assets/product-drwu.jpg" alt="">
@@ -3834,7 +3861,7 @@
 </div>
           <div class="cs-actions"><button type="button" aria-label="Comments"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 13.0012H16M8 8.00122H12"/><path stroke="currentColor" stroke-linecap="square" stroke-linejoin="round" stroke-width="1.5" d="M12 18.0012H15C18.2998 18.0012 19.9497 18.0012 20.9749 16.9761C22 15.951 22 14.3011 22 11.0012V9.50122C22 6.20139 22 4.55147 20.9749 3.52635C19.9497 2.50122 18.2998 2.50122 15 2.50122H9C5.70017 2.50122 4.05025 2.50122 3.02513 3.52635C2 4.55147 2 6.20139 2 9.50122V14.0012C2 14.4656 2 14.6978 2.02201 14.8931C2.20484 16.5158 3.48545 17.7964 5.10812 17.9792C5.30344 18.0012 5.53563 18.0012 6 18.0012V20.0819C6 20.9044 6 21.3157 6.26407 21.457C6.52814 21.5983 6.87033 21.3702 7.5547 20.914L12 18.0012Z"/></svg>9</button><button type="button" aria-label="Share"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10.0017 3C7.05534 3.03208 5.41096 3.21929 4.31838 4.31188C2.99988 5.63037 2.99988 7.75248 2.99988 11.9966C2.99988 16.2409 2.99988 18.363 4.31838 19.6815C5.63688 21 7.75899 21 12.0032 21C16.2474 21 18.3695 21 19.688 19.6815C20.7808 18.5887 20.9678 16.9438 20.9999 13.9963"/><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14 3H18C19.4142 3 20.1213 3 20.5607 3.43934C21 3.87868 21 4.58579 21 6V10M20 4L11 13"/></svg></button><button class="save" type="button" aria-label="Save" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 17.9808V9.70753C4 6.07416 4 4.25748 5.17157 3.12874C6.34315 2 8.22876 2 12 2C15.7712 2 17.6569 2 18.8284 3.12874C20 4.25748 20 6.07416 20 9.70753V17.9808C20 20.2867 20 21.4396 19.2272 21.8523C17.7305 22.6514 14.9232 19.9852 13.59 19.1824C12.8168 18.7168 12.4302 18.484 12 18.484C11.5698 18.484 11.1832 18.7168 10.41 19.1824C9.0768 19.9852 6.26947 22.6514 4.77285 21.8523C4 21.4396 4 20.2867 4 17.9808Z"/><path stroke="currentColor" stroke-width="1.5" d="M4 7H20"/></svg></button><button class="like" type="button" aria-label="Like" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 8.69444C2 13.0348 7.58942 17.858 10.4107 19.9677C11.3601 20.6776 12.6399 20.6776 13.5893 19.9677C16.4106 17.858 22 13.0348 22 8.69444C22 5.82563 19.8947 3.5 17 3.5C15.5 3.5 14 4 12 6C10 4 8.5 3.5 7 3.5C4.10526 3.5 2 5.82563 2 8.69444Z"/></svg><span>77</span></button></div>
         </article>
-          <article class="cs-post" data-who="jiaqi" data-find="keeping it short today one fewer ui chore beats one more button. jiaqi li  ">
+          <article class="cs-post" data-who="jiaqi" data-channel="luo" data-find="keeping it short today one fewer ui chore beats one more button. jiaqi li  ">
 <div class="ch-head"><div class="ch-who"><span class="cs-me mint">J</span><span class="ch-copy"><b>Jiaqi Li</b><small data-ago="4320"></small></span></div></div>
           <p>Keeping it short today</p>
           <p class="ch-quote">One fewer UI chore beats one more button.</p>
@@ -3844,7 +3871,7 @@
 </div>
           <div class="cs-actions"><button type="button" aria-label="Comments"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 13.0012H16M8 8.00122H12"/><path stroke="currentColor" stroke-linecap="square" stroke-linejoin="round" stroke-width="1.5" d="M12 18.0012H15C18.2998 18.0012 19.9497 18.0012 20.9749 16.9761C22 15.951 22 14.3011 22 11.0012V9.50122C22 6.20139 22 4.55147 20.9749 3.52635C19.9497 2.50122 18.2998 2.50122 15 2.50122H9C5.70017 2.50122 4.05025 2.50122 3.02513 3.52635C2 4.55147 2 6.20139 2 9.50122V14.0012C2 14.4656 2 14.6978 2.02201 14.8931C2.20484 16.5158 3.48545 17.7964 5.10812 17.9792C5.30344 18.0012 5.53563 18.0012 6 18.0012V20.0819C6 20.9044 6 21.3157 6.26407 21.457C6.52814 21.5983 6.87033 21.3702 7.5547 20.914L12 18.0012Z"/></svg>9</button><button type="button" aria-label="Share"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10.0017 3C7.05534 3.03208 5.41096 3.21929 4.31838 4.31188C2.99988 5.63037 2.99988 7.75248 2.99988 11.9966C2.99988 16.2409 2.99988 18.363 4.31838 19.6815C5.63688 21 7.75899 21 12.0032 21C16.2474 21 18.3695 21 19.688 19.6815C20.7808 18.5887 20.9678 16.9438 20.9999 13.9963"/><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14 3H18C19.4142 3 20.1213 3 20.5607 3.43934C21 3.87868 21 4.58579 21 6V10M20 4L11 13"/></svg></button><button class="save" type="button" aria-label="Save" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 17.9808V9.70753C4 6.07416 4 4.25748 5.17157 3.12874C6.34315 2 8.22876 2 12 2C15.7712 2 17.6569 2 18.8284 3.12874C20 4.25748 20 6.07416 20 9.70753V17.9808C20 20.2867 20 21.4396 19.2272 21.8523C17.7305 22.6514 14.9232 19.9852 13.59 19.1824C12.8168 18.7168 12.4302 18.484 12 18.484C11.5698 18.484 11.1832 18.7168 10.41 19.1824C9.0768 19.9852 6.26947 22.6514 4.77285 21.8523C4 21.4396 4 20.2867 4 17.9808Z"/><path stroke="currentColor" stroke-width="1.5" d="M4 7H20"/></svg></button><button class="like" type="button" aria-label="Like" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 8.69444C2 13.0348 7.58942 17.858 10.4107 19.9677C11.3601 20.6776 12.6399 20.6776 13.5893 19.9677C16.4106 17.858 22 13.0348 22 8.69444C22 5.82563 19.8947 3.5 17 3.5C15.5 3.5 14 4 12 6C10 4 8.5 3.5 7 3.5C4.10526 3.5 2 5.82563 2 8.69444Z"/></svg><span>39</span></button></div>
         </article>
-          <article class="cs-post" data-who="luo" data-find="sunscreen lives in the side pocket  骆王宇 wangyu luo ">
+          <article class="cs-post" data-who="luo" data-channel="luo" data-find="sunscreen lives in the side pocket  骆王宇 wangyu luo ">
 <div class="ch-head"><button class="ch-who" type="button" data-open="luo" aria-label="骆王宇"><img src="../../assets/luo-wangyu.png" alt=""><span class="ch-copy"><b>骆王宇</b><span class="cs-verified" aria-hidden="true"><svg viewBox="0 0 1024 1024" aria-hidden="true"><path fill="#5396FF" d="M956.672 459.776L862.72 397.568c-16.64-11.008-24.832-30.976-20.992-50.688l22.272-110.592c4.096-20.736-2.304-42.24-17.152-57.344-15.104-15.104-36.352-21.504-57.344-17.152l-110.592 22.272c-19.712 4.096-39.424-4.352-50.688-20.992L565.76 69.12c-11.776-17.664-31.488-28.16-52.736-28.16s-40.96 10.496-52.736 28.16l-62.464 93.952c-11.008 16.64-30.976 24.832-50.688 20.992l-110.592-22.272c-20.736-4.096-42.24 2.304-57.344 17.152-15.104 15.104-21.504 36.352-17.152 57.344l22.272 110.592c3.84 19.712-4.352 39.424-20.992 50.688l-93.952 62.464c-17.664 11.776-28.16 31.488-28.16 52.736s10.496 40.96 28.16 52.736l93.952 62.464c16.64 11.008 24.832 30.976 20.992 50.688l-22.272 110.592c-4.096 20.736 2.304 42.24 17.152 57.344 15.104 15.104 36.352 21.504 57.344 17.152l110.592-22.272c19.712-4.096 39.424 4.352 50.688 20.992l62.464 93.952c11.776 17.664 31.488 28.16 52.736 28.16s40.96-10.496 52.736-28.16l62.464-93.952c11.008-16.64 30.976-24.832 50.688-20.992l110.592 22.272c20.736 4.096 42.24-2.304 57.344-17.152 15.104-15.104 21.504-36.352 17.152-57.344l-22.272-110.592c-3.84-19.712 4.352-39.424 20.992-50.688l93.952-62.464c17.664-11.776 28.16-31.488 28.16-52.736s-10.496-41.216-28.16-52.992z m-249.344-22.016l-211.456 215.04c-5.888 6.144-13.824 9.216-22.016 9.216-7.168 0-14.592-2.56-20.224-7.68l-138.24-122.112c-12.8-11.264-13.824-30.72-2.816-43.264 11.264-12.8 30.72-13.824 43.264-2.816l116.48 102.912 190.976-194.304c11.776-12.032 31.232-12.288 43.52-0.256 12.288 11.52 12.288 30.976 0.512 43.264z"/></svg></span><small data-ago="540"></small></span></button></div>
           <p>Sunscreen lives in the side pocket</p>
           <img class="cs-pic is-portrait" src="../../luo/assets/product-sunscreen.jpg" alt="">
@@ -3854,7 +3881,7 @@
 </div>
           <div class="cs-actions"><button type="button" aria-label="Comments"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 13.0012H16M8 8.00122H12"/><path stroke="currentColor" stroke-linecap="square" stroke-linejoin="round" stroke-width="1.5" d="M12 18.0012H15C18.2998 18.0012 19.9497 18.0012 20.9749 16.9761C22 15.951 22 14.3011 22 11.0012V9.50122C22 6.20139 22 4.55147 20.9749 3.52635C19.9497 2.50122 18.2998 2.50122 15 2.50122H9C5.70017 2.50122 4.05025 2.50122 3.02513 3.52635C2 4.55147 2 6.20139 2 9.50122V14.0012C2 14.4656 2 14.6978 2.02201 14.8931C2.20484 16.5158 3.48545 17.7964 5.10812 17.9792C5.30344 18.0012 5.53563 18.0012 6 18.0012V20.0819C6 20.9044 6 21.3157 6.26407 21.457C6.52814 21.5983 6.87033 21.3702 7.5547 20.914L12 18.0012Z"/></svg>9</button><button type="button" aria-label="Share"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10.0017 3C7.05534 3.03208 5.41096 3.21929 4.31838 4.31188C2.99988 5.63037 2.99988 7.75248 2.99988 11.9966C2.99988 16.2409 2.99988 18.363 4.31838 19.6815C5.63688 21 7.75899 21 12.0032 21C16.2474 21 18.3695 21 19.688 19.6815C20.7808 18.5887 20.9678 16.9438 20.9999 13.9963"/><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14 3H18C19.4142 3 20.1213 3 20.5607 3.43934C21 3.87868 21 4.58579 21 6V10M20 4L11 13"/></svg></button><button class="save" type="button" aria-label="Save" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 17.9808V9.70753C4 6.07416 4 4.25748 5.17157 3.12874C6.34315 2 8.22876 2 12 2C15.7712 2 17.6569 2 18.8284 3.12874C20 4.25748 20 6.07416 20 9.70753V17.9808C20 20.2867 20 21.4396 19.2272 21.8523C17.7305 22.6514 14.9232 19.9852 13.59 19.1824C12.8168 18.7168 12.4302 18.484 12 18.484C11.5698 18.484 11.1832 18.7168 10.41 19.1824C9.0768 19.9852 6.26947 22.6514 4.77285 21.8523C4 21.4396 4 20.2867 4 17.9808Z"/><path stroke="currentColor" stroke-width="1.5" d="M4 7H20"/></svg></button><button class="like" type="button" aria-label="Like" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 8.69444C2 13.0348 7.58942 17.858 10.4107 19.9677C11.3601 20.6776 12.6399 20.6776 13.5893 19.9677C16.4106 17.858 22 13.0348 22 8.69444C22 5.82563 19.8947 3.5 17 3.5C15.5 3.5 14 4 12 6C10 4 8.5 3.5 7 3.5C4.10526 3.5 2 5.82563 2 8.69444Z"/></svg><span>64</span></button></div>
         </article>
-          <article class="cs-post" data-who="luo" data-find="keeping this as the cover  骆王宇 wangyu luo ">
+          <article class="cs-post" data-who="luo" data-channel="luo" data-find="keeping this as the cover  骆王宇 wangyu luo ">
 <div class="ch-head"><button class="ch-who" type="button" data-open="luo" aria-label="骆王宇"><img src="../../assets/luo-wangyu.png" alt=""><span class="ch-copy"><b>骆王宇</b><span class="cs-verified" aria-hidden="true"><svg viewBox="0 0 1024 1024" aria-hidden="true"><path fill="#5396FF" d="M956.672 459.776L862.72 397.568c-16.64-11.008-24.832-30.976-20.992-50.688l22.272-110.592c4.096-20.736-2.304-42.24-17.152-57.344-15.104-15.104-36.352-21.504-57.344-17.152l-110.592 22.272c-19.712 4.096-39.424-4.352-50.688-20.992L565.76 69.12c-11.776-17.664-31.488-28.16-52.736-28.16s-40.96 10.496-52.736 28.16l-62.464 93.952c-11.008 16.64-30.976 24.832-50.688 20.992l-110.592-22.272c-20.736-4.096-42.24 2.304-57.344 17.152-15.104 15.104-21.504 36.352-17.152 57.344l22.272 110.592c3.84 19.712-4.352 39.424-20.992 50.688l-93.952 62.464c-17.664 11.776-28.16 31.488-28.16 52.736s10.496 40.96 28.16 52.736l93.952 62.464c16.64 11.008 24.832 30.976 20.992 50.688l-22.272 110.592c-4.096 20.736 2.304 42.24 17.152 57.344 15.104 15.104 36.352 21.504 57.344 17.152l110.592-22.272c19.712-4.096 39.424 4.352 50.688 20.992l62.464 93.952c11.776 17.664 31.488 28.16 52.736 28.16s40.96-10.496 52.736-28.16l62.464-93.952c11.008-16.64 30.976-24.832 50.688-20.992l110.592 22.272c20.736 4.096 42.24-2.304 57.344-17.152 15.104-15.104 21.504-36.352 17.152-57.344l-22.272-110.592c-3.84-19.712 4.352-39.424 20.992-50.688l93.952-62.464c17.664-11.776 28.16-31.488 28.16-52.736s-10.496-41.216-28.16-52.992z m-249.344-22.016l-211.456 215.04c-5.888 6.144-13.824 9.216-22.016 9.216-7.168 0-14.592-2.56-20.224-7.68l-138.24-122.112c-12.8-11.264-13.824-30.72-2.816-43.264 11.264-12.8 30.72-13.824 43.264-2.816l116.48 102.912 190.976-194.304c11.776-12.032 31.232-12.288 43.52-0.256 12.288 11.52 12.288 30.976 0.512 43.264z"/></svg></span><small data-ago="576000"></small></span></button></div>
           <p>Keeping this as the cover</p>
           <img class="cs-pic is-portrait" src="../../luo/assets/luo-hero.png" alt="">
@@ -3864,7 +3891,7 @@
 </div>
           <div class="cs-actions"><button type="button" aria-label="Comments"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 13.0012H16M8 8.00122H12"/><path stroke="currentColor" stroke-linecap="square" stroke-linejoin="round" stroke-width="1.5" d="M12 18.0012H15C18.2998 18.0012 19.9497 18.0012 20.9749 16.9761C22 15.951 22 14.3011 22 11.0012V9.50122C22 6.20139 22 4.55147 20.9749 3.52635C19.9497 2.50122 18.2998 2.50122 15 2.50122H9C5.70017 2.50122 4.05025 2.50122 3.02513 3.52635C2 4.55147 2 6.20139 2 9.50122V14.0012C2 14.4656 2 14.6978 2.02201 14.8931C2.20484 16.5158 3.48545 17.7964 5.10812 17.9792C5.30344 18.0012 5.53563 18.0012 6 18.0012V20.0819C6 20.9044 6 21.3157 6.26407 21.457C6.52814 21.5983 6.87033 21.3702 7.5547 20.914L12 18.0012Z"/></svg>9</button><button type="button" aria-label="Share"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10.0017 3C7.05534 3.03208 5.41096 3.21929 4.31838 4.31188C2.99988 5.63037 2.99988 7.75248 2.99988 11.9966C2.99988 16.2409 2.99988 18.363 4.31838 19.6815C5.63688 21 7.75899 21 12.0032 21C16.2474 21 18.3695 21 19.688 19.6815C20.7808 18.5887 20.9678 16.9438 20.9999 13.9963"/><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14 3H18C19.4142 3 20.1213 3 20.5607 3.43934C21 3.87868 21 4.58579 21 6V10M20 4L11 13"/></svg></button><button class="save" type="button" aria-label="Save" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 17.9808V9.70753C4 6.07416 4 4.25748 5.17157 3.12874C6.34315 2 8.22876 2 12 2C15.7712 2 17.6569 2 18.8284 3.12874C20 4.25748 20 6.07416 20 9.70753V17.9808C20 20.2867 20 21.4396 19.2272 21.8523C17.7305 22.6514 14.9232 19.9852 13.59 19.1824C12.8168 18.7168 12.4302 18.484 12 18.484C11.5698 18.484 11.1832 18.7168 10.41 19.1824C9.0768 19.9852 6.26947 22.6514 4.77285 21.8523C4 21.4396 4 20.2867 4 17.9808Z"/><path stroke="currentColor" stroke-width="1.5" d="M4 7H20"/></svg></button><button class="like" type="button" aria-label="Like" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 8.69444C2 13.0348 7.58942 17.858 10.4107 19.9677C11.3601 20.6776 12.6399 20.6776 13.5893 19.9677C16.4106 17.858 22 13.0348 22 8.69444C22 5.82563 19.8947 3.5 17 3.5C15.5 3.5 14 4 12 6C10 4 8.5 3.5 7 3.5C4.10526 3.5 2 5.82563 2 8.69444Z"/></svg><span>190</span></button></div>
         </article>
-          <article class="cs-post" data-who="doudou" data-find="i line up the bottles in this order  doudou  ">
+          <article class="cs-post" data-who="doudou" data-channel="luo" data-find="i line up the bottles in this order  doudou  ">
 <div class="ch-head"><div class="ch-who"><span class="cs-me sky">D</span><span class="ch-copy"><b>Doudou</b><small data-ago="600"></small></span></div></div>
           <p>I line up the bottles in this order</p>
           <img class="cs-pic is-portrait" src="../../luo/assets/product-cetaphil.png" alt="">
@@ -3874,7 +3901,7 @@
 </div>
           <div class="cs-actions"><button type="button" aria-label="Comments"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 13.0012H16M8 8.00122H12"/><path stroke="currentColor" stroke-linecap="square" stroke-linejoin="round" stroke-width="1.5" d="M12 18.0012H15C18.2998 18.0012 19.9497 18.0012 20.9749 16.9761C22 15.951 22 14.3011 22 11.0012V9.50122C22 6.20139 22 4.55147 20.9749 3.52635C19.9497 2.50122 18.2998 2.50122 15 2.50122H9C5.70017 2.50122 4.05025 2.50122 3.02513 3.52635C2 4.55147 2 6.20139 2 9.50122V14.0012C2 14.4656 2 14.6978 2.02201 14.8931C2.20484 16.5158 3.48545 17.7964 5.10812 17.9792C5.30344 18.0012 5.53563 18.0012 6 18.0012V20.0819C6 20.9044 6 21.3157 6.26407 21.457C6.52814 21.5983 6.87033 21.3702 7.5547 20.914L12 18.0012Z"/></svg>9</button><button type="button" aria-label="Share"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10.0017 3C7.05534 3.03208 5.41096 3.21929 4.31838 4.31188C2.99988 5.63037 2.99988 7.75248 2.99988 11.9966C2.99988 16.2409 2.99988 18.363 4.31838 19.6815C5.63688 21 7.75899 21 12.0032 21C16.2474 21 18.3695 21 19.688 19.6815C20.7808 18.5887 20.9678 16.9438 20.9999 13.9963"/><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14 3H18C19.4142 3 20.1213 3 20.5607 3.43934C21 3.87868 21 4.58579 21 6V10M20 4L11 13"/></svg></button><button class="save" type="button" aria-label="Save" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 17.9808V9.70753C4 6.07416 4 4.25748 5.17157 3.12874C6.34315 2 8.22876 2 12 2C15.7712 2 17.6569 2 18.8284 3.12874C20 4.25748 20 6.07416 20 9.70753V17.9808C20 20.2867 20 21.4396 19.2272 21.8523C17.7305 22.6514 14.9232 19.9852 13.59 19.1824C12.8168 18.7168 12.4302 18.484 12 18.484C11.5698 18.484 11.1832 18.7168 10.41 19.1824C9.0768 19.9852 6.26947 22.6514 4.77285 21.8523C4 21.4396 4 20.2867 4 17.9808Z"/><path stroke="currentColor" stroke-width="1.5" d="M4 7H20"/></svg></button><button class="like" type="button" aria-label="Like" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 8.69444C2 13.0348 7.58942 17.858 10.4107 19.9677C11.3601 20.6776 12.6399 20.6776 13.5893 19.9677C16.4106 17.858 22 13.0348 22 8.69444C22 5.82563 19.8947 3.5 17 3.5C15.5 3.5 14 4 12 6C10 4 8.5 3.5 7 3.5C4.10526 3.5 2 5.82563 2 8.69444Z"/></svg><span>58</span></button></div>
         </article>
-          <article class="cs-post" data-who="jiaqi" data-find="summary card — only this line align on the problem before adding a feature. jiaqi li  ">
+          <article class="cs-post" data-who="jiaqi" data-channel="roland" data-find="summary card — only this line align on the problem before adding a feature. jiaqi li  ">
 <div class="ch-head"><div class="ch-who"><span class="cs-me mint">J</span><span class="ch-copy"><b>Jiaqi Li</b><small data-ago="720000"></small></span></div></div>
           <p>Summary card — only this line</p>
           <p class="ch-quote">Align on the problem before adding a feature.</p>
@@ -3982,7 +4009,7 @@
         </div>
         <div class="cs-tabs">
           <button class="on" type="button" data-pane="posts" aria-label="Posts"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7.5 3.5h6.2L18.5 8.3V20a1.5 1.5 0 0 1-1.5 1.5h-9.5A1.5 1.5 0 0 1 6 20V5A1.5 1.5 0 0 1 7.5 3.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M13.5 3.5V8H18" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 12h6M9 16h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span class="cs-tab-lab">Posts</span></button>
-          <button type="button" data-pane="threads" aria-label="Threads"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 13.001h8m-8-5h4"/><path stroke="currentColor" stroke-linecap="square" stroke-linejoin="round" stroke-width="1.5" d="M12 18.001h3c3.3 0 4.95 0 5.975-1.025S22 14.301 22 11.001v-1.5c0-3.3 0-4.95-1.025-5.975S18.3 2.501 15 2.501H9c-3.3 0-4.95 0-5.975 1.025S2 6.201 2 9.501v4.5c0 .465 0 .697.022.892a3.5 3.5 0 0 0 3.086 3.086c.195.022.428.022.892.022v2.08c0 .823 0 1.235.264 1.376s.606-.087 1.29-.543z"/></svg><span class="cs-tab-lab">Threads</span></button>
+          <button type="button" data-pane="threads" aria-label="Channel"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 13.001h8m-8-5h4"/><path stroke="currentColor" stroke-linecap="square" stroke-linejoin="round" stroke-width="1.5" d="M12 18.001h3c3.3 0 4.95 0 5.975-1.025S22 14.301 22 11.001v-1.5c0-3.3 0-4.95-1.025-5.975S18.3 2.501 15 2.501H9c-3.3 0-4.95 0-5.975 1.025S2 6.201 2 9.501v4.5c0 .465 0 .697.022.892a3.5 3.5 0 0 0 3.086 3.086c.195.022.428.022.892.022v2.08c0 .823 0 1.235.264 1.376s.606-.087 1.29-.543z"/></svg><span class="cs-tab-lab">Channel</span></button>
           <button type="button" data-pane="archive" aria-label="Archive"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 7L16 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 11L12 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 21.5V21C13 18.1716 13 16.7574 13.8787 15.8787C14.7574 15 16.1716 15 19 15H19.5M20 13.3431V10C20 6.22876 20 4.34315 18.8284 3.17157C17.6569 2 15.7712 2 12 2C8.22877 2 6.34315 2 5.17157 3.17157C4 4.34314 4 6.22876 4 10L4 14.5442C4 17.7892 4 19.4117 4.88607 20.5107C5.06508 20.7327 5.26731 20.9349 5.48933 21.1139C6.58831 22 8.21082 22 11.4558 22C12.1614 22 12.5141 22 12.8372 21.886C12.9044 21.8623 12.9702 21.835 13.0345 21.8043C13.3436 21.6564 13.593 21.407 14.0919 20.9081L18.8284 16.1716C19.4065 15.5935 19.6955 15.3045 19.8478 14.9369C20 14.5694 20 14.1606 20 13.3431Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="cs-tab-lab">Archive</span></button>
           <button type="button" data-pane="vanity" aria-label="Vanity"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M11 6L21 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M11 12L21 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M11 18L21 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M3 7.39286C3 7.39286 4 8.04466 4.5 9C4.5 9 6 5.25 8 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 18.3929C3 18.3929 4 19.0447 4.5 20C4.5 20 6 16.25 8 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="cs-tab-lab">Vanity</span></button>
           <button type="button" data-pane="mall" aria-label="Token Mall"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3.324 13.011c.35-3.002.862-5.253 1.337-6.852c.389-1.312.584-1.968 1.382-2.563S7.657 3 9.289 3h5.422c1.632 0 2.448 0 3.246.596c.798.595.993 1.251 1.382 2.563c.475 1.599.987 3.85 1.338 6.852c.413 3.539.619 5.308-.574 6.648C18.909 21 16.976 21 13.108 21h-2.216c-3.868 0-5.801 0-6.995-1.34s-.986-3.11-.573-6.649"/><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 7a3 3 0 1 0 6 0"/></svg><span class="cs-tab-lab">Token Mall</span></button>
@@ -4076,7 +4103,7 @@
         </div>
         <div class="cs-pane" data-pane="threads" hidden>
           <div class="cs-thread-posts"></div>
-          <p class="cs-miss" hidden>No threads yet.</p>
+          <p class="cs-miss" hidden>No posts in this channel yet.</p>
         </div>
         <div class="cs-pane" data-pane="archive" hidden>
           <div class="luo-pane">
@@ -4245,7 +4272,7 @@
         </div>
         <div class="cs-tabs">
           <button class="on" type="button" data-pane="posts" aria-label="Posts"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7.5 3.5h6.2L18.5 8.3V20a1.5 1.5 0 0 1-1.5 1.5h-9.5A1.5 1.5 0 0 1 6 20V5A1.5 1.5 0 0 1 7.5 3.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M13.5 3.5V8H18" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 12h6M9 16h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span class="cs-tab-lab">Posts</span></button>
-          <button type="button" data-pane="threads" aria-label="Threads"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 13.001h8m-8-5h4"/><path stroke="currentColor" stroke-linecap="square" stroke-linejoin="round" stroke-width="1.5" d="M12 18.001h3c3.3 0 4.95 0 5.975-1.025S22 14.301 22 11.001v-1.5c0-3.3 0-4.95-1.025-5.975S18.3 2.501 15 2.501H9c-3.3 0-4.95 0-5.975 1.025S2 6.201 2 9.501v4.5c0 .465 0 .697.022.892a3.5 3.5 0 0 0 3.086 3.086c.195.022.428.022.892.022v2.08c0 .823 0 1.235.264 1.376s.606-.087 1.29-.543z"/></svg><span class="cs-tab-lab">Threads</span></button>
+          <button type="button" data-pane="threads" aria-label="Channel"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 13.001h8m-8-5h4"/><path stroke="currentColor" stroke-linecap="square" stroke-linejoin="round" stroke-width="1.5" d="M12 18.001h3c3.3 0 4.95 0 5.975-1.025S22 14.301 22 11.001v-1.5c0-3.3 0-4.95-1.025-5.975S18.3 2.501 15 2.501H9c-3.3 0-4.95 0-5.975 1.025S2 6.201 2 9.501v4.5c0 .465 0 .697.022.892a3.5 3.5 0 0 0 3.086 3.086c.195.022.428.022.892.022v2.08c0 .823 0 1.235.264 1.376s.606-.087 1.29-.543z"/></svg><span class="cs-tab-lab">Channel</span></button>
           <button type="button" data-pane="courses" aria-label="Courses"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M1.998 8c0 1.341 8.096 5 9.988 5s9.987-3.659 9.987-5c0-1.343-8.096-5.001-9.987-5.001s-9.988 3.658-9.988 5"/><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="m5.992 11 1.251 5.8c.086.398.284.769.614 1.005c2.222 1.595 6.034 1.595 8.256 0c.33-.236.527-.607.613-1.005l1.251-5.8m2.5-1.5v7m0 0c-.79 1.447-1.14 2.222-1.496 3.501c-.077.455-.016.684.298.888c.127.083.28.112.431.112h1.519a.8.8 0 0 0 .457-.125c.291-.201.366-.422.287-.875c-.311-1.187-.708-2-1.496-3.5"/></svg><span class="cs-tab-lab">Courses</span></button>
           <button type="button" data-pane="mall" aria-label="Token Mall"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3.324 13.011c.35-3.002.862-5.253 1.337-6.852c.389-1.312.584-1.968 1.382-2.563S7.657 3 9.289 3h5.422c1.632 0 2.448 0 3.246.596c.798.595.993 1.251 1.382 2.563c.475 1.599.987 3.85 1.338 6.852c.413 3.539.619 5.308-.574 6.648C18.909 21 16.976 21 13.108 21h-2.216c-3.868 0-5.801 0-6.995-1.34s-.986-3.11-.573-6.649"/><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 7a3 3 0 1 0 6 0"/></svg><span class="cs-tab-lab">Token Mall</span></button>
         </div>
@@ -4287,7 +4314,7 @@
         </div>
         <div class="cs-pane" data-pane="threads" hidden>
           <div class="cs-thread-posts"></div>
-          <p class="cs-miss" hidden>No threads yet.</p>
+          <p class="cs-miss" hidden>No posts in this channel yet.</p>
         </div>
         <div class="cs-pane" data-pane="courses" hidden>
           <div class="cs-courses">
@@ -4362,15 +4389,10 @@
         </div>
         <div class="cs-tabs">
           <button class="on" type="button" data-pane="posts" aria-label="Posts"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7.5 3.5h6.2L18.5 8.3V20a1.5 1.5 0 0 1-1.5 1.5h-9.5A1.5 1.5 0 0 1 6 20V5A1.5 1.5 0 0 1 7.5 3.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M13.5 3.5V8H18" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 12h6M9 16h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span class="cs-tab-lab">Posts</span></button>
-          <button type="button" data-pane="threads" aria-label="Threads"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 13.001h8m-8-5h4"/><path stroke="currentColor" stroke-linecap="square" stroke-linejoin="round" stroke-width="1.5" d="M12 18.001h3c3.3 0 4.95 0 5.975-1.025S22 14.301 22 11.001v-1.5c0-3.3 0-4.95-1.025-5.975S18.3 2.501 15 2.501H9c-3.3 0-4.95 0-5.975 1.025S2 6.201 2 9.501v4.5c0 .465 0 .697.022.892a3.5 3.5 0 0 0 3.086 3.086c.195.022.428.022.892.022v2.08c0 .823 0 1.235.264 1.376s.606-.087 1.29-.543z"/></svg><span class="cs-tab-lab">Threads</span></button>
         </div>
         <div class="cs-pane" data-pane="posts">
           <div class="cs-person-posts"></div>
           <p class="cs-miss" hidden>No posts yet.</p>
-        </div>
-        <div class="cs-pane" data-pane="threads" hidden>
-          <div class="cs-thread-posts"></div>
-          <p class="cs-miss" hidden>No threads yet.</p>
         </div>
       </div>
       <button class="cs-post-btn" type="button" aria-label="Post"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.001 4.00101V20.001"></path><path d="M20.001 12.001L4.00098 12.001"></path></svg></button>
@@ -5631,6 +5653,47 @@ document.querySelectorAll(".tabbar").forEach((bar) => {
   });
 });
 
+const COSMO_CHANNELS = {
+  luo: { name: "骆王宇 Channel", img: "../../assets/luo-wangyu.png", screen: "cosmo" },
+  roland: { name: "Prof. Roland Channel", img: "../../assets/gunther-roland-illustrated.jpg", screen: "roland" }
+};
+const channelChip = (id) => {
+  const channel = COSMO_CHANNELS[id];
+  const chip = document.createElement("button");
+  chip.className = "cs-channel";
+  chip.type = "button";
+  chip.dataset.channel = id;
+  chip.setAttribute("aria-label", "Open " + channel.name);
+  const face = document.createElement("img");
+  face.src = channel.img;
+  face.alt = "";
+  const label = document.createElement("span");
+  label.textContent = channel.name;
+  chip.append(face, label);
+  chip.insertAdjacentHTML("beforeend", '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+  return chip;
+};
+const tagChannel = (post, id) => {
+  const channel = COSMO_CHANNELS[id];
+  if (!channel) return;
+  post.dataset.channel = id;
+  const find = post.dataset.find || "";
+  if (!find.includes(channel.name.toLowerCase())) post.dataset.find = find + " " + channel.name.toLowerCase();
+  const actions = post.querySelector(":scope > .cs-actions");
+  if (actions && !post.querySelector(":scope > .cs-channel")) actions.before(channelChip(id));
+};
+{
+  const feedPosts = [...document.querySelectorAll(".phone.cosmo-home .ch-feed > .cs-post")];
+  const titleOf = (post) => ((post.querySelector(":scope > p") || {}).textContent || "").trim();
+  feedPosts.forEach((post) => tagChannel(post, post.dataset.channel));
+  document.querySelectorAll('.cosmo-show .cs-pane[data-pane="posts"] > .cs-post').forEach((post) => {
+    const owner = post.closest(".cosmo-show").dataset.who;
+    const source = feedPosts.find((item) => titleOf(item) === titleOf(post));
+    post.dataset.who = owner;
+    tagChannel(post, source ? source.dataset.channel : owner);
+  });
+}
+
 if (sim) {
   const chatsPlus = document.querySelector(".phone.chats .icon-btn");
   const chatsPlusMenu = document.querySelector(".phone.chats .chats-plus-menu");
@@ -5774,11 +5837,15 @@ if (sim) {
     else groupPick.add(id);
     paintCreateGroup();
   });
+  const cosmoTrail = [];
   const openLuoEntry = (from) => {
     const phone = document.querySelector(".phone.cosmo");
+    const page = phone.querySelector(".cosmo-show");
+    cosmoTrail.length = 0;
     phone.dataset.back = from;
     show("cosmo");
-    paintShowFollow(phone.querySelector(".cosmo-show"));
+    page.showPane("posts", false);
+    paintShowFollow(page);
   };
   document.querySelector(".phone.added .who-cosmo").addEventListener("click", () => openLuoEntry("added"));
   const home = document.querySelector(".phone.home");
@@ -6158,17 +6225,16 @@ if (sim) {
     paintCosmoStats(page);
   };
   const openRoland = (from) => {
-    document.querySelector(".phone.roland").dataset.back = from;
+    const phone = document.querySelector(".phone.roland");
+    const page = phone.querySelector(".cosmo-show");
+    cosmoTrail.length = 0;
+    phone.dataset.back = from;
     show("roland");
-    paintShowFollow(document.querySelector(".phone.roland .cosmo-show"));
+    page.showPane("posts", false);
+    paintShowFollow(page);
   };
   const cosmoPeople = document.querySelector(".phone.cosmo-home");
-  cosmoPeople.querySelectorAll('[data-open="roland"]').forEach((btn) => {
-    btn.addEventListener("click", () => openRoland("cosmo-home"));
-  });
-  cosmoPeople.querySelectorAll('[data-open="luo"]').forEach((btn) => {
-    btn.addEventListener("click", () => openLuoEntry("cosmo-home"));
-  });
+  const homeFeedPosts = () => [...cosmoPeople.querySelectorAll(".ch-feed-stage > .ch-feed > .cs-post")];
   const personPhone = document.querySelector(".phone.person");
   const personPage = personPhone.querySelector(".cosmo-show");
   const personPosts = personPhone.querySelector(".cs-person-posts");
@@ -6182,30 +6248,45 @@ if (sim) {
     if (name && name === (me.name || "Lulu")) return "me";
     return "";
   };
-  const paintPersonPost = (source, withComments) => {
+  const paintPersonPost = (source, inChannel) => {
     const article = document.createElement("article");
     article.className = "cs-post" + (source.classList.contains("has-gallery") ? " has-gallery" : "");
     article.dataset.who = source.dataset.who || "";
     article.dataset.find = source.dataset.find || "";
+    article.dataset.channel = source.dataset.channel || "";
+    article.feedSource = source;
     const who = document.createElement("div");
     who.className = "cs-post-who";
     const face = source.querySelector(".ch-who img, .ch-who .cs-me");
-    if (face) who.appendChild(face.cloneNode(true));
+    if (face) {
+      const copy = face.cloneNode(true);
+      copy.removeAttribute("style");
+      who.appendChild(copy);
+    }
     const name = document.createElement("b");
     name.textContent = (source.querySelector(".ch-copy b") || {}).textContent || "";
     who.appendChild(name);
     const verified = source.querySelector(".cs-verified");
     if (verified) who.appendChild(verified.cloneNode(true));
+    if (inChannel && article.dataset.who) {
+      who.dataset.cosmo = article.dataset.who;
+      who.setAttribute("role", "button");
+      who.tabIndex = 0;
+      who.setAttribute("aria-label", name.textContent);
+    }
     article.appendChild(who);
     source.querySelectorAll(":scope > p, :scope > img.cs-pic, :scope > .cs-gallery, :scope > .cs-pager").forEach((node) => {
       article.appendChild(node.cloneNode(true));
     });
-    if (withComments) {
+    if (inChannel) {
       const comments = source.querySelector(".ch-cmts");
       if (comments) article.appendChild(comments.cloneNode(true));
+    } else if (COSMO_CHANNELS[article.dataset.channel]) {
+      article.appendChild(channelChip(article.dataset.channel));
     }
     const actions = source.querySelector(".cs-actions");
     if (actions) article.appendChild(actions.cloneNode(true));
+    article.querySelectorAll("[data-bound]").forEach((node) => { delete node.dataset.bound; });
     return article;
   };
   const bindShowPost = (page, post) => {
@@ -6214,6 +6295,11 @@ if (sim) {
     if (like && like.dataset.bound !== "1") {
       like.dataset.bound = "1";
       like.addEventListener("click", () => {
+        const sourceLike = post.feedSource && post.feedSource.querySelector(".like");
+        if (sourceLike) {
+          sourceLike.click();
+          return;
+        }
         const n = like.querySelector("span");
         const on = like.classList.toggle("on");
         like.setAttribute("aria-pressed", on ? "true" : "false");
@@ -6225,14 +6311,13 @@ if (sim) {
     if (save) bindSave(save);
     if (post.classList.contains("has-gallery")) bindGallery(post);
   };
-  const threadBelongs = (post, id) => Boolean(post && id && post.dataset.who === id);
   const paintShowThreads = (page) => {
     const host = page.querySelector(".cs-thread-posts");
     if (!host) return;
     const id = page.dataset.who;
     host.replaceChildren();
-    cosmoPeople.querySelectorAll(".ch-feed > .cs-post").forEach((post) => {
-      if (!threadBelongs(post, id)) return;
+    homeFeedPosts().forEach((post) => {
+      if (!id || post.dataset.channel !== id) return;
       const article = paintPersonPost(post, true);
       host.appendChild(article);
       bindShowPost(page, article);
@@ -6253,14 +6338,13 @@ if (sim) {
     if (sample) title.appendChild(sample.cloneNode(true));
     personPage.querySelector(".cs-sub").textContent = person.sub || "";
     personPosts.replaceChildren();
-    cosmoPeople.querySelectorAll('.ch-feed > .cs-post[data-who="' + id + '"]').forEach((post) => {
-      personPosts.appendChild(paintPersonPost(post));
+    homeFeedPosts().forEach((post) => {
+      if (post.dataset.who === id) personPosts.appendChild(paintPersonPost(post));
     });
     const miss = personPage.querySelector('.cs-pane[data-pane="posts"] .cs-miss');
     miss.textContent = "No posts yet.";
     miss.hidden = personPosts.childElementCount !== 0;
     personPage.querySelectorAll('.cs-pane[data-pane="posts"] .cs-post').forEach((post) => bindShowPost(personPage, post));
-    paintShowThreads(personPage);
     paintShowFollow(personPage);
     paintCosmoStats(personPage);
     const pane = personPage.querySelector(".cs-pane-view");
@@ -6268,24 +6352,77 @@ if (sim) {
     if (pane && openPane) pane.style.height = openPane.offsetHeight + "px";
     personPage.scrollTop = 0;
   };
-  const openCosmoPerson = (id, from) => {
-    if (id === "roland") {
-      openRoland(from);
-      return;
-    }
-    if (id === "luo") {
-      openLuoEntry(from);
-      return;
-    }
+  const cosmoScreenOf = (phone) => ["cosmo", "roland", "person"].find((name) => phone && phone.classList.contains(name)) || "";
+  const cosmoScreenFor = (id) => COSMO_CHANNELS[id] ? COSMO_CHANNELS[id].screen : "person";
+  const cosmoPageOf = (screen) => document.querySelector(".phone." + screen + " .cosmo-show");
+  const showCosmoScreen = (screen, id, pane, scroll) => {
+    const page = cosmoPageOf(screen);
+    if (screen === "person") paintPerson(id);
+    else paintShowThreads(page);
+    show(screen);
+    page.showPane(pane, false);
+    paintShowFollow(page);
+    page.scrollTop = scroll || 0;
+  };
+  const goCosmo = (id, pane, from) => {
     if (id === "me") {
       show("me");
       return;
     }
     if (!meFollowPeople[id]) return;
-    paintPerson(id);
-    personPhone.dataset.back = from || "cosmo-home";
-    show("person");
+    const screen = cosmoScreenFor(id);
+    const current = document.querySelector(".phone.show");
+    const here = cosmoScreenOf(current);
+    if (here) {
+      const page = cosmoPageOf(here);
+      if (here === screen && page.dataset.who === id) {
+        page.showPane(pane, true);
+        return;
+      }
+      const on = page.querySelector(".cs-tabs button.on");
+      cosmoTrail.push({ screen: here, id: page.dataset.who, pane: on ? on.dataset.pane : "posts", scroll: page.scrollTop, back: current.dataset.back || "cosmo-home" });
+    } else {
+      cosmoTrail.length = 0;
+    }
+    document.querySelector(".phone." + screen).dataset.back = here || from || "cosmo-home";
+    showCosmoScreen(screen, id, pane, 0);
   };
+  const backCosmo = (phone) => {
+    const prev = cosmoTrail.pop();
+    if (!prev) {
+      show(phone.dataset.back || "cosmo-home");
+      return;
+    }
+    document.querySelector(".phone." + prev.screen).dataset.back = prev.back;
+    showCosmoScreen(prev.screen, prev.id, prev.pane, prev.scroll);
+  };
+  const openCosmoPerson = (id, from) => goCosmo(id, "posts", from);
+  const openCosmoChannel = (id, from) => {
+    if (COSMO_CHANNELS[id]) goCosmo(id, "threads", from);
+  };
+  document.addEventListener("click", (event) => {
+    const chip = event.target.closest(".cs-channel");
+    if (!chip) return;
+    const phone = chip.closest(".phone");
+    const from = phone.classList.contains("me") ? "me" : "cosmo-home";
+    closePostPage(phone);
+    openCosmoChannel(chip.dataset.channel, from);
+  });
+  document.querySelectorAll(".cosmo-show").forEach((page) => {
+    page.addEventListener("click", (event) => {
+      const who = event.target.closest(".cs-post-who[data-cosmo]");
+      if (!who) return;
+      event.stopPropagation();
+      openCosmoPerson(who.dataset.cosmo);
+    }, true);
+    page.addEventListener("keydown", (event) => {
+      if (event.key !== "Enter" && event.key !== " ") return;
+      const who = event.target.closest(".cs-post-who[data-cosmo]");
+      if (!who) return;
+      event.preventDefault();
+      openCosmoPerson(who.dataset.cosmo);
+    });
+  });
   cosmoPeople.querySelectorAll(".ch-feed > .cs-post").forEach((post) => {
     const id = post.dataset.who;
     const who = post.querySelector(".ch-who");
@@ -6298,15 +6435,18 @@ if (sim) {
   cosmoPeople.addEventListener("click", (event) => {
     const btn = event.target.closest("[data-open]");
     if (!btn || !cosmoPeople.contains(btn)) return;
-    const id = btn.dataset.open;
-    if (id === "luo" || id === "roland") return;
     event.preventDefault();
     event.stopPropagation();
-    openCosmoPerson(id, "cosmo-home");
+    openCosmoPerson(btn.dataset.open, "cosmo-home");
   });
-  personPhone.querySelector(".back").addEventListener("click", () => {
-    show(personPhone.dataset.back || "cosmo-home");
+  cosmoPeople.addEventListener("keydown", (event) => {
+    if (event.key !== "Enter" && event.key !== " ") return;
+    const btn = event.target.closest('[data-open][role="button"]');
+    if (!btn) return;
+    event.preventDefault();
+    btn.click();
   });
+  personPhone.querySelector(".back").addEventListener("click", () => backCosmo(personPhone));
   const followedCosmo = new Set();
   const cosmoFollowers = new Set();
   const meFollowPeople = {
@@ -6660,7 +6800,7 @@ if (sim) {
     });
   })();
   document.querySelector(".phone.roland .back").addEventListener("click", () => {
-    show(document.querySelector(".phone.roland").dataset.back || "cosmo-home");
+    backCosmo(document.querySelector(".phone.roland"));
   });
   const cosmoHome = document.querySelector(".phone.cosmo-home");
   const bindChromeScroll = (phone, scroll) => {
@@ -6706,10 +6846,8 @@ if (sim) {
   let cosmoFeed = "discover";
   const cosmoPostTitle = (post) => ((post.querySelector(":scope > p") || {}).textContent || "").trim();
   const cosmoPostName = (post) => ((post.querySelector(".ch-copy b, .cs-post-who b") || {}).textContent || "").trim();
-  const cosmoFeedPosts = () => [...cosmoHome.querySelectorAll(".cs-post")].filter((post) => {
-    const who = post.dataset.who || "";
-    return cosmoFeed !== "follow" || followedCosmo.has(who);
-  });
+  const followedPost = (post) => followedCosmo.has(post.dataset.who || "") || followedCosmo.has(post.dataset.channel || "");
+  const cosmoFeedPosts = () => [...cosmoHome.querySelectorAll(".cs-post")].filter((post) => cosmoFeed !== "follow" || followedPost(post));
   const rememberCosmoQuery = (raw) => {
     const text = raw.trim();
     if (!text) return;
@@ -6845,8 +6983,7 @@ if (sim) {
     cosmoClear.hidden = q.length === 0;
     let shown = 0;
     cosmoHome.querySelectorAll(".cs-post").forEach((post) => {
-      const who = post.dataset.who || "";
-      const inFeed = cosmoFeed !== "follow" || followedCosmo.has(who);
+      const inFeed = cosmoFeed !== "follow" || followedPost(post);
       const hit = inFeed && (!q || (post.dataset.find || "").toLowerCase().includes(q));
       post.hidden = !hit;
       if (hit) shown += 1;
@@ -6948,8 +7085,7 @@ if (sim) {
     clone.removeAttribute("style");
     let shown = 0;
     clone.querySelectorAll(".cs-post").forEach((post) => {
-      const who = post.dataset.who || "";
-      const inFeed = feedName !== "follow" || followedCosmo.has(who);
+      const inFeed = feedName !== "follow" || followedPost(post);
       post.hidden = !inFeed;
       if (inFeed) shown += 1;
     });
@@ -7169,12 +7305,26 @@ if (sim) {
     paintCosmoFind();
   });
   filterCosmo();
+  const syncLikes = (source) => {
+    const from = source.querySelector(".like");
+    if (!from) return;
+    document.querySelectorAll(".cs-post").forEach((post) => {
+      if (post.feedSource !== source) return;
+      const like = post.querySelector(".like");
+      like.classList.toggle("on", from.classList.contains("on"));
+      like.setAttribute("aria-pressed", from.getAttribute("aria-pressed") || "false");
+      like.querySelector("span").textContent = from.querySelector("span").textContent;
+      const page = post.closest(".cosmo-show");
+      if (page) paintCosmoStats(page);
+    });
+  };
   const bindHomeLike = (btn) => {
     btn.addEventListener("click", () => {
       const n = btn.querySelector("span");
       const on = btn.classList.toggle("on");
       btn.setAttribute("aria-pressed", on ? "true" : "false");
       n.textContent = String(Number(n.textContent) + (on ? 1 : -1));
+      syncLikes(btn.closest(".cs-post"));
     });
   };
   cosmoHome.querySelectorAll(".cs-actions .like").forEach(bindHomeLike);
@@ -7235,7 +7385,7 @@ if (sim) {
       const on = !btn.classList.contains("on");
       syncSaveButtons(key, on);
       const index = savedPosts.findIndex((item) => item.key === key);
-      if (on && index < 0 && post) savedPosts.unshift({ key, post });
+      if (on && index < 0 && post) savedPosts.unshift({ key, post: post.feedSource || post });
       if (!on && index >= 0) savedPosts.splice(index, 1);
       paintMeSaved();
     });
@@ -7304,9 +7454,12 @@ if (sim) {
     slot.appendChild(mark);
   };
   const postTitle = (post) => ((post.querySelector(":scope > p") || {}).textContent || "");
-  const feedPostFor = (post) => post.querySelector(".ch-cmts")
-    ? post
-    : [...document.querySelectorAll(".phone.cosmo-home .cs-post")].find((item) => postTitle(item) === postTitle(post));
+  const feedPostFor = (post) => {
+    if (post.feedSource) return post.feedSource;
+    const posts = homeFeedPosts();
+    if (posts.includes(post)) return post;
+    return posts.find((item) => postTitle(item) === postTitle(post)) || (post.querySelector(".ch-cmts") ? post : undefined);
+  };
   const collectComments = (post) => {
     const title = postTitle(post);
     const feedPost = feedPostFor(post);
@@ -7498,7 +7651,12 @@ if (sim) {
       media.appendChild(img);
     });
     media.hidden = media.childElementCount === 0;
-    page.querySelector(".cs-post-time").textContent = ago && typeof formatPostAge === "function" ? formatPostAge(Number(ago.dataset.ago)) : "";
+    const time = page.querySelector(".cs-post-time");
+    time.textContent = ago && typeof formatPostAge === "function" ? formatPostAge(Number(ago.dataset.ago)) : "";
+    const oldChip = page.querySelector(".cs-channel");
+    if (oldChip) oldChip.remove();
+    const channel = post.dataset.channel || (feedPost && feedPost.dataset.channel) || "";
+    if (COSMO_CHANNELS[channel]) time.before(channelChip(channel));
     const actions = page.querySelector(".cs-actions");
     actions.replaceChildren();
     const sourceActions = (feedPostFor(post) || post).querySelector(".cs-actions");
@@ -7586,12 +7744,8 @@ if (sim) {
     });
     const openPostCosmo = (id) => {
       if (!id) return;
-      const from = phone.classList.contains("roland") ? "roland" : phone.classList.contains("cosmo") ? "cosmo" : phone.classList.contains("person") ? "person" : "cosmo-home";
       closePostPage(phone);
-      if (id === "roland" && phone.classList.contains("roland")) return;
-      if (id === "luo" && phone.classList.contains("cosmo")) return;
-      if (phone.classList.contains("person") && personPage.dataset.who === id) return;
-      openCosmoPerson(id, from);
+      openCosmoPerson(id, phone.classList.contains("me") ? "me" : "cosmo-home");
     };
     const author = page.querySelector(".cs-post-author");
     author.addEventListener("click", (event) => {
@@ -7786,7 +7940,7 @@ if (sim) {
     });
     article.append(pager, gallery);
   };
-  const buildHomePost = (text, urls) => {
+  const buildHomePost = (text, urls, channel) => {
     const name = meNameNow();
     const article = document.createElement("article");
     article.className = "cs-post";
@@ -7822,9 +7976,10 @@ if (sim) {
     actions.className = "cs-actions";
     actions.innerHTML = POST_ACTIONS;
     article.appendChild(actions);
+    tagChannel(article, channel);
     return article;
   };
-  const buildShowPost = (text, urls) => {
+  const buildShowPost = (text, urls, channel, source) => {
     const name = meNameNow();
     const article = document.createElement("article");
     article.className = "cs-post";
@@ -7847,6 +8002,8 @@ if (sim) {
     actions.className = "cs-actions";
     actions.innerHTML = POST_ACTIONS;
     article.appendChild(actions);
+    article.feedSource = source;
+    tagChannel(article, channel);
     return article;
   };
   const paintMePosts = () => {
@@ -7855,16 +8012,16 @@ if (sim) {
     if (!empty || !list) return;
     list.replaceChildren();
     mePosts.forEach((item) => {
-      const article = buildShowPost(item.text, item.urls);
-      const like = article.querySelector(".like");
-      like.addEventListener("click", () => {
-        const n = like.querySelector("span");
-        const on = like.classList.toggle("on");
-        like.setAttribute("aria-pressed", on ? "true" : "false");
-        n.textContent = String(Number(n.textContent) + (on ? 1 : -1));
-      });
-      bindSave(article.querySelector(".save"));
+      const article = buildShowPost(item.text, item.urls, item.channel, item.source);
+      article.querySelector(".like").addEventListener("click", () => item.source.querySelector(".like").click());
+      const save = article.querySelector(".save");
+      const saved = item.source.querySelector(".save").classList.contains("on");
+      save.classList.toggle("on", saved);
+      save.setAttribute("aria-pressed", saved ? "true" : "false");
+      bindSave(save);
       list.appendChild(article);
+      bindPostOpen(article);
+      syncLikes(item.source);
       if (article.classList.contains("has-gallery")) bindGallery(article);
     });
     empty.hidden = mePosts.length > 0;
@@ -7881,11 +8038,15 @@ if (sim) {
     else filterCosmo();
     article.scrollIntoView({ block: "nearest" });
   };
-  const rememberMePost = (text, urls) => {
-    mePosts.unshift({ text, urls });
+  const publishPost = (text, urls, channel) => {
+    const article = buildHomePost(text, urls, channel);
+    placeHomePost(article);
+    mePosts.unshift({ text, urls, channel, source: article });
     paintMePosts();
+    paintShowThreads(cosmoPageOf(COSMO_CHANNELS[channel].screen));
+    return article;
   };
-  const bindWritePage = (phone, onPost) => {
+  const bindWritePage = (phone, onPost, homeChannel) => {
     const write = phone.querySelector(".cs-write");
     const postBtn = phone.querySelector(".cs-post-btn");
     if (!write || !postBtn) return;
@@ -7897,8 +8058,37 @@ if (sim) {
     const file = write.querySelector(".cs-write-file");
     const cam = write.querySelector(".cs-write-cam");
     const shots = [];
+    let channel = "";
+    const picker = document.createElement("div");
+    picker.className = "cs-write-channels";
+    picker.innerHTML = '<p></p><div class="cs-write-channel-list" role="radiogroup" aria-label="Channel"></div>';
+    const pickerLabel = picker.querySelector("p");
+    const pickerList = picker.querySelector(".cs-write-channel-list");
+    Object.keys(COSMO_CHANNELS).forEach((id) => {
+      const option = document.createElement("button");
+      option.type = "button";
+      option.dataset.channel = id;
+      option.setAttribute("role", "radio");
+      const face = document.createElement("img");
+      face.src = COSMO_CHANNELS[id].img;
+      face.alt = "";
+      option.append(face, document.createTextNode(COSMO_CHANNELS[id].name));
+      option.addEventListener("pointerdown", (event) => event.preventDefault());
+      option.addEventListener("click", () => {
+        channel = id;
+        syncSend();
+      });
+      pickerList.appendChild(option);
+    });
+    write.querySelector(".cs-write-tools").before(picker);
     const syncSend = () => {
-      send.disabled = draft.value.trim().length === 0 && shots.length === 0;
+      const empty = draft.value.trim().length === 0 && shots.length === 0;
+      send.disabled = empty || !channel;
+      picker.classList.toggle("is-needed", !empty && !channel);
+      pickerLabel.textContent = channel ? "Posting in" : "Choose a channel to post";
+      pickerList.querySelectorAll("button").forEach((option) => {
+        option.setAttribute("aria-checked", option.dataset.channel === channel ? "true" : "false");
+      });
       const full = shots.length >= WRITE_MAX;
       photoBtn.disabled = full;
       cameraBtn.disabled = full;
@@ -7936,6 +8126,7 @@ if (sim) {
       draft.value = "";
       if (revoke) shots.forEach((shot) => URL.revokeObjectURL(shot.url));
       shots.length = 0;
+      channel = "";
       file.value = "";
       cam.value = "";
       paintShots();
@@ -7964,6 +8155,8 @@ if (sim) {
     write.setAttribute("aria-hidden", "true");
     postBtn.addEventListener("click", () => {
       paintWriteFace(write.querySelector(".cs-write-face"));
+      if (!hasDraft() || !channel) channel = homeChannel || "";
+      syncSend();
       phone.classList.add("writing");
       write.setAttribute("aria-hidden", "false");
       phone.scrollTop = 0;
@@ -8012,17 +8205,15 @@ if (sim) {
     cam.addEventListener("change", () => takeShots(cam.files));
     send.addEventListener("click", () => {
       const text = draft.value.trim();
-      if (!text && !shots.length) return;
+      if ((!text && !shots.length) || !channel) return;
       const urls = shots.map((shot) => shot.url);
+      const target = channel;
       clearDraft(false);
-      onPost(text, urls);
       closeWrite(false);
+      onPost(text, urls, target);
     });
   };
-  bindWritePage(cosmoHome, (text, urls) => {
-    placeHomePost(buildHomePost(text, urls));
-    rememberMePost(text, urls);
-  });
+  bindWritePage(cosmoHome, publishPost);
   const syncWriteKeyboard = () => {
     const view = window.visualViewport;
     const inset = view ? Math.max(0, Math.round(window.innerHeight - view.height - view.offsetTop)) : 0;
@@ -9084,6 +9275,7 @@ if (sim) {
     });
     watchTabs.observe(tabs);
     tabs.querySelectorAll("button").forEach((tab) => watchTabs.observe(tab));
+    page.showPane = showPane;
     showPane(tabs.querySelector("button.on").dataset.pane, false);
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(() => {
@@ -9133,26 +9325,15 @@ if (sim) {
     page.querySelectorAll(".cs-actions .save").forEach(bindSave);
     page.querySelectorAll(".cs-post").forEach(bindReply);
     const phone = page.closest(".phone");
-    bindWritePage(phone, (text, urls) => {
-      const threadsTab = page.querySelector('.cs-tabs button[data-pane="threads"]');
-      if (threadsTab && !threadsTab.classList.contains("on")) threadsTab.click();
-      const article = buildShowPost(text, urls);
-      const host = page.querySelector(".cs-thread-posts") || page.querySelector('.cs-pane[data-pane="threads"]');
-      const first = host.querySelector(".cs-post");
-      if (first) first.before(article);
-      else host.appendChild(article);
-      bindLike(article.querySelector(".like"));
-      bindSave(article.querySelector(".save"));
-      bindReply(article);
-      if (article.classList.contains("has-gallery")) bindGallery(article);
-      const miss = page.querySelector('.cs-pane[data-pane="threads"] .cs-miss');
-      if (miss) miss.hidden = true;
-      paintCosmoStats(page);
-      placeHomePost(buildHomePost(text, urls));
-      rememberMePost(text, urls);
-      article.scrollIntoView({ block: "nearest" });
-    });
-    phone.querySelector(".cs-post-btn").addEventListener("click", () => {
+    const homeChannel = COSMO_CHANNELS[who] ? who : "";
+    bindWritePage(phone, (text, urls, channel) => {
+      const article = publishPost(text, urls, channel);
+      openCosmoChannel(channel);
+      const target = cosmoPageOf(COSMO_CHANNELS[channel].screen);
+      const shown = [...target.querySelectorAll(".cs-thread-posts > .cs-post")].find((post) => post.feedSource === article);
+      if (shown) requestAnimationFrame(() => shown.scrollIntoView({ block: "nearest" }));
+    }, homeChannel);
+    if (homeChannel) phone.querySelector(".cs-post-btn").addEventListener("click", () => {
       const threadsTab = page.querySelector('.cs-tabs button[data-pane="threads"]');
       if (threadsTab && !threadsTab.classList.contains("on")) threadsTab.click();
     });
@@ -9619,7 +9800,7 @@ if (sim) {
   });
   document.querySelector(".phone.cosmo .back").addEventListener("click", (event) => {
     event.stopPropagation();
-    show(document.querySelector(".phone.cosmo").dataset.back || "cosmo-home");
+    backCosmo(document.querySelector(".phone.cosmo"));
   });
   const loginPhone = document.querySelector(".phone.login");
   const onboardPhone = document.querySelector(".phone.onboard");
@@ -9736,8 +9917,7 @@ if (sim) {
     document.body.dataset.onboard = "cosmo";
     if (who === "luo") openLuoEntry("onboard");
     else {
-      document.querySelector(".phone.roland").dataset.back = "onboard";
-      show("roland");
+      openRoland("onboard");
     }
     syncOnboardGuide();
   };
