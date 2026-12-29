@@ -1835,26 +1835,28 @@
   }
   .cs-tabs {
     position: relative;
-    display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr);
-    padding: 4px 0 0; border-bottom: 1px solid #f0f1f3;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 4px 16px 0; border-bottom: 1px solid #f0f1f3;
   }
   .cs-tabs button {
-    justify-self: center; border: 0; background: transparent; padding: 10px 4px 8px; color: #9aa1a9;
+    border: 0; background: transparent; padding: 10px 4px 8px; color: #9aa1a9;
     font: inherit; font-size: 15px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; gap: 4px;
     min-width: 44px; min-height: 44px; white-space: nowrap;
     transition: color 280ms ease;
   }
   .phone.cosmo .cs-tabs button { font-size: 14px; gap: 4px; }
   .cs-tabs button.on { color: #111; }
+  .cs-tabs button:first-child { justify-content: flex-start; padding-left: 0; }
+  .cs-tabs button:last-of-type { justify-content: flex-end; padding-right: 0; }
   .cs-tabs.is-still .cs-tab-lab,
   .cs-tabs.is-still .cs-tab-ink,
   .cs-pane-view.is-still,
   .cs-pane-view.is-still .cs-pane { transition: none; }
-  .cs-tabs button:last-child.on { justify-self: end; margin-right: 10px; }
   .cs-tabs .cs-tab-lab {
     display: inline-block; width: 0; opacity: 0; overflow: hidden;
     transition: width 280ms cubic-bezier(.22, 1, .36, 1), opacity 220ms ease;
   }
+  .cs-tabs button:not(.on) .cs-tab-lab { margin-left: -4px; }
   .cs-tabs button.on .cs-tab-lab { opacity: 1; }
   .cs-tab-ink {
     position: absolute; left: 0; bottom: -1px; height: 2px; width: 0;
