@@ -2182,17 +2182,17 @@
     flex: 1; min-width: 0; color: #2f6f9a; font-size: 16px; line-height: 22px; font-weight: 700;
   }
   .cs-course-row svg { width: 18px; height: 18px; flex: none; color: #9bb4c6; }
-  .luo-pane { padding: 12px 14px 24px; background: #f4f8ff; }
-  .luo-box { background: #fff; border: 1px solid #e3eaf5; border-radius: 20px; padding: 15px; margin: 0 0 12px; color: #172b45; }
-  .luo-box h2 { margin: 3px 0 2px; font-size: 22px; line-height: 1.35; color: #102340; }
+  .luo-pane { padding: 12px 14px 96px; background: #f4f8ff; }
+  .luo-box { background: #fff; border-radius: 20px; padding: 15px; margin: 0 0 12px; color: #172b45; }
+  .luo-box h2 { margin: 0; font-size: 22px; line-height: 1.35; color: #102340; }
   .luo-box h3 { margin: 0; font-size: 16px; color: #13294a; }
-  .luo-kick { font-size: 12px; font-weight: 600; color: #3a67c0; }
-  .luo-sub { margin: 6px 0 0; font-size: 14px; line-height: 1.65; color: #4a5f7d; }
+  .luo-sub { margin: 8px 0 0; font-size: 14px; line-height: 1.65; color: #4a5f7d; }
   .luo-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-  .luo-pill { display: inline-block; margin-left: 6px; padding: 2px 8px; border-radius: 8px; background: #eaf2ff; color: #2459bd; font-size: 11px; font-weight: 600; vertical-align: middle; }
+  .luo-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .luo-pill { display: inline-block; padding: 2px 8px; border-radius: 8px; background: #eaf2ff; color: #2459bd; font-size: 11px; font-weight: 600; }
   .luo-adjust { flex: none; border: 0; border-radius: 14px; padding: 8px 13px; background: #2458bf; color: #fff; font: inherit; font-size: 14px; font-weight: 600; }
-  .luo-traits { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-  .luo-traits span { padding: 3px 8px; border-radius: 9px; background: #f1f5fb; color: #45607f; font-size: 12px; }
+  .luo-traits { display: flex; flex-direction: column; gap: 4px; margin-top: 12px; }
+  .luo-traits span { color: #45607f; font-size: 13px; line-height: 1.5; }
   .luo-pyr { display: flex; flex-direction: column; align-items: center; gap: 5px; margin: 12px 0 4px; }
   .luo-lv { width: 100%; display: flex; flex-direction: column; align-items: center; }
   .luo-lv em { font-style: normal; font-size: 11px; color: #6d819e; letter-spacing: 1px; margin: 2px 0 3px; }
@@ -2220,9 +2220,10 @@
   .luo-cell.is-on { background: linear-gradient(160deg, #3a78e6, #2458bf); }
   .luo-cell.is-on b, .luo-cell.is-on span { color: #fff; }
   .luo-hint { margin: 6px 0 0; text-align: center; font-size: 12px; color: #7a8ba3; }
-  .luo-detail { margin-top: 12px; padding: 13px; border-radius: 16px; background: #f2f7ff; border: 1px solid #d8e6fb; }
+  .luo-detail { margin-top: 12px; padding: 13px; border-radius: 12px; background: #f2f7ff; }
   .luo-detail[hidden] { display: none; }
   .luo-detail .luo-head b { font-size: 16px; color: #14305a; }
+  .luo-detail .luo-head small { margin-left: 6px; font-size: 12px; font-weight: 500; color: #6d819e; }
   .luo-fold { border: 0; background: transparent; color: #5c7394; font: inherit; font-size: 13px; }
   .luo-line { display: grid; grid-template-columns: 108px 1fr; gap: 8px; padding: 9px 0 0; font-size: 13.5px; line-height: 1.6; color: #243a58; }
   .luo-line strong { font-size: 12.5px; color: #4f6a8f; font-weight: 600; }
@@ -2236,7 +2237,7 @@
   .luo-ampm button.is-on { background: #13294a; border-color: #13294a; color: #fff; }
   .luo-step { display: grid; grid-template-columns: 28px 1fr; gap: 10px; margin-bottom: 10px; }
   .luo-num { width: 28px; height: 28px; margin-top: 12px; border-radius: 50%; background: #2458bf; color: #fff; display: grid; place-items: center; font-size: 13px; font-weight: 700; }
-  .luo-step .luo-box { margin: 0; padding: 13px; }
+  .luo-step .luo-box { margin: 0; padding: 13px; border-radius: 16px; }
   .luo-step h3 { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
   .luo-step h3 small { font-size: 11.5px; font-weight: 500; color: #6d819e; background: #f1f5fb; border-radius: 7px; padding: 1px 7px; }
   .luo-step .luo-prod { background: #f6f9fd; }
@@ -3768,9 +3769,9 @@
             <div class="luo-box">
               <div class="luo-head">
                 <div>
-                  <div class="luo-kick">Skin archive · Dry</div>
-                  <h2>Dry and sensitive<span class="luo-pill">Simple</span></h2>
-                  <p class="luo-sub" style="margin-top:0">The barrier is damaged, and products easily cause redness.</p>
+                  <h2>Dry and sensitive</h2>
+                  <div class="luo-pills"><span class="luo-pill">Dry</span><span class="luo-pill">Simple</span></div>
+                  <p class="luo-sub">The barrier is damaged, and products easily cause redness.</p>
                 </div>
                 <button class="luo-adjust" type="button">Adjust plan</button>
               </div>
@@ -3785,7 +3786,7 @@
                 <div class="luo-lv luo-l1"><em>Base</em><div class="luo-cells"><button class="luo-cell" type="button" data-slot="cleanse"><b>Cleanse</b><span>SANSHI</span></button><button class="luo-cell is-on" type="button" data-slot="moisturize"><b>Moisturize</b><span>B5 +1</span></button><button class="luo-cell" type="button" data-slot="sunscreen"><b>Sunscreen</b><span>Proya</span></button></div></div>
               </div>
               <div class="luo-detail" data-detail="moisturize">
-                <div class="luo-head"><b>Moisturize<span class="luo-pill">Base</span></b><button class="luo-fold" type="button">Collapse</button></div>
+                <div class="luo-head"><b>Moisturize <small>Base</small></b><button class="luo-fold" type="button">Collapse</button></div>
                 <div class="luo-line"><strong>Goal</strong><span>Restore water and lipids so skin stays comfortable.</span></div>
                 <div class="luo-line"><strong>Products</strong><div>
                   <div class="luo-prod"><img src="cosmo/luo-prod-12.webp" alt=""><div><b>La Roche-Posay Cicaplast B5</b><small>Morning · Water and oil</small></div></div>
@@ -3795,25 +3796,25 @@
                 <div class="luo-line"><strong>Why this pairing</strong><span>This is the core of the dry-sensitive plan: water, emollients, and barrier support together.</span></div>
               </div>
               <div class="luo-detail" data-detail="cleanse" hidden>
-                <div class="luo-head"><b>Cleanse<span class="luo-pill">Base</span></b><button class="luo-fold" type="button">Collapse</button></div>
+                <div class="luo-head"><b>Cleanse <small>Base</small></b><button class="luo-fold" type="button">Collapse</button></div>
                 <div class="luo-line"><strong>Goal</strong><span>Cleanse gently, remove extra oil and residue, and do not leave skin tight.</span></div>
                 <div class="luo-line"><strong>Products</strong><div><div class="luo-prod"><img src="cosmo/luo-prod-9.webp" alt=""><div><b>SANSHI Clarify</b><small>Evening · Cleanse</small></div></div></div></div>
                 <div class="luo-line"><strong>Why this pairing</strong><span>Skip a step when you can. In the morning, cleanse more lightly based on how skin feels.</span></div>
               </div>
               <div class="luo-detail" data-detail="sunscreen" hidden>
-                <div class="luo-head"><b>Sunscreen<span class="luo-pill">Base</span></b><button class="luo-fold" type="button">Collapse</button></div>
+                <div class="luo-head"><b>Sunscreen <small>Base</small></b><button class="luo-fold" type="button">Collapse</button></div>
                 <div class="luo-line"><strong>Goal</strong><span>Reduce UV damage and darkening.</span></div>
                 <div class="luo-line"><strong>Products</strong><div><div class="luo-prod"><img src="cosmo/luo-prod-2.webp" alt=""><div><b>Proya sunscreen</b><small>Morning · Sunscreen</small></div></div></div></div>
                 <div class="luo-line"><strong>Why this pairing</strong><span>Protection and tolerance matter equally. Choose one that does not dry or sting.</span></div>
               </div>
               <div class="luo-detail" data-detail="antioxidant" hidden>
-                <div class="luo-head"><b>Antioxidant<span class="luo-pill">Stabilize</span></b><button class="luo-fold" type="button">Collapse</button></div>
+                <div class="luo-head"><b>Antioxidant <small>Stabilize</small></b><button class="luo-fold" type="button">Collapse</button></div>
                 <div class="luo-line"><strong>Goal</strong><span>Reduce daytime oxidative damage.</span></div>
                 <div class="luo-line"><strong>Products</strong><div><div class="luo-prod"><img src="cosmo/luo-prod-27.webp" alt=""><div><b>EGCG Serum</b><small>Morning · Antioxidant</small></div></div></div></div>
                 <div class="luo-line"><strong>Why this pairing</strong><span>Prefer a low-irritation antioxidant you can keep using.</span></div>
               </div>
               <div class="luo-detail" data-detail="repair" hidden>
-                <div class="luo-head"><b>Repair<span class="luo-pill">Stabilize</span></b><button class="luo-fold" type="button">Collapse</button></div>
+                <div class="luo-head"><b>Repair <small>Stabilize</small></b><button class="luo-fold" type="button">Collapse</button></div>
                 <div class="luo-line"><strong>Goal</strong><span>Stabilize the barrier so skin can handle daily care.</span></div>
                 <div class="luo-line"><strong>Products</strong><div>
                   <div class="luo-prod"><img src="cosmo/luo-prod-34.webp" alt=""><div><b>Neostrata Bionic Face Serum</b><small>Evening · Calm and repair</small></div></div>
@@ -3822,7 +3823,7 @@
                 <div class="luo-line"><strong>Why this pairing</strong><span>Stability first: lower irritation and support the barrier.</span></div>
               </div>
               <div class="luo-detail" data-detail="renew" hidden>
-                <div class="luo-head"><b>Renew<span class="luo-pill">Improve</span></b><button class="luo-fold" type="button">Collapse</button></div>
+                <div class="luo-head"><b>Renew <small>Improve</small></b><button class="luo-fold" type="button">Collapse</button></div>
                 <div class="luo-line"><strong>Goal</strong><span>Improve roughness, clogging, dullness, or fine lines.</span></div>
                 <div class="luo-line"><strong>Products</strong><span>Not set</span></div>
                 <div class="luo-line"><strong>Why this pairing</strong><span>Settle the skin first. Consider gentle renewal only after it stays stable.</span></div>
@@ -3836,8 +3837,8 @@
             <div class="luo-box">
               <div class="luo-head">
                 <div>
-                  <div class="luo-kick">Current plan</div>
-                  <h3 style="margin-top:2px">Dry and sensitive<span class="luo-pill">Simple</span></h3>
+                  <h3>Dry and sensitive</h3>
+                  <div class="luo-pills"><span class="luo-pill">Simple</span></div>
                 </div>
                 <button class="luo-adjust" type="button">Adjust plan</button>
               </div>
