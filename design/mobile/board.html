@@ -2736,14 +2736,19 @@
     outline: 1px solid oklch(0 0 0 / 0.1); outline-offset: -1px;
   }
   .me-av img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 40px; }
-  .me-edit {
-    margin-bottom: 4px; height: 36px; padding: 0 16px;
-    border: 1px solid #e6e6e6; border-radius: 18px;
+  .me-actions { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+  .me-edit, .me-settings {
+    height: 36px; border: 1px solid #e6e6e6; border-radius: 18px;
     background: #fff; color: #111;
     font: inherit; font-size: 13px; font-weight: 650;
   }
-  .me-edit:hover { background: #f7f8f9; }
-  .me-edit:active { background: #f4f5f6; transform: scale(0.96); }
+  .me-edit { padding: 0 16px; }
+  .me-settings {
+    width: 36px; padding: 0; display: grid; place-items: center;
+  }
+  .me-settings svg { width: 18px; height: 18px; display: block; }
+  .me-edit:hover, .me-settings:hover { background: #f7f8f9; }
+  .me-edit:active, .me-settings:active { background: #f4f5f6; transform: scale(0.96); }
   .me-hero {
     display: flex; flex-direction: column; align-items: flex-start;
     padding: 12px 16px 0; text-align: left;
@@ -2836,13 +2841,6 @@
   .me-quick button:active { background: #eceff2; }
   .me-quick svg, .me-quick img { width: 22px; height: 22px; display: block; object-fit: contain; }
   .me-quick button[data-me-go="cosmo"] svg { color: #1a1d21; }
-  .me-rows { margin: 8px 16px 0; }
-  .me-rows button {
-    display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 52px; padding: 0;
-    border: 0; border-bottom: 1px solid #f0f1f3; background: transparent; color: #1a1d21;
-    font: inherit; font-size: 16px; line-height: 22px; text-align: left;
-  }
-  .me-rows svg { width: 18px; height: 18px; color: #9aa1a9; }
   .me-sub { position: absolute; left: 0; right: 0; top: 54px; bottom: 0; z-index: 24; background: #fff; display: flex; flex-direction: column; }
   .me-sub[hidden] { display: none; }
   .me-sub-body { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; padding-bottom: 28px; }
@@ -2873,7 +2871,7 @@
     display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
   }
   @media (prefers-reduced-motion: reduce) {
-    .me-edit:active { transform: none; }
+    .me-edit:active, .me-settings:active { transform: none; }
   }
   .phone.cosmo-home .ch-feed { margin-top: 8px; }
   .phone.cosmo-home .cs-post { padding-left: 20px; padding-right: 20px; }
@@ -4223,7 +4221,10 @@
         <div class="me-cover"></div>
         <div class="me-head">
           <div class="me-av" aria-hidden="true">LU</div>
-          <button class="me-edit" type="button" data-me="name">Edit profile</button>
+          <div class="me-actions">
+            <button class="me-settings" type="button" data-me="settings" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.5"/></svg></button>
+            <button class="me-edit" type="button" data-me="name">Edit profile</button>
+          </div>
         </div>
         <div class="me-hero">
           <p class="me-name">Lulu</p>
@@ -4234,10 +4235,6 @@
           <button type="button" data-me-go="cosmo"><svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M13.4926 7.10399C13.7389 7.68677 13.875 8.32738 13.875 8.9998C13.875 11.6922 11.6924 13.8748 9 13.8748C8.32758 13.8748 7.68694 13.7387 7.10417 13.4924M5.3664 12.2499C4.59442 11.3874 4.125 10.2485 4.125 8.9998C4.125 7.11339 5.19648 5.47721 6.76405 4.66669" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.55397 11.1003C3.65457 12.5533 3.32574 13.7278 3.79987 14.2011C4.63417 15.0339 7.63875 13.3804 10.5108 10.508C13.3828 7.63549 15.0348 4.63175 14.2004 3.79892C14.0542 3.65294 13.8413 3.58335 13.5741 3.58331" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.3542 4.09113V4.93748M10.3542 4.93748V5.78383M10.3542 4.93748H9.67708M10.3542 4.93748H11.0312M11.7083 4.93748L11.1209 4.74168C10.8514 4.65182 10.6398 4.44029 10.55 4.17071L10.3542 3.58331L10.1584 4.17071C10.0685 4.44029 9.85697 4.65182 9.58738 4.74168L9 4.93748L9.58738 5.13328C9.85697 5.22314 10.0685 5.43467 10.1584 5.70425L10.3542 6.29165L10.55 5.70425C10.6398 5.43467 10.8514 5.22314 11.1209 5.13328L11.7083 4.93748Z" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/></svg><span>My Cosmo</span></button>
           <button type="button" data-me-go="posts"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7.5 3.5h6.2L18.5 8.3V20a1.5 1.5 0 0 1-1.5 1.5h-9.5A1.5 1.5 0 0 1 6 20V5A1.5 1.5 0 0 1 7.5 3.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M13.5 3.5V8H18M9.5 13h5M9.5 16.5h3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>My posts</span></button>
           <button type="button" data-me-go="saved"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 5.5A2.5 2.5 0 0 1 8.5 3h7A2.5 2.5 0 0 1 18 5.5V21l-6-3.5L6 21V5.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><span>Saved</span></button>
-        </div>
-        <div class="me-rows">
-          <button type="button" data-me="name"><span>Profile</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-          <button type="button" data-me="settings"><span>Settings</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </div>
       </div>
       <div class="tab-dock">
