@@ -2535,10 +2535,73 @@
     overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   }
   .me-follows {
-    margin: 12px 0 0; color: #656d76; font-size: 14px; line-height: 20px;
-    font-variant-numeric: tabular-nums;
+    margin: 12px 0 0; padding: 0; border: 0; background: transparent;
+    color: #656d76; font: inherit; font-size: 14px; line-height: 20px;
+    font-variant-numeric: tabular-nums; text-align: left; cursor: pointer;
   }
   .me-follows b { color: #1a1d21; font-weight: 700; margin-right: 4px; }
+  .me-follows-page {
+    position: absolute; left: 0; right: 0; top: 54px; bottom: 0;
+    z-index: 24; background: #fff; display: flex; flex-direction: column;
+  }
+  .me-follows-page[hidden] { display: none; }
+  .me-follows-bar {
+    display: flex; align-items: center; gap: 4px;
+    min-height: 48px; padding: 0 8px 0 4px; flex: none;
+  }
+  .me-follows-back {
+    width: 44px; height: 44px; border: 0; background: transparent; color: #111;
+    display: grid; place-items: center; padding: 0; flex: none;
+  }
+  .me-follows-tabs { display: flex; align-items: stretch; flex: 1; min-width: 0; }
+  .me-follows-tabs button {
+    flex: 1; height: 44px; border: 0; background: transparent; padding: 0;
+    color: #656d76; font: inherit; font-size: 15px; line-height: 20px; font-weight: 500;
+  }
+  .me-follows-tabs button.on {
+    color: #111; font-weight: 650; box-shadow: inset 0 -2px 0 #111;
+  }
+  .me-follows-search { padding: 8px 16px 4px; flex: none; }
+  .me-follows-search[hidden] { display: none; }
+  .me-follows-search input,
+  .me-follows-search input:focus,
+  .me-follows-search input:focus-visible {
+    width: 100%; height: 36px; border: 0; border-radius: 18px; padding: 0 14px;
+    background: #f2f3f5; color: #111; font: inherit; font-size: 14px;
+    outline: none; box-shadow: none;
+  }
+  .me-follows-search input::placeholder { color: #656d76; }
+  .me-follows-count {
+    margin: 10px 16px 0; color: #656d76; font-size: 13px; line-height: 18px;
+  }
+  .me-follows-count[hidden] { display: none; }
+  .me-follows-scroll { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; padding-bottom: 28px; }
+  .me-follows-scroll::-webkit-scrollbar { display: none; }
+  .me-follow-row {
+    display: flex; align-items: center; gap: 12px; width: 100%;
+    padding: 12px 16px; border: 0; background: transparent; text-align: left; font: inherit;
+  }
+  .me-follow-row img {
+    width: 48px; height: 48px; border-radius: 24px; object-fit: cover; flex: none;
+  }
+  .me-follow-row img[src*="roland"] { object-position: center 20%; }
+  .me-follow-copy { flex: 1; min-width: 0; }
+  .me-follow-copy b {
+    display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    color: #111; font-size: 15px; line-height: 20px; font-weight: 650;
+  }
+  .me-follow-copy span {
+    display: block; margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    color: #656d76; font-size: 13px; line-height: 18px;
+  }
+  .me-follow-act {
+    flex: none; height: 28px; padding: 0 12px; border: 0; border-radius: 14px;
+    background: #fff; color: #111; box-shadow: inset 0 0 0 1px #e6e6e6;
+    font: inherit; font-size: 13px; font-weight: 600;
+  }
+  .me-follow-act.is-follow { background: #111; color: #fff; box-shadow: none; }
+  .me-follows-empty { margin: 28px 16px 0; color: #656d76; font-size: 15px; line-height: 21px; }
+  .me-follows-empty[hidden] { display: none; }
   .me-posts { margin-top: 18px; }
   .me-posts b {
     display: inline-flex; align-items: center; min-height: 44px;
@@ -4003,7 +4066,7 @@
         <div class="me-hero">
           <p class="me-name">Lulu</p>
           <p class="me-mail">2849182439@qq.com</p>
-          <p class="me-follows"><b>0</b> Following</p>
+          <button class="me-follows" type="button"><b>0</b> Following</button>
         </div>
         <div class="me-posts">
           <b>Posts</b>
@@ -5748,9 +5811,123 @@ if (sim) {
     btn.addEventListener("click", () => openLuoEntry("cosmo-home"));
   });
   const followedCosmo = new Set();
+  const cosmoFollowers = new Set();
+  const meFollowPeople = {
+    roland: { name: "Gunther Roland", sub: "Heavy-ion physics · MIT", img: "cosmo/gunther-roland-real.jpg" },
+    luo: { name: "骆王宇", sub: "Skincare", img: "../../assets/luo-wangyu.png" }
+  };
+  let meFollowPane = "following";
+  const meFollowsPage = document.createElement("div");
+  meFollowsPage.className = "me-follows-page";
+  meFollowsPage.hidden = true;
+  meFollowsPage.innerHTML = '<div class="me-follows-bar"><button class="me-follows-back" type="button" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 6L9 12l6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="me-follows-tabs" role="tablist"><button type="button" role="tab" data-pane="mutual">Mutual</button><button type="button" role="tab" data-pane="following" class="on" aria-selected="true">Following</button><button type="button" role="tab" data-pane="followers">Followers</button></div></div><div class="me-follows-search"><input type="search" placeholder="Search people you follow" aria-label="Search people you follow" autocomplete="off"></div><p class="me-follows-count" hidden></p><div class="me-follows-scroll"><div class="me-follows-list"></div><p class="me-follows-empty" hidden></p></div>';
+  mePhone.appendChild(meFollowsPage);
+  const meFollowSearch = meFollowsPage.querySelector("input");
+  const paintMeFollowList = () => {
+    const list = meFollowsPage.querySelector(".me-follows-list");
+    const empty = meFollowsPage.querySelector(".me-follows-empty");
+    const count = meFollowsPage.querySelector(".me-follows-count");
+    const search = meFollowsPage.querySelector(".me-follows-search");
+    const query = meFollowSearch.value.trim().toLowerCase();
+    meFollowsPage.querySelectorAll(".me-follows-tabs button").forEach((btn) => {
+      const on = btn.dataset.pane === meFollowPane;
+      btn.classList.toggle("on", on);
+      btn.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    search.hidden = meFollowPane !== "following";
+    const ids = meFollowPane === "following"
+      ? [...followedCosmo]
+      : meFollowPane === "followers"
+        ? [...cosmoFollowers]
+        : [...followedCosmo].filter((id) => cosmoFollowers.has(id));
+    const rows = ids.filter((id) => {
+      const person = meFollowPeople[id];
+      return person && (!query || meFollowPane !== "following" || person.name.toLowerCase().includes(query));
+    });
+    count.hidden = meFollowPane !== "followers";
+    count.textContent = "Followers (" + cosmoFollowers.size + ")";
+    list.replaceChildren();
+    rows.forEach((id) => {
+      const person = meFollowPeople[id];
+      const row = document.createElement("div");
+      row.className = "me-follow-row";
+      const img = document.createElement("img");
+      img.src = person.img;
+      img.alt = "";
+      const copy = document.createElement("span");
+      copy.className = "me-follow-copy";
+      const name = document.createElement("b");
+      name.textContent = person.name;
+      const sub = document.createElement("span");
+      sub.textContent = person.sub;
+      copy.append(name, sub);
+      const act = document.createElement("button");
+      act.className = "me-follow-act";
+      act.type = "button";
+      const mutual = followedCosmo.has(id) && cosmoFollowers.has(id);
+      if (meFollowPane === "mutual") act.textContent = "Message";
+      else if (meFollowPane === "following") act.textContent = "Following";
+      else if (mutual) act.textContent = "Mutual";
+      else {
+        act.textContent = "Follow";
+        act.classList.add("is-follow");
+      }
+      act.addEventListener("click", (event) => {
+        event.stopPropagation();
+        if (meFollowPane === "mutual") {
+          meFollowsPage.hidden = true;
+          if (id === "roland") {
+            paintRolandThread();
+            threadPhone.dataset.back = "me";
+            show("thread");
+          } else {
+            const added = document.querySelector(".phone.added");
+            if (added) added.dataset.back = "me";
+            show("added");
+          }
+          return;
+        }
+        if (followedCosmo.has(id)) followedCosmo.delete(id);
+        else followedCosmo.add(id);
+        paintHomeFollows();
+        document.querySelectorAll(".cosmo-show").forEach((showPage) => paintShowFollow(showPage));
+        paintMeFollowList();
+      });
+      row.append(img, copy, act);
+      row.addEventListener("click", () => {
+        if (id === "roland") openRoland("me");
+        else openLuoEntry("me");
+      });
+      list.appendChild(row);
+    });
+    empty.hidden = rows.length > 0;
+    empty.textContent = query && meFollowPane === "following"
+      ? "No people match."
+      : meFollowPane === "followers"
+        ? "No followers yet."
+        : meFollowPane === "mutual"
+          ? "No mutual follows yet."
+          : "Not following anyone yet.";
+  };
+  const openMeFollows = () => {
+    meFollowPane = "following";
+    meFollowSearch.value = "";
+    paintMeFollowList();
+    meFollowsPage.hidden = false;
+  };
+  mePhone.querySelector(".me-follows").addEventListener("click", openMeFollows);
+  meFollowsPage.querySelector(".me-follows-back").addEventListener("click", () => { meFollowsPage.hidden = true; });
+  meFollowsPage.querySelectorAll(".me-follows-tabs button").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      meFollowPane = btn.dataset.pane;
+      paintMeFollowList();
+    });
+  });
+  meFollowSearch.addEventListener("input", paintMeFollowList);
   window.paintMeFollows = () => {
     const node = mePhone.querySelector(".me-follows b");
     if (node) node.textContent = String(followedCosmo.size);
+    if (!meFollowsPage.hidden) paintMeFollowList();
   };
   const paintHomeFollows = () => {
     if (typeof filterCosmo === "function") filterCosmo();
