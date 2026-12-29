@@ -102,7 +102,7 @@
   }
   .field-clear::before { content: ""; position: absolute; inset: -12px; }
   .field-clear[hidden] { display: none; }
-  .field-clear svg { width: 10px; height: 10px; display: block; }
+  .field-clear svg { width: 100%; height: 100%; display: block; }
   .field-clear:hover { background: #1c1c1e; }
   .field-clear:active { transform: scale(0.96); }
   @media (prefers-reduced-motion: reduce) {
@@ -300,7 +300,7 @@
     position: relative; margin-left: auto;
   }
   .search-clear[hidden] { display: none; }
-  .search-clear svg { width: 10px; height: 10px; }
+  .search .search-clear svg { width: 100%; height: 100%; display: block; }
   button.search-clear::before { content: ""; position: absolute; inset: -12px; }
   button.search-clear:hover { background: #1c1c1e; }
   button.search-clear:active { transform: scale(0.96); }
@@ -2944,7 +2944,7 @@
   .phone.profile .profile-name-clear:hover { background: #1c1c1e; }
   .phone.profile .profile-name-clear::before { content: ""; position: absolute; inset: -12px; }
   .phone.profile .profile-name-clear[hidden] { display: none; }
-  .phone.profile .profile-name-clear svg { width: 10px; height: 10px; display: block; }
+  .phone.profile .profile-name-clear svg { width: 100%; height: 100%; display: block; }
   .phone.profile .profile-crop-page {
     display: flex; flex-direction: column; background: #000; color: #fff;
   }
@@ -3241,7 +3241,7 @@
           <button class="back" type="button" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M15 6L9 12l6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
           <b>Email</b>
         </div>
-        <label class="search"><svg width="22" height="22"><use href="#i-search"/></svg><input type="search" placeholder="Search mail" aria-label="Search mail" autocomplete="off"><button class="search-clear" type="button" aria-label="Clear search" hidden><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 3l6 6M9 3L3 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></label>
+        <label class="search"><svg width="22" height="22"><use href="#i-search"/></svg><input type="search" placeholder="Search mail" aria-label="Search mail" autocomplete="off"><button class="search-clear" type="button" aria-label="Clear search" hidden><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7.5 7.5l5 5M12.5 7.5l-5 5" stroke="currentColor" stroke-width="1.33" stroke-linecap="round"/></svg></button></label>
         <div class="mail-list">
           <button class="mail-row is-unread" type="button" data-mail="roland" data-find="prof. roland lab report reply to prof. roland about the lab report received 9:12">
             <span class="av">GR</span>
@@ -3316,7 +3316,7 @@
             <button type="button" role="menuitem" data-plus="friend"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 16.0001V14.0623C15.2808 12.6685 16.5 11 16.5 7.41681C16.5 5.09719 16.0769 3 13.5385 3C13.5385 3 12.6433 2 10.4923 2C7.45474 2 5.5 3.82696 5.5 7.41681C5.5 11 6.71916 12.6686 8.5 14.0623V16.0001L4.78401 17.1179C3.39659 17.5424 2.36593 18.6554 2.02375 20.0101C1.88845 20.5457 2.35107 21.0001 2.90639 21.0001H13.0936"></path><path d="M18.5 22L18.5 15M15 18.5H22"></path></svg><span>Add a friend</span></button>
           </div>
         </div>
-        <label class="search"><svg width="22" height="22"><use href="#i-search"/></svg><input type="search" placeholder="Search chats" aria-label="Search chats" autocomplete="off"><button class="search-clear" type="button" aria-label="Clear search" hidden><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 3l6 6M9 3L3 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></label>
+        <label class="search"><svg width="22" height="22"><use href="#i-search"/></svg><input type="search" placeholder="Search chats" aria-label="Search chats" autocomplete="off"><button class="search-clear" type="button" aria-label="Clear search" hidden><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7.5 7.5l5 5M12.5 7.5l-5 5" stroke="currentColor" stroke-width="1.33" stroke-linecap="round"/></svg></button></label>
         <p class="chat-miss" hidden></p>
         <div class="row go" data-chat="roland"><span class="av">GR</span><span class="meta"><b>Prof. Roland's avatar</b><small>Got it — working on “但是此时”.</small></span><span class="time">5:20</span></div>
         <div class="row go" data-chat="hip"><span class="av">HIP</span><span class="meta"><b>Heavy-ion Physics</b><small>Chris Dalton · Lecture 5 is at 2:30 in 6-120.</small></span><span class="time">2:30</span></div>
@@ -3398,12 +3398,12 @@
       <div class="gi-page gi-rename" hidden>
         <div class="status"><span>9:41</span><span class="status-r" aria-hidden="true"><svg class="sig" width="17" height="12" viewBox="0 0 17 12"><rect x="0" y="7" width="3" height="5" rx="0.6" fill="#000"/><rect x="4.5" y="5" width="3" height="7" rx="0.6" fill="#000"/><rect x="9" y="2.5" width="3" height="9.5" rx="0.6" fill="#000"/><rect x="13.5" y="0" width="3" height="12" rx="0.6" fill="#000"/></svg><svg class="bat" width="25" height="12" viewBox="0 0 25 12"><rect x="0.5" y="0.5" width="21" height="11" rx="2.5" fill="none" stroke="#000"/><rect x="2" y="2" width="16" height="8" rx="1.2" fill="#000"/><path d="M22.6 4h1.2a.8.8 0 0 1 .8.8v2.4a.8.8 0 0 1-.8.8h-1.2V4z" fill="#000"/></svg></span></div>
         <div class="gi-name-bar"><button class="gi-name-cancel" type="button">Cancel</button><b>Group name</b><button class="gi-name-done" type="button" disabled>Done</button></div>
-        <div class="gi-name-field"><input type="text" maxlength="40" aria-label="Group name" autocomplete="off"><button class="field-clear gi-name-clear" type="button" aria-label="Clear group name" hidden><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 3l6 6M9 3L3 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div>
+        <div class="gi-name-field"><input type="text" maxlength="40" aria-label="Group name" autocomplete="off"><button class="field-clear gi-name-clear" type="button" aria-label="Clear group name" hidden><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7.5 7.5l5 5M12.5 7.5l-5 5" stroke="currentColor" stroke-width="1.33" stroke-linecap="round"/></svg></button></div>
       </div>
       <div class="gi-page gi-find-page" hidden>
         <div class="status"><span>9:41</span><span class="status-r" aria-hidden="true"><svg class="sig" width="17" height="12" viewBox="0 0 17 12"><rect x="0" y="7" width="3" height="5" rx="0.6" fill="#000"/><rect x="4.5" y="5" width="3" height="7" rx="0.6" fill="#000"/><rect x="9" y="2.5" width="3" height="9.5" rx="0.6" fill="#000"/><rect x="13.5" y="0" width="3" height="12" rx="0.6" fill="#000"/></svg><svg class="bat" width="25" height="12" viewBox="0 0 25 12"><rect x="0.5" y="0.5" width="21" height="11" rx="2.5" fill="none" stroke="#000"/><rect x="2" y="2" width="16" height="8" rx="1.2" fill="#000"/><path d="M22.6 4h1.2a.8.8 0 0 1 .8.8v2.4a.8.8 0 0 1-.8.8h-1.2V4z" fill="#000"/></svg></span></div>
         <div class="navline"><button class="back gi-find-back" type="button" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M15 6L9 12l6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button><b>Search chat history</b></div>
-        <label class="search gi-find"><svg width="22" height="22"><use href="#i-search"/></svg><input type="search" placeholder="Search chat history" aria-label="Search chat history" autocomplete="off"><button class="search-clear" type="button" aria-label="Clear search" hidden><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 3l6 6M9 3L3 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></label>
+        <label class="search gi-find"><svg width="22" height="22"><use href="#i-search"/></svg><input type="search" placeholder="Search chat history" aria-label="Search chat history" autocomplete="off"><button class="search-clear" type="button" aria-label="Clear search" hidden><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7.5 7.5l5 5M12.5 7.5l-5 5" stroke="currentColor" stroke-width="1.33" stroke-linecap="round"/></svg></button></label>
         <div class="gi-page-body gi-hits"></div>
       </div>
       <div class="gi-page gi-add-page" hidden>
@@ -3426,7 +3426,7 @@
       <div class="status"><span>9:41</span><span class="status-r" aria-hidden="true"><svg class="sig" width="17" height="12" viewBox="0 0 17 12"><rect x="0" y="7" width="3" height="5" rx="0.6" fill="#000"/><rect x="4.5" y="5" width="3" height="7" rx="0.6" fill="#000"/><rect x="9" y="2.5" width="3" height="9.5" rx="0.6" fill="#000"/><rect x="13.5" y="0" width="3" height="12" rx="0.6" fill="#000"/></svg><svg class="bat" width="25" height="12" viewBox="0 0 25 12"><rect x="0.5" y="0.5" width="21" height="11" rx="2.5" fill="none" stroke="#000"/><rect x="2" y="2" width="16" height="8" rx="1.2" fill="#000"/><path d="M22.6 4h1.2a.8.8 0 0 1 .8.8v2.4a.8.8 0 0 1-.8.8h-1.2V4z" fill="#000"/></svg></span></div>
       <div class="scroll">
         <div class="navline"><button class="back" type="button" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M15 6L9 12l6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button><b>Create a group</b><button class="group-create" type="button" disabled>Create</button></div>
-        <label class="group-name"><input type="text" maxlength="40" placeholder="Group name" aria-label="Group name" autocomplete="off"><button class="field-clear group-name-clear" type="button" aria-label="Clear group name" hidden><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 3l6 6M9 3L3 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></label>
+        <label class="group-name"><input type="text" maxlength="40" placeholder="Group name" aria-label="Group name" autocomplete="off"><button class="field-clear group-name-clear" type="button" aria-label="Clear group name" hidden><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7.5 7.5l5 5M12.5 7.5l-5 5" stroke="currentColor" stroke-width="1.33" stroke-linecap="round"/></svg></button></label>
         <div class="group-people"></div>
       </div>
       <div class="indicator" aria-hidden="true"></div>
@@ -3437,7 +3437,7 @@
       <div class="status"><span>9:41</span><span class="status-r" aria-hidden="true"><svg class="sig" width="17" height="12" viewBox="0 0 17 12"><rect x="0" y="7" width="3" height="5" rx="0.6" fill="#000"/><rect x="4.5" y="5" width="3" height="7" rx="0.6" fill="#000"/><rect x="9" y="2.5" width="3" height="9.5" rx="0.6" fill="#000"/><rect x="13.5" y="0" width="3" height="12" rx="0.6" fill="#000"/></svg><svg class="bat" width="25" height="12" viewBox="0 0 25 12"><rect x="0.5" y="0.5" width="21" height="11" rx="2.5" fill="none" stroke="#000"/><rect x="2" y="2" width="16" height="8" rx="1.2" fill="#000"/><path d="M22.6 4h1.2a.8.8 0 0 1 .8.8v2.4a.8.8 0 0 1-.8.8h-1.2V4z" fill="#000"/></svg></span></div>
       <div class="scroll">
         <div class="navline"><button class="back" type="button" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M15 6L9 12l6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button><b>Add a friend</b></div>
-        <label class="search"><svg width="22" height="22"><use href="#i-search"/></svg><input type="search" placeholder="Search name or email" aria-label="Search name or email" autocomplete="off"><button class="search-clear" type="button" aria-label="Clear search" hidden><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 3l6 6M9 3L3 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></label>
+        <label class="search"><svg width="22" height="22"><use href="#i-search"/></svg><input type="search" placeholder="Search name or email" aria-label="Search name or email" autocomplete="off"><button class="search-clear" type="button" aria-label="Clear search" hidden><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7.5 7.5l5 5M12.5 7.5l-5 5" stroke="currentColor" stroke-width="1.33" stroke-linecap="round"/></svg></button></label>
         <div class="hit-list"></div>
       </div>
       <div class="indicator" aria-hidden="true"></div>
@@ -3448,7 +3448,7 @@
       <div class="status"><span>9:41</span><span class="status-r" aria-hidden="true"><svg class="sig" width="17" height="12" viewBox="0 0 17 12"><rect x="0" y="7" width="3" height="5" rx="0.6" fill="#000"/><rect x="4.5" y="5" width="3" height="7" rx="0.6" fill="#000"/><rect x="9" y="2.5" width="3" height="9.5" rx="0.6" fill="#000"/><rect x="13.5" y="0" width="3" height="12" rx="0.6" fill="#000"/></svg><svg class="bat" width="25" height="12" viewBox="0 0 25 12"><rect x="0.5" y="0.5" width="21" height="11" rx="2.5" fill="none" stroke="#000"/><rect x="2" y="2" width="16" height="8" rx="1.2" fill="#000"/><path d="M22.6 4h1.2a.8.8 0 0 1 .8.8v2.4a.8.8 0 0 1-.8.8h-1.2V4z" fill="#000"/></svg></span></div>
       <div class="scroll">
         <div class="navline"><button class="back" type="button" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M15 6L9 12l6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button><b>Add a friend</b></div>
-        <label class="search"><svg width="22" height="22"><use href="#i-search"/></svg><input type="search" placeholder="Search name or email" aria-label="Search name or email" autocomplete="off"><button class="search-clear" type="button" aria-label="Clear search" hidden><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 3l6 6M9 3L3 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></label>
+        <label class="search"><svg width="22" height="22"><use href="#i-search"/></svg><input type="search" placeholder="Search name or email" aria-label="Search name or email" autocomplete="off"><button class="search-clear" type="button" aria-label="Clear search" hidden><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7.5 7.5l5 5M12.5 7.5l-5 5" stroke="currentColor" stroke-width="1.33" stroke-linecap="round"/></svg></button></label>
         <div class="hit-list"></div>
       </div>
       <div class="indicator" aria-hidden="true"></div>
@@ -3718,7 +3718,7 @@
         <div class="cs-find-scroll">
         <div class="cs-find-bar">
           <button class="cs-find-back" type="button" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M15 6L9 12l6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-          <div class="search cosmo-search"><svg width="22" height="22"><use href="#i-search"/></svg><input type="search" placeholder="Search" aria-label="Search posts" autocomplete="off"><button class="search-clear" type="button" aria-label="Clear search" hidden><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 3l6 6M9 3L3 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button><button class="cs-find-go" type="button">Search</button></div>
+          <div class="search cosmo-search"><svg width="22" height="22"><use href="#i-search"/></svg><input type="search" placeholder="Search" aria-label="Search posts" autocomplete="off"><button class="search-clear" type="button" aria-label="Clear search" hidden><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7.5 7.5l5 5M12.5 7.5l-5 5" stroke="currentColor" stroke-width="1.33" stroke-linecap="round"/></svg></button><button class="cs-find-go" type="button">Search</button></div>
         </div>
           <section class="cs-find-history" hidden>
             <div class="cs-find-head"><b>History</b><button class="cs-find-wipe" type="button" aria-label="Clear history"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 7h14M10 7V5h4v2M8 7l.7 12h6.6L16 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
@@ -4216,7 +4216,7 @@
         </div>
         <div class="profile-name-field">
           <input class="profile-name" type="text" maxlength="40" autocomplete="name" aria-label="Name" value="Lulu">
-          <button class="profile-name-clear" type="button" aria-label="Clear name"><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 3l6 6M9 3L3 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+          <button class="profile-name-clear" type="button" aria-label="Clear name"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7.5 7.5l5 5M12.5 7.5l-5 5" stroke="currentColor" stroke-width="1.33" stroke-linecap="round"/></svg></button>
         </div>
         <div class="indicator" aria-hidden="true"></div>
       </div>
