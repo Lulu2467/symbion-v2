@@ -2031,6 +2031,8 @@
   .cs-post-author {
     display: flex; align-items: center; gap: 10px;
   }
+  .cs-post-author[data-cosmo],
+  .cs-post-reply[data-cosmo] { cursor: pointer; }
   .cs-post-author img, .cs-post-author .cs-me {
     width: 40px; height: 40px; border-radius: 20px; object-fit: cover; flex: none;
   }
@@ -6400,6 +6402,18 @@ if (sim) {
     const ago = post.querySelector("small[data-ago]") || (feedPost && feedPost.querySelector("small[data-ago]"));
     page.querySelector(".cs-post-author-copy small").textContent = "";
     paintPostFollow(page, who);
+    const author = page.querySelector(".cs-post-author");
+    if (who === "luo" || who === "roland") {
+      author.dataset.cosmo = who;
+      author.setAttribute("role", "button");
+      author.tabIndex = 0;
+      author.setAttribute("aria-label", name);
+    } else {
+      delete author.dataset.cosmo;
+      author.removeAttribute("role");
+      author.removeAttribute("tabindex");
+      author.removeAttribute("aria-label");
+    }
     const lines = [...post.querySelectorAll(":scope > p")];
     page.querySelector(".cs-post-body").textContent = lines[0] ? lines[0].textContent : "";
     const quote = page.querySelector(".cs-post-quote");
@@ -6441,6 +6455,13 @@ if (sim) {
     collectComments(post).forEach((comment) => {
       const item = document.createElement("div");
       item.className = "cs-post-reply";
+      const cosmo = comment.whoName === "骆王宇" ? "luo" : comment.whoName === "Prof. Roland" ? "roland" : "";
+      if (cosmo) {
+        item.dataset.cosmo = cosmo;
+        item.setAttribute("role", "button");
+        item.tabIndex = 0;
+        item.setAttribute("aria-label", comment.whoName);
+      }
       const face = document.createElement("span");
       paintReplyAvatar(face, comment.avatar);
       const body = document.createElement("div");
@@ -6488,6 +6509,36 @@ if (sim) {
       paintPostPage(phone, post);
       const last = page.querySelector(".cs-post-reply:last-child");
       if (last) last.scrollIntoView({ block: "nearest" });
+    });
+    const openPostCosmo = (id) => {
+      if (id !== "luo" && id !== "roland") return;
+      const from = phone.classList.contains("roland") ? "roland" : phone.classList.contains("cosmo") ? "cosmo" : "cosmo-home";
+      closePostPage(phone);
+      if (phone.classList.contains(id === "roland" ? "roland" : "cosmo")) return;
+      if (id === "roland") openRoland(from);
+      else openLuoEntry(from);
+    };
+    const author = page.querySelector(".cs-post-author");
+    author.addEventListener("click", (event) => {
+      if (event.target.closest(".cs-post-follow")) return;
+      openPostCosmo(author.dataset.cosmo || "");
+    });
+    author.addEventListener("keydown", (event) => {
+      if (event.key !== "Enter" && event.key !== " ") return;
+      if (!author.dataset.cosmo) return;
+      event.preventDefault();
+      openPostCosmo(author.dataset.cosmo);
+    });
+    page.querySelector(".cs-post-replies").addEventListener("click", (event) => {
+      const item = event.target.closest(".cs-post-reply");
+      if (item) openPostCosmo(item.dataset.cosmo || "");
+    });
+    page.querySelector(".cs-post-replies").addEventListener("keydown", (event) => {
+      if (event.key !== "Enter" && event.key !== " ") return;
+      const item = event.target.closest(".cs-post-reply");
+      if (!item || !item.dataset.cosmo) return;
+      event.preventDefault();
+      openPostCosmo(item.dataset.cosmo);
     });
     page.querySelector(".cs-post-follow").addEventListener("click", () => {
       const post = postPages.get(phone);
