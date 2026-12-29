@@ -1751,7 +1751,7 @@
     transition: transform 180ms ease-out;
   }
   .phone.cosmo > .back::before, .phone.roland > .back::before, .phone.person > .back::before { content: ""; position: absolute; inset: -6px; }
-  .cs-head { display: flex; align-items: flex-start; gap: 12px; padding: 0 16px 12px; margin-top: -28px; position: relative; }
+  .cs-head { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: end; gap: 10px 12px; padding: 0 16px 8px; margin-top: -28px; position: relative; }
   .cs-av {
     width: 72px; height: 72px; border-radius: 36px; object-fit: cover; object-position: center 20%;
     border: 3px solid #fff; background: #fff; flex: none;
@@ -1762,8 +1762,7 @@
   .phone.person .cs-av.sky { background: #e7f2fa; }
   .phone.person .cs-av.sand { background: #f3eee6; }
   .phone.person .cs-sub:empty { display: none; }
-  .phone.person .cs-acts button { flex: none; width: 100%; }
-  .cs-id { flex: 1; min-width: 0; padding-top: 32px; }
+  .cs-id { grid-column: 1 / -1; grid-row: 2; min-width: 0; }
   .cs-id h1 {
     margin: 0; font-size: 20px; line-height: 24px; font-weight: 700; letter-spacing: -0.03em;
     display: flex; align-items: center; gap: 6px;
@@ -1774,11 +1773,11 @@
   }
   .cs-verified svg { width: 100%; height: 100%; display: block; }
   .cs-sub { margin: 2px 0 0; color: #8b9198; font-size: 13px; line-height: 18px; }
-  .cs-stats { margin: 0; padding: 0 16px 10px 100px; color: #6b7280; font-size: 13px; line-height: 18px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .cs-stats { margin: 0; padding: 0 16px 12px; color: #6b7280; font-size: 13px; line-height: 18px; white-space: nowrap; font-variant-numeric: tabular-nums; }
   .cs-stats b { color: #111; font-weight: 700; margin-right: 3px; }
   .cs-stats span + span { margin-left: 10px; }
   .cs-join {
-    margin-top: 36px; width: 32px; height: 32px; padding: 0; border: 1px solid #e6e6e6; border-radius: 16px;
+    width: 32px; height: 32px; padding: 0; border: 1px solid #e6e6e6; border-radius: 16px;
     background: #fff; color: #111; display: grid; place-items: center; flex: none; position: relative;
   }
   .cs-join::before { content: ""; position: absolute; inset: -6px; }
@@ -1789,15 +1788,31 @@
   @media (prefers-reduced-motion: reduce) {
     .cs-join:active { transform: none; }
   }
-  .cs-acts { display: flex; gap: 8px; padding: 2px 16px 12px; }
-  .cs-acts button {
-    flex: 1; height: 36px; border: 1px solid #e6e6e6; border-radius: 18px;
+  .cs-acts { grid-column: 2; grid-row: 1; justify-self: end; display: flex; align-items: center; gap: 8px; padding-bottom: 2px; }
+  .cs-follow-btn, .cs-chat {
+    position: relative; flex: none; height: 32px; padding: 0 16px; border: 1px solid #e6e6e6; border-radius: 16px;
     background: #fff; color: #111; font: inherit; font-size: 13px; font-weight: 650;
-    box-sizing: border-box;
+    box-sizing: border-box; white-space: nowrap;
   }
-  .cs-acts button.cs-chat { background: #fff; color: #111; border-color: #e6e6e6; }
-  .cs-acts button.cs-follow-btn { background: #111; color: #fff; border-color: #111; }
-  .cs-acts button.cs-follow-btn.is-on { background: #fff; color: #111; border-color: #e6e6e6; }
+  .cs-follow-btn::before, .cs-chat::before { content: ""; position: absolute; inset: -6px -2px; }
+  .cs-follow-btn { min-width: 84px; background: #111; color: #fff; border-color: #111; }
+  .cs-follow-btn.is-on { background: #fff; color: #111; border-color: #e6e6e6; }
+  .cs-twin {
+    display: flex; align-items: center; gap: 12px; margin: 0 16px 12px; padding: 12px;
+    border-radius: 16px; background: #f5f8fa;
+  }
+  .cs-twin-av { position: relative; flex: none; width: 44px; height: 44px; }
+  .cs-twin-av img { width: 44px; height: 44px; border-radius: 22px; object-fit: cover; object-position: center 20%; display: block; }
+  .cs-twin-mark {
+    position: absolute; right: -2px; bottom: -1px; width: 18px; height: 18px; border-radius: 50%;
+    background: #fff; color: #3c7a94; box-shadow: 0 0 0 1px #c5d4de; display: grid; place-items: center;
+  }
+  .cs-twin-mark svg { width: 10px; height: 10px; display: block; }
+  .cs-twin-id { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .cs-twin-id b { color: #111; font-size: 14px; line-height: 19px; font-weight: 650; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .cs-twin-id small { color: #656d76; font-size: 12px; line-height: 16px; }
+  .cs-chat { border-color: #c5d4de; color: #1d1d1f; }
+  .cs-chat:active { background: #eef3f6; }
   .cs-groups {
     position: absolute; left: 0; right: 0; top: 54px; bottom: 0;
     z-index: 24; background: #fff;
@@ -4001,12 +4016,13 @@
             <h1>骆王宇<span class="cs-verified" aria-hidden="true"><svg viewBox="0 0 1024 1024" aria-hidden="true"><path fill="#5396FF" d="M956.672 459.776L862.72 397.568c-16.64-11.008-24.832-30.976-20.992-50.688l22.272-110.592c4.096-20.736-2.304-42.24-17.152-57.344-15.104-15.104-36.352-21.504-57.344-17.152l-110.592 22.272c-19.712 4.096-39.424-4.352-50.688-20.992L565.76 69.12c-11.776-17.664-31.488-28.16-52.736-28.16s-40.96 10.496-52.736 28.16l-62.464 93.952c-11.008 16.64-30.976 24.832-50.688 20.992l-110.592-22.272c-20.736-4.096-42.24 2.304-57.344 17.152-15.104 15.104-21.504 36.352-17.152 57.344l22.272 110.592c3.84 19.712-4.352 39.424-20.992 50.688l-93.952 62.464c-17.664 11.776-28.16 31.488-28.16 52.736s10.496 40.96 28.16 52.736l93.952 62.464c16.64 11.008 24.832 30.976 20.992 50.688l-22.272 110.592c-4.096 20.736 2.304 42.24 17.152 57.344 15.104 15.104 36.352 21.504 57.344 17.152l110.592-22.272c19.712-4.096 39.424 4.352 50.688 20.992l62.464 93.952c11.776 17.664 31.488 28.16 52.736 28.16s40.96-10.496 52.736-28.16l62.464-93.952c11.008-16.64 30.976-24.832 50.688-20.992l110.592 22.272c20.736 4.096 42.24-2.304 57.344-17.152 15.104-15.104 21.504-36.352 17.152-57.344l-22.272-110.592c-3.84-19.712 4.352-39.424 20.992-50.688l93.952-62.464c17.664-11.776 28.16-31.488 28.16-52.736s-10.496-41.216-28.16-52.992z m-249.344-22.016l-211.456 215.04c-5.888 6.144-13.824 9.216-22.016 9.216-7.168 0-14.592-2.56-20.224-7.68l-138.24-122.112c-12.8-11.264-13.824-30.72-2.816-43.264 11.264-12.8 30.72-13.824 43.264-2.816l116.48 102.912 190.976-194.304c11.776-12.032 31.232-12.288 43.52-0.256 12.288 11.52 12.288 30.976 0.512 43.264z"/></svg></span></h1>
             <p class="cs-sub">Skincare</p>
           </div>
-          <button class="cs-join" type="button" aria-label="Join group"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 20C2.73089 17.0974 5.18124 14.6723 8.18816 14.5298C8.44209 14.5178 8.71121 14.5076 8.99999 14.5L9.80845 14.5521C11.2257 14.6435 12.51 15.1986 13.5 16.0632"></path><path d="M12.25 8.75C12.25 10.5449 10.7949 12 9 12C7.20508 12 5.75 10.5449 5.75 8.75C5.75 6.95507 7.20508 5.5 9 5.5C10.7949 5.5 12.25 6.95507 12.25 8.75Z"></path><path d="M15 10.9961C16.3442 11.1229 17.5564 11.6799 18.5 12.5197"></path><path d="M15.4877 8C16.3965 7.42434 17.0001 6.40788 17.0001 5.25C17.0001 3.45507 15.5496 2 13.7602 2C12.8811 2 12.0838 2.35121 11.5001 2.92139"></path><path d="M18.5 16V22M21.5 19L15.5 19"></path></svg></button>
+          <div class="cs-acts"><button class="cs-join" type="button" aria-label="Join group"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 20C2.73089 17.0974 5.18124 14.6723 8.18816 14.5298C8.44209 14.5178 8.71121 14.5076 8.99999 14.5L9.80845 14.5521C11.2257 14.6435 12.51 15.1986 13.5 16.0632"></path><path d="M12.25 8.75C12.25 10.5449 10.7949 12 9 12C7.20508 12 5.75 10.5449 5.75 8.75C5.75 6.95507 7.20508 5.5 9 5.5C10.7949 5.5 12.25 6.95507 12.25 8.75Z"></path><path d="M15 10.9961C16.3442 11.1229 17.5564 11.6799 18.5 12.5197"></path><path d="M15.4877 8C16.3965 7.42434 17.0001 6.40788 17.0001 5.25C17.0001 3.45507 15.5496 2 13.7602 2C12.8811 2 12.0838 2.35121 11.5001 2.92139"></path><path d="M18.5 16V22M21.5 19L15.5 19"></path></svg></button><button class="cs-follow-btn" type="button">Follow</button></div>
         </div>
         <p class="cs-stats"><span><b>0</b> Following</span><span><b>0</b> Followers</span><span><b>936</b> Likes</span></p>
-        <div class="cs-acts">
-          <button class="cs-chat" type="button">Chat with Avatar</button>
-          <button class="cs-follow-btn" type="button">Follow</button>
+        <div class="cs-twin">
+          <span class="cs-twin-av"><img src="../../assets/luo-wangyu.png" alt=""><span class="cs-twin-mark" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg"><path d="M538.112 38.4c-15.36-44.544-39.936-44.544-55.296 0l-84.992 250.88c-14.848 44.544-64 93.184-108.032 108.544L40.448 482.816c-44.544 15.36-44.544 39.936 0 55.296l247.808 86.016c44.544 15.36 93.184 64.512 108.544 108.544l86.528 251.392c15.36 44.544 39.936 44.544 55.296 0l84.48-249.856c14.848-44.544 63.488-93.184 108.032-108.544l252.928-86.528c44.544-15.36 44.544-39.936 0-54.784l-248.832-83.968c-44.544-14.848-93.184-63.488-108.544-108.032-1.536-0.512-88.576-253.952-88.576-253.952z" fill="currentColor"/></svg></span></span>
+          <span class="cs-twin-id"><b>骆王宇's avatar</b><small>AI avatar for skincare questions</small></span>
+          <button class="cs-chat" type="button" aria-label="Chat with 骆王宇's avatar">Chat</button>
         </div>
         <div class="cs-tabs">
           <button class="on" type="button" data-pane="posts" aria-label="Posts"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7.5 3.5h6.2L18.5 8.3V20a1.5 1.5 0 0 1-1.5 1.5h-9.5A1.5 1.5 0 0 1 6 20V5A1.5 1.5 0 0 1 7.5 3.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M13.5 3.5V8H18" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 12h6M9 16h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span class="cs-tab-lab">Posts</span></button>
@@ -4264,12 +4280,13 @@
             <h1>Gunther Roland<span class="cs-verified" aria-hidden="true"><svg viewBox="0 0 1024 1024" aria-hidden="true"><path fill="#5396FF" d="M956.672 459.776L862.72 397.568c-16.64-11.008-24.832-30.976-20.992-50.688l22.272-110.592c4.096-20.736-2.304-42.24-17.152-57.344-15.104-15.104-36.352-21.504-57.344-17.152l-110.592 22.272c-19.712 4.096-39.424-4.352-50.688-20.992L565.76 69.12c-11.776-17.664-31.488-28.16-52.736-28.16s-40.96 10.496-52.736 28.16l-62.464 93.952c-11.008 16.64-30.976 24.832-50.688 20.992l-110.592-22.272c-20.736-4.096-42.24 2.304-57.344 17.152-15.104 15.104-21.504 36.352-17.152 57.344l22.272 110.592c3.84 19.712-4.352 39.424-20.992 50.688l-93.952 62.464c-17.664 11.776-28.16 31.488-28.16 52.736s10.496 40.96 28.16 52.736l93.952 62.464c16.64 11.008 24.832 30.976 20.992 50.688l-22.272 110.592c-4.096 20.736 2.304 42.24 17.152 57.344 15.104 15.104 36.352 21.504 57.344 17.152l110.592-22.272c19.712-4.096 39.424 4.352 50.688 20.992l62.464 93.952c11.776 17.664 31.488 28.16 52.736 28.16s40.96-10.496 52.736-28.16l62.464-93.952c11.008-16.64 30.976-24.832 50.688-20.992l110.592 22.272c20.736 4.096 42.24-2.304 57.344-17.152 15.104-15.104 21.504-36.352 17.152-57.344l-22.272-110.592c-3.84-19.712 4.352-39.424 20.992-50.688l93.952-62.464c17.664-11.776 28.16-31.488 28.16-52.736s-10.496-41.216-28.16-52.992z m-249.344-22.016l-211.456 215.04c-5.888 6.144-13.824 9.216-22.016 9.216-7.168 0-14.592-2.56-20.224-7.68l-138.24-122.112c-12.8-11.264-13.824-30.72-2.816-43.264 11.264-12.8 30.72-13.824 43.264-2.816l116.48 102.912 190.976-194.304c11.776-12.032 31.232-12.288 43.52-0.256 12.288 11.52 12.288 30.976 0.512 43.264z"/></svg></span></h1>
             <p class="cs-sub">Heavy-ion physics · MIT</p>
           </div>
-          <button class="cs-join" type="button" aria-label="Join group"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 20C2.73089 17.0974 5.18124 14.6723 8.18816 14.5298C8.44209 14.5178 8.71121 14.5076 8.99999 14.5L9.80845 14.5521C11.2257 14.6435 12.51 15.1986 13.5 16.0632"></path><path d="M12.25 8.75C12.25 10.5449 10.7949 12 9 12C7.20508 12 5.75 10.5449 5.75 8.75C5.75 6.95507 7.20508 5.5 9 5.5C10.7949 5.5 12.25 6.95507 12.25 8.75Z"></path><path d="M15 10.9961C16.3442 11.1229 17.5564 11.6799 18.5 12.5197"></path><path d="M15.4877 8C16.3965 7.42434 17.0001 6.40788 17.0001 5.25C17.0001 3.45507 15.5496 2 13.7602 2C12.8811 2 12.0838 2.35121 11.5001 2.92139"></path><path d="M18.5 16V22M21.5 19L15.5 19"></path></svg></button>
+          <div class="cs-acts"><button class="cs-join" type="button" aria-label="Join group"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 20C2.73089 17.0974 5.18124 14.6723 8.18816 14.5298C8.44209 14.5178 8.71121 14.5076 8.99999 14.5L9.80845 14.5521C11.2257 14.6435 12.51 15.1986 13.5 16.0632"></path><path d="M12.25 8.75C12.25 10.5449 10.7949 12 9 12C7.20508 12 5.75 10.5449 5.75 8.75C5.75 6.95507 7.20508 5.5 9 5.5C10.7949 5.5 12.25 6.95507 12.25 8.75Z"></path><path d="M15 10.9961C16.3442 11.1229 17.5564 11.6799 18.5 12.5197"></path><path d="M15.4877 8C16.3965 7.42434 17.0001 6.40788 17.0001 5.25C17.0001 3.45507 15.5496 2 13.7602 2C12.8811 2 12.0838 2.35121 11.5001 2.92139"></path><path d="M18.5 16V22M21.5 19L15.5 19"></path></svg></button><button class="cs-follow-btn" type="button">Follow</button></div>
         </div>
         <p class="cs-stats"><span><b>0</b> Following</span><span><b>0</b> Followers</span><span><b>132</b> Likes</span></p>
-        <div class="cs-acts">
-          <button class="cs-chat" type="button">Chat with Avatar</button>
-          <button class="cs-follow-btn" type="button">Follow</button>
+        <div class="cs-twin">
+          <span class="cs-twin-av"><img src="../../assets/gunther-roland-illustrated.jpg" alt=""><span class="cs-twin-mark" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg"><path d="M538.112 38.4c-15.36-44.544-39.936-44.544-55.296 0l-84.992 250.88c-14.848 44.544-64 93.184-108.032 108.544L40.448 482.816c-44.544 15.36-44.544 39.936 0 55.296l247.808 86.016c44.544 15.36 93.184 64.512 108.544 108.544l86.528 251.392c15.36 44.544 39.936 44.544 55.296 0l84.48-249.856c14.848-44.544 63.488-93.184 108.032-108.544l252.928-86.528c44.544-15.36 44.544-39.936 0-54.784l-248.832-83.968c-44.544-14.848-93.184-63.488-108.544-108.032-1.536-0.512-88.576-253.952-88.576-253.952z" fill="currentColor"/></svg></span></span>
+          <span class="cs-twin-id"><b>Prof. Roland's avatar</b><small>AI avatar for heavy-ion physics</small></span>
+          <button class="cs-chat" type="button" aria-label="Chat with Prof. Roland's avatar">Chat</button>
         </div>
         <div class="cs-tabs">
           <button class="on" type="button" data-pane="posts" aria-label="Posts"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7.5 3.5h6.2L18.5 8.3V20a1.5 1.5 0 0 1-1.5 1.5h-9.5A1.5 1.5 0 0 1 6 20V5A1.5 1.5 0 0 1 7.5 3.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M13.5 3.5V8H18" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 12h6M9 16h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span class="cs-tab-lab">Posts</span></button>
@@ -4383,11 +4400,9 @@
             <h1></h1>
             <p class="cs-sub"></p>
           </div>
+          <div class="cs-acts"><button class="cs-follow-btn" type="button">Follow</button></div>
         </div>
         <p class="cs-stats"><span><b>0</b> Following</span><span><b>0</b> Followers</span><span><b>0</b> Likes</span></p>
-        <div class="cs-acts">
-          <button class="cs-follow-btn" type="button">Follow</button>
-        </div>
         <div class="cs-tabs">
           <button class="on" type="button" data-pane="posts" aria-label="Posts"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7.5 3.5h6.2L18.5 8.3V20a1.5 1.5 0 0 1-1.5 1.5h-9.5A1.5 1.5 0 0 1 6 20V5A1.5 1.5 0 0 1 7.5 3.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M13.5 3.5V8H18" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 12h6M9 16h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span class="cs-tab-lab">Posts</span></button>
         </div>
