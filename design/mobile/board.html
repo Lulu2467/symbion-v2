@@ -2350,6 +2350,7 @@
   .cs-actions { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; color: #536471; font-size: 13px; font-variant-numeric: tabular-nums; }
   .phone.cosmo-home .cs-actions { width: calc(100% - 44px); }
   .phone.cosmo .cs-actions, .phone.roland .cs-actions, .phone.person .cs-actions { width: calc(100% - 36px); }
+  .phone .cs-post-page .cs-actions { width: 100%; }
   .cs-actions button { border: 0; background: transparent; color: inherit; font: inherit; display: inline-flex; align-items: center; gap: 4px; padding: 0; min-height: 32px; }
   .cs-actions .like.on { color: #e5484d; }
   .cs-actions .like.on svg path { fill: currentColor; }
@@ -6830,7 +6831,7 @@ if (sim) {
   document.querySelectorAll(".phone.group-info .gi-page").forEach((page) => {
     bindChromeScroll(page.closest(".phone"), page.querySelector(".gi-page-body"));
   });
-  const cosmoQuery = cosmoHome.querySelector("input");
+  const cosmoQuery = cosmoHome.querySelector(".cosmo-search input");
   const cosmoMiss = cosmoHome.querySelector(".cosmo-miss");
   const cosmoClear = cosmoHome.querySelector(".search-clear");
   const cosmoSearch = cosmoHome.querySelector(".cosmo-search");
