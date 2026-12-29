@@ -2293,9 +2293,9 @@
     background: #1a1d21; color: #fff; font: inherit; font-size: 14px; font-weight: 650;
   }
   .cs-post-compose-send:disabled { background: #c8cdd2; color: #fff; opacity: 1; }
-  .phone.cosmo-home .cs-post-page { bottom: 0; }
+  .phone.cosmo-home .cs-post-page, .phone.me .cs-post-page { bottom: 0; }
   .phone.cosmo-home .tab-dock { z-index: 23; }
-  .phone.cosmo-home .cs-post-replybar { margin-bottom: 22px; }
+  .phone.cosmo-home .cs-post-replybar, .phone.me .cs-post-replybar { margin-bottom: 22px; }
   .phone.cosmo-home.composing .tab-dock {
     transform: translateY(calc(100% + 28px));
     pointer-events: none;
@@ -7203,11 +7203,7 @@ if (sim) {
       copy.append(name, text);
       row.appendChild(copy);
       row.addEventListener("click", () => {
-        const channel = COSMO_CHANNELS[post.dataset.channel];
-        if (!channel) return;
-        openCosmoChannel(post.dataset.channel, "me");
-        const inside = [...cosmoPageOf(channel.screen).querySelectorAll(".cs-thread-posts > .cs-post")].find((item) => item.feedSource === post);
-        if (inside) openPostPage(inside);
+        openPostPage(post, mePhone);
       });
       list.appendChild(row);
     });
@@ -7615,8 +7611,8 @@ if (sim) {
     });
     return page;
   };
-  const openPostPage = (post) => {
-    const phone = post.closest(".phone");
+  const openPostPage = (post, host) => {
+    const phone = host || post.closest(".phone");
     const page = ensurePostPage(phone);
     closePostCompose(phone);
     paintPostPage(phone, post);
@@ -7627,17 +7623,7 @@ if (sim) {
     postScroll.dataset.chromeY = "0";
   };
   const openPostInCosmo = (post) => {
-    const phone = post.closest(".phone");
-    const channel = COSMO_CHANNELS[post.dataset.channel];
-    if (!channel || cosmoScreenOf(phone)) {
-      openPostPage(post);
-      return;
-    }
-    const source = feedPostFor(post) || post;
-    openCosmoChannel(post.dataset.channel, phone.classList.contains("me") ? "me" : "cosmo-home");
-    const page = cosmoPageOf(channel.screen);
-    const inside = [...page.querySelectorAll(".cs-thread-posts > .cs-post")].find((item) => item.feedSource === source);
-    if (inside) openPostPage(inside);
+    openPostPage(post);
   };
   const bindPostOpen = (post) => {
     if (post.dataset.openBound === "1") return;
