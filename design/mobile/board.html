@@ -245,7 +245,8 @@
   .tabbar.no-move .tab { transition: none; }
   .tabbar[data-i="1"] .lens { transform: translateX(80px); }
   .tabbar[data-i="2"] .lens { transform: translateX(160px); }
-  .col:has(.phone.home) { display: none; }
+  .col:has(.phone.home),
+  .col:has(.phone.cosmo-entry) { display: none; }
   .tab .ico .cosmo-on { display: none; }
   .tab.on .ico .cosmo-off { display: none; }
   .tab.on .ico .cosmo-on { display: block; }
@@ -3327,7 +3328,8 @@
 </div>
 <script>
 const params = new URLSearchParams(location.search);
-const shot = params.get("s") === "home" ? "cosmo-home" : params.get("s");
+const rawShot = params.get("s");
+const shot = rawShot === "home" ? "cosmo-home" : rawShot === "cosmo-entry" ? "cosmo" : rawShot;
 const sim = !shot && !params.has("board");
 if (shot) document.body.dataset.shot = shot;
 if (shot === "history") document.querySelector(".phone.history .models").hidden = false;
@@ -3427,6 +3429,7 @@ function slideBar(bar, to, startX) {
 }
 function show(name) {
   if (name === "home") name = "cosmo-home";
+  if (name === "cosmo-entry") name = "cosmo";
   const chatsMenu = document.querySelector(".phone.chats .chats-plus-menu");
   const chatsPlusBtn = document.querySelector(".phone.chats .icon-btn");
   if (chatsMenu) chatsMenu.hidden = true;
@@ -4420,8 +4423,10 @@ if (sim) {
     paintCreateGroup();
   });
   const openLuoEntry = (from) => {
-    document.querySelector(".phone.cosmo-entry").dataset.back = from;
-    show("cosmo-entry");
+    const phone = document.querySelector(".phone.cosmo");
+    phone.dataset.back = from;
+    show("cosmo");
+    paintShowFollow(phone.querySelector(".cosmo-show"));
   };
   document.querySelector(".phone.added .who-cosmo").addEventListener("click", () => openLuoEntry("added"));
   const home = document.querySelector(".phone.home");
@@ -6552,13 +6557,13 @@ if (sim) {
     show(document.querySelector(".phone.cosmo-entry").dataset.back || "cosmo-home");
   });
   document.querySelector(".phone.cosmo-entry .luo-enter").addEventListener("click", () => {
-    document.querySelector(".phone.cosmo").dataset.back = "cosmo-entry";
+    document.querySelector(".phone.cosmo").dataset.back = document.querySelector(".phone.cosmo-entry").dataset.back || "cosmo-home";
     show("cosmo");
     paintShowFollow(document.querySelector(".phone.cosmo .cosmo-show"));
   });
   document.querySelector(".phone.cosmo .back").addEventListener("click", (event) => {
     event.stopPropagation();
-    show(document.querySelector(".phone.cosmo").dataset.back || "cosmo-entry");
+    show(document.querySelector(".phone.cosmo").dataset.back || "cosmo-home");
   });
   const loginPhone = document.querySelector(".phone.login");
   const onboardPhone = document.querySelector(".phone.onboard");
