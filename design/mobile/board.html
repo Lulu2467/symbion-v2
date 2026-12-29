@@ -1876,79 +1876,139 @@
   .cs-reply-sheet[hidden] { display: none; }
   .cs-reply-bar {
     display: flex; align-items: center; justify-content: space-between;
-    height: 44px; padding: 0 16px; flex: none;
+    height: 48px; padding: 0 16px; flex: none;
   }
   .cs-reply-cancel {
     border: 0; background: transparent; padding: 0;
-    color: #1a1d21; font: inherit; font-size: 16px; line-height: 22px;
+    color: #536471; font: inherit; font-size: 16px; line-height: 22px;
   }
   .cs-reply-send {
-    height: 32px; padding: 0 14px; border: 0; border-radius: 16px;
+    height: 32px; min-width: 64px; padding: 0 16px; border: 0; border-radius: 16px;
     background: #1a1d21; color: #fff; font: inherit; font-size: 14px; font-weight: 650;
   }
-  .cs-reply-send:disabled { opacity: .35; }
+  .cs-reply-send:disabled { background: #c8cdd2; color: #fff; opacity: 1; }
   .cs-reply-scroll {
     flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none;
     padding: 4px 16px 28px;
   }
   .cs-reply-scroll::-webkit-scrollbar { display: none; }
-  .cs-reply-origin, .cs-reply-compose {
+  .cs-reply-origin {
+    display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; column-gap: 10px;
+    align-items: start; position: relative;
+  }
+  .cs-reply-origin::before {
+    content: ""; position: absolute; left: 19px; top: 48px; bottom: -18px;
+    width: 2px; background: #cfd4d9; border-radius: 1px;
+  }
+  .cs-reply-compose {
     display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: 10px;
+    margin-top: 10px; align-items: start; position: relative; z-index: 1;
   }
   .cs-reply-face {
     display: flex; flex-direction: column; align-items: center; width: 40px;
   }
-  .cs-reply-face::after {
-    content: ""; width: 2px; flex: 1 1 auto; min-height: 16px;
-    margin: 8px 0 2px; background: #d5d9de; border-radius: 1px;
-  }
-  .cs-reply-origin img, .cs-reply-origin .cs-me,
+  .cs-reply-origin .cs-reply-face img, .cs-reply-origin .cs-reply-face .cs-me,
   .cs-reply-compose img, .cs-reply-compose .cs-me {
     width: 40px; height: 40px; border-radius: 20px; object-fit: cover; flex: none;
   }
   .cs-reply-who {
     display: flex; align-items: center; gap: 4px; min-width: 0;
-    font-size: 15px; line-height: 20px; font-weight: 650;
+    font-size: 15px; line-height: 20px; font-weight: 700; color: #0f1419;
   }
   .cs-reply-who b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .cs-reply-who small { color: #536471; font-size: 14px; line-height: 20px; font-weight: 400; }
+  .cs-reply-who small::before { content: "·"; margin-right: 4px; }
+  .cs-reply-who small:empty { display: none; }
   .cs-reply-origin p, .cs-reply-quote {
-    margin: 6px 0 0; font-size: 15px; line-height: 21px; font-weight: 500; letter-spacing: -0.02em;
+    margin: 2px 0 0; font-size: 15px; line-height: 21px; font-weight: 400; color: #0f1419;
   }
-  .cs-reply-quote { font-weight: 400; color: #3d434a; }
-  .cs-reply-media {
-    display: flex; gap: 6px; margin-top: 10px;
-    overflow-x: auto; scrollbar-width: none;
+  .cs-reply-quote { color: #3d434a; }
+  .cs-reply-thumb {
+    width: 64px; height: 64px; border-radius: 12px; object-fit: cover; object-position: center 18%;
+    display: block; flex: none;
   }
-  .cs-reply-media::-webkit-scrollbar { display: none; }
-  .cs-reply-media img {
-    width: 220px; height: 220px; flex: none;
-    object-fit: cover; object-position: center 18%;
-    border-radius: 12px; display: block;
-  }
+  .cs-reply-thumb[hidden] { display: none; }
   .cs-reply-to {
-    margin: 10px 0 0; color: #656d76; font-size: 14px; line-height: 18px;
+    margin: 8px 0 0; color: #3c7a94; font-size: 14px; line-height: 18px;
   }
-  .cs-reply-to b { color: #1a1d21; font-weight: 500; }
-  .cs-reply-thread { margin-top: 4px; }
-  .cs-reply-item {
-    display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: 10px;
-    margin-top: 14px;
-  }
-  .cs-reply-item img, .cs-reply-item .cs-me {
-    width: 40px; height: 40px; border-radius: 20px; object-fit: cover;
-  }
-  .cs-reply-item b { display: block; font-size: 15px; line-height: 20px; font-weight: 650; }
-  .cs-reply-item p { margin: 4px 0 0; font-size: 15px; line-height: 21px; font-weight: 400; color: #1a1d21; }
-  .cs-reply-compose { margin-top: 10px; align-items: start; }
+  .cs-reply-to b { color: #3c7a94; font-weight: 500; }
   .cs-reply-compose textarea,
   .cs-reply-compose textarea:focus,
   .cs-reply-compose textarea:focus-visible {
-    width: 100%; min-height: 88px; border: 0; resize: none;
+    width: 100%; min-height: 72px; border: 0; resize: none;
     outline: none; box-shadow: none; background: transparent;
-    padding: 8px 0 0; color: #1a1d21;
+    padding: 6px 0 0; color: #0f1419;
     font: inherit; font-size: 17px; line-height: 24px;
   }
   .cs-reply-compose textarea::placeholder { color: #656d76; }
+  .cs-post-page {
+    position: absolute; left: 0; right: 0; top: 54px; bottom: 0;
+    z-index: 22; background: #fff;
+    display: flex; flex-direction: column;
+  }
+  .cs-post-page[hidden] { display: none; }
+  .cs-post-bar {
+    display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px;
+    align-items: center; height: 48px; padding: 0 8px; flex: none;
+  }
+  .cs-post-bar b { text-align: center; font-size: 17px; line-height: 22px; font-weight: 700; color: #0f1419; }
+  .cs-post-back {
+    width: 44px; height: 44px; border: 0; background: transparent; color: #0f1419;
+    display: grid; place-items: center; padding: 0;
+  }
+  .cs-post-back svg { width: 22px; height: 22px; display: block; }
+  .cs-post-scroll {
+    flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none;
+    padding: 4px 16px 12px;
+  }
+  .cs-post-scroll::-webkit-scrollbar { display: none; }
+  .cs-post-author {
+    display: flex; align-items: center; gap: 10px;
+  }
+  .cs-post-author img, .cs-post-author .cs-me {
+    width: 40px; height: 40px; border-radius: 20px; object-fit: cover; flex: none;
+  }
+  .cs-post-author-copy { min-width: 0; flex: 1; }
+  .cs-post-author-copy b {
+    display: flex; align-items: center; gap: 4px;
+    font-size: 15px; line-height: 20px; font-weight: 700; color: #0f1419;
+  }
+  .cs-post-author-copy small { display: none; }
+  .cs-post-follow {
+    flex: none; height: 32px; padding: 0 14px; border: 0; border-radius: 16px;
+    background: #0f1419; color: #fff; font: inherit; font-size: 13px; font-weight: 650;
+  }
+  .cs-post-follow.is-on { background: #fff; color: #0f1419; box-shadow: inset 0 0 0 1px #cfd4d9; }
+  .cs-post-follow[hidden] { display: none; }
+  .cs-post-page .cs-post-body { margin: 12px 0 0; font-size: 17px; line-height: 24px; font-weight: 400; color: #0f1419; }
+  .cs-post-page .cs-post-quote { margin: 8px 0 0; font-size: 15px; line-height: 21px; color: #3d434a; }
+  .cs-post-page .cs-post-media { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+  .cs-post-page .cs-post-media img {
+    width: 100%; max-height: 360px; object-fit: cover; object-position: center 18%;
+    border-radius: 12px; display: block;
+  }
+  .cs-post-page .cs-post-time { margin: 12px 0 0; color: #536471; font-size: 14px; line-height: 20px; }
+  .cs-post-page .cs-post-time:empty { display: none; }
+  .cs-post-page .cs-actions { margin-top: 8px; padding: 4px 0; border-top: 1px solid #f0f1f3; border-bottom: 1px solid #f0f1f3; }
+  .cs-post-replies { margin-top: 4px; }
+  .cs-post-reply {
+    display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: 10px;
+    padding: 12px 0; border-bottom: 1px solid #f3f4f6;
+  }
+  .cs-post-reply img, .cs-post-reply .cs-me {
+    width: 40px; height: 40px; border-radius: 20px; object-fit: cover;
+  }
+  .cs-post-reply b { display: block; font-size: 15px; line-height: 20px; font-weight: 700; color: #0f1419; }
+  .cs-post-reply p { margin: 2px 0 0; font-size: 15px; line-height: 21px; font-weight: 400; color: #0f1419; }
+  .cs-post-replybar {
+    flex: none; margin: 8px 16px 18px; height: 40px; padding: 0 16px;
+    border: 0; border-radius: 20px; background: #f2f3f5; color: #656d76;
+    font: inherit; font-size: 15px; line-height: 20px; text-align: left;
+  }
+  .phone.cosmo-home .cs-post-page { bottom: 0; }
+  .phone.cosmo-home .tab-dock { z-index: 23; }
+  .phone.cosmo-home .cs-post-replybar { margin-bottom: 86px; }
+  .phone.cosmo-home .cs-post, .phone.cosmo .cs-post, .phone.roland .cs-post { cursor: pointer; }
   .cs-post { padding: 14px 16px 12px; border-bottom: 1px solid #f3f4f6; }
   .cs-post[hidden] { display: none; }
   .cs-post-who { display: flex; align-items: center; gap: 8px; }
@@ -4036,6 +4096,7 @@ function slideBar(bar, to, startX) {
 function show(name) {
   if (name === "home") name = "cosmo-home";
   if (name === "cosmo-entry") name = "cosmo";
+  document.querySelectorAll(".cs-reply-sheet, .cs-post-page").forEach((node) => { node.hidden = true; });
   const chatsMenu = document.querySelector(".phone.chats .chats-plus-menu");
   const chatsPlusBtn = document.querySelector(".phone.chats .icon-btn");
   if (chatsMenu) chatsMenu.hidden = true;
@@ -5870,6 +5931,7 @@ if (sim) {
     });
   });
   const replySheets = new WeakMap();
+  const postPages = new WeakMap();
   const closeReplySheet = (phone) => {
     const sheet = phone.querySelector(".cs-reply-sheet");
     if (!sheet) return;
@@ -5877,6 +5939,12 @@ if (sim) {
     sheet.querySelector("textarea").value = "";
     sheet.querySelector(".cs-reply-send").disabled = true;
     replySheets.delete(phone);
+  };
+  const closePostPage = (phone) => {
+    const page = phone.querySelector(".cs-post-page");
+    if (!page) return;
+    page.hidden = true;
+    postPages.delete(phone);
   };
   const paintReplyAvatar = (slot, source) => {
     slot.replaceChildren();
@@ -5892,81 +5960,23 @@ if (sim) {
     mark.textContent = source ? source.textContent : "LU";
     slot.appendChild(mark);
   };
-  const ensureReplySheet = (phone) => {
-    let sheet = phone.querySelector(".cs-reply-sheet");
-    if (sheet) return sheet;
-    sheet = document.createElement("div");
-    sheet.className = "cs-reply-sheet";
-    sheet.hidden = true;
-    sheet.innerHTML = '<div class="cs-reply-bar"><button class="cs-reply-cancel" type="button">Cancel</button><button class="cs-reply-send" type="button" disabled>Post</button></div><div class="cs-reply-scroll"><div class="cs-reply-origin"><span class="cs-reply-face"></span><div><div class="cs-reply-who"><b></b></div><p class="cs-reply-text"></p><p class="cs-reply-quote" hidden></p><div class="cs-reply-media" hidden></div></div></div><div class="cs-reply-thread"></div><div class="cs-reply-compose"><span class="cs-reply-me"></span><div><p class="cs-reply-to">Replying to <b></b></p><textarea rows="3" placeholder="Post your reply" aria-label="Post your reply"></textarea></div></div></div>';
-    phone.appendChild(sheet);
-    const field = sheet.querySelector("textarea");
-    const send = sheet.querySelector(".cs-reply-send");
-    sheet.querySelector(".cs-reply-cancel").addEventListener("click", () => closeReplySheet(phone));
-    field.addEventListener("input", () => {
-      send.disabled = field.value.trim().length === 0;
-    });
-    send.addEventListener("click", () => {
-      const text = field.value.trim();
-      const job = replySheets.get(phone);
-      if (!text || !job) return;
-      job(text);
-      closeReplySheet(phone);
-    });
-    return sheet;
-  };
-  const openReplySheet = (post, commentBtn) => {
-    const phone = post.closest(".phone");
-    const sheet = ensureReplySheet(phone);
-    const name = (post.querySelector(".ch-copy b, .cs-post-who b") || {}).textContent || "";
-    const verified = post.querySelector(".cs-verified");
-    const who = sheet.querySelector(".cs-reply-who");
-    who.querySelector("b").textContent = name;
-    const oldMark = who.querySelector(".cs-verified");
-    if (oldMark) oldMark.remove();
-    if (verified) who.appendChild(verified.cloneNode(true));
-    paintReplyAvatar(sheet.querySelector(".cs-reply-face"), post.querySelector(".ch-who img, .cs-post-who img, .ch-who .cs-me, .cs-post-who .cs-me"));
-    const lines = [...post.querySelectorAll(":scope > p")];
-    sheet.querySelector(".cs-reply-text").textContent = lines[0] ? lines[0].textContent : "";
-    const quote = sheet.querySelector(".cs-reply-quote");
-    quote.hidden = !lines[1];
-    quote.textContent = lines[1] ? lines[1].textContent : "";
-    const media = sheet.querySelector(".cs-reply-media");
-    media.replaceChildren();
-    const pics = [...post.querySelectorAll(".cs-pic, .cs-gallery img")];
-    pics.forEach((pic) => {
-      const img = document.createElement("img");
-      img.src = pic.getAttribute("src");
-      img.alt = "";
-      media.appendChild(img);
-    });
-    media.hidden = pics.length === 0;
-    const thread = sheet.querySelector(".cs-reply-thread");
-    thread.replaceChildren();
-    const title = lines[0] ? lines[0].textContent : "";
-    const feedPost = post.querySelector(".ch-cmts")
-      ? post
-      : [...document.querySelectorAll(".phone.cosmo-home .cs-post")].find((item) => ((item.querySelector(":scope > p") || {}).textContent || "") === title);
+  const postTitle = (post) => ((post.querySelector(":scope > p") || {}).textContent || "");
+  const feedPostFor = (post) => post.querySelector(".ch-cmts")
+    ? post
+    : [...document.querySelectorAll(".phone.cosmo-home .cs-post")].find((item) => postTitle(item) === postTitle(post));
+  const collectComments = (post) => {
+    const title = postTitle(post);
+    const feedPost = feedPostFor(post);
     const sources = [];
     if (feedPost) sources.push(feedPost);
     if (!sources.includes(post)) sources.push(post);
     const seen = new Set();
+    const comments = [];
     const addComment = (avatar, whoName, text) => {
       const key = whoName + "\n" + text;
       if (!text || seen.has(key)) return;
       seen.add(key);
-      const item = document.createElement("div");
-      item.className = "cs-reply-item";
-      const face = document.createElement("span");
-      paintReplyAvatar(face, avatar);
-      const body = document.createElement("div");
-      const label = document.createElement("b");
-      label.textContent = whoName;
-      const copy = document.createElement("p");
-      copy.textContent = text;
-      body.append(label, copy);
-      item.append(face, body);
-      thread.appendChild(item);
+      comments.push({ avatar, whoName, text });
     };
     sources.forEach((source) => {
       source.querySelectorAll(".ch-cmt").forEach((cmt) => {
@@ -5983,50 +5993,254 @@ if (sim) {
         addComment(avatar, whoName, text);
       });
     });
-    sheet.querySelector(".cs-reply-to b").textContent = name;
+    return comments;
+  };
+  const bumpCommentCount = (btn) => {
+    if (!btn) return;
+    const countNode = btn.childNodes[btn.childNodes.length - 1];
+    if (countNode && countNode.nodeType === Node.TEXT_NODE) {
+      countNode.textContent = String(Number(countNode.textContent.trim() || "0") + 1);
+    }
+  };
+  const storeReply = (post, text) => {
     const me = window.meProfile || { name: "Lulu", avatar: "" };
-    const meSlot = sheet.querySelector(".cs-reply-me");
-    if (me.avatar) paintReplyAvatar(meSlot, Object.assign(document.createElement("img"), { src: me.avatar }));
+    let panel = post.querySelector(".cs-replies");
+    if (!panel) {
+      panel = document.createElement("div");
+      panel.className = "cs-replies";
+      panel.innerHTML = '<div class="cs-reply-list"></div>';
+      post.appendChild(panel);
+    }
+    panel.hidden = false;
+    const line = document.createElement("p");
+    line.className = "cs-reply";
+    const whoName = document.createElement("b");
+    whoName.textContent = me.name || "Lulu";
+    line.appendChild(whoName);
+    line.appendChild(document.createTextNode(text));
+    panel.querySelector(".cs-reply-list").appendChild(line);
+    bumpCommentCount(post.querySelector('.cs-actions button[aria-label="Comments"]'));
+    post.dataset.find = ((post.dataset.find || "") + " " + text).toLowerCase();
+    const feedPost = feedPostFor(post);
+    if (feedPost && feedPost !== post) {
+      let feedPanel = feedPost.querySelector(".cs-replies");
+      if (!feedPanel) {
+        feedPanel = document.createElement("div");
+        feedPanel.className = "cs-replies";
+        feedPanel.innerHTML = '<div class="cs-reply-list"></div>';
+        feedPost.appendChild(feedPanel);
+      }
+      feedPanel.hidden = false;
+      feedPanel.querySelector(".cs-reply-list").appendChild(line.cloneNode(true));
+      bumpCommentCount(feedPost.querySelector('.cs-actions button[aria-label="Comments"]'));
+    }
+  };
+  const paintMeSlot = (slot) => {
+    const me = window.meProfile || { name: "Lulu", avatar: "" };
+    if (me.avatar) paintReplyAvatar(slot, Object.assign(document.createElement("img"), { src: me.avatar }));
     else {
       const mark = document.createElement("span");
       mark.className = "cs-me";
       const parts = (me.name || "Lulu").trim().split(/\s+/);
       mark.textContent = parts.length > 1 ? (parts[0][0] + parts[parts.length - 1][0]).toUpperCase() : (me.name || "Lulu").slice(0, 2).toUpperCase();
-      meSlot.replaceChildren(mark);
+      slot.replaceChildren(mark);
     }
+  };
+  const ensureReplySheet = (phone) => {
+    let sheet = phone.querySelector(".cs-reply-sheet");
+    if (sheet) return sheet;
+    sheet = document.createElement("div");
+    sheet.className = "cs-reply-sheet";
+    sheet.hidden = true;
+    sheet.innerHTML = '<div class="cs-reply-bar"><button class="cs-reply-cancel" type="button">Cancel</button><button class="cs-reply-send" type="button" disabled>Post</button></div><div class="cs-reply-scroll"><div class="cs-reply-origin"><span class="cs-reply-face"></span><div class="cs-reply-origin-copy"><div class="cs-reply-who"><b></b><small></small></div><p class="cs-reply-text"></p><p class="cs-reply-quote" hidden></p></div><img class="cs-reply-thumb" alt="" hidden></div><div class="cs-reply-compose"><span class="cs-reply-me"></span><div><p class="cs-reply-to">Replying to <b></b></p><textarea rows="3" placeholder="Post your reply" aria-label="Post your reply"></textarea></div></div></div>';
+    phone.appendChild(sheet);
+    const field = sheet.querySelector("textarea");
+    const send = sheet.querySelector(".cs-reply-send");
+    sheet.querySelector(".cs-reply-cancel").addEventListener("click", () => closeReplySheet(phone));
+    field.addEventListener("input", () => {
+      send.disabled = field.value.trim().length === 0;
+    });
+    send.addEventListener("click", () => {
+      const text = field.value.trim();
+      const job = replySheets.get(phone);
+      if (!text || !job) return;
+      job(text);
+      closeReplySheet(phone);
+    });
+    return sheet;
+  };
+  const openReplySheet = (post) => {
+    const phone = post.closest(".phone");
+    const sheet = ensureReplySheet(phone);
+    const name = (post.querySelector(".ch-copy b, .cs-post-who b") || {}).textContent || "";
+    const verified = post.querySelector(".cs-verified");
+    const who = sheet.querySelector(".cs-reply-who");
+    who.querySelector("b").textContent = name;
+    const oldMark = who.querySelector(".cs-verified");
+    if (oldMark) oldMark.remove();
+    if (verified) who.querySelector("b").after(verified.cloneNode(true));
+    const ago = post.querySelector("small[data-ago]");
+    const age = who.querySelector("small");
+    age.textContent = ago && typeof formatPostAge === "function" ? formatPostAge(Number(ago.dataset.ago)) : (ago ? ago.textContent : "");
+    paintReplyAvatar(sheet.querySelector(".cs-reply-face"), post.querySelector(".ch-who img, .cs-post-who img, .ch-who .cs-me, .cs-post-who .cs-me"));
+    const lines = [...post.querySelectorAll(":scope > p")];
+    sheet.querySelector(".cs-reply-text").textContent = lines[0] ? lines[0].textContent : "";
+    const quote = sheet.querySelector(".cs-reply-quote");
+    quote.hidden = !lines[1];
+    quote.textContent = lines[1] ? lines[1].textContent : "";
+    const thumb = sheet.querySelector(".cs-reply-thumb");
+    const pic = post.querySelector(".cs-pic, .cs-gallery img");
+    thumb.hidden = !pic;
+    if (pic) thumb.src = pic.getAttribute("src");
+    sheet.querySelector(".cs-reply-to b").textContent = name;
+    paintMeSlot(sheet.querySelector(".cs-reply-me"));
     const field = sheet.querySelector("textarea");
     field.value = "";
     sheet.querySelector(".cs-reply-send").disabled = true;
     replySheets.set(phone, (text) => {
-      let panel = post.querySelector(".cs-replies");
-      if (!panel) {
-        panel = document.createElement("div");
-        panel.className = "cs-replies";
-        panel.innerHTML = '<div class="cs-reply-list"></div>';
-        post.appendChild(panel);
-      }
-      panel.hidden = false;
-      const line = document.createElement("p");
-      line.className = "cs-reply";
-      const whoName = document.createElement("b");
-      whoName.textContent = me.name || "Lulu";
-      line.appendChild(whoName);
-      line.appendChild(document.createTextNode(text));
-      panel.querySelector(".cs-reply-list").appendChild(line);
-      const countNode = commentBtn.childNodes[commentBtn.childNodes.length - 1];
-      if (countNode && countNode.nodeType === Node.TEXT_NODE) {
-        countNode.textContent = String(Number(countNode.textContent.trim() || "0") + 1);
-      }
-      post.dataset.find = ((post.dataset.find || "") + " " + text).toLowerCase();
+      storeReply(post, text);
+      const page = phone.querySelector(".cs-post-page");
+      if (page && !page.hidden) paintPostPage(phone, post);
     });
     sheet.hidden = false;
     field.focus();
   };
-  cosmoHome.querySelectorAll(".cs-post").forEach((post) => {
+  const paintPostFollow = (page, who) => {
+    const btn = page.querySelector(".cs-post-follow");
+    const canFollow = who === "luo" || who === "roland";
+    btn.hidden = !canFollow;
+    if (!canFollow) return;
+    const on = followedCosmo.has(who);
+    btn.textContent = on ? "Following" : "Follow";
+    btn.classList.toggle("is-on", on);
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
+  };
+  const paintPostPage = (phone, post) => {
+    const page = phone.querySelector(".cs-post-page");
+    if (!page) return;
+    const name = (post.querySelector(".ch-copy b, .cs-post-who b") || {}).textContent || "";
+    const who = post.dataset.who || ((post.closest(".cosmo-show") || {}).dataset || {}).who || "";
+    paintReplyAvatar(page.querySelector(".cs-post-author-face"), post.querySelector(".ch-who img, .cs-post-who img, .ch-who .cs-me, .cs-post-who .cs-me"));
+    const label = page.querySelector(".cs-post-author-copy b");
+    label.replaceChildren(document.createTextNode(name));
+    const verified = post.querySelector(".cs-verified");
+    if (verified) label.appendChild(verified.cloneNode(true));
+    const feedPost = feedPostFor(post);
+    const ago = post.querySelector("small[data-ago]") || (feedPost && feedPost.querySelector("small[data-ago]"));
+    page.querySelector(".cs-post-author-copy small").textContent = "";
+    paintPostFollow(page, who);
+    const lines = [...post.querySelectorAll(":scope > p")];
+    page.querySelector(".cs-post-body").textContent = lines[0] ? lines[0].textContent : "";
+    const quote = page.querySelector(".cs-post-quote");
+    quote.hidden = !lines[1];
+    quote.textContent = lines[1] ? lines[1].textContent : "";
+    const media = page.querySelector(".cs-post-media");
+    media.replaceChildren();
+    [...post.querySelectorAll(".cs-pic, .cs-gallery img")].forEach((pic) => {
+      const img = document.createElement("img");
+      img.src = pic.getAttribute("src");
+      img.alt = "";
+      media.appendChild(img);
+    });
+    media.hidden = media.childElementCount === 0;
+    page.querySelector(".cs-post-time").textContent = ago && typeof formatPostAge === "function" ? formatPostAge(Number(ago.dataset.ago)) : "";
+    const actions = page.querySelector(".cs-actions");
+    actions.replaceChildren();
+    const sourceActions = (feedPostFor(post) || post).querySelector(".cs-actions");
+    if (sourceActions) {
+      [...sourceActions.children].forEach((btn) => {
+        const copy = btn.cloneNode(true);
+        copy.addEventListener("click", (event) => {
+          event.stopPropagation();
+          if (btn.getAttribute("aria-label") === "Comments") openReplySheet(post);
+          else btn.click();
+          if (btn.classList.contains("like")) {
+            copy.className = btn.className;
+            copy.setAttribute("aria-pressed", btn.getAttribute("aria-pressed") || "false");
+            const from = btn.querySelector("span");
+            const to = copy.querySelector("span");
+            if (from && to) to.textContent = from.textContent;
+          }
+        });
+        actions.appendChild(copy);
+      });
+    }
+    const replies = page.querySelector(".cs-post-replies");
+    replies.replaceChildren();
+    collectComments(post).forEach((comment) => {
+      const item = document.createElement("div");
+      item.className = "cs-post-reply";
+      const face = document.createElement("span");
+      paintReplyAvatar(face, comment.avatar);
+      const body = document.createElement("div");
+      const labelName = document.createElement("b");
+      labelName.textContent = comment.whoName;
+      const copy = document.createElement("p");
+      copy.textContent = comment.text;
+      body.append(labelName, copy);
+      item.append(face, body);
+      replies.appendChild(item);
+    });
+    postPages.set(phone, post);
+  };
+  const ensurePostPage = (phone) => {
+    let page = phone.querySelector(".cs-post-page");
+    if (page) return page;
+    page = document.createElement("div");
+    page.className = "cs-post-page";
+    page.hidden = true;
+    page.innerHTML = '<div class="cs-post-bar"><button class="cs-post-back" type="button" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button><b>Post</b><span></span></div><div class="cs-post-scroll"><div class="cs-post-author"><span class="cs-post-author-face"></span><div class="cs-post-author-copy"><b></b><small></small></div><button class="cs-post-follow" type="button" hidden>Follow</button></div><p class="cs-post-body"></p><p class="cs-post-quote" hidden></p><div class="cs-post-media" hidden></div><p class="cs-post-time"></p><div class="cs-actions"></div><div class="cs-post-replies"></div></div><button class="cs-post-replybar" type="button">Post your reply</button>';
+    phone.appendChild(page);
+    page.querySelector(".cs-post-back").addEventListener("click", () => closePostPage(phone));
+    page.querySelector(".cs-post-replybar").addEventListener("click", () => {
+      const post = postPages.get(phone);
+      if (post) openReplySheet(post);
+    });
+    page.querySelector(".cs-post-follow").addEventListener("click", () => {
+      const post = postPages.get(phone);
+      const who = post && (post.dataset.who || ((post.closest(".cosmo-show") || {}).dataset || {}).who || "");
+      if (who !== "luo" && who !== "roland") return;
+      if (followedCosmo.has(who)) followedCosmo.delete(who);
+      else followedCosmo.add(who);
+      paintHomeFollows();
+      document.querySelectorAll(".cosmo-show").forEach((showPage) => paintShowFollow(showPage));
+      paintPostFollow(page, who);
+    });
+    return page;
+  };
+  const openPostPage = (post) => {
+    const phone = post.closest(".phone");
+    const page = ensurePostPage(phone);
+    paintPostPage(phone, post);
+    page.hidden = false;
+    page.querySelector(".cs-post-scroll").scrollTop = 0;
+  };
+  const bindPostOpen = (post) => {
+    if (post.dataset.openBound === "1") return;
+    post.dataset.openBound = "1";
+    let startX = 0;
+    let startY = 0;
+    let dragged = false;
+    post.addEventListener("pointerdown", (event) => {
+      startX = event.clientX;
+      startY = event.clientY;
+      dragged = false;
+    });
+    post.addEventListener("pointermove", (event) => {
+      if (Math.abs(event.clientX - startX) > 8 || Math.abs(event.clientY - startY) > 8) dragged = true;
+    });
+    post.addEventListener("click", (event) => {
+      if (dragged) return;
+      if (event.target.closest("button, a, input, textarea, .ch-more")) return;
+      openPostPage(post);
+    });
     const commentBtn = post.querySelector('.cs-actions button[aria-label="Comments"]');
-    if (!commentBtn) return;
-    commentBtn.addEventListener("click", () => openReplySheet(post, commentBtn));
-  });
+    if (commentBtn) commentBtn.addEventListener("click", (event) => {
+      event.stopPropagation();
+      openReplySheet(post);
+    });
+  };
+  cosmoHome.querySelectorAll(".cs-post").forEach(bindPostOpen);
   const moreCard = document.createElement("div");
   moreCard.className = "ch-more-card";
   moreCard.hidden = true;
@@ -7044,10 +7258,7 @@ if (sim) {
       });
     };
     const bindReply = (post) => {
-      const commentBtn = post.querySelector('.cs-actions button[aria-label="Comments"]');
-      if (!commentBtn || commentBtn.dataset.bound === "1") return;
-      commentBtn.dataset.bound = "1";
-      commentBtn.addEventListener("click", () => openReplySheet(post, commentBtn));
+      bindPostOpen(post);
     };
     page.querySelectorAll(".cs-actions .like").forEach(bindLike);
     page.querySelectorAll(".cs-post").forEach(bindReply);
