@@ -1913,11 +1913,14 @@
   .cs-post-btn {
     position: absolute; right: 16px; bottom: 28px; z-index: 3;
     width: 48px; height: 48px; border: 0; border-radius: 24px;
-    background: #3c7a94; color: #fff;
+    background: #1a1d21; color: #fff;
     display: grid; place-items: center;
     box-shadow: 0 3px 8px rgba(0, 0, 0, .16), 0 1px 2px rgba(0, 0, 0, .08);
   }
-  .cs-post-btn:active { transform: scale(0.96); background: #316479; }
+  .cs-post-btn:active { transform: scale(0.96); background: #000; }
+  .cs-post-btn[hidden] { display: none; }
+  .phone.cosmo-home .cs-post-btn { bottom: 94px; z-index: 22; }
+  .phone.cosmo-home .cs-composer { margin: 8px 20px 4px; }
   .cs-post-btn svg { width: 18px; height: 18px; display: block; }
   @media (prefers-reduced-motion: reduce) {
     .cs-post-btn:active { transform: none; }
@@ -2274,7 +2277,7 @@
 
   .phone.cosmo-home { background: #fff; }
   .phone.cosmo-home .status { margin-bottom: -1px; }
-  .phone.cosmo-home .scroll { height: 790px; padding: 0 0 118px; overflow-y: auto; scrollbar-width: none; }
+  .phone.cosmo-home .scroll { height: 790px; padding: 0 0 158px; overflow-y: auto; scrollbar-width: none; }
   .phone.cosmo-home .scroll::-webkit-scrollbar { display: none; }
   .phone.cosmo-home .head { margin-bottom: 8px; padding: 0 20px; }
   .phone.cosmo-home .ch-top {
@@ -3450,6 +3453,13 @@
           <button class="ch-find" type="button" aria-label="Search" aria-expanded="false"><svg width="22" height="22"><use href="#i-search"/></svg></button>
         </div>
         <div class="ch-feed">
+          <div class="cs-composer" hidden>
+            <textarea rows="3" placeholder="Write a post" aria-label="Write a post"></textarea>
+            <div class="cs-composer-actions">
+              <button class="cs-cancel" type="button">Cancel</button>
+              <button class="cs-send" type="button" disabled>Post</button>
+            </div>
+          </div>
           <article class="cs-post" data-who="luo" data-find="skincare starts with this close-up  骆王宇 wangyu luo ">
 <div class="ch-head"><button class="ch-who" type="button" data-open="luo" aria-label="骆王宇"><img src="../../assets/luo-wangyu.png" alt=""><span class="ch-copy"><b>骆王宇</b><span class="cs-verified" aria-hidden="true"><svg viewBox="0 0 1024 1024" aria-hidden="true"><path fill="#5396FF" d="M956.672 459.776L862.72 397.568c-16.64-11.008-24.832-30.976-20.992-50.688l22.272-110.592c4.096-20.736-2.304-42.24-17.152-57.344-15.104-15.104-36.352-21.504-57.344-17.152l-110.592 22.272c-19.712 4.096-39.424-4.352-50.688-20.992L565.76 69.12c-11.776-17.664-31.488-28.16-52.736-28.16s-40.96 10.496-52.736 28.16l-62.464 93.952c-11.008 16.64-30.976 24.832-50.688 20.992l-110.592-22.272c-20.736-4.096-42.24 2.304-57.344 17.152-15.104 15.104-21.504 36.352-17.152 57.344l22.272 110.592c3.84 19.712-4.352 39.424-20.992 50.688l-93.952 62.464c-17.664 11.776-28.16 31.488-28.16 52.736s10.496 40.96 28.16 52.736l93.952 62.464c16.64 11.008 24.832 30.976 20.992 50.688l-22.272 110.592c-4.096 20.736 2.304 42.24 17.152 57.344 15.104 15.104 36.352 21.504 57.344 17.152l110.592-22.272c19.712-4.096 39.424 4.352 50.688 20.992l62.464 93.952c11.776 17.664 31.488 28.16 52.736 28.16s40.96-10.496 52.736-28.16l62.464-93.952c11.008-16.64 30.976-24.832 50.688-20.992l110.592 22.272c20.736 4.096 42.24-2.304 57.344-17.152 15.104-15.104 21.504-36.352 17.152-57.344l-22.272-110.592c-3.84-19.712 4.352-39.424 20.992-50.688l93.952-62.464c17.664-11.776 28.16-31.488 28.16-52.736s-10.496-41.216-28.16-52.992z m-249.344-22.016l-211.456 215.04c-5.888 6.144-13.824 9.216-22.016 9.216-7.168 0-14.592-2.56-20.224-7.68l-138.24-122.112c-12.8-11.264-13.824-30.72-2.816-43.264 11.264-12.8 30.72-13.824 43.264-2.816l116.48 102.912 190.976-194.304c11.776-12.032 31.232-12.288 43.52-0.256 12.288 11.52 12.288 30.976 0.512 43.264z"/></svg></span><small data-ago="420"></small></span></button></div>
           <p>Skincare starts with this close-up</p>
@@ -3680,6 +3690,7 @@
         </div>
         <p class="cosmo-miss" hidden>No posts match.</p>
       </div>
+      <button class="cs-post-btn" type="button" aria-label="Post"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.001 4.00101V20.001"></path><path d="M20.001 12.001L4.00098 12.001"></path></svg></button>
       <div class="cs-find-sheet" hidden>
         <div class="cs-find-scroll">
         <div class="cs-find-bar">
@@ -6393,14 +6404,15 @@ if (sim) {
     paintCosmoFind();
   });
   filterCosmo();
-  cosmoHome.querySelectorAll(".cs-actions .like").forEach((btn) => {
+  const bindHomeLike = (btn) => {
     btn.addEventListener("click", () => {
       const n = btn.querySelector("span");
       const on = btn.classList.toggle("on");
       btn.setAttribute("aria-pressed", on ? "true" : "false");
       n.textContent = String(Number(n.textContent) + (on ? 1 : -1));
     });
-  });
+  };
+  cosmoHome.querySelectorAll(".cs-actions .like").forEach(bindHomeLike);
   const replySheets = new WeakMap();
   const postPages = new WeakMap();
   const closeReplySheet = (phone) => {
@@ -6851,7 +6863,7 @@ if (sim) {
     moreCard.style.left = left + "px";
     moreCard.style.top = top + "px";
   };
-  cosmoHome.querySelectorAll(".cs-post .ch-head").forEach((head) => {
+  const bindHomeMore = (head) => {
     const more = document.createElement("button");
     more.className = "ch-more";
     more.type = "button";
@@ -6868,7 +6880,8 @@ if (sim) {
       moreAnchor = more;
       placeMoreCard(more);
     });
-  });
+  };
+  cosmoHome.querySelectorAll(".cs-post .ch-head").forEach(bindHomeMore);
   moreCard.querySelectorAll("button").forEach((btn) => {
     btn.addEventListener("click", () => closeMoreCard());
   });
@@ -6878,6 +6891,76 @@ if (sim) {
     closeMoreCard();
   });
   cosmoHome.querySelector(".scroll").addEventListener("scroll", closeMoreCard, { passive: true });
+  const homeComposer = cosmoHome.querySelector(".cs-composer");
+  const homePostBtn = cosmoHome.querySelector(".cs-post-btn");
+  const homeDraft = homeComposer.querySelector("textarea");
+  const homeSend = homeComposer.querySelector(".cs-send");
+  const closeHomeComposer = () => {
+    homeComposer.hidden = true;
+    homeDraft.value = "";
+    homeSend.disabled = true;
+    homePostBtn.hidden = false;
+  };
+  homePostBtn.addEventListener("click", () => {
+    homeComposer.hidden = false;
+    homePostBtn.hidden = true;
+    homeDraft.focus();
+    cosmoHome.querySelector(".scroll").scrollTop = 0;
+  });
+  homeComposer.querySelector(".cs-cancel").addEventListener("click", closeHomeComposer);
+  homeDraft.addEventListener("input", () => {
+    homeSend.disabled = homeDraft.value.trim().length === 0;
+  });
+  homeSend.addEventListener("click", () => {
+    const text = homeDraft.value.trim();
+    if (!text) return;
+    const me = window.meProfile || { name: "Lulu", avatar: "" };
+    const name = me.name || "Lulu";
+    const article = document.createElement("article");
+    article.className = "cs-post";
+    article.dataset.who = "me";
+    article.dataset.find = (text + " " + name).toLowerCase();
+    const head = document.createElement("div");
+    head.className = "ch-head";
+    const who = document.createElement("div");
+    who.className = "ch-who";
+    if (me.avatar) {
+      const img = document.createElement("img");
+      img.src = me.avatar;
+      img.alt = "";
+      who.appendChild(img);
+    } else {
+      const mark = document.createElement("span");
+      mark.className = "cs-me";
+      const parts = name.trim().split(/\s+/);
+      mark.textContent = parts.length > 1 ? (parts[0][0] + parts[parts.length - 1][0]).toUpperCase() : name.slice(0, 2).toUpperCase();
+      who.appendChild(mark);
+    }
+    const copy = document.createElement("span");
+    copy.className = "ch-copy";
+    const title = document.createElement("b");
+    title.textContent = name;
+    const ago = document.createElement("small");
+    ago.dataset.ago = "0";
+    ago.textContent = formatPostAge(0);
+    copy.append(title, ago);
+    who.appendChild(copy);
+    head.appendChild(who);
+    const body = document.createElement("p");
+    body.textContent = text;
+    const actions = document.createElement("div");
+    actions.className = "cs-actions";
+    actions.innerHTML = '<button type="button" aria-label="Comments"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 13.0012H16M8 8.00122H12"/><path stroke="currentColor" stroke-linecap="square" stroke-linejoin="round" stroke-width="1.5" d="M12 18.0012H15C18.2998 18.0012 19.9497 18.0012 20.9749 16.9761C22 15.951 22 14.3011 22 11.0012V9.50122C22 6.20139 22 4.55147 20.9749 3.52635C19.9497 2.50122 18.2998 2.50122 15 2.50122H9C5.70017 2.50122 4.05025 2.50122 3.02513 3.52635C2 4.55147 2 6.20139 2 9.50122V14.0012C2 14.4656 2 14.6978 2.02201 14.8931C2.20484 16.5158 3.48545 17.7964 5.10812 17.9792C5.30344 18.0012 5.53563 18.0012 6 18.0012V20.0819C6 20.9044 6 21.3157 6.26407 21.457C6.52814 21.5983 6.87033 21.3702 7.5547 20.914L12 18.0012Z"/></svg>0</button><button type="button" aria-label="Share"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10.0017 3C7.05534 3.03208 5.41096 3.21929 4.31838 4.31188C2.99988 5.63037 2.99988 7.75248 2.99988 11.9966C2.99988 16.2409 2.99988 18.363 4.31838 19.6815C5.63688 21 7.75899 21 12.0032 21C16.2474 21 18.3695 21 19.688 19.6815C20.7808 18.5887 20.9678 16.9438 20.9999 13.9963"/><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14 3H18C19.4142 3 20.1213 3 20.5607 3.43934C21 3.87868 21 4.58579 21 6V10M20 4L11 13"/></svg></button><button class="like" type="button" aria-label="Like" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 8.69444C2 13.0348 7.58942 17.858 10.4107 19.9677C11.3601 20.6776 12.6399 20.6776 13.5893 19.9677C16.4106 17.858 22 13.0348 22 8.69444C22 5.82563 19.8947 3.5 17 3.5C15.5 3.5 14 4 12 6C10 4 8.5 3.5 7 3.5C4.10526 3.5 2 5.82563 2 8.69444Z"/></svg><span>0</span></button>';
+    article.append(head, body, actions);
+    homeComposer.after(article);
+    bindHomeMore(head);
+    bindHomeLike(actions.querySelector(".like"));
+    bindPostOpen(article);
+    if (cosmoFeed !== "discover") cosmoHome.querySelector('.ch-tabs button[data-feed="discover"]').click();
+    else filterCosmo();
+    closeHomeComposer();
+    article.scrollIntoView({ block: "nearest" });
+  });
   const mailPage = document.querySelector(".phone.mail");
   const mailQuery = mailPage.querySelector("input");
   const mailMiss = mailPage.querySelector(".mail-miss");
