@@ -1030,7 +1030,8 @@
   .hist-list { min-height: 0; overflow: auto; }
   h1.page { margin: 8px 0 6px; font-size: 16px; line-height: 22px; font-weight: 650; letter-spacing: -0.02em; }
   .row { display: flex; gap: 12px; align-items: center; padding: 13px 0; border-bottom: 1px solid #e6e8ec; }
-  .av { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; font-size: 13px; font-weight: 650; flex: none; background: #f3f4f6; color: #1a1d21; }
+  .av { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 650; flex: none; background: #f3f4f6; color: #1a1d21; overflow: hidden; }
+  .av img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block; }
   .row b { display: block; font-size: 15px; font-weight: 600; letter-spacing: -0.02em; }
   .row small { display: block; margin-top: 2px; color: #656d76; font-size: 13px; line-height: 18px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .meta { min-width: 0; flex: 1; }
@@ -1563,7 +1564,7 @@
   }
   .phone.thread .chat-bubble img + span { display: block; margin-top: 6px; }
   .hit { display: flex; gap: 12px; align-items: center; min-height: 48px; }
-  .hit > img, .hit > .av { width: 48px; height: 48px; border-radius: 14px; object-fit: cover; object-position: center 18%; flex: none; outline: 1px solid oklch(0 0 0 / 0.1); outline-offset: -1px; }
+  .hit > img, .hit > .av { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; object-position: center 18%; flex: none; outline: 1px solid oklch(0 0 0 / 0.1); outline-offset: -1px; }
   .hit > .av { background: #f3f4f6; color: #1a1d21; }
   .hit .meta { min-width: 0; flex: 1; }
   .hit .meta b { display: flex; align-items: center; gap: 6px; min-width: 0; font-size: 16px; line-height: 22px; font-weight: 650; letter-spacing: -0.02em; }
@@ -2558,7 +2559,7 @@
   .cosmo-list { display: flex; flex-direction: column; gap: 12px; margin: 14px 16px 0; }
   .cosmo-card { display: flex; gap: 12px; align-items: center; min-height: 72px; background: #fff; border-radius: 18px; padding: 12px 14px; box-shadow: 0 6px 16px rgba(0,0,0,.04), 0 1px 2px rgba(0,0,0,.03); }
   .cosmo-card[hidden] { display: none; }
-  .cosmo-card img { width: 48px; height: 48px; border-radius: 14px; object-fit: cover; object-position: center 18%; flex: none; outline: 1px solid oklch(0 0 0 / 0.1); outline-offset: -1px; }
+  .cosmo-card img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; object-position: center 18%; flex: none; outline: 1px solid oklch(0 0 0 / 0.1); outline-offset: -1px; }
   .cosmo-card[data-who="roland"] img, .phone.roland .face, .phone.roland .cosmo-hero img { object-position: center 30%; }
   .cosmo-card .meta { min-width: 0; flex: 1; }
   .cosmo-card b { display: block; min-width: 0; font-size: 16px; line-height: 22px; font-weight: 650; letter-spacing: -0.02em; }
@@ -3160,8 +3161,8 @@
   }
   .phone.profile .profile-crop-page .indicator { background: #fff; }
   .phone.profile .profile-crop-page[hidden] { display: none; }
-  .drawer-av img, .chat-face.lu img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: inherit; }
-  .drawer-av.has-photo, .chat-face.lu.has-photo { overflow: hidden; padding: 0; }
+  .drawer-av img, .chat-face img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block; border-radius: inherit; }
+  .drawer-av.has-photo, .chat-face.has-photo { overflow: hidden; padding: 0; background: #eef2f4; }
   button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
   button:focus { outline: none; }
   button:focus-visible { outline: 2px solid #9eb8c6; outline-offset: 2px; }
@@ -3386,7 +3387,7 @@
         <label class="search"><svg width="22" height="22"><use href="#i-search"/></svg><input type="search" placeholder="Search mail" aria-label="Search mail" autocomplete="off"><button class="search-clear" type="button" aria-label="Clear search" hidden><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7.5 7.5l5 5M12.5 7.5l-5 5" stroke="currentColor" stroke-width="1.33" stroke-linecap="round"/></svg></button></label>
         <div class="mail-list">
           <button class="mail-row is-unread" type="button" data-mail="roland" data-find="prof. roland lab report reply to prof. roland about the lab report received 9:12">
-            <span class="av">GR</span>
+            <span class="av"><img src="../../assets/gunther-roland-illustrated.jpg" alt=""></span>
             <span class="meta">
               <span class="mail-top"><b>Prof. Roland</b></span>
               <span class="mail-sub">Lab report</span>
@@ -3412,7 +3413,7 @@
         </div>
         <h1 class="mail-subject">Lab report</h1>
         <div class="mail-from">
-          <span class="av">GR</span>
+          <span class="av"><img src="../../assets/gunther-roland-illustrated.jpg" alt=""></span>
           <span class="who"><b>Prof. Roland</b></span>
           <time>9:12</time>
         </div>
@@ -3460,7 +3461,7 @@
         </div>
         <label class="search"><svg width="22" height="22"><use href="#i-search"/></svg><input type="search" placeholder="Search chats" aria-label="Search chats" autocomplete="off"><button class="search-clear" type="button" aria-label="Clear search" hidden><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7.5 7.5l5 5M12.5 7.5l-5 5" stroke="currentColor" stroke-width="1.33" stroke-linecap="round"/></svg></button></label>
         <p class="chat-miss" hidden></p>
-        <div class="row go" data-chat="roland"><span class="av">GR</span><span class="meta"><b>Prof. Roland's avatar</b><small>Got it — working on “但是此时”.</small></span><span class="time">5:20</span></div>
+        <div class="row go" data-chat="roland"><span class="av"><img src="../../assets/gunther-roland-illustrated.jpg" alt=""></span><span class="meta"><b>Prof. Roland's avatar</b><small>Got it — working on “但是此时”.</small></span><span class="time">5:20</span></div>
         <div class="row go" data-chat="hip"><span class="av">HIP</span><span class="meta"><b>Heavy-ion Physics</b><small>Chris Dalton · Lecture 5 is at 2:30 in 6-120.</small></span><span class="time">2:30</span></div>
         <div class="row go" data-chat="maya"><span class="av">MC</span><span class="meta"><b>Maya Chen</b><small>The reading report is 820 / 1,500 words, due tomorrow.</small></span><span class="time">Yday</span></div>
         <div class="row go" data-chat="wuhan"><span class="av">WB</span><span class="meta"><b>Wuhan Branch Team</b><small>Hao Zou · Improved leave-approval entry in 1014.docx</small></span><span class="time">Oct 19</span></div>
@@ -3492,7 +3493,7 @@
           </div>
         </article>
         <article class="chat-msg is-ai">
-          <span class="chat-face gr">GR</span>
+          <span class="chat-face gr has-photo"><img src="../../assets/gunther-roland-illustrated.jpg" alt=""></span>
           <div class="chat-col">
             <div class="chat-meta"><span class="who">Prof. Roland's avatar</span><span class="twin">Avatar</span><time>5:20 PM</time></div>
             <div class="chat-bubble">
@@ -4191,7 +4192,7 @@
 <div class="scroll cosmo-show" data-who="roland">
         <div class="cs-cover"><img src="cosmo/gunther-roland-real.jpg" alt=""></div>
         <div class="cs-head">
-          <img class="cs-av" src="cosmo/gunther-roland-real.jpg" alt="">
+          <img class="cs-av" src="../../assets/gunther-roland-illustrated.jpg" alt="">
           <div class="cs-id">
             <h1>Gunther Roland<span class="cs-verified" aria-hidden="true"><svg viewBox="0 0 1024 1024" aria-hidden="true"><path fill="#5396FF" d="M956.672 459.776L862.72 397.568c-16.64-11.008-24.832-30.976-20.992-50.688l22.272-110.592c4.096-20.736-2.304-42.24-17.152-57.344-15.104-15.104-36.352-21.504-57.344-17.152l-110.592 22.272c-19.712 4.096-39.424-4.352-50.688-20.992L565.76 69.12c-11.776-17.664-31.488-28.16-52.736-28.16s-40.96 10.496-52.736 28.16l-62.464 93.952c-11.008 16.64-30.976 24.832-50.688 20.992l-110.592-22.272c-20.736-4.096-42.24 2.304-57.344 17.152-15.104 15.104-21.504 36.352-17.152 57.344l22.272 110.592c3.84 19.712-4.352 39.424-20.992 50.688l-93.952 62.464c-17.664 11.776-28.16 31.488-28.16 52.736s10.496 40.96 28.16 52.736l93.952 62.464c16.64 11.008 24.832 30.976 20.992 50.688l-22.272 110.592c-4.096 20.736 2.304 42.24 17.152 57.344 15.104 15.104 36.352 21.504 57.344 17.152l110.592-22.272c19.712-4.096 39.424 4.352 50.688 20.992l62.464 93.952c11.776 17.664 31.488 28.16 52.736 28.16s40.96-10.496 52.736-28.16l62.464-93.952c11.008-16.64 30.976-24.832 50.688-20.992l110.592 22.272c20.736 4.096 42.24-2.304 57.344-17.152 15.104-15.104 21.504-36.352 17.152-57.344l-22.272-110.592c-3.84-19.712 4.352-39.424 20.992-50.688l93.952-62.464c17.664-11.776 28.16-31.488 28.16-52.736s-10.496-41.216-28.16-52.992z m-249.344-22.016l-211.456 215.04c-5.888 6.144-13.824 9.216-22.016 9.216-7.168 0-14.592-2.56-20.224-7.68l-138.24-122.112c-12.8-11.264-13.824-30.72-2.816-43.264 11.264-12.8 30.72-13.824 43.264-2.816l116.48 102.912 190.976-194.304c11.776-12.032 31.232-12.288 43.52-0.256 12.288 11.52 12.288 30.976 0.512 43.264z"/></svg></span></h1>
             <p class="cs-sub">Heavy-ion physics · MIT</p>
@@ -5506,7 +5507,7 @@ function ensureLuoChat() {
   const row = document.createElement("div");
   row.className = "row";
   row.dataset.chat = "luo";
-  row.innerHTML = '<span class="av">骆</span><span class="meta"><b>骆王宇</b><small>Added.</small></span><span class="time">Now</span>';
+  row.innerHTML = '<span class="av"><img src="../../assets/luo-wangyu.png" alt=""></span><span class="meta"><b>骆王宇</b><small>Added.</small></span><span class="time">Now</span>';
   chats.querySelector(".search").after(row);
   if (typeof filterChats === "function") filterChats();
   if (!sim) return;
@@ -5600,7 +5601,7 @@ if (sim) {
   const groupPick = new Set();
   const groupCandidates = () => {
     const people = [
-      { id: "roland", name: "Prof. Roland's avatar", mark: "GR" },
+      { id: "roland", name: "Prof. Roland's avatar", mark: "GR", img: "../../assets/gunther-roland-illustrated.jpg" },
       { id: "maya", name: "Maya Chen", mark: "MC" },
     ];
     if (friendAdded.has("luo")) people.push({ id: "luo", name: "骆王宇", mark: "骆", img: "../../assets/luo-wangyu.png" });
@@ -6235,7 +6236,7 @@ if (sim) {
   const followedCosmo = new Set();
   const cosmoFollowers = new Set();
   const meFollowPeople = {
-    roland: { name: "Gunther Roland", sub: "Heavy-ion physics · MIT", img: "cosmo/gunther-roland-real.jpg" },
+    roland: { name: "Gunther Roland", sub: "Heavy-ion physics · MIT", img: "../../assets/gunther-roland-illustrated.jpg" },
     luo: { name: "骆王宇", sub: "Skincare", img: "../../assets/luo-wangyu.png" },
     jiaqi: { name: "Jiaqi Li", sub: "Product · Notes", mark: "J", tone: "mint" },
     doudou: { name: "Doudou", sub: "", mark: "D", tone: "sky" },
@@ -8249,6 +8250,22 @@ if (sim) {
     article.appendChild(col);
     return article;
   };
+  const paintPeerFace = (face, person) => {
+    const src = person.face === "gr"
+      ? "../../assets/gunther-roland-illustrated.jpg"
+      : person.face === "lw"
+        ? "../../assets/luo-wangyu.png"
+        : "";
+    if (!src) {
+      face.textContent = person.mark;
+      return;
+    }
+    face.classList.add("has-photo");
+    const img = document.createElement("img");
+    img.src = src;
+    img.alt = "";
+    face.replaceChildren(img);
+  };
   const aiPeer = (model) => {
     if (model === "Prof. Roland") return { name: "Prof. Roland's avatar", mark: "GR", face: "gr", twin: true };
     if (model === "骆王宇") return { name: "骆王宇", mark: "骆", face: "lw", twin: false };
@@ -8265,7 +8282,7 @@ if (sim) {
     article.className = "chat-msg is-ai";
     const face = document.createElement("span");
     face.className = "chat-face " + peer.face;
-    face.textContent = peer.mark;
+    paintPeerFace(face, peer);
     const col = document.createElement("div");
     col.className = "chat-col";
     const meta = document.createElement("div");
@@ -8390,7 +8407,7 @@ if (sim) {
     article.className = "chat-msg";
     const face = document.createElement("span");
     face.className = "chat-face " + person.face;
-    face.textContent = person.mark;
+    paintPeerFace(face, person);
     const col = document.createElement("div");
     col.className = "chat-col";
     const meta = document.createElement("div");
