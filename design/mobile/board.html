@@ -2494,16 +2494,28 @@
     border-radius: 1px; background: #111; pointer-events: none;
     transition: transform 320ms cubic-bezier(.22, .8, .28, 1);
   }
-  .phone.cosmo-home .ch-feed-stage { position: relative; }
+  .phone.cosmo-home .ch-feed-stage {
+    position: relative; overflow: hidden; touch-action: pan-y;
+  }
   .phone.cosmo-home .ch-feed,
   .phone.cosmo-home .ch-feed-out,
   .phone.cosmo-home .ch-feed-stage > .cosmo-miss {
     transition: transform 320ms cubic-bezier(.22, .8, .28, 1);
   }
+  .phone.cosmo-home .ch-feed,
+  .phone.cosmo-home .ch-feed-stage > .cosmo-miss { background: #fff; }
   .phone.cosmo-home .ch-feed-out {
     position: absolute; left: 0; right: 0; top: 0;
     pointer-events: none; background: #fff;
   }
+  .phone.cosmo-home .ch-feed-stage.is-drag,
+  .phone.cosmo-home .ch-tabs.is-drag .ch-tab-ink,
+  .phone.cosmo-home .ch-feed-stage.is-drag .ch-feed,
+  .phone.cosmo-home .ch-feed-stage.is-drag .ch-feed-out,
+  .phone.cosmo-home .ch-feed-stage.is-drag > .cosmo-miss {
+    transition: none;
+  }
+  .phone.cosmo-home .ch-feed-stage.is-drag { user-select: none; }
   @media (prefers-reduced-motion: reduce) {
     .phone.cosmo-home .ch-tabs button,
     .phone.cosmo-home .ch-tab-ink,
@@ -6731,11 +6743,31 @@ if (sim) {
   const feedInk = cosmoHome.querySelector(".ch-tab-ink");
   const feedStage = cosmoHome.querySelector(".ch-feed-stage");
   const feedScroll = cosmoHome.querySelector(".scroll");
+  const feedOrder = ["follow", "discover"];
   let feedSlideTimer = 0;
-  const placeFeedInk = () => {
+  let feedDrag = null;
+  let feedPeek = null;
+  let feedPeekDir = 0;
+  let feedSettle = null;
+  let feedX = 0;
+  let feedSuppressClick = false;
+  const feedReduce = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const feedScale = () => {
+    const width = feedStage.getBoundingClientRect().width;
+    return feedStage.offsetWidth ? width / feedStage.offsetWidth : 1;
+  };
+  const feedWidth = () => feedStage.offsetWidth || 1;
+  const feedTab = (name) => feedTabs.querySelector('button[data-feed="' + name + '"]');
+  const inkAt = (tab) => tab.offsetLeft + (tab.offsetWidth - 20) / 2;
+  const placeFeedInk = (x) => {
+    if (!feedInk) return;
+    if (typeof x === "number") {
+      feedInk.style.transform = "translateX(" + x + "px)";
+      return;
+    }
     const on = feedTabs.querySelector("button.on");
-    if (!on || !feedInk) return;
-    feedInk.style.transform = "translateX(" + (on.offsetLeft + (on.offsetWidth - 20) / 2) + "px)";
+    if (!on) return;
+    feedInk.style.transform = "translateX(" + inkAt(on) + "px)";
   };
   const paintFeedTabs = (tab) => {
     cosmoFeed = tab.dataset.feed;
@@ -6746,50 +6778,242 @@ if (sim) {
     });
     placeFeedInk();
   };
+  const paintFeedLook = (name) => {
+    feedTabs.querySelectorAll("button").forEach((item) => {
+      const on = item.dataset.feed === name;
+      item.classList.toggle("on", on);
+      item.setAttribute("aria-selected", on ? "true" : "false");
+    });
+  };
+  const liveFeed = () => feedStage.querySelector(".ch-feed");
+  const setFeedShift = (x, peekDir) => {
+    feedX = x;
+    const feed = liveFeed();
+    feed.style.transform = "translateX(" + x + "px)";
+    cosmoMiss.style.transform = "translateX(" + x + "px)";
+    if (feedPeek) feedPeek.style.transform = "translateX(" + (x + peekDir * feedWidth()) + "px)";
+  };
   const clearFeedSlide = () => {
     clearTimeout(feedSlideTimer);
     feedStage.querySelectorAll(".ch-feed-out").forEach((node) => node.remove());
+    feedPeek = null;
+    feedPeekDir = 0;
+    feedSettle = null;
+    feedX = 0;
     feedStage.style.minHeight = "";
-    feedStage.querySelector(".ch-feed").style.transform = "";
+    feedStage.classList.remove("is-drag");
+    feedTabs.classList.remove("is-drag");
+    feedScroll.style.overflowY = "";
+    const feed = liveFeed();
+    feed.style.transition = "";
+    feed.style.transform = "";
+    cosmoMiss.style.transition = "";
     cosmoMiss.style.transform = "";
+    feedInk.style.transition = "";
+    paintFeedTabs(feedTab(cosmoFeed));
   };
-  const switchCosmoFeed = (tab) => {
-    if (tab.dataset.feed === cosmoFeed) return;
-    const dir = tab.dataset.feed === "discover" ? 1 : -1;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    clearFeedSlide();
-    if (reduce) {
-      paintFeedTabs(tab);
-      filterCosmo();
+  const fillPeek = (feedName) => {
+    const peek = document.createElement("div");
+    peek.className = "ch-feed-out";
+    const clone = liveFeed().cloneNode(true);
+    clone.removeAttribute("style");
+    let shown = 0;
+    clone.querySelectorAll(".cs-post").forEach((post) => {
+      const who = post.dataset.who || "";
+      const inFeed = feedName !== "follow" || followedCosmo.has(who);
+      post.hidden = !inFeed;
+      if (inFeed) shown += 1;
+    });
+    peek.appendChild(clone);
+    if (feedName === "follow" && shown === 0) {
+      const miss = document.createElement("p");
+      miss.className = "cosmo-miss";
+      miss.textContent = "No posts from people you follow.";
+      peek.appendChild(miss);
+    }
+    return peek;
+  };
+  const showFeedPeek = (targetName, dir) => {
+    feedStage.querySelectorAll(".ch-feed-out").forEach((node) => node.remove());
+    feedPeek = fillPeek(targetName);
+    feedPeekDir = dir;
+    feedStage.appendChild(feedPeek);
+    feedStage.style.minHeight = Math.max(feedStage.offsetHeight, feedPeek.offsetHeight) + "px";
+    setFeedShift(feedX, dir);
+  };
+  const settleFeed = (targetName, dir, done) => {
+    const width = feedWidth();
+    const end = done ? -dir * width : 0;
+    const toInk = inkAt(feedTab(done ? targetName : cosmoFeed));
+    feedStage.classList.remove("is-drag");
+    feedTabs.classList.remove("is-drag");
+    feedScroll.style.overflowY = "";
+    feedSettle = { targetName, dir, done };
+    if (feedReduce()) {
+      if (done) {
+        paintFeedTabs(feedTab(targetName));
+        filterCosmo();
+      }
+      clearFeedSlide();
       return;
     }
-    const outgoing = document.createElement("div");
-    outgoing.className = "ch-feed-out";
-    outgoing.appendChild(feedStage.querySelector(".ch-feed").cloneNode(true));
-    if (!cosmoMiss.hidden) {
-      const miss = cosmoMiss.cloneNode(true);
-      outgoing.appendChild(miss);
-    }
-    feedStage.style.minHeight = feedStage.offsetHeight + "px";
-    feedStage.appendChild(outgoing);
-    paintFeedTabs(tab);
-    filterCosmo();
-    const incoming = feedStage.querySelector(".ch-feed");
-    incoming.style.transition = "none";
-    cosmoMiss.style.transition = "none";
-    outgoing.style.transition = "none";
-    incoming.style.transform = "translateX(" + (dir * 100) + "%)";
-    cosmoMiss.style.transform = "translateX(" + (dir * 100) + "%)";
-    outgoing.style.transform = "translateX(0)";
-    incoming.getBoundingClientRect();
-    incoming.style.transition = "";
+    liveFeed().style.transition = "";
     cosmoMiss.style.transition = "";
-    outgoing.style.transition = "";
-    incoming.style.transform = "translateX(0)";
-    cosmoMiss.style.transform = "translateX(0)";
-    outgoing.style.transform = "translateX(" + (dir * -100) + "%)";
-    feedSlideTimer = setTimeout(clearFeedSlide, 340);
+    if (feedPeek) feedPeek.style.transition = "";
+    feedInk.style.transition = "";
+    setFeedShift(end, dir);
+    placeFeedInk(toInk);
+    if (done) paintFeedLook(targetName);
+    else paintFeedLook(cosmoFeed);
+    feedSlideTimer = setTimeout(() => {
+      if (done) {
+        paintFeedTabs(feedTab(targetName));
+        filterCosmo();
+      }
+      clearFeedSlide();
+    }, 340);
   };
+  const switchCosmoFeed = (tab) => {
+    if (!tab || tab.dataset.feed === cosmoFeed) return;
+    const targetName = tab.dataset.feed;
+    const dir = feedOrder.indexOf(targetName) > feedOrder.indexOf(cosmoFeed) ? 1 : -1;
+    clearTimeout(feedSlideTimer);
+    if (feedReduce()) {
+      paintFeedTabs(tab);
+      filterCosmo();
+      clearFeedSlide();
+      return;
+    }
+    feedX = 0;
+    showFeedPeek(targetName, dir);
+    liveFeed().style.transition = "none";
+    cosmoMiss.style.transition = "none";
+    feedPeek.style.transition = "none";
+    feedInk.style.transition = "none";
+    setFeedShift(0, dir);
+    placeFeedInk(inkAt(feedTab(cosmoFeed)));
+    liveFeed().getBoundingClientRect();
+    settleFeed(targetName, dir, true);
+  };
+  const galleryBlocksSwipe = (gallery, dx) => {
+    if (!gallery) return false;
+    const max = Math.max(0, gallery.scrollWidth - gallery.clientWidth);
+    if (max < 2) return false;
+    if (dx < 0) return gallery.scrollLeft < max - 1;
+    if (dx > 0) return gallery.scrollLeft > 1;
+    return true;
+  };
+  feedStage.addEventListener("pointerdown", (event) => {
+    if (event.button && event.button !== 0) return;
+    if (event.target.closest("input, textarea, .cs-write, .cs-find-sheet")) return;
+    if (feedPeek && !feedDrag) {
+      const current = liveFeed().getBoundingClientRect();
+      const stage = feedStage.getBoundingClientRect();
+      feedX = (current.left - stage.left) / feedScale();
+    }
+    feedSuppressClick = false;
+    feedDrag = {
+      id: event.pointerId,
+      x: event.clientX,
+      y: event.clientY,
+      originX: feedX,
+      prevX: event.clientX,
+      prevT: performance.now(),
+      lastX: event.clientX,
+      lastT: performance.now(),
+      axis: "",
+      dir: 0,
+      target: "",
+      gallery: event.target.closest(".cs-gallery"),
+      moved: false
+    };
+  });
+  feedStage.addEventListener("pointermove", (event) => {
+    if (!feedDrag || event.pointerId !== feedDrag.id) return;
+    const scale = feedScale();
+    const dx = (event.clientX - feedDrag.x) / scale;
+    const dy = (event.clientY - feedDrag.y) / scale;
+    if (!feedDrag.axis) {
+      if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+      if (Math.abs(dy) > Math.abs(dx)) {
+        feedDrag.axis = "y";
+        return;
+      }
+      if (galleryBlocksSwipe(feedDrag.gallery, dx)) {
+        feedDrag.axis = "gallery";
+        return;
+      }
+      feedDrag.axis = "x";
+      clearTimeout(feedSlideTimer);
+      feedSlideTimer = 0;
+      if (feedSettle && feedPeek) {
+        feedDrag.dir = feedPeekDir;
+        feedDrag.target = feedSettle.done ? feedSettle.targetName : (feedOrder[feedOrder.indexOf(cosmoFeed) + feedPeekDir] || "");
+        if (!feedDrag.target) feedDrag.target = feedSettle.targetName;
+        feedDrag.originX = feedX;
+        feedDrag.x = event.clientX;
+      } else {
+        feedDrag.dir = dx > 0 ? -1 : 1;
+        feedDrag.target = feedOrder[feedOrder.indexOf(cosmoFeed) + feedDrag.dir] || "";
+        feedDrag.originX = 0;
+      }
+      feedStage.classList.add("is-drag");
+      feedTabs.classList.add("is-drag");
+      feedScroll.style.overflowY = "hidden";
+      feedInk.style.transition = "none";
+      liveFeed().style.transition = "none";
+      cosmoMiss.style.transition = "none";
+      if (feedDrag.target && (!feedPeek || feedPeekDir !== feedDrag.dir)) showFeedPeek(feedDrag.target, feedDrag.dir);
+      else if (feedPeek) setFeedShift(feedX, feedPeekDir);
+      try { feedStage.setPointerCapture(event.pointerId); } catch (err) {}
+    }
+    if (feedDrag.axis !== "x") return;
+    event.preventDefault();
+    feedDrag.moved = true;
+    feedDrag.prevX = feedDrag.lastX;
+    feedDrag.prevT = feedDrag.lastT;
+    feedDrag.lastX = event.clientX;
+    feedDrag.lastT = performance.now();
+    let x = feedDrag.originX + (event.clientX - feedDrag.x) / scale;
+    if (!feedDrag.target) x *= 0.28;
+    else if (feedDrag.dir < 0) x = Math.max(0, x);
+    else x = Math.min(0, x);
+    const width = feedWidth();
+    x = Math.max(-width, Math.min(width, x));
+    setFeedShift(x, feedDrag.dir || 1);
+    if (feedDrag.target) {
+      const progress = Math.min(1, Math.abs(x) / width);
+      const from = inkAt(feedTab(cosmoFeed));
+      const to = inkAt(feedTab(feedDrag.target));
+      placeFeedInk(from + (to - from) * progress);
+      paintFeedLook(progress > 0.5 ? feedDrag.target : cosmoFeed);
+    }
+  }, { passive: false });
+  const endFeedDrag = (event) => {
+    if (!feedDrag || (event && event.pointerId !== feedDrag.id)) return;
+    const drag = feedDrag;
+    feedDrag = null;
+    if (drag.axis !== "x") {
+      if (feedSettle && feedPeek) settleFeed(feedSettle.targetName, feedSettle.dir, feedSettle.done);
+      else if (feedPeek && !feedSlideTimer) clearFeedSlide();
+      return;
+    }
+    feedSuppressClick = drag.moved;
+    const width = feedWidth();
+    const dt = Math.max(16, performance.now() - drag.prevT);
+    const vx = (drag.lastX - drag.prevX) / feedScale() / dt;
+    const flicked = drag.target && ((drag.dir < 0 && vx > 0.45) || (drag.dir > 0 && vx < -0.45));
+    const passed = drag.target && Math.abs(feedX) > width * 0.28;
+    settleFeed(drag.target || cosmoFeed, drag.dir || 1, Boolean(flicked || passed));
+  };
+  feedStage.addEventListener("pointerup", endFeedDrag);
+  feedStage.addEventListener("pointercancel", endFeedDrag);
+  feedStage.addEventListener("click", (event) => {
+    if (!feedSuppressClick) return;
+    feedSuppressClick = false;
+    event.preventDefault();
+    event.stopPropagation();
+  }, true);
   placeFeedInk();
   feedTabs.querySelectorAll("button").forEach((tab) => {
     tab.addEventListener("click", () => switchCosmoFeed(tab));
