@@ -2327,6 +2327,30 @@
     scroll-padding-right: 16px;
   }
   .phone.cosmo-home .ch-head { display: flex; align-items: center; gap: 8px; }
+  .phone.cosmo-home .ch-more {
+    flex: none; width: 32px; height: 32px; margin-right: -6px;
+    border: 0; background: transparent; color: #536471;
+    display: grid; place-items: center; padding: 0;
+  }
+  .phone.cosmo-home .ch-more svg { width: 18px; height: 18px; display: block; }
+  .phone.cosmo-home .ch-more:active { transform: scale(0.96); }
+  .phone.cosmo-home .ch-more-card {
+    position: absolute; z-index: 18; min-width: 148px;
+    padding: 6px; border-radius: 12px; background: #fff;
+    box-shadow: 0 8px 24px rgba(15, 20, 25, .12), 0 0 0 1px rgba(15, 20, 25, .06);
+  }
+  .phone.cosmo-home .ch-more-card[hidden] { display: none; }
+  .phone.cosmo-home .ch-more-card button {
+    width: 100%; min-height: 40px; padding: 0 10px;
+    border: 0; border-radius: 8px; background: transparent;
+    display: flex; align-items: center; gap: 8px;
+    color: #0f1419; font: inherit; font-size: 14px; line-height: 20px; text-align: left;
+  }
+  .phone.cosmo-home .ch-more-card button svg { width: 18px; height: 18px; flex: none; color: #536471; }
+  .phone.cosmo-home .ch-more-card button:active { background: #f3f4f6; }
+  @media (prefers-reduced-motion: reduce) {
+    .phone.cosmo-home .ch-more:active { transform: none; }
+  }
   .phone.cosmo-home .ch-who {
     display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1;
     border: 0; background: transparent; padding: 0; color: inherit; font: inherit; text-align: left;
@@ -6003,6 +6027,65 @@ if (sim) {
     if (!commentBtn) return;
     commentBtn.addEventListener("click", () => openReplySheet(post, commentBtn));
   });
+  const moreCard = document.createElement("div");
+  moreCard.className = "ch-more-card";
+  moreCard.hidden = true;
+  moreCard.setAttribute("role", "menu");
+  moreCard.innerHTML = '<button type="button" role="menuitem"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 3l18 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M10.6 10.6A2 2 0 0 0 12 14a2 2 0 0 0 1.4-.6M9.9 5.1A9.8 9.8 0 0 1 12 5c5 0 8.5 4.5 9.5 7-.4 1-1.2 2.3-2.3 3.5M6.1 6.1C4.2 7.5 2.9 9.4 2.5 12c1 2.5 4.5 7 9.5 7 1.4 0 2.7-.3 3.9-.9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>不感兴趣</button><button type="button" role="menuitem"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 21V4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M5 5h11l-1.6 3.2L16 11.5H5" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>举报</button>';
+  cosmoHome.appendChild(moreCard);
+  let moreAnchor = null;
+  const closeMoreCard = () => {
+    moreCard.hidden = true;
+    moreAnchor = null;
+  };
+  const placeMoreCard = (btn) => {
+    const phoneBox = cosmoHome.getBoundingClientRect();
+    const scale = phoneBox.width / cosmoHome.offsetWidth;
+    const icon = btn.getBoundingClientRect();
+    moreCard.hidden = false;
+    const cardBox = moreCard.getBoundingClientRect();
+    const cardW = cardBox.width / scale;
+    const cardH = cardBox.height / scale;
+    const iconRight = (icon.right - phoneBox.left) / scale;
+    const iconTop = (icon.top - phoneBox.top) / scale;
+    const iconBottom = (icon.bottom - phoneBox.top) / scale;
+    let left = iconRight - cardW;
+    left = Math.max(16, Math.min(left, cosmoHome.offsetWidth - 16 - cardW));
+    const roomTop = 54 + 48 + 8;
+    let top = iconTop - 8 - cardH;
+    if (top < roomTop) top = iconBottom + 8;
+    const floor = cosmoHome.offsetHeight - 16 - cardH;
+    if (top > floor) top = Math.max(roomTop, iconTop - 8 - cardH);
+    moreCard.style.left = left + "px";
+    moreCard.style.top = top + "px";
+  };
+  cosmoHome.querySelectorAll(".cs-post .ch-head").forEach((head) => {
+    const more = document.createElement("button");
+    more.className = "ch-more";
+    more.type = "button";
+    more.setAttribute("aria-label", "More");
+    more.setAttribute("aria-haspopup", "menu");
+    more.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="6" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="18" cy="12" r="1.7"/></svg>';
+    head.appendChild(more);
+    more.addEventListener("click", (event) => {
+      event.stopPropagation();
+      if (moreAnchor === more && !moreCard.hidden) {
+        closeMoreCard();
+        return;
+      }
+      moreAnchor = more;
+      placeMoreCard(more);
+    });
+  });
+  moreCard.querySelectorAll("button").forEach((btn) => {
+    btn.addEventListener("click", () => closeMoreCard());
+  });
+  cosmoHome.addEventListener("pointerdown", (event) => {
+    if (moreCard.hidden) return;
+    if (moreCard.contains(event.target) || event.target.closest(".ch-more")) return;
+    closeMoreCard();
+  });
+  cosmoFeedScroll.addEventListener("scroll", closeMoreCard, { passive: true });
   const mailPage = document.querySelector(".phone.mail");
   const mailQuery = mailPage.querySelector("input");
   const mailMiss = mailPage.querySelector(".mail-miss");
