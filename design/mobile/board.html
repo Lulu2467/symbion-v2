@@ -196,7 +196,7 @@
     height: 100%;
     border-radius: 0;
     box-shadow: none;
-    transform: none;
+    transform: translateZ(0);
     display: flex;
     flex-direction: column;
   }
@@ -219,7 +219,10 @@
   }
   .row.go { cursor: pointer; }
   .row.go:active { background: #f4f5f6; }
-  .status { height: 54px; display: flex; align-items: flex-end; justify-content: space-between; padding: 0 24px 8px; font-size: 15px; font-weight: 600; letter-spacing: -0.02em; }
+  .status { position: relative; z-index: 9; height: 54px; display: flex; align-items: flex-end; justify-content: space-between; padding: 0 24px 8px; font-size: 15px; font-weight: 600; letter-spacing: -0.02em; background: #fff; }
+  .phone.chats .status, .phone.create-group .status, .phone.group-info .status, .phone.profile .status, .phone.settings .status { background: #FAFAFA; }
+  .phone.schedule .status { background: #f3f4f6; }
+  .phone.add-avatar .status, .phone.add-person .status, .phone.added .status, .phone.login .status, .phone.onboard .status { background: #d9eef6; }
   .status-r { display: flex; align-items: center; gap: 6px; }
   .scroll { height: 790px; padding: 2px 20px 118px; scrollbar-width: none; }
   .scroll::-webkit-scrollbar,
@@ -1736,12 +1739,13 @@
   .cs-cover img { width: 100%; height: 100%; object-fit: cover; object-position: center 0%; display: block; }
   .phone.roland .cs-cover { height: 228px; background: #e4d3c0; }
   .phone.roland .cs-cover img { object-fit: contain; object-position: center top; }
-  .cs-cover .back {
-    position: absolute; left: 12px; top: 10px; width: 32px; height: 32px;
-    border: 0; border-radius: 16px; background: rgba(255,255,255,.88); color: #1a1d21;
+  .phone.cosmo > .back, .phone.roland > .back {
+    position: absolute; left: 12px; top: 64px; width: 32px; height: 32px; z-index: 8;
+    margin: 0; border: 0; border-radius: 16px; background: rgba(255,255,255,.88); color: #1a1d21;
     display: grid; place-items: center;
+    transition: transform 180ms ease-out;
   }
-  .cs-cover .back::before { content: ""; position: absolute; inset: -6px; }
+  .phone.cosmo > .back::before, .phone.roland > .back::before { content: ""; position: absolute; inset: -6px; }
   .cs-head { display: flex; align-items: flex-start; gap: 12px; padding: 0 16px 12px; margin-top: -28px; position: relative; }
   .cs-av {
     width: 72px; height: 72px; border-radius: 36px; object-fit: cover; object-position: center 20%;
@@ -1950,6 +1954,9 @@
   .cs-post-bar {
     display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px;
     align-items: center; height: 48px; padding: 0 8px; flex: none;
+    position: sticky; top: 0; z-index: 6; background: #fff;
+    margin-left: -16px; margin-right: -16px;
+    transition: transform 180ms ease-out;
   }
   .cs-post-bar b { text-align: center; font-size: 17px; line-height: 22px; font-weight: 700; color: #0f1419; }
   .cs-post-back {
@@ -1959,8 +1966,9 @@
   .cs-post-back svg { width: 22px; height: 22px; display: block; }
   .cs-post-scroll {
     flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none;
-    padding: 4px 16px 12px;
+    padding: 0 16px 12px;
   }
+  .cs-post-author { padding-top: 4px; }
   .cs-post-scroll::-webkit-scrollbar { display: none; }
   .cs-post-author {
     display: flex; align-items: center; gap: 10px;
@@ -2158,9 +2166,84 @@
     transform: translateY(calc(100% + 28px));
     pointer-events: none;
   }
+  .phone .scroll > .navline,
+  .phone .scroll > .head,
+  .phone .scroll > .sched-head,
+  .phone.thread .navline,
+  .cs-find-bar {
+    position: sticky; top: 0; z-index: 6;
+    transition: transform 180ms ease-out;
+  }
+  .phone.chats .scroll > .head,
+  .phone.create-group .scroll > .navline,
+  .phone.group-info .scroll > .navline,
+  .phone.profile .scroll > .navline,
+  .phone.settings .scroll > .navline { background: #FAFAFA; }
+  .phone.mail .scroll > .navline,
+  .phone.mail-detail .scroll > .navline,
+  .phone.history .scroll > .navline,
+  .phone.thread .navline,
+  .phone.add-avatar .scroll > .navline,
+  .phone.add-person .scroll > .navline,
+  .phone.added .scroll > .navline,
+  .cs-find-bar { background: #fff; }
+  .phone.schedule .scroll > .sched-head { background: #f3f4f6; }
+  .phone.chats .scroll > .head,
+  .phone.create-group .scroll > .navline,
+  .phone.add-avatar .scroll > .navline,
+  .phone.add-person .scroll > .navline,
+  .phone.added .scroll > .navline {
+    margin-left: -20px; margin-right: -20px;
+    padding-left: 20px; padding-right: 20px;
+  }
+  .phone.history .scroll > .navline {
+    margin-left: -16px; margin-right: -16px;
+    padding-left: 16px; padding-right: 16px;
+  }
+  .phone.add-avatar .scroll > .navline,
+  .phone.add-person .scroll > .navline,
+  .phone.added .scroll > .navline { background: #eef6f9; }
+  .phone.onboard .onboard-bar {
+    position: sticky; top: 0; z-index: 6;
+    margin: 0 -20px 28px; padding: 8px 20px;
+    background: #eef6f9;
+    transition: transform 180ms ease-out;
+  }
+  .phone.group-info .gi-page .navline {
+    position: sticky; top: 0; z-index: 6; background: #FAFAFA;
+    transition: transform 180ms ease-out;
+  }
+  .phone.me > .me-more {
+    position: absolute; left: 12px; top: 64px; z-index: 8;
+    transition: transform 180ms ease-out;
+  }
+  .phone.chrome-away .scroll > .navline,
+  .phone.chrome-away .scroll > .head,
+  .phone.chrome-away .scroll > .sched-head,
+  .phone.chrome-away .ch-top,
+  .phone.chrome-away > .back,
+  .phone.chrome-away > .me-more,
+  .phone.chrome-away .onboard-bar,
+  .cs-post-page.chrome-away .cs-post-bar,
+  .cs-find-sheet.chrome-away .cs-find-bar,
+  .gi-page.chrome-away .navline {
+    transform: translateY(calc(-100% - 16px));
+    pointer-events: none;
+  }
   @media (prefers-reduced-motion: reduce) {
     .phone.cosmo-home .ch-top,
-    .phone.cosmo-home .tab-dock { transition: none; }
+    .phone.cosmo-home .tab-dock,
+    .phone .scroll > .navline,
+    .phone .scroll > .head,
+    .phone .scroll > .sched-head,
+    .phone.thread .navline,
+    .phone.cosmo > .back,
+    .phone.roland > .back,
+    .phone.me > .me-more,
+    .phone.onboard .onboard-bar,
+    .phone.group-info .gi-page .navline,
+    .cs-post-bar,
+    .cs-find-bar { transition: none; }
   }
   .phone.cosmo-home .ch-tabs { display: flex; align-items: center; gap: 8px; }
   .phone.cosmo-home .ch-tabs button {
@@ -2212,6 +2295,7 @@
   .cs-find-bar {
     display: flex; align-items: center; gap: 8px;
     min-height: 52px; padding: 4px 12px 4px 4px; flex: none;
+    background: #fff;
   }
   .cs-find-back {
     width: 44px; height: 44px; border: 0; background: transparent; color: #111;
@@ -2223,8 +2307,10 @@
   }
   .cs-find-scroll {
     flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none;
-    padding: 8px 16px 28px;
+    padding: 0 0 28px;
   }
+  .cs-find-scroll > :not(.cs-find-bar) { margin-left: 16px; margin-right: 16px; }
+  .cs-find-history, .cs-find-suggest { padding-top: 8px; }
   .cs-find-scroll::-webkit-scrollbar { display: none; }
   .cs-find-head {
     display: flex; align-items: center; justify-content: space-between;
@@ -2277,7 +2363,7 @@
     background: linear-gradient(180deg, #d9eef6 0%, #eef6f9 72%, #f7fbfc 100%);
   }
   .me-more {
-    position: absolute; left: 12px; top: 10px;
+    position: absolute; left: 12px; top: 64px;
     width: 32px; height: 32px; border: 0; border-radius: 16px;
     background: rgba(255,255,255,.88); color: #1a1d21;
     display: grid; place-items: center; padding: 0;
@@ -2798,8 +2884,8 @@
   }
   body[data-onboard="cosmo"] .phone.cosmo .scroll::-webkit-scrollbar,
   body[data-onboard="cosmo"] .phone.roland .scroll::-webkit-scrollbar { display: none; }
-  body[data-onboard="cosmo"] .phone.cosmo .scroll .cs-cover .back,
-  body[data-onboard="cosmo"] .phone.roland .scroll .cs-cover .back {
+  body[data-onboard="cosmo"] .phone.cosmo > .back,
+  body[data-onboard="cosmo"] .phone.roland > .back {
     z-index: 4;
   }
   .phone.onboard .people { display: flex; flex-direction: column; gap: 12px; margin-top: 8px; }
@@ -3405,12 +3491,12 @@
         <p class="cosmo-miss" hidden>No posts match.</p>
       </div>
       <div class="cs-find-sheet" hidden>
+        <div class="cs-find-scroll">
         <div class="cs-find-bar">
           <button class="cs-find-back" type="button" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M15 6L9 12l6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
           <label class="search cosmo-search"><svg width="22" height="22"><use href="#i-search"/></svg><input type="search" placeholder="Search" aria-label="Search posts" autocomplete="off"><button class="search-clear" type="button" aria-label="Clear search" hidden><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 3l6 6M9 3L3 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></label>
           <button class="cs-find-go" type="button">Search</button>
         </div>
-        <div class="cs-find-scroll">
           <section class="cs-find-history" hidden>
             <div class="cs-find-head"><b>History</b><button class="cs-find-wipe" type="button" aria-label="Clear history"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 7h14M10 7V5h4v2M8 7l.7 12h6.6L16 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
             <div class="cs-find-chips"></div>
@@ -3453,8 +3539,9 @@
   <div class="col"><p class="cap">Cosmo · 骆王宇</p>
     <section class="phone cosmo">
       <div class="status"><span>9:41</span><span class="status-r" aria-hidden="true"><svg class="sig" width="17" height="12" viewBox="0 0 17 12"><rect x="0" y="7" width="3" height="5" rx="0.6" fill="#000"/><rect x="4.5" y="5" width="3" height="7" rx="0.6" fill="#000"/><rect x="9" y="2.5" width="3" height="9.5" rx="0.6" fill="#000"/><rect x="13.5" y="0" width="3" height="12" rx="0.6" fill="#000"/></svg><svg class="bat" width="25" height="12" viewBox="0 0 25 12"><rect x="0.5" y="0.5" width="21" height="11" rx="2.5" fill="none" stroke="#000"/><rect x="2" y="2" width="16" height="8" rx="1.2" fill="#000"/><path d="M22.6 4h1.2a.8.8 0 0 1 .8.8v2.4a.8.8 0 0 1-.8.8h-1.2V4z" fill="#000"/></svg></span></div>
+      <button class="back" type="button" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
 <div class="scroll cosmo-show" data-who="luo">
-        <div class="cs-cover"><img src="../../luo/assets/luo-hero.png" alt=""><button class="back" type="button" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button></div>
+        <div class="cs-cover"><img src="../../luo/assets/luo-hero.png" alt=""></div>
         <div class="cs-head">
           <img class="cs-av" src="../../assets/luo-wangyu.png" alt="">
           <div class="cs-id">
@@ -3683,8 +3770,9 @@
   <div class="col"><p class="cap">Cosmo · Prof. Roland</p>
     <section class="phone roland">
       <div class="status"><span>9:41</span><span class="status-r" aria-hidden="true"><svg class="sig" width="17" height="12" viewBox="0 0 17 12"><rect x="0" y="7" width="3" height="5" rx="0.6" fill="#000"/><rect x="4.5" y="5" width="3" height="7" rx="0.6" fill="#000"/><rect x="9" y="2.5" width="3" height="9.5" rx="0.6" fill="#000"/><rect x="13.5" y="0" width="3" height="12" rx="0.6" fill="#000"/></svg><svg class="bat" width="25" height="12" viewBox="0 0 25 12"><rect x="0.5" y="0.5" width="21" height="11" rx="2.5" fill="none" stroke="#000"/><rect x="2" y="2" width="16" height="8" rx="1.2" fill="#000"/><path d="M22.6 4h1.2a.8.8 0 0 1 .8.8v2.4a.8.8 0 0 1-.8.8h-1.2V4z" fill="#000"/></svg></span></div>
+      <button class="back" type="button" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
 <div class="scroll cosmo-show" data-who="roland">
-        <div class="cs-cover"><img src="cosmo/gunther-roland-real.jpg" alt=""><button class="back" type="button" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button></div>
+        <div class="cs-cover"><img src="cosmo/gunther-roland-real.jpg" alt=""></div>
         <div class="cs-head">
           <img class="cs-av" src="cosmo/gunther-roland-real.jpg" alt="">
           <div class="cs-id">
@@ -3773,10 +3861,9 @@
   <div class="col"><p class="cap">Me</p>
     <section class="phone me">
       <div class="status"><span>9:41</span><span class="status-r" aria-hidden="true"><svg class="sig" width="17" height="12" viewBox="0 0 17 12"><rect x="0" y="7" width="3" height="5" rx="0.6" fill="#000"/><rect x="4.5" y="5" width="3" height="7" rx="0.6" fill="#000"/><rect x="9" y="2.5" width="3" height="9.5" rx="0.6" fill="#000"/><rect x="13.5" y="0" width="3" height="12" rx="0.6" fill="#000"/></svg><svg class="bat" width="25" height="12" viewBox="0 0 25 12"><rect x="0.5" y="0.5" width="21" height="11" rx="2.5" fill="none" stroke="#000"/><rect x="2" y="2" width="16" height="8" rx="1.2" fill="#000"/><path d="M22.6 4h1.2a.8.8 0 0 1 .8.8v2.4a.8.8 0 0 1-.8.8h-1.2V4z" fill="#000"/></svg></span></div>
+      <button class="me-more" type="button" aria-label="More" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg></button>
       <div class="scroll">
-        <div class="me-cover">
-          <button class="me-more" type="button" aria-label="More" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg></button>
-        </div>
+        <div class="me-cover"></div>
         <div class="me-head">
           <div class="me-av" aria-hidden="true">LU</div>
           <button class="me-edit" type="button" data-me="name">Edit profile</button>
@@ -4145,7 +4232,10 @@ function show(name) {
   if (name === "thread") {
     syncThreadDock();
     const threadScrollNow = document.querySelector(".phone.thread .scroll");
-    if (threadScrollNow) threadScrollNow.scrollTop = threadScrollNow.scrollHeight;
+    if (threadScrollNow) {
+      threadScrollNow.dataset.chromeLock = "1";
+      threadScrollNow.scrollTop = threadScrollNow.scrollHeight;
+    }
   }
   if (name !== "me") {
     const meDrawerNow = document.querySelector(".phone.me .me-drawer");
@@ -4154,12 +4244,18 @@ function show(name) {
     if (meMoreNow) meMoreNow.setAttribute("aria-expanded", "false");
   }
   if (name === "me" && typeof window.paintMeFollows === "function") window.paintMeFollows();
-  if (name === "cosmo-home") {
-    const home = document.querySelector(".phone.cosmo-home");
-    const homeScroll = home && home.querySelector(".scroll");
-    home?.classList.remove("chrome-away");
-    if (homeScroll) homeScroll.dataset.chromeY = String(homeScroll.scrollTop);
-  }
+  document.querySelectorAll(".phone, .cs-post-page, .cs-find-sheet").forEach((node) => {
+    node.classList.remove("chrome-away");
+  });
+  document.querySelectorAll(".phone .scroll, .cs-post-scroll, .cs-find-scroll, .gi-page-body").forEach((scroll) => {
+    scroll.dataset.chromeY = String(scroll.scrollTop || 0);
+  });
+  requestAnimationFrame(() => {
+    document.querySelectorAll(".phone .scroll, .cs-post-scroll, .cs-find-scroll, .gi-page-body").forEach((scroll) => {
+      scroll.dataset.chromeY = String(scroll.scrollTop || 0);
+      delete scroll.dataset.chromeLock;
+    });
+  });
   if (tabFor[name] === undefined) return;
   const next = tabFor[name];
   tabIndex = next;
@@ -5756,17 +5852,33 @@ if (sim) {
     show(document.querySelector(".phone.roland").dataset.back || "cosmo-home");
   });
   const cosmoHome = document.querySelector(".phone.cosmo-home");
-  const cosmoFeedScroll = cosmoHome.querySelector(".scroll");
-  cosmoFeedScroll.dataset.chromeY = "0";
-  cosmoFeedScroll.addEventListener("scroll", () => {
-    const y = cosmoFeedScroll.scrollTop;
-    const last = Number(cosmoFeedScroll.dataset.chromeY || 0);
-    const dy = y - last;
-    cosmoFeedScroll.dataset.chromeY = String(y);
-    if (y <= 4) cosmoHome.classList.remove("chrome-away");
-    else if (dy > 6) cosmoHome.classList.add("chrome-away");
-    else if (dy < -6) cosmoHome.classList.remove("chrome-away");
-  }, { passive: true });
+  const bindChromeScroll = (phone, scroll) => {
+    if (!phone || !scroll || scroll.dataset.chromeBound === "1") return;
+    scroll.dataset.chromeBound = "1";
+    scroll.dataset.chromeY = String(scroll.scrollTop || 0);
+    scroll.addEventListener("scroll", () => {
+      const y = scroll.scrollTop;
+      if (scroll.dataset.chromeLock === "1") {
+        scroll.dataset.chromeY = String(y);
+        return;
+      }
+      const last = Number(scroll.dataset.chromeY || 0);
+      const dy = y - last;
+      scroll.dataset.chromeY = String(y);
+      const host = scroll.closest(".cs-post-page, .cs-find-sheet, .gi-page") || phone;
+      if (y <= 4) host.classList.remove("chrome-away");
+      else if (dy > 6) host.classList.add("chrome-away");
+      else if (dy < -6) host.classList.remove("chrome-away");
+    }, { passive: true });
+  };
+  document.querySelectorAll(".phone").forEach((phone) => {
+    phone.querySelectorAll(":scope > .scroll, .scroll").forEach((scroll) => bindChromeScroll(phone, scroll));
+  });
+  const cosmoFindScroll = cosmoHome.querySelector(".cs-find-scroll");
+  bindChromeScroll(cosmoHome, cosmoFindScroll);
+  document.querySelectorAll(".phone.group-info .gi-page").forEach((page) => {
+    bindChromeScroll(page.closest(".phone"), page.querySelector(".gi-page-body"));
+  });
   const cosmoQuery = cosmoHome.querySelector("input");
   const cosmoMiss = cosmoHome.querySelector(".cosmo-miss");
   const cosmoClear = cosmoHome.querySelector(".search-clear");
@@ -5907,6 +6019,9 @@ if (sim) {
   });
   cosmoFind.addEventListener("click", () => {
     cosmoFindSheet.hidden = false;
+    cosmoFindSheet.classList.remove("chrome-away");
+    cosmoFindScroll.scrollTop = 0;
+    cosmoFindScroll.dataset.chromeY = "0";
     cosmoFind.setAttribute("aria-expanded", "true");
     paintCosmoFind();
     cosmoQuery.focus();
@@ -6189,8 +6304,9 @@ if (sim) {
     page = document.createElement("div");
     page.className = "cs-post-page";
     page.hidden = true;
-    page.innerHTML = '<div class="cs-post-bar"><button class="cs-post-back" type="button" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button><b>Post</b><span></span></div><div class="cs-post-scroll"><div class="cs-post-author"><span class="cs-post-author-face"></span><div class="cs-post-author-copy"><b></b><small></small></div><button class="cs-post-follow" type="button" hidden>Follow</button></div><p class="cs-post-body"></p><p class="cs-post-quote" hidden></p><div class="cs-post-media" hidden></div><p class="cs-post-time"></p><div class="cs-actions"></div><div class="cs-post-replies"></div></div><button class="cs-post-replybar" type="button">Post your reply</button>';
+    page.innerHTML = '<div class="cs-post-scroll"><div class="cs-post-bar"><button class="cs-post-back" type="button" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button><b>Post</b><span></span></div><div class="cs-post-author"><span class="cs-post-author-face"></span><div class="cs-post-author-copy"><b></b><small></small></div><button class="cs-post-follow" type="button" hidden>Follow</button></div><p class="cs-post-body"></p><p class="cs-post-quote" hidden></p><div class="cs-post-media" hidden></div><p class="cs-post-time"></p><div class="cs-actions"></div><div class="cs-post-replies"></div></div><button class="cs-post-replybar" type="button">Post your reply</button>';
     phone.appendChild(page);
+    bindChromeScroll(phone, page.querySelector(".cs-post-scroll"));
     page.querySelector(".cs-post-back").addEventListener("click", () => closePostPage(phone));
     page.querySelector(".cs-post-replybar").addEventListener("click", () => {
       const post = postPages.get(phone);
@@ -6213,7 +6329,10 @@ if (sim) {
     const page = ensurePostPage(phone);
     paintPostPage(phone, post);
     page.hidden = false;
-    page.querySelector(".cs-post-scroll").scrollTop = 0;
+    page.classList.remove("chrome-away");
+    const postScroll = page.querySelector(".cs-post-scroll");
+    postScroll.scrollTop = 0;
+    postScroll.dataset.chromeY = "0";
   };
   const bindPostOpen = (post) => {
     if (post.dataset.openBound === "1") return;
@@ -6299,7 +6418,7 @@ if (sim) {
     if (moreCard.contains(event.target) || event.target.closest(".ch-more")) return;
     closeMoreCard();
   });
-  cosmoFeedScroll.addEventListener("scroll", closeMoreCard, { passive: true });
+  cosmoHome.querySelector(".scroll").addEventListener("scroll", closeMoreCard, { passive: true });
   const mailPage = document.querySelector(".phone.mail");
   const mailQuery = mailPage.querySelector("input");
   const mailMiss = mailPage.querySelector(".mail-miss");
@@ -6958,6 +7077,12 @@ if (sim) {
     groupFindClear.hidden = true;
     groupHits.innerHTML = "";
     groupFindPage.hidden = false;
+    groupFindPage.classList.remove("chrome-away");
+    const findBody = groupFindPage.querySelector(".gi-page-body");
+    if (findBody) {
+      findBody.scrollTop = 0;
+      findBody.dataset.chromeY = "0";
+    }
     groupFindField.focus();
   });
   groupPhone.querySelector('[data-gi="find"]').addEventListener("click", () => groupPhone.querySelector(".gi-search").click());
