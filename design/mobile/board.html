@@ -2023,7 +2023,7 @@
   .cs-reply-compose textarea::placeholder { color: #656d76; }
   .cs-post-page {
     position: absolute; left: 0; right: 0; top: 54px; bottom: 0;
-    z-index: 22; background: #fff;
+    z-index: 26; background: #fff;
     display: flex; flex-direction: column;
   }
   .cs-post-page[hidden] { display: none; }
@@ -2473,17 +2473,8 @@
     color: #1a1d21; font: inherit; font-size: 14px; line-height: 20px;
     text-align: left;
   }
-  .cs-find-hits { display: flex; flex-direction: column; }
-  .cs-find-hit {
-    display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
-    width: 100%; padding: 12px 0; border: 0; border-bottom: 1px solid #f3f4f6;
-    background: transparent; text-align: left; font: inherit; color: #1a1d21;
-  }
-  .cs-find-hit b { font-size: 15px; line-height: 20px; font-weight: 650; }
-  .cs-find-hit span {
-    max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-    color: #3d434a; font-size: 14px; line-height: 20px;
-  }
+  .cs-find-hits { display: flex; flex-direction: column; margin-left: 0; margin-right: 0; }
+  .cs-find-hits .cs-post { padding-top: 12px; padding-bottom: 4px; border-bottom: 1px solid #f3f4f6; }
   .cs-find-miss { margin: 18px 0 0; color: #656d76; font-size: 14px; }
   .cs-find-history[hidden], .cs-find-suggest[hidden], .cs-find-hits[hidden], .cs-find-miss[hidden] { display: none; }
   .note { margin-top: 12px; background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 16px rgba(0,0,0,.04), 0 1px 2px rgba(0,0,0,.03); }
@@ -2616,7 +2607,7 @@
   .phone.cosmo-home .ch-more svg { width: 18px; height: 18px; display: block; }
   .phone.cosmo-home .ch-more:active { transform: scale(0.96); }
   .phone.cosmo-home .ch-more-card {
-    position: absolute; z-index: 18; min-width: 168px; width: max-content;
+    position: absolute; z-index: 28; min-width: 168px; width: max-content;
     padding: 6px; border-radius: 12px; background: #fff;
     box-shadow: 0 8px 24px rgba(15, 20, 25, .12), 0 0 0 1px rgba(15, 20, 25, .06);
   }
@@ -6095,21 +6086,64 @@ if (sim) {
       cosmoFeedPosts().forEach((post) => {
         if (!(post.dataset.find || "").toLowerCase().includes(q)) return;
         hits += 1;
-        const row = document.createElement("button");
-        row.type = "button";
-        row.className = "cs-find-hit";
-        const name = document.createElement("b");
-        name.textContent = cosmoPostName(post);
-        const title = document.createElement("span");
-        title.textContent = cosmoPostTitle(post);
-        row.append(name, title);
-        row.addEventListener("click", () => {
-          rememberCosmoQuery(raw);
-          closeCosmoFind(false);
-          post.hidden = false;
-          post.scrollIntoView({ block: "center" });
+        const card = post.cloneNode(true);
+        card.hidden = false;
+        delete card.dataset.openBound;
+        const gallery = card.querySelector(".cs-gallery");
+        if (gallery) delete gallery.dataset.bound;
+        card.querySelectorAll("[data-open]").forEach((btn) => {
+          btn.addEventListener("click", (event) => {
+            event.stopPropagation();
+            const source = post.querySelector('[data-open="' + btn.dataset.open + '"]');
+            if (source) source.click();
+          });
         });
-        cosmoFindHits.appendChild(row);
+        const more = card.querySelector(".ch-more");
+        if (more) more.addEventListener("click", (event) => {
+          event.stopPropagation();
+          if (moreAnchor === more && !moreCard.hidden) {
+            closeMoreCard();
+            return;
+          }
+          moreAnchor = more;
+          placeMoreCard(more);
+        });
+        card.querySelectorAll(".cs-actions button").forEach((btn) => {
+          btn.addEventListener("click", (event) => {
+            event.stopPropagation();
+            const label = btn.getAttribute("aria-label");
+            const source = [...post.querySelectorAll(".cs-actions button")].find((item) => item.getAttribute("aria-label") === label);
+            if (!source) return;
+            if (label === "Comments") openReplySheet(post);
+            else source.click();
+            if (label === "Like") {
+              btn.className = source.className;
+              btn.setAttribute("aria-pressed", source.getAttribute("aria-pressed") || "false");
+              const from = source.querySelector("span");
+              const to = btn.querySelector("span");
+              if (from && to) to.textContent = from.textContent;
+            }
+          });
+        });
+        let startX = 0;
+        let startY = 0;
+        let dragged = false;
+        card.addEventListener("pointerdown", (event) => {
+          startX = event.clientX;
+          startY = event.clientY;
+          dragged = false;
+        });
+        card.addEventListener("pointermove", (event) => {
+          if (Math.abs(event.clientX - startX) > 8 || Math.abs(event.clientY - startY) > 8) dragged = true;
+        });
+        card.addEventListener("click", (event) => {
+          if (dragged) return;
+          if (event.target.closest("button, a, input, textarea, .ch-more")) return;
+          rememberCosmoQuery(raw);
+          openPostPage(post);
+        });
+        if (card.classList.contains("has-gallery")) bindGallery(card);
+        cosmoFindHits.appendChild(card);
       });
     }
     cosmoFindMiss.hidden = !searching || hits > 0;
