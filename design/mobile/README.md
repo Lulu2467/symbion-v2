@@ -24,7 +24,7 @@
 - 帖子图片缩小：方图 168px，竖图 144×192，多图每张 132×176。
 - Cosmo 的第一栏是 Spotlight，放主人自己的帖子和被精选的帖子。第二栏是 Threads，放所有人在这个 Cosmo 发的帖子。
 - Follow 在人的头像旁边。下面是 AI avatar：更小的头像、自己的名字、简介、Token 倍率和订阅价格。还没订阅时是 + Add，点开选择 One month 或 Auto-renew monthly，订阅后变成 Chat。加好友里搜到 avatar 也走同一个订阅。订阅和 Follow 互不影响。价格和额度暂用会上举的例子：$3/月，含 3M tokens。
-- 分组叫 Team。Chats 里自己所在的 Team 和其他会话一样平铺，不缩进、不画连线。Groups 页上面是群，下面是 Teams，每人只能加入一个。
+- 分组叫 Team。Chats 里自己所在的 Team 和其他会话一样平铺。Groups 页上面是群，下面是 Teams，每人只能加入一个。Teams 和其他行一样平铺，不画连线。
 - Me 是个人信息和设置。一排小按钮进入 My Cosmo、My posts 和 Saved，下面是 Profile 和 Settings。
 
 底栏三项：Chats · Cosmo · Me，只显示图标。底栏是居中的短白胶囊，不铺满屏幕。当前项是一块几乎贴满栏高的浅灰胶囊，图标填成黑色，点选时这块胶囊滑过去。没选中的是灰色线稿。Chats 是气泡，Cosmo 是行星，Me 是圆头带肩的人。Cosmo 选中时行星换成实心。点 Cosmo 进列表，列表上留着底栏，没有返回键。点进某个人的 Cosmo 后底栏收起，返回回到列表原来的位置。
