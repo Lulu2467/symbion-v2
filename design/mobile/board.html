@@ -151,6 +151,7 @@
   body[data-shot="cosmo-entry"] .phone.cosmo-entry,
   body[data-shot="cosmo"] .phone.cosmo,
   body[data-shot="roland"] .phone.roland,
+  body[data-shot="person"] .phone.person,
   body[data-shot="history"] .phone.history,
   body[data-shot="schedule"] .phone.schedule,
   body[data-shot="mail"] .phone.mail,
@@ -1729,29 +1730,38 @@
     .phone.cosmo-entry .luo-enter:active { transform: none; }
   }
 
-  .phone.roland, .phone.cosmo { background: #fff; }
+  .phone.roland, .phone.cosmo, .phone.person { background: #fff; }
   .phone.roland .scroll.cosmo-show,
-  .phone.cosmo .scroll.cosmo-show {
+  .phone.cosmo .scroll.cosmo-show,
+  .phone.person .scroll.cosmo-show {
     height: 790px; padding: 0 0 108px; overflow-y: auto; scrollbar-width: none; background: #fff;
   }
   .phone.roland .scroll.cosmo-show::-webkit-scrollbar,
-  .phone.cosmo .scroll.cosmo-show::-webkit-scrollbar { display: none; }
+  .phone.cosmo .scroll.cosmo-show::-webkit-scrollbar,
+  .phone.person .scroll.cosmo-show::-webkit-scrollbar { display: none; }
   .cs-cover { position: relative; height: 196px; background: #cbb79f; }
   .cs-cover img { width: 100%; height: 100%; object-fit: cover; object-position: center 0%; display: block; }
   .phone.roland .cs-cover { height: 228px; background: #e4d3c0; }
   .phone.roland .cs-cover img { object-fit: contain; object-position: center top; }
-  .phone.cosmo > .back, .phone.roland > .back {
+  .phone.cosmo > .back, .phone.roland > .back, .phone.person > .back {
     position: absolute; left: 12px; top: 64px; width: 32px; height: 32px; z-index: 8;
     margin: 0; border: 0; border-radius: 16px; background: rgba(255,255,255,.88); color: #1a1d21;
     display: grid; place-items: center;
     transition: transform 180ms ease-out;
   }
-  .phone.cosmo > .back::before, .phone.roland > .back::before { content: ""; position: absolute; inset: -6px; }
+  .phone.cosmo > .back::before, .phone.roland > .back::before, .phone.person > .back::before { content: ""; position: absolute; inset: -6px; }
   .cs-head { display: flex; align-items: flex-start; gap: 12px; padding: 0 16px 12px; margin-top: -28px; position: relative; }
   .cs-av {
     width: 72px; height: 72px; border-radius: 36px; object-fit: cover; object-position: center 20%;
     border: 3px solid #fff; background: #fff; flex: none;
   }
+  .phone.person .cs-cover { background: #eef1f4; }
+  .phone.person .cs-av.cs-me { display: grid; place-items: center; font-size: 22px; font-weight: 700; color: #1a1d21; }
+  .phone.person .cs-av.mint { background: #e5f4ee; }
+  .phone.person .cs-av.sky { background: #e7f2fa; }
+  .phone.person .cs-av.sand { background: #f3eee6; }
+  .phone.person .cs-sub:empty { display: none; }
+  .phone.person .cs-acts button { flex: none; width: 100%; }
   .cs-id { flex: 1; min-width: 0; padding-top: 32px; }
   .cs-id h1 {
     margin: 0; font-size: 20px; line-height: 24px; font-weight: 700; letter-spacing: -0.03em;
@@ -2188,9 +2198,11 @@
   .cs-post.has-gallery .ch-who img,
   .cs-post.has-gallery .cs-post-who img { transform-origin: center top; }
   .phone.cosmo .cs-post > :not(.cs-post-who),
-  .phone.roland .cs-post > :not(.cs-post-who) { margin-left: 36px; }
+  .phone.roland .cs-post > :not(.cs-post-who),
+  .phone.person .cs-post > :not(.cs-post-who) { margin-left: 36px; }
   .phone.cosmo .cs-post.has-gallery > .cs-gallery,
-  .phone.roland .cs-post.has-gallery > .cs-gallery {
+  .phone.roland .cs-post.has-gallery > .cs-gallery,
+  .phone.person .cs-post.has-gallery > .cs-gallery {
     margin-left: -16px; margin-right: -16px;
     padding: 0 16px 0 52px;
     width: calc(100% + 32px);
@@ -2199,7 +2211,7 @@
   }
   .cs-actions { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; color: #536471; font-size: 13px; font-variant-numeric: tabular-nums; }
   .phone.cosmo-home .cs-actions { width: calc(100% - 44px); }
-  .phone.cosmo .cs-actions, .phone.roland .cs-actions { width: calc(100% - 36px); }
+  .phone.cosmo .cs-actions, .phone.roland .cs-actions, .phone.person .cs-actions { width: calc(100% - 36px); }
   .cs-actions button { border: 0; background: transparent; color: inherit; font: inherit; display: inline-flex; align-items: center; gap: 4px; padding: 0; min-height: 32px; }
   .cs-actions .like.on { color: #e5484d; }
   .cs-actions .like.on svg path { fill: currentColor; }
@@ -2594,9 +2606,10 @@
     display: flex; align-items: center; gap: 12px; width: 100%;
     padding: 12px 16px; border: 0; background: transparent; text-align: left; font: inherit;
   }
-  .me-follow-row img {
+  .me-follow-row img, .me-follow-row .cs-me {
     width: 48px; height: 48px; border-radius: 24px; object-fit: cover; flex: none;
   }
+  .me-follow-row .cs-me { display: grid; place-items: center; font-size: 16px; }
   .me-follow-row img[src*="roland"] { object-position: center 20%; }
   .me-follow-copy { flex: 1; min-width: 0; }
   .me-follow-copy b {
@@ -4068,6 +4081,45 @@
             <b>Groups</b>
           </div>
           <div class="cs-group-list"></div>
+        </div>
+      </div>
+      <button class="cs-post-btn" type="button" aria-label="Post"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.001 4.00101V20.001"></path><path d="M20.001 12.001L4.00098 12.001"></path></svg></button>
+      <div class="indicator" aria-hidden="true"></div>
+    </section>
+  </div>
+  <div class="col"><p class="cap">Cosmo · Person</p>
+    <section class="phone person">
+      <div class="status"><span>9:41</span><span class="status-r" aria-hidden="true"><svg class="sig" width="17" height="12" viewBox="0 0 17 12"><rect x="0" y="7" width="3" height="5" rx="0.6" fill="#000"/><rect x="4.5" y="5" width="3" height="7" rx="0.6" fill="#000"/><rect x="9" y="2.5" width="3" height="9.5" rx="0.6" fill="#000"/><rect x="13.5" y="0" width="3" height="12" rx="0.6" fill="#000"/></svg><svg class="bat" width="25" height="12" viewBox="0 0 25 12"><rect x="0.5" y="0.5" width="21" height="11" rx="2.5" fill="none" stroke="#000"/><rect x="2" y="2" width="16" height="8" rx="1.2" fill="#000"/><path d="M22.6 4h1.2a.8.8 0 0 1 .8.8v2.4a.8.8 0 0 1-.8.8h-1.2V4z" fill="#000"/></svg></span></div>
+      <button class="back" type="button" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+      <div class="scroll cosmo-show" data-who="">
+        <div class="cs-cover"></div>
+        <div class="cs-head">
+          <span class="cs-av cs-me" aria-hidden="true"></span>
+          <div class="cs-id">
+            <h1></h1>
+            <p class="cs-sub"></p>
+          </div>
+        </div>
+        <p class="cs-stats"><span><b>0</b> Following</span><span><b>0</b> Followers</span><span><b>0</b> Likes</span></p>
+        <div class="cs-acts">
+          <button class="cs-follow-btn" type="button">Follow</button>
+        </div>
+        <div class="cs-tabs">
+          <button class="on" type="button" data-pane="threads" aria-label="Threads"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 13.001h8m-8-5h4"/><path stroke="currentColor" stroke-linecap="square" stroke-linejoin="round" stroke-width="1.5" d="M12 18.001h3c3.3 0 4.95 0 5.975-1.025S22 14.301 22 11.001v-1.5c0-3.3 0-4.95-1.025-5.975S18.3 2.501 15 2.501H9c-3.3 0-4.95 0-5.975 1.025S2 6.201 2 9.501v4.5c0 .465 0 .697.022.892a3.5 3.5 0 0 0 3.086 3.086c.195.022.428.022.892.022v2.08c0 .823 0 1.235.264 1.376s.606-.087 1.29-.543z"/></svg><span class="cs-tab-lab">Threads</span></button>
+        </div>
+        <div class="cs-pane" data-pane="threads">
+          <div class="cs-toolbar">
+            <label class="cs-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="6.25"/><path d="M16 16.5 20 20.5" stroke-linecap="round"/></svg><input type="search" placeholder="Search threads" aria-label="Search threads" autocomplete="off"></label>
+          </div>
+          <div class="cs-composer" hidden>
+            <textarea rows="3" placeholder="Write a post" aria-label="Write a post"></textarea>
+            <div class="cs-composer-actions">
+              <button class="cs-cancel" type="button">Cancel</button>
+              <button class="cs-send" type="button" disabled>Post</button>
+            </div>
+          </div>
+          <div class="cs-person-posts"></div>
+          <p class="cs-miss" hidden>No posts yet.</p>
         </div>
       </div>
       <button class="cs-post-btn" type="button" aria-label="Post"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.001 4.00101V20.001"></path><path d="M20.001 12.001L4.00098 12.001"></path></svg></button>
@@ -5831,11 +5883,131 @@ if (sim) {
   cosmoPeople.querySelectorAll('[data-open="luo"]').forEach((btn) => {
     btn.addEventListener("click", () => openLuoEntry("cosmo-home"));
   });
+  const personPhone = document.querySelector(".phone.person");
+  const personPage = personPhone.querySelector(".cosmo-show");
+  const personPosts = personPhone.querySelector(".cs-person-posts");
+  const cosmoIdForName = (name) => {
+    if (name === "骆王宇" || name === "Wangyu Luo") return "luo";
+    if (name === "Prof. Roland" || name === "Gunther Roland") return "roland";
+    if (name === "Jiaqi Li") return "jiaqi";
+    if (name === "Doudou") return "doudou";
+    if (name === "Maya" || name === "Maya Chen") return "maya";
+    const me = window.meProfile || { name: "Lulu" };
+    if (name && name === (me.name || "Lulu")) return "me";
+    return "";
+  };
+  const paintPersonPost = (source) => {
+    const article = document.createElement("article");
+    article.className = "cs-post" + (source.classList.contains("has-gallery") ? " has-gallery" : "");
+    article.dataset.who = source.dataset.who || "";
+    article.dataset.find = source.dataset.find || "";
+    const who = document.createElement("div");
+    who.className = "cs-post-who";
+    const face = source.querySelector(".ch-who img, .ch-who .cs-me");
+    if (face) who.appendChild(face.cloneNode(true));
+    const name = document.createElement("b");
+    name.textContent = (source.querySelector(".ch-copy b") || {}).textContent || "";
+    who.appendChild(name);
+    const verified = source.querySelector(".cs-verified");
+    if (verified) who.appendChild(verified.cloneNode(true));
+    article.appendChild(who);
+    source.querySelectorAll(":scope > p, :scope > img.cs-pic, :scope > .cs-gallery, :scope > .cs-pager").forEach((node) => {
+      article.appendChild(node.cloneNode(true));
+    });
+    const actions = source.querySelector(".cs-actions");
+    if (actions) article.appendChild(actions.cloneNode(true));
+    return article;
+  };
+  const paintPerson = (id) => {
+    const person = meFollowPeople[id];
+    if (!person) return;
+    personPage.dataset.who = id;
+    const face = personPage.querySelector(".cs-av");
+    face.className = "cs-av cs-me " + (person.tone || "");
+    face.textContent = person.mark || "";
+    const title = personPage.querySelector("h1");
+    title.replaceChildren(document.createTextNode(person.name));
+    const sample = cosmoPeople.querySelector('.ch-feed > .cs-post[data-who="' + id + '"] .cs-verified');
+    if (sample) title.appendChild(sample.cloneNode(true));
+    personPage.querySelector(".cs-sub").textContent = person.sub || "";
+    personPosts.replaceChildren();
+    cosmoPeople.querySelectorAll('.ch-feed > .cs-post[data-who="' + id + '"]').forEach((post) => {
+      personPosts.appendChild(paintPersonPost(post));
+    });
+    const search = personPage.querySelector(".cs-search input");
+    search.value = "";
+    const miss = personPage.querySelector(".cs-miss");
+    miss.textContent = personPosts.childElementCount ? "No threads match." : "No posts yet.";
+    miss.hidden = personPosts.childElementCount !== 0;
+    personPage.querySelectorAll(".cs-post").forEach((post) => {
+      bindPostOpen(post);
+      const like = post.querySelector(".like");
+      if (like && like.dataset.bound !== "1") {
+        like.dataset.bound = "1";
+        like.addEventListener("click", () => {
+          const n = like.querySelector("span");
+          const on = like.classList.toggle("on");
+          like.setAttribute("aria-pressed", on ? "true" : "false");
+          n.textContent = String(Number(n.textContent) + (on ? 1 : -1));
+          paintCosmoStats(personPage);
+        });
+      }
+      if (post.classList.contains("has-gallery")) bindGallery(post);
+    });
+    paintShowFollow(personPage);
+    paintCosmoStats(personPage);
+    const pane = personPage.querySelector(".cs-pane-view");
+    const openPane = personPage.querySelector('.cs-pane[data-pane="threads"]');
+    if (pane && openPane) pane.style.height = openPane.offsetHeight + "px";
+    personPage.scrollTop = 0;
+  };
+  const openCosmoPerson = (id, from) => {
+    if (id === "roland") {
+      openRoland(from);
+      return;
+    }
+    if (id === "luo") {
+      openLuoEntry(from);
+      return;
+    }
+    if (id === "me") {
+      show("me");
+      return;
+    }
+    if (!meFollowPeople[id]) return;
+    paintPerson(id);
+    personPhone.dataset.back = from || "cosmo-home";
+    show("person");
+  };
+  cosmoPeople.querySelectorAll(".ch-feed > .cs-post").forEach((post) => {
+    const id = post.dataset.who;
+    const who = post.querySelector(".ch-who");
+    if (!who || !id || who.dataset.open) return;
+    who.dataset.open = id;
+    who.setAttribute("role", "button");
+    who.tabIndex = 0;
+    who.setAttribute("aria-label", (who.querySelector("b") || {}).textContent || id);
+  });
+  cosmoPeople.addEventListener("click", (event) => {
+    const btn = event.target.closest("[data-open]");
+    if (!btn || !cosmoPeople.contains(btn)) return;
+    const id = btn.dataset.open;
+    if (id === "luo" || id === "roland") return;
+    event.preventDefault();
+    event.stopPropagation();
+    openCosmoPerson(id, "cosmo-home");
+  });
+  personPhone.querySelector(".back").addEventListener("click", () => {
+    show(personPhone.dataset.back || "cosmo-home");
+  });
   const followedCosmo = new Set();
   const cosmoFollowers = new Set();
   const meFollowPeople = {
     roland: { name: "Gunther Roland", sub: "Heavy-ion physics · MIT", img: "cosmo/gunther-roland-real.jpg" },
-    luo: { name: "骆王宇", sub: "Skincare", img: "../../assets/luo-wangyu.png" }
+    luo: { name: "骆王宇", sub: "Skincare", img: "../../assets/luo-wangyu.png" },
+    jiaqi: { name: "Jiaqi Li", sub: "Product · Notes", mark: "J", tone: "mint" },
+    doudou: { name: "Doudou", sub: "", mark: "D", tone: "sky" },
+    maya: { name: "Maya", sub: "", mark: "M", tone: "sand" }
   };
   let meFollowPane = "following";
   const meFollowsPage = document.createElement("div");
@@ -5872,9 +6044,14 @@ if (sim) {
       const person = meFollowPeople[id];
       const row = document.createElement("div");
       row.className = "me-follow-row";
-      const img = document.createElement("img");
-      img.src = person.img;
-      img.alt = "";
+      const img = document.createElement(person.img ? "img" : "span");
+      if (person.img) {
+        img.src = person.img;
+        img.alt = "";
+      } else {
+        img.className = "cs-me " + (person.tone || "");
+        img.textContent = person.mark || "";
+      }
       const copy = document.createElement("span");
       copy.className = "me-follow-copy";
       const name = document.createElement("b");
@@ -5915,10 +6092,7 @@ if (sim) {
         paintMeFollowList();
       });
       row.append(img, copy, act);
-      row.addEventListener("click", () => {
-        if (id === "roland") openRoland("me");
-        else openLuoEntry("me");
-      });
+      row.addEventListener("click", () => openCosmoPerson(id, "me"));
       list.appendChild(row);
     });
     empty.hidden = rows.length > 0;
@@ -6337,7 +6511,7 @@ if (sim) {
         });
         card.addEventListener("click", (event) => {
           if (dragged) return;
-          if (event.target.closest("button, a, input, textarea, .ch-more")) return;
+          if (event.target.closest("button, a, input, textarea, .ch-more, [data-open]")) return;
           rememberCosmoQuery(raw);
           openPostPage(post);
         });
@@ -6655,7 +6829,7 @@ if (sim) {
     page.querySelector(".cs-post-author-copy small").textContent = "";
     paintPostFollow(page, who);
     const author = page.querySelector(".cs-post-author");
-    if (who === "luo" || who === "roland") {
+    if (who === "luo" || who === "roland" || who === "jiaqi" || who === "doudou" || who === "maya" || who === "me") {
       author.dataset.cosmo = who;
       author.setAttribute("role", "button");
       author.tabIndex = 0;
@@ -6707,7 +6881,7 @@ if (sim) {
     collectComments(post).forEach((comment) => {
       const item = document.createElement("div");
       item.className = "cs-post-reply";
-      const cosmo = comment.whoName === "骆王宇" ? "luo" : comment.whoName === "Prof. Roland" ? "roland" : "";
+      const cosmo = cosmoIdForName(comment.whoName);
       if (cosmo) {
         item.dataset.cosmo = cosmo;
         item.setAttribute("role", "button");
@@ -6763,12 +6937,13 @@ if (sim) {
       if (last) last.scrollIntoView({ block: "nearest" });
     });
     const openPostCosmo = (id) => {
-      if (id !== "luo" && id !== "roland") return;
-      const from = phone.classList.contains("roland") ? "roland" : phone.classList.contains("cosmo") ? "cosmo" : "cosmo-home";
+      if (!id) return;
+      const from = phone.classList.contains("roland") ? "roland" : phone.classList.contains("cosmo") ? "cosmo" : phone.classList.contains("person") ? "person" : "cosmo-home";
       closePostPage(phone);
-      if (phone.classList.contains(id === "roland" ? "roland" : "cosmo")) return;
-      if (id === "roland") openRoland(from);
-      else openLuoEntry(from);
+      if (id === "roland" && phone.classList.contains("roland")) return;
+      if (id === "luo" && phone.classList.contains("cosmo")) return;
+      if (phone.classList.contains("person") && personPage.dataset.who === id) return;
+      openCosmoPerson(id, from);
     };
     const author = page.querySelector(".cs-post-author");
     author.addEventListener("click", (event) => {
@@ -6831,7 +7006,7 @@ if (sim) {
     });
     post.addEventListener("click", (event) => {
       if (dragged) return;
-      if (event.target.closest("button, a, input, textarea, .ch-more")) return;
+      if (event.target.closest("button, a, input, textarea, .ch-more, [data-open]")) return;
       openPostPage(post);
     });
     const commentBtn = post.querySelector('.cs-actions button[aria-label="Comments"]');
@@ -6934,6 +7109,10 @@ if (sim) {
     head.className = "ch-head";
     const who = document.createElement("div");
     who.className = "ch-who";
+    who.dataset.open = "me";
+    who.setAttribute("role", "button");
+    who.tabIndex = 0;
+    who.setAttribute("aria-label", name);
     if (me.avatar) {
       const img = document.createElement("img");
       img.src = me.avatar;
@@ -7877,8 +8056,10 @@ if (sim) {
     const paintThisFollow = () => paintShowFollow(page);
     paintThisFollow();
     followBtn.addEventListener("click", () => {
-      if (followedCosmo.has(who)) followedCosmo.delete(who);
-      else followedCosmo.add(who);
+      const id = page.dataset.who;
+      if (!id) return;
+      if (followedCosmo.has(id)) followedCosmo.delete(id);
+      else followedCosmo.add(id);
       paintHomeFollows();
       paintThisFollow();
     });
@@ -8106,10 +8287,10 @@ if (sim) {
       article.scrollIntoView({ block: "nearest" });
     });
   });
-  document.querySelectorAll(".phone.roland, .phone.cosmo").forEach((phone) => {
+  document.querySelectorAll(".phone.roland, .phone.cosmo, .phone.person").forEach((phone) => {
     const page = phone.querySelector(".cosmo-show");
     const who = page.dataset.who;
-    const back = phone.classList.contains("roland") ? "roland" : "cosmo";
+    const back = phone.classList.contains("roland") ? "roland" : phone.classList.contains("person") ? "person" : "cosmo";
     const sheet = phone.querySelector(".cs-groups");
     const list = phone.querySelector(".cs-group-list");
     const closeGroups = () => { if (sheet) sheet.hidden = true; };
