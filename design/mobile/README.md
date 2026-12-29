@@ -22,7 +22,7 @@
 - Discover 和 Following 只推荐各个 Cosmo 里的帖子，这里不能发帖。每条帖子顶上是所属的 Cosmo，发帖人放在正文下面的小字里。点帖子进入它所属的 Cosmo 并打开这条帖子，返回就是这个 Cosmo。只有点发帖人的小头像才弹出这个人的信息卡片；这个人有 Cosmo 时，卡片上有进入他 Cosmo 的按钮。Following 只显示已关注的 Cosmo 里的帖子。
 - 发帖只能在 Cosmo 里面，发出的帖子进入这个 Cosmo 的 Threads。
 - 帖子图片缩小：方图 168px，竖图 144×192，多图每张 132×176。
-- Cosmo 的第一栏是 Spotlight，放主人自己的帖子和被精选的帖子。第二栏是 Threads，放所有人在这个 Cosmo 发的帖子。
+- Cosmo 的第一栏是 Spotlight，只放主人自己发的帖子。第二栏是 Threads，放所有人在这个 Cosmo 发的帖子。
 - Follow 在人的头像旁边。下面是 AI avatar：更小的头像、自己的名字、简介、Token 倍率和订阅价格。还没订阅时是 + Add，点开选择 One month 或 Auto-renew monthly，订阅后变成 Chat。加好友里搜到 avatar 也走同一个订阅。订阅和 Follow 互不影响。价格和额度暂用会上举的例子：$3/月，含 3M tokens。
 - 分组叫 Team。Heavy-ion Physics 下面挂着自己所在的一个 Team。Groups 页上面是群，下面是 Teams，每人只能加入一个。
 - Me 是个人信息和设置。一排小按钮进入 My Cosmo、My posts 和 Saved，下面是 Profile 和 Settings。
