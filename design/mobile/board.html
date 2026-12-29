@@ -1855,7 +1855,7 @@
   .cs-cancel { background: #f3f4f6; color: #1a1d21; }
   .cs-send { background: #1a1d21; color: #fff; }
   .cs-send:disabled { opacity: .4; }
-  .cs-replies { margin-top: 10px; padding-top: 8px; border-top: 1px solid #f3f4f6; }
+  .cs-replies { display: none; }
   .cs-replies[hidden] { display: none; }
   .cs-reply { margin: 0 0 8px; font-size: 13px; line-height: 18px; color: #1a1d21; }
   .cs-reply b { font-weight: 650; margin-right: 6px; }
@@ -1929,6 +1929,16 @@
     margin: 10px 0 0; color: #656d76; font-size: 14px; line-height: 18px;
   }
   .cs-reply-to b { color: #1a1d21; font-weight: 500; }
+  .cs-reply-thread { margin-top: 4px; }
+  .cs-reply-item {
+    display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: 10px;
+    margin-top: 14px;
+  }
+  .cs-reply-item img, .cs-reply-item .cs-me {
+    width: 40px; height: 40px; border-radius: 20px; object-fit: cover;
+  }
+  .cs-reply-item b { display: block; font-size: 15px; line-height: 20px; font-weight: 650; }
+  .cs-reply-item p { margin: 4px 0 0; font-size: 15px; line-height: 21px; font-weight: 400; color: #1a1d21; }
   .cs-reply-compose { margin-top: 10px; align-items: start; }
   .cs-reply-compose textarea,
   .cs-reply-compose textarea:focus,
@@ -2320,7 +2330,7 @@
   .phone.cosmo-home .cs-me.sky { background: #e7f2fa; }
   .phone.cosmo-home .cs-me.sand { background: #f3eee6; }
   .phone.cosmo-home .cs-post .ch-quote { margin-top: 0; font-weight: 500; }
-  .phone.cosmo-home .ch-cmts { margin-top: 10px; padding: 8px 10px; border-radius: 12px; background: #f6f7f8; }
+  .phone.cosmo-home .ch-cmts { display: none; }
   .phone.cosmo-home .ch-cmt { display: flex; align-items: flex-start; gap: 8px; }
   .phone.cosmo-home .ch-cmt + .ch-cmt { margin-top: 6px; }
   .phone.cosmo-home .ch-cmt img, .phone.cosmo-home .ch-cmt .cs-me { width: 20px; height: 20px; border-radius: 10px; object-fit: cover; flex: none; font-size: 9px; }
@@ -5832,7 +5842,7 @@ if (sim) {
     sheet = document.createElement("div");
     sheet.className = "cs-reply-sheet";
     sheet.hidden = true;
-    sheet.innerHTML = '<div class="cs-reply-bar"><button class="cs-reply-cancel" type="button">Cancel</button><button class="cs-reply-send" type="button" disabled>Post</button></div><div class="cs-reply-scroll"><div class="cs-reply-origin"><span class="cs-reply-face"></span><div><div class="cs-reply-who"><b></b></div><p class="cs-reply-text"></p><p class="cs-reply-quote" hidden></p><div class="cs-reply-media" hidden></div></div></div><div class="cs-reply-compose"><span class="cs-reply-me"></span><div><p class="cs-reply-to">Replying to <b></b></p><textarea rows="3" placeholder="Post your reply" aria-label="Post your reply"></textarea></div></div></div>';
+    sheet.innerHTML = '<div class="cs-reply-bar"><button class="cs-reply-cancel" type="button">Cancel</button><button class="cs-reply-send" type="button" disabled>Post</button></div><div class="cs-reply-scroll"><div class="cs-reply-origin"><span class="cs-reply-face"></span><div><div class="cs-reply-who"><b></b></div><p class="cs-reply-text"></p><p class="cs-reply-quote" hidden></p><div class="cs-reply-media" hidden></div></div></div><div class="cs-reply-thread"></div><div class="cs-reply-compose"><span class="cs-reply-me"></span><div><p class="cs-reply-to">Replying to <b></b></p><textarea rows="3" placeholder="Post your reply" aria-label="Post your reply"></textarea></div></div></div>';
     phone.appendChild(sheet);
     const field = sheet.querySelector("textarea");
     const send = sheet.querySelector(".cs-reply-send");
@@ -5875,6 +5885,48 @@ if (sim) {
       media.appendChild(img);
     });
     media.hidden = pics.length === 0;
+    const thread = sheet.querySelector(".cs-reply-thread");
+    thread.replaceChildren();
+    const title = lines[0] ? lines[0].textContent : "";
+    const feedPost = post.querySelector(".ch-cmts")
+      ? post
+      : [...document.querySelectorAll(".phone.cosmo-home .cs-post")].find((item) => ((item.querySelector(":scope > p") || {}).textContent || "") === title);
+    const sources = [];
+    if (feedPost) sources.push(feedPost);
+    if (!sources.includes(post)) sources.push(post);
+    const seen = new Set();
+    const addComment = (avatar, whoName, text) => {
+      const key = whoName + "\n" + text;
+      if (!text || seen.has(key)) return;
+      seen.add(key);
+      const item = document.createElement("div");
+      item.className = "cs-reply-item";
+      const face = document.createElement("span");
+      paintReplyAvatar(face, avatar);
+      const body = document.createElement("div");
+      const label = document.createElement("b");
+      label.textContent = whoName;
+      const copy = document.createElement("p");
+      copy.textContent = text;
+      body.append(label, copy);
+      item.append(face, body);
+      thread.appendChild(item);
+    };
+    sources.forEach((source) => {
+      source.querySelectorAll(".ch-cmt").forEach((cmt) => {
+        const whoName = cmt.querySelector("b")?.textContent || "";
+        const full = cmt.querySelector("p")?.textContent || "";
+        const text = full.startsWith(whoName) ? full.slice(whoName.length) : full;
+        addComment(cmt.querySelector("img, .cs-me"), whoName, text);
+      });
+      source.querySelectorAll(".cs-reply").forEach((line) => {
+        const whoName = line.querySelector("b")?.textContent || "";
+        const text = (line.textContent || "").slice(whoName.length);
+        const me = window.meProfile || { name: "Lulu", avatar: "" };
+        const avatar = me.avatar ? Object.assign(document.createElement("img"), { src: me.avatar }) : null;
+        addComment(avatar, whoName, text);
+      });
+    });
     sheet.querySelector(".cs-reply-to b").textContent = name;
     const me = window.meProfile || { name: "Lulu", avatar: "" };
     const meSlot = sheet.querySelector(".cs-reply-me");
