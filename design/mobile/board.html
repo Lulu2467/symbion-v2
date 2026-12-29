@@ -1034,12 +1034,6 @@
   .row b { display: block; font-size: 15px; font-weight: 600; letter-spacing: -0.02em; }
   .row small { display: block; margin-top: 2px; color: #656d76; font-size: 13px; line-height: 18px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .meta { min-width: 0; flex: 1; }
-  .row:has(+ .row.is-team:not([hidden])) { border-bottom-color: transparent; }
-  .row.is-team { position: relative; margin-left: 22px; padding: 8px 0 12px 34px; }
-  .row.is-team::before { content: ""; position: absolute; left: 0; top: -12px; width: 24px; height: 38px; border-left: 1.5px solid #d5d9de; border-bottom: 1.5px solid #d5d9de; border-bottom-left-radius: 10px; }
-  .row.is-team .av { width: 34px; height: 34px; font-size: 11px; }
-  .row.is-team b { display: flex; align-items: center; gap: 6px; font-size: 14px; }
-  .team-tag { flex: none; padding: 0 5px; border-radius: 5px; background: #f0f1f3; color: #656d76; font-style: normal; font-size: 11px; line-height: 16px; font-weight: 600; letter-spacing: 0; }
   .cs-group-sec { margin: 0; padding: 16px 16px 4px; color: #656d76; font-size: 13px; line-height: 18px; font-weight: 600; }
   .cs-group-note { margin: 0; padding: 0 16px 4px; color: #8b9198; font-size: 12px; line-height: 16px; }
   .cs-group.is-team { position: relative; padding-left: 40px; }
@@ -3510,7 +3504,7 @@
         <p class="chat-miss" hidden></p>
         <div class="row go" data-chat="roland"><span class="av"><img src="../../assets/gunther-roland-illustrated.jpg" alt=""></span><span class="meta"><b>Prof. Roland's avatar</b><small>Got it — working on “但是此时”.</small></span><span class="time">5:20</span></div>
         <div class="row go" data-chat="hip"><span class="av">HIP</span><span class="meta"><b>Heavy-ion Physics</b><small>Chris Dalton · Lecture 5 is at 2:30 in 6-120.</small></span><span class="time">2:30</span></div>
-        <div class="row go is-team" data-chat="team" data-parent="hip"><span class="av">SN</span><span class="meta"><b>Section notes<em class="team-tag">Team</em></b><small>Maya Chen · I'll take notes on jet quenching.</small></span><span class="time">2:10</span></div>
+        <div class="row go" data-chat="team" data-parent="hip"><span class="av">SN</span><span class="meta"><b>Section notes</b><small>Maya Chen · I'll take notes on jet quenching.</small></span><span class="time">2:10</span></div>
         <div class="row go" data-chat="maya"><span class="av">MC</span><span class="meta"><b>Maya Chen</b><small>The reading report is 820 / 1,500 words, due tomorrow.</small></span><span class="time">Yday</span></div>
         <div class="row go" data-chat="wuhan"><span class="av">WB</span><span class="meta"><b>Wuhan Branch Team</b><small>Hao Zou · Improved leave-approval entry in 1014.docx</small></span><span class="time">Oct 19</span></div>
         <div class="row go" data-chat="research"><span class="av">RT</span><span class="meta"><b>Research_Test</b><small>Research will become Roland’s standalone Research Hub</small></span><span class="time">Sep 20</span></div>
@@ -9025,10 +9019,10 @@ if (sim) {
     HUMAN_CHATS.team = { title: group.name, mark: groupMark(group.name), face: "sn", group: true, parent: "hip", members: ["maya"], day: "Today", sys: "Your team in Heavy-ion Physics", messages: [] };
     humanLogs.team = [];
     const row = document.createElement("div");
-    row.className = "row go is-team";
+    row.className = "row go";
     row.dataset.chat = "team";
     row.dataset.parent = "hip";
-    row.innerHTML = '<span class="av">' + escapeChat(groupMark(group.name)) + '</span><span class="meta"><b>' + escapeChat(group.name) + '<em class="team-tag">Team</em></b><small>No messages yet.</small></span><span class="time">Now</span>';
+    row.innerHTML = '<span class="av">' + escapeChat(groupMark(group.name)) + '</span><span class="meta"><b>' + escapeChat(group.name) + '</b><small>No messages yet.</small></span><span class="time">Now</span>';
     row.addEventListener("click", () => {
       openListedChat("team");
       show("thread");

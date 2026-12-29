@@ -24,7 +24,7 @@
 - 帖子图片缩小：方图 168px，竖图 144×192，多图每张 132×176。
 - Cosmo 的第一栏是 Spotlight，放主人自己的帖子和被精选的帖子。第二栏是 Threads，放所有人在这个 Cosmo 发的帖子。
 - Follow 在人的头像旁边。下面是 AI avatar：更小的头像、自己的名字、简介、Token 倍率和订阅价格。还没订阅时是 + Add，点开选择 One month 或 Auto-renew monthly，订阅后变成 Chat。加好友里搜到 avatar 也走同一个订阅。订阅和 Follow 互不影响。价格和额度暂用会上举的例子：$3/月，含 3M tokens。
-- 分组叫 Team。Heavy-ion Physics 下面挂着自己所在的一个 Team。Groups 页上面是群，下面是 Teams，每人只能加入一个。
+- 分组叫 Team。Chats 里的 Team 会话和其他群一样平铺。退出 Heavy-ion Physics 时，这个 Team 会话一起去掉。Groups 页上面是群，下面是 Teams，每人只能加入一个。
 - Me 是个人信息和设置。头像右侧是设置图标按钮和 Edit profile，样式同为白底浅灰描边胶囊。设置图标进 Settings，Edit profile 进 Profile。下面一排小按钮进入 My Cosmo、My posts 和 Saved。
 
 底栏三项：Chats · Cosmo · Me，只显示图标。底栏是居中的短白胶囊，不铺满屏幕。当前项是一块几乎贴满栏高的浅灰胶囊，图标填成黑色，点选时这块胶囊滑过去。没选中的是灰色线稿。Chats 是气泡，Cosmo 是行星，Me 是圆头带肩的人。Cosmo 选中时行星换成实心。点 Cosmo 进列表，列表上留着底栏，没有返回键。点进某个人的 Cosmo 后底栏收起，返回回到列表原来的位置。
