@@ -2523,6 +2523,7 @@
   }
   .phone.cosmo-home .ch-feed-stage {
     position: relative; overflow: hidden; touch-action: pan-y;
+    min-height: calc(100% - 52px);
   }
   .phone.cosmo-home .ch-feed,
   .phone.cosmo-home .ch-feed-out,
@@ -7082,7 +7083,9 @@ if (sim) {
         feedDrag.x = event.clientX;
       } else {
         feedDrag.dir = dx > 0 ? -1 : 1;
-        feedDrag.target = feedOrder[feedOrder.indexOf(cosmoFeed) + feedDrag.dir] || "";
+        const index = feedOrder.indexOf(cosmoFeed);
+        feedDrag.target = feedOrder[index + feedDrag.dir] || "";
+        if (!feedDrag.target) feedDrag.target = feedOrder.find((name) => name !== cosmoFeed) || "";
         feedDrag.originX = 0;
       }
       feedStage.classList.add("is-drag");
