@@ -1056,6 +1056,7 @@
   .navline { display: flex; align-items: center; gap: 8px; min-height: 48px; }
   .navline:has(> b) { position: relative; justify-content: center; }
   .navline:has(> b) > .back { position: absolute; left: -8px; }
+  .phone.add-avatar .navline:has(> b) > .back, .phone.add-person .navline:has(> b) > .back { left: 8px; margin-left: 0; }
   .navline:has(> b) > b { width: 100%; text-align: center; pointer-events: none; }
   .navline .who { min-width: 0; flex: 1; }
   .navline .who b, .navline > b { display: block; font-size: 16px; font-weight: 650; letter-spacing: -0.02em; min-width: 0; }
@@ -1475,7 +1476,7 @@
   .phone.added .navline {
     position: relative; align-items: flex-start; min-height: 78px; padding-top: 2px;
   }
-  .phone.added .navline > .back { position: absolute; left: -12px; top: 2px; margin-left: 0; }
+  .phone.added .navline > .back { position: absolute; left: 8px; top: 2px; margin-left: 0; }
   .phone.added .added-who {
     display: flex; flex-direction: column; align-items: center; gap: 6px;
     width: 100%; padding-top: 10px;
@@ -1499,7 +1500,7 @@
       0 1px 2px rgba(28, 74, 96, 0.08);
   }
   .phone.added .navline .more {
-    position: absolute; right: -16px; top: 2px;
+    position: absolute; right: 8px; top: 2px;
     width: 44px; height: 44px; border: 0; padding: 0; background: transparent; color: #1a1d21;
     display: grid; place-items: center;
   }
@@ -4143,8 +4144,8 @@
         <p class="cs-stats"><span><b>0</b> Following</span><span><b>0</b> Followers</span><span><b>132</b> Likes</span></p>
         <div class="cs-twin">
           <span class="cs-twin-av"><img src="../../assets/gunther-roland-illustrated.jpg" alt=""><span class="cs-twin-mark" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg"><path d="M538.112 38.4c-15.36-44.544-39.936-44.544-55.296 0l-84.992 250.88c-14.848 44.544-64 93.184-108.032 108.544L40.448 482.816c-44.544 15.36-44.544 39.936 0 55.296l247.808 86.016c44.544 15.36 93.184 64.512 108.544 108.544l86.528 251.392c15.36 44.544 39.936 44.544 55.296 0l84.48-249.856c14.848-44.544 63.488-93.184 108.032-108.544l252.928-86.528c44.544-15.36 44.544-39.936 0-54.784l-248.832-83.968c-44.544-14.848-93.184-63.488-108.544-108.032-1.536-0.512-88.576-253.952-88.576-253.952z" fill="currentColor"/></svg></span></span>
-          <span class="cs-twin-id"><b>Prof. Roland's avatar<em class="cs-rate">4× Token</em></b><small>AI avatar for heavy-ion physics</small><small class="cs-twin-plan">$3/month · 3M tokens included</small></span>
-          <button class="cs-chat" type="button" aria-label="Add Prof. Roland's avatar">+ Add</button>
+          <span class="cs-twin-id"><b>Prof. Roland's avatar<em class="cs-rate">4× Token</em></b><small>AI avatar for heavy-ion physics</small><small class="cs-twin-plan">Subscribed · 3M tokens this month</small></span>
+          <button class="cs-chat" type="button" aria-label="Chat with Prof. Roland's avatar">Chat</button>
         </div>
         <div class="cs-tabs">
           <button class="on" type="button" data-pane="posts" aria-label="Spotlight"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7.5 3.5h6.2L18.5 8.3V20a1.5 1.5 0 0 1-1.5 1.5h-9.5A1.5 1.5 0 0 1 6 20V5A1.5 1.5 0 0 1 7.5 3.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M13.5 3.5V8H18" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 12h6M9 16h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span class="cs-tab-lab">Spotlight</span></button>
@@ -5280,7 +5281,7 @@ const restoreAddedFriends = () => {
   document.querySelectorAll(".phone.add-avatar, .phone.add-person").forEach(paintFriendPhone);
 };
 const friendDirectory = [
-  { id: "luo", kind: "avatar", kindLabel: "Avatar", name: "骆王宇's avatar", meta: "Skincare · $3/month · 2× Token", img: "../../assets/luo-wangyu.png", find: "骆王宇 luo wangyu skincare avatar" },
+  { id: "luo", kind: "avatar", kindLabel: "Avatar", name: "骆王宇", meta: "$3/month · 2× Token", img: "../../assets/luo-wangyu.png", find: "骆王宇 luo wangyu skincare avatar" },
   { id: "elena", kind: "person", kindLabel: "Person", name: "Elena Voss", meta: "elena@symbion.test", initials: "EV", find: "elena voss elena@symbion.test person" },
 ];
 let openFriendChat = null;
