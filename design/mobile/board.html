@@ -2027,6 +2027,34 @@
   .cs-write-file, .cs-write-cam {
     position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none;
   }
+  .cs-write-leave {
+    position: absolute; inset: 0; z-index: 4;
+    display: grid; place-items: center; padding: 16px;
+    background: rgba(17, 17, 17, .28);
+  }
+  .cs-write-leave[hidden] { display: none; }
+  .cs-write-leave-scrim {
+    position: absolute; inset: 0; border: 0; padding: 0; background: transparent;
+  }
+  .cs-write-leave-card {
+    position: relative; z-index: 1; width: min(100%, 300px);
+    padding: 20px 16px 12px; border-radius: 18px; background: #fff;
+    box-shadow: 0 16px 40px rgba(17, 17, 17, .16);
+  }
+  .cs-write-leave-title {
+    margin: 0 4px 16px; color: #111; font-size: 16px; line-height: 22px; font-weight: 650; text-align: center;
+  }
+  .cs-write-leave-card button {
+    display: block; width: 100%; height: 44px; margin: 0 0 8px; border: 0; border-radius: 12px;
+    font: inherit; font-size: 16px; line-height: 22px; font-weight: 600;
+  }
+  .cs-write-leave-card button:last-child { margin-bottom: 0; }
+  .cs-write-keep { background: #1a1d21; color: #fff; }
+  .cs-write-discard { background: transparent; color: #d70015; }
+  .cs-write-stay { background: #f3f4f6; color: #111; }
+  .cs-write-keep:active { background: #000; }
+  .cs-write-discard:active { background: #fff1f2; }
+  .cs-write-stay:active { background: #e6e8eb; }
   @media (prefers-reduced-motion: reduce) {
     .cs-write, .phone.writing .cs-write { transition: none; }
   }
@@ -3842,6 +3870,15 @@
           <input class="cs-write-file" type="file" accept="image/*" multiple tabindex="-1" aria-hidden="true">
           <input class="cs-write-cam" type="file" accept="image/*" capture="environment" tabindex="-1" aria-hidden="true">
         </div>
+        <div class="cs-write-leave" hidden>
+          <button class="cs-write-leave-scrim" type="button" aria-label="继续编辑"></button>
+          <div class="cs-write-leave-card" role="dialog" aria-modal="true" aria-label="这篇还没发出">
+            <p class="cs-write-leave-title">这篇还没发出</p>
+            <button class="cs-write-keep" type="button">保持到草稿</button>
+            <button class="cs-write-discard" type="button">放弃</button>
+            <button class="cs-write-stay" type="button">继续编辑</button>
+          </div>
+        </div>
       </div>
       <div class="cs-find-sheet" hidden>
         <div class="cs-find-scroll">
@@ -4134,6 +4171,15 @@
           <input class="cs-write-file" type="file" accept="image/*" multiple tabindex="-1" aria-hidden="true">
           <input class="cs-write-cam" type="file" accept="image/*" capture="environment" tabindex="-1" aria-hidden="true">
         </div>
+        <div class="cs-write-leave" hidden>
+          <button class="cs-write-leave-scrim" type="button" aria-label="继续编辑"></button>
+          <div class="cs-write-leave-card" role="dialog" aria-modal="true" aria-label="这篇还没发出">
+            <p class="cs-write-leave-title">这篇还没发出</p>
+            <button class="cs-write-keep" type="button">保持到草稿</button>
+            <button class="cs-write-discard" type="button">放弃</button>
+            <button class="cs-write-stay" type="button">继续编辑</button>
+          </div>
+        </div>
       </div>
       <div class="indicator" aria-hidden="true"></div>
     </section>
@@ -4240,6 +4286,15 @@
           <input class="cs-write-file" type="file" accept="image/*" multiple tabindex="-1" aria-hidden="true">
           <input class="cs-write-cam" type="file" accept="image/*" capture="environment" tabindex="-1" aria-hidden="true">
         </div>
+        <div class="cs-write-leave" hidden>
+          <button class="cs-write-leave-scrim" type="button" aria-label="继续编辑"></button>
+          <div class="cs-write-leave-card" role="dialog" aria-modal="true" aria-label="这篇还没发出">
+            <p class="cs-write-leave-title">这篇还没发出</p>
+            <button class="cs-write-keep" type="button">保持到草稿</button>
+            <button class="cs-write-discard" type="button">放弃</button>
+            <button class="cs-write-stay" type="button">继续编辑</button>
+          </div>
+        </div>
       </div>
       <div class="indicator" aria-hidden="true"></div>
     </section>
@@ -4287,6 +4342,15 @@
           <button class="cs-write-camera" type="button" aria-label="Take photo"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 8.5h2.1l1.3-2.2h8.2l1.3 2.2h2.1A1.5 1.5 0 0 1 21 10v8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18v-8a1.5 1.5 0 0 1 1.5-1.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="12" cy="13.6" r="3.1" stroke="currentColor" stroke-width="1.5"/></svg></button>
           <input class="cs-write-file" type="file" accept="image/*" multiple tabindex="-1" aria-hidden="true">
           <input class="cs-write-cam" type="file" accept="image/*" capture="environment" tabindex="-1" aria-hidden="true">
+        </div>
+        <div class="cs-write-leave" hidden>
+          <button class="cs-write-leave-scrim" type="button" aria-label="继续编辑"></button>
+          <div class="cs-write-leave-card" role="dialog" aria-modal="true" aria-label="这篇还没发出">
+            <p class="cs-write-leave-title">这篇还没发出</p>
+            <button class="cs-write-keep" type="button">保持到草稿</button>
+            <button class="cs-write-discard" type="button">放弃</button>
+            <button class="cs-write-stay" type="button">继续编辑</button>
+          </div>
         </div>
       </div>
       <div class="indicator" aria-hidden="true"></div>
@@ -7747,12 +7811,24 @@ if (sim) {
       syncSend();
       fitDraft();
     };
+    const leave = write.querySelector(".cs-write-leave");
+    const hasDraft = () => draft.value.trim().length > 0 || shots.length > 0;
+    const hideLeave = () => { leave.hidden = true; };
     const closeWrite = (revoke) => {
+      hideLeave();
       phone.classList.remove("writing");
       write.setAttribute("aria-hidden", "true");
       draft.blur();
       phone.scrollTop = 0;
       if (revoke) clearDraft(true);
+    };
+    const askLeave = () => {
+      if (!hasDraft()) {
+        closeWrite(true);
+        return;
+      }
+      leave.hidden = false;
+      write.querySelector(".cs-write-stay").focus({ preventScroll: true });
     };
     write.setAttribute("aria-hidden", "true");
     postBtn.addEventListener("click", () => {
@@ -7764,7 +7840,17 @@ if (sim) {
       phone.scrollTop = 0;
       fitDraft();
     });
-    write.querySelector(".cs-write-cancel").addEventListener("click", () => closeWrite(true));
+    write.querySelector(".cs-write-cancel").addEventListener("click", askLeave);
+    write.querySelector(".cs-write-keep").addEventListener("click", () => closeWrite(false));
+    write.querySelector(".cs-write-discard").addEventListener("click", () => closeWrite(true));
+    write.querySelector(".cs-write-stay").addEventListener("click", () => {
+      hideLeave();
+      draft.focus({ preventScroll: true });
+    });
+    write.querySelector(".cs-write-leave-scrim").addEventListener("click", () => {
+      hideLeave();
+      draft.focus({ preventScroll: true });
+    });
     draft.addEventListener("input", () => {
       syncSend();
       fitDraft();
