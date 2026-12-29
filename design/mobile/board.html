@@ -1723,6 +1723,224 @@
     .phone.cosmo-entry .luo-enter { transition: none; }
     .phone.cosmo-entry .luo-enter:active { transform: none; }
   }
+
+  .phone.roland, .phone.cosmo { background: #fff; }
+  .phone.roland .scroll.cosmo-show,
+  .phone.cosmo .scroll.cosmo-show {
+    height: 790px; padding: 0 0 28px; overflow-y: auto; scrollbar-width: none; background: #fff;
+  }
+  .phone.roland .scroll.cosmo-show::-webkit-scrollbar,
+  .phone.cosmo .scroll.cosmo-show::-webkit-scrollbar { display: none; }
+  .cs-cover { position: relative; height: 196px; background: #cbb79f; }
+  .cs-cover img { width: 100%; height: 100%; object-fit: cover; object-position: center 0%; display: block; }
+  .phone.roland .cs-cover { height: 228px; background: #e4d3c0; }
+  .phone.roland .cs-cover img { object-fit: contain; object-position: center top; }
+  .cs-cover .back {
+    position: absolute; left: 12px; top: 10px; width: 32px; height: 32px;
+    border: 0; border-radius: 16px; background: rgba(255,255,255,.88); color: #1a1d21;
+    display: grid; place-items: center;
+  }
+  .cs-cover .back::before { content: ""; position: absolute; inset: -6px; }
+  .cs-head { display: flex; align-items: flex-start; gap: 12px; padding: 0 16px 12px; margin-top: -28px; position: relative; }
+  .cs-av {
+    width: 72px; height: 72px; border-radius: 36px; object-fit: cover; object-position: center 20%;
+    border: 3px solid #fff; background: #fff; flex: none;
+  }
+  .cs-id { flex: 1; min-width: 0; padding-top: 32px; }
+  .cs-id h1 {
+    margin: 0; font-size: 20px; line-height: 24px; font-weight: 700; letter-spacing: -0.03em;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .cs-verified {
+    width: 16px; height: 16px; border-radius: 8px; background: #3b82f6; color: #fff;
+    display: inline-grid; place-items: center; flex: none;
+  }
+  .cs-verified svg { width: 10px; height: 10px; display: block; }
+  .cs-sub { margin: 2px 0 0; color: #8b9198; font-size: 13px; line-height: 18px; }
+  .cs-stats { margin: 0; padding: 0 16px 10px 100px; color: #6b7280; font-size: 13px; line-height: 18px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .cs-stats b { color: #111; font-weight: 700; margin-right: 3px; }
+  .cs-stats span + span { margin-left: 10px; }
+  .cs-join {
+    margin-top: 36px; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 16px;
+    background: #f3f4f6; color: #1a1d21; display: grid; place-items: center; flex: none; position: relative;
+  }
+  .cs-join::before { content: ""; position: absolute; inset: -6px; }
+  .cs-join svg { width: 16px; height: 16px; display: block; }
+  .cs-acts { display: flex; gap: 8px; padding: 2px 16px 12px; }
+  .cs-acts button {
+    flex: 1; height: 36px; border: 0; border-radius: 18px;
+    background: #f3f4f6; color: #1a1d21; font: inherit; font-size: 13px; font-weight: 650;
+  }
+  .cs-acts button.cs-chat { background: #1a1d21; color: #fff; }
+  .cs-acts button.cs-follow-btn.is-on { background: #f3f4f6; color: #656d76; }
+  .cs-groups {
+    position: absolute; inset: 0; z-index: 8; background: rgba(0,0,0,.28);
+    display: flex; align-items: center; justify-content: center; padding: 28px 24px;
+  }
+  .cs-groups[hidden] { display: none; }
+  .cs-groups-sheet {
+    width: 100%; max-width: 300px; background: #fff; border-radius: 16px;
+    padding: 16px 16px 10px; max-height: 62%; overflow-y: auto; scrollbar-width: none;
+    box-shadow: 0 16px 40px rgba(0,0,0,.16);
+  }
+  .cs-groups-sheet::-webkit-scrollbar { display: none; }
+  .cs-groups-sheet h2 { margin: 0 0 8px; font-size: 17px; line-height: 22px; }
+  .cs-groups-empty { margin: 8px 0 12px; color: #656d76; font-size: 14px; line-height: 20px; }
+  .cs-groups-sheet button.cs-group {
+    display: flex; align-items: center; gap: 10px; width: 100%;
+    min-height: 52px; padding: 8px 0; border: 0; background: transparent;
+    font: inherit; text-align: left; color: #1a1d21;
+  }
+  .cs-groups-sheet button.cs-group + button.cs-group { box-shadow: inset 0 1px 0 #f0f1f3; }
+  .cs-group .av {
+    width: 36px; height: 36px; border-radius: 18px; background: #eef2f4;
+    display: grid; place-items: center; font-size: 11px; font-weight: 700; flex: none;
+  }
+  .cs-group .cs-group-name { flex: 1; min-width: 0; }
+  .cs-group b { font-size: 15px; line-height: 20px; font-weight: 650; }
+  .cs-group .cs-group-count { margin-left: 6px; color: #656d76; font-size: 13px; font-weight: 500; }
+  .cs-group .cs-group-join { flex: none; color: #3c7a94; font-size: 13px; font-weight: 600; }
+  .cs-group.is-joined .cs-group-join, .cs-group.is-locked .cs-group-join { color: #8b9198; }
+  .cs-tabs { display: flex; gap: 18px; padding: 4px 16px 0; border-bottom: 1px solid #f0f1f3; }
+  .phone.cosmo .cs-tabs { gap: 12px; }
+  .cs-tabs button {
+    border: 0; background: transparent; padding: 10px 0 8px; color: #9aa1a9;
+    font: inherit; font-size: 15px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;
+  }
+  .phone.cosmo .cs-tabs button { font-size: 14px; gap: 4px; }
+  .cs-tabs button.on { color: #111; box-shadow: inset 0 -2px 0 #111; }
+  .cs-tabs svg { width: 16px; height: 16px; }
+  .cs-toolbar { display: flex; align-items: center; gap: 8px; margin: 12px 16px 4px; }
+  .cs-search {
+    flex: 1; min-width: 0; height: 40px; border-radius: 20px; background: #fff;
+    border: 1px solid #e6e8eb;
+    display: flex; align-items: center; gap: 8px; padding: 0 12px; color: #9aa1a9;
+  }
+  .cs-search input, .cs-search input:focus, .cs-search input:focus-visible {
+    border: 0; background: transparent; outline: none; box-shadow: none; width: 100%; font: inherit; font-size: 14px; color: #111;
+  }
+  .cs-post-btn {
+    flex: none; height: 40px; padding: 0 12px; border: 1px solid #e6e8eb; border-radius: 20px;
+    background: #fff; color: #3d6f86; font: inherit; font-size: 14px; font-weight: 600;
+  }
+  .cs-composer { margin: 8px 16px 4px; padding: 10px; border: 1px solid #e6e8eb; border-radius: 14px; background: #fff; }
+  .cs-composer[hidden] { display: none; }
+  .cs-composer textarea, .cs-composer textarea:focus, .cs-composer textarea:focus-visible {
+    width: 100%; min-height: 72px; border: 0; resize: none; outline: none; box-shadow: none; background: transparent;
+    font: inherit; font-size: 15px; line-height: 21px; color: #111;
+  }
+  .cs-composer-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 6px; }
+  .cs-composer-actions button {
+    height: 32px; padding: 0 12px; border: 0; border-radius: 16px; font: inherit; font-size: 13px; font-weight: 600;
+  }
+  .cs-cancel { background: #f3f4f6; color: #1a1d21; }
+  .cs-send { background: #1a1d21; color: #fff; }
+  .cs-send:disabled { opacity: .4; }
+  .cs-replies { margin-top: 10px; padding-top: 8px; border-top: 1px solid #f3f4f6; }
+  .cs-replies[hidden] { display: none; }
+  .cs-reply { margin: 0 0 8px; font-size: 13px; line-height: 18px; color: #1a1d21; }
+  .cs-reply b { font-weight: 650; margin-right: 6px; }
+  .cs-reply-box { display: flex; gap: 8px; align-items: center; }
+  .cs-reply-box input, .cs-reply-box input:focus, .cs-reply-box input:focus-visible {
+    flex: 1; min-width: 0; height: 36px; border: 1px solid #e6e8eb; border-radius: 18px;
+    padding: 0 12px; font: inherit; font-size: 14px; outline: none; background: #fff; box-shadow: none;
+  }
+  .cs-reply-box button {
+    height: 36px; padding: 0 12px; border: 0; border-radius: 18px;
+    background: #1a1d21; color: #fff; font: inherit; font-size: 13px; font-weight: 600;
+  }
+  .cs-post { padding: 14px 16px 12px; border-bottom: 1px solid #f3f4f6; }
+  .cs-post[hidden] { display: none; }
+  .cs-post-who { display: flex; align-items: center; gap: 8px; }
+  .cs-post-who img, .cs-me { width: 28px; height: 28px; border-radius: 14px; object-fit: cover; }
+  .cs-me { display: grid; place-items: center; background: #eef2f4; color: #1a1d21; font-size: 10px; font-weight: 700; }
+  .cs-post-who b { font-size: 14px; font-weight: 650; }
+  .cs-post p { margin: 8px 0 10px; font-size: 15px; line-height: 21px; font-weight: 650; letter-spacing: -0.02em; }
+  .cs-post img.cs-pic { width: 220px; height: 220px; object-fit: cover; object-position: center 18%; border-radius: 8px; display: block; }
+  .cs-actions { display: flex; align-items: center; gap: 16px; margin-top: 10px; color: #6b7280; font-size: 13px; font-variant-numeric: tabular-nums; }
+  .cs-actions button { border: 0; background: transparent; color: inherit; font: inherit; display: inline-flex; align-items: center; gap: 4px; padding: 0; min-height: 32px; }
+  .cs-actions .like.on { color: #111; }
+  .cs-mall { padding: 48px 16px; color: #9aa1a9; font-size: 14px; text-align: center; }
+  .cs-courses { display: flex; flex-direction: column; gap: 12px; padding: 14px 16px 24px; background: #f6f8fa; }
+  .cs-course {
+    display: block; width: 100%; padding: 0; overflow: hidden;
+    border: 1px solid #d7e3ee; border-radius: 14px; background: #fff; text-align: left;
+  }
+  .cs-course img { display: block; width: 100%; height: 132px; object-fit: cover; }
+  .cs-course-row {
+    display: flex; align-items: center; gap: 10px; min-height: 64px; padding: 12px 14px 14px;
+  }
+  .cs-course-row b {
+    flex: 1; min-width: 0; color: #2f6f9a; font-size: 16px; line-height: 22px; font-weight: 700;
+  }
+  .cs-course-row svg { width: 18px; height: 18px; flex: none; color: #9bb4c6; }
+  .luo-pane { padding: 12px 14px 24px; background: #f4f8ff; }
+  .luo-box { background: #fff; border: 1px solid #e3eaf5; border-radius: 20px; padding: 15px; margin: 0 0 12px; color: #172b45; }
+  .luo-box h2 { margin: 3px 0 2px; font-size: 22px; line-height: 1.35; color: #102340; }
+  .luo-box h3 { margin: 0; font-size: 16px; color: #13294a; }
+  .luo-kick { font-size: 12px; font-weight: 600; color: #3a67c0; }
+  .luo-sub { margin: 6px 0 0; font-size: 14px; line-height: 1.65; color: #4a5f7d; }
+  .luo-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  .luo-pill { display: inline-block; margin-left: 6px; padding: 2px 8px; border-radius: 8px; background: #eaf2ff; color: #2459bd; font-size: 11px; font-weight: 600; vertical-align: middle; }
+  .luo-adjust { flex: none; border: 0; border-radius: 14px; padding: 8px 13px; background: #2458bf; color: #fff; font: inherit; font-size: 14px; font-weight: 600; }
+  .luo-traits { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .luo-traits span { padding: 3px 8px; border-radius: 9px; background: #f1f5fb; color: #45607f; font-size: 12px; }
+  .luo-pyr { display: flex; flex-direction: column; align-items: center; gap: 5px; margin: 12px 0 4px; }
+  .luo-lv { width: 100%; display: flex; flex-direction: column; align-items: center; }
+  .luo-lv em { font-style: normal; font-size: 11px; color: #6d819e; letter-spacing: 1px; margin: 2px 0 3px; }
+  .luo-cells { display: grid; gap: 4px; width: 100%; }
+  .luo-l3 .luo-cells { grid-template-columns: 1fr; width: 46%; }
+  .luo-l2 .luo-cells { grid-template-columns: 1fr 1fr; width: 74%; }
+  .luo-l1 .luo-cells { grid-template-columns: repeat(3, 1fr); width: 100%; }
+  .luo-cell {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+    min-height: 74px; padding: 9px 6px; border: 0; text-align: center; color: #fff; min-width: 0;
+    font: inherit;
+  }
+  .luo-l3 .luo-cell { background: linear-gradient(160deg, #6f8bb0, #58749b); clip-path: polygon(18% 0, 82% 0, 100% 100%, 0 100%); padding: 12px 16% 9px; }
+  .luo-l2 .luo-cell { background: linear-gradient(160deg, #1d4270, #143358); }
+  .luo-l2 .luo-cell:first-child { clip-path: polygon(14% 0, 100% 0, 100% 100%, 0 100%); padding-left: 12%; }
+  .luo-l2 .luo-cell:last-child { clip-path: polygon(0 0, 86% 0, 100% 100%, 0 100%); padding-right: 12%; }
+  .luo-l1 .luo-cell { background: linear-gradient(160deg, #13233f, #0c1931); }
+  .luo-l1 .luo-cell:first-child { clip-path: polygon(16% 0, 100% 0, 100% 100%, 0 100%); padding-left: 14%; }
+  .luo-l1 .luo-cell:last-child { clip-path: polygon(0 0, 84% 0, 100% 100%, 0 100%); padding-right: 14%; }
+  .luo-cell b { font-size: 15px; line-height: 1.25; color: #fff; }
+  .luo-cell span { font-size: 11.5px; line-height: 1.35; color: #dbe8fb; }
+  .luo-cell.is-empty { background: linear-gradient(160deg, #e6edf7, #d8e3f2); }
+  .luo-cell.is-empty b { color: #4d6585; }
+  .luo-cell.is-empty span { color: #6f84a2; }
+  .luo-cell.is-on { background: linear-gradient(160deg, #3a78e6, #2458bf); }
+  .luo-cell.is-on b, .luo-cell.is-on span { color: #fff; }
+  .luo-hint { margin: 6px 0 0; text-align: center; font-size: 12px; color: #7a8ba3; }
+  .luo-detail { margin-top: 12px; padding: 13px; border-radius: 16px; background: #f2f7ff; border: 1px solid #d8e6fb; }
+  .luo-detail[hidden] { display: none; }
+  .luo-detail .luo-head b { font-size: 16px; color: #14305a; }
+  .luo-fold { border: 0; background: transparent; color: #5c7394; font: inherit; font-size: 13px; }
+  .luo-line { display: grid; grid-template-columns: 62px 1fr; gap: 8px; padding: 9px 0 0; font-size: 13.5px; line-height: 1.6; color: #243a58; }
+  .luo-line strong { font-size: 12.5px; color: #4f6a8f; font-weight: 600; }
+  .luo-prod { display: flex; gap: 9px; align-items: center; background: #fff; border-radius: 12px; padding: 7px 8px; margin-bottom: 6px; }
+  .luo-prod:last-child { margin-bottom: 0; }
+  .luo-prod img { width: 38px; height: 44px; object-fit: contain; border-radius: 9px; background: #f4f7fb; flex: none; }
+  .luo-prod b { display: block; font-size: 13.5px; line-height: 1.4; }
+  .luo-prod small { display: block; font-size: 11.5px; color: #71839c; line-height: 1.4; }
+  .luo-ampm { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 0 12px; }
+  .luo-ampm button { border: 1px solid #e0e8f4; border-radius: 14px; padding: 10px; background: #fff; color: #5b7090; font: inherit; font-size: 14.5px; font-weight: 600; }
+  .luo-ampm button.is-on { background: #13294a; border-color: #13294a; color: #fff; }
+  .luo-step { display: grid; grid-template-columns: 28px 1fr; gap: 10px; margin-bottom: 10px; }
+  .luo-num { width: 28px; height: 28px; margin-top: 12px; border-radius: 50%; background: #2458bf; color: #fff; display: grid; place-items: center; font-size: 13px; font-weight: 700; }
+  .luo-step .luo-box { margin: 0; padding: 13px; }
+  .luo-step h3 { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+  .luo-step h3 small { font-size: 11.5px; font-weight: 500; color: #6d819e; background: #f1f5fb; border-radius: 7px; padding: 1px 7px; }
+  .luo-step .luo-prod { background: #f6f9fd; }
+  .luo-meta { display: grid; grid-template-columns: 36px 1fr; gap: 8px; margin-top: 8px; font-size: 13px; line-height: 1.6; color: #2a3f5c; }
+  .luo-meta strong { font-size: 12px; color: #5a7394; padding-top: 1px; }
+  .luo-meta.is-dose span { font-weight: 600; color: #1d4fae; }
+  .luo-notes ul { margin: 8px 0 0; padding-left: 18px; font-size: 13px; line-height: 1.7; color: #3a4f6c; }
+  .luo-notes li { margin-bottom: 5px; }
+  .luo-when[hidden] { display: none; }
+  .cs-miss { margin: 18px 16px; color: #656d76; font-size: 14px; }
+  .cs-miss[hidden], .cs-pane[hidden] { display: none; }
+
   .phone.cosmo-home { background: #fff; }
   .phone.cosmo-home .scroll { height: 790px; padding: 2px 20px 118px; overflow-y: auto; scrollbar-width: none; }
   .phone.cosmo-home .scroll::-webkit-scrollbar { display: none; }
@@ -2164,10 +2382,9 @@
   }
   body[data-onboard="cosmo"] .phone.cosmo .scroll::-webkit-scrollbar,
   body[data-onboard="cosmo"] .phone.roland .scroll::-webkit-scrollbar { display: none; }
-  body[data-onboard="cosmo"] .phone.cosmo .scroll .navline,
-  body[data-onboard="cosmo"] .phone.roland .scroll .navline {
-    position: sticky; top: 0; z-index: 4;
-    margin: 0 -20px; padding: 2px 20px 8px; background: #eef6f9;
+  body[data-onboard="cosmo"] .phone.cosmo .scroll .cs-cover .back,
+  body[data-onboard="cosmo"] .phone.roland .scroll .cs-cover .back {
+    z-index: 4;
   }
   .phone.onboard .people { display: flex; flex-direction: column; gap: 12px; margin-top: 8px; }
   .phone.onboard .who-card { width: 100%; }
@@ -2586,16 +2803,222 @@
   <div class="col"><p class="cap">Cosmo · 骆王宇</p>
     <section class="phone cosmo">
       <div class="status"><span>9:41</span><span class="status-r" aria-hidden="true"><svg class="sig" width="17" height="12" viewBox="0 0 17 12"><rect x="0" y="7" width="3" height="5" rx="0.6" fill="#000"/><rect x="4.5" y="5" width="3" height="7" rx="0.6" fill="#000"/><rect x="9" y="2.5" width="3" height="9.5" rx="0.6" fill="#000"/><rect x="13.5" y="0" width="3" height="12" rx="0.6" fill="#000"/></svg><svg class="bat" width="25" height="12" viewBox="0 0 25 12"><rect x="0.5" y="0.5" width="21" height="11" rx="2.5" fill="none" stroke="#000"/><rect x="2" y="2" width="16" height="8" rx="1.2" fill="#000"/><path d="M22.6 4h1.2a.8.8 0 0 1 .8.8v2.4a.8.8 0 0 1-.8.8h-1.2V4z" fill="#000"/></svg></span></div>
-      <div class="scroll">
-        <div class="navline"><button class="back" type="button" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M15 6L9 12l6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button><img class="face" src="../../assets/luo-wangyu.png" alt=""><span class="who"><b>骆王宇</b><small>Cosmo</small></span></div>
-        <div class="cosmo-hero">
-          <img src="../../assets/luo-wangyu.png" alt="">
-          <h1>骆王宇</h1>
-          <p>Avatar · Skincare creator</p>
+<div class="scroll cosmo-show" data-who="luo">
+        <div class="cs-cover"><img src="../../luo/assets/luo-hero.png" alt=""><button class="back" type="button" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M15 6L9 12l6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+        <div class="cs-head">
+          <img class="cs-av" src="../../assets/luo-wangyu.png" alt="">
+          <div class="cs-id">
+            <h1>骆王宇<span class="cs-verified" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.3 2.3 4.7-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></h1>
+            <p class="cs-sub">Skincare</p>
+          </div>
+          <button class="cs-join" type="button" aria-label="Join group"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="9" cy="8" r="3" stroke="currentColor" stroke-width="1.7"/><path d="M3.8 18.2c.5-2.6 2.6-4.2 5.2-4.2s4.7 1.6 5.2 4.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M16.2 8.2h4.2M18.3 6.1v4.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
         </div>
-        <div class="note"><img src="../../luo/assets/luo-hero.png" alt=""><p>Cover for the new skincare collection</p></div>
-        <div class="note"><img src="../../luo/assets/luo-portrait.png" alt=""><p>Skincare starts with this close-up</p></div>
-        <div class="note quote"><p>Cleanse, then essence; sunscreen right before you leave.</p></div>
+        <p class="cs-stats"><span><b>7</b> Posts</span><span><b>936</b> Likes</span><span><b>0</b> Groups</span></p>
+        <div class="cs-acts">
+          <button class="cs-chat" type="button">Chat with Avatar</button>
+          <button class="cs-follow-btn" type="button">Follow</button>
+        </div>
+        <div class="cs-tabs">
+          <button class="on" type="button" data-pane="threads"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 6.5h14v9H9l-4 3v-12z"/></svg>Threads</button>
+          <button type="button" data-pane="archive"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>档案</button>
+          <button type="button" data-pane="vanity"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 3h6v5H9z"/><path d="M10 8h4l4 4v7a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-7z"/><path d="M6 14h12"/></svg>化妆台</button>
+          <button type="button" data-pane="mall"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 8h12l-1 11H7L6 8z"/><path d="M9 8V7a3 3 0 0 1 6 0v1"/></svg>Token Mall</button>
+        </div>
+        <div class="cs-pane" data-pane="threads">
+          <div class="cs-toolbar">
+            <label class="cs-search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6h16M7 12h10M10 18h4"/></svg><input type="search" placeholder="Search threads" aria-label="Search threads" autocomplete="off"></label>
+            <button class="cs-post-btn" type="button">+ Post</button>
+          </div>
+          <div class="cs-composer" hidden>
+            <textarea rows="3" placeholder="Write a post" aria-label="Write a post"></textarea>
+            <div class="cs-composer-actions">
+              <button class="cs-cancel" type="button">Cancel</button>
+              <button class="cs-send" type="button" disabled>Post</button>
+            </div>
+          </div>
+          <article class="cs-post" data-find="skincare starts with this close-up">
+          <div class="cs-post-who"><img src="../../assets/luo-wangyu.png" alt=""><b>骆王宇</b><span class="cs-verified" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.3 2.3 4.7-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <p>Skincare starts with this close-up</p>
+          <img class="cs-pic" src="../../luo/assets/luo-portrait.png" alt="">
+          <div class="cs-actions">
+            <button type="button" aria-label="Comments"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 6.5h14v9H9l-4 3v-12z"/></svg>0</button>
+            <button type="button" aria-label="Share"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 5v10M8 9l4-4 4 4"/><path d="M5 14v4h14v-4"/></svg>Share</button>
+            <button class="like" type="button" aria-label="Like" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 11v9H4v-9h3zm3 9h7.2a2 2 0 0 0 2-1.6l1.2-6A2 2 0 0 0 18.4 10H14l.6-3.2A2 2 0 0 0 12.6 4L10 11"/></svg><span>128</span></button>
+          </div>
+        </article>
+          <article class="cs-post" data-find="cover for the new skincare collection">
+          <div class="cs-post-who"><img src="../../assets/luo-wangyu.png" alt=""><b>骆王宇</b><span class="cs-verified" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.3 2.3 4.7-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <p>Cover for the new skincare collection</p>
+          <img class="cs-pic" src="../../luo/assets/luo-hero.png" alt="">
+          <div class="cs-actions">
+            <button type="button" aria-label="Comments"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 6.5h14v9H9l-4 3v-12z"/></svg>0</button>
+            <button type="button" aria-label="Share"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 5v10M8 9l4-4 4 4"/><path d="M5 14v4h14v-4"/></svg>Share</button>
+            <button class="like" type="button" aria-label="Like" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 11v9H4v-9h3zm3 9h7.2a2 2 0 0 0 2-1.6l1.2-6A2 2 0 0 0 18.4 10H14l.6-3.2A2 2 0 0 0 12.6 4L10 11"/></svg><span>203</span></button>
+          </div>
+        </article>
+          <article class="cs-post" data-find="one sunscreen is enough before heading out">
+          <div class="cs-post-who"><img src="../../assets/luo-wangyu.png" alt=""><b>骆王宇</b><span class="cs-verified" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.3 2.3 4.7-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <p>One sunscreen is enough before heading out</p>
+          <img class="cs-pic" src="../../luo/assets/product-sunscreen.jpg" alt="">
+          <div class="cs-actions">
+            <button type="button" aria-label="Comments"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 6.5h14v9H9l-4 3v-12z"/></svg>0</button>
+            <button type="button" aria-label="Share"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 5v10M8 9l4-4 4 4"/><path d="M5 14v4h14v-4"/></svg>Share</button>
+            <button class="like" type="button" aria-label="Like" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 11v9H4v-9h3zm3 9h7.2a2 2 0 0 0 2-1.6l1.2-6A2 2 0 0 0 18.4 10H14l.6-3.2A2 2 0 0 0 12.6 4L10 11"/></svg><span>151</span></button>
+          </div>
+        </article>
+          <article class="cs-post" data-find="i marked the repair order in this section cleanse then essence">
+          <div class="cs-post-who"><img src="../../assets/luo-wangyu.png" alt=""><b>骆王宇</b><span class="cs-verified" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.3 2.3 4.7-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <p>I marked the repair order in this section</p>
+          
+          <div class="cs-actions">
+            <button type="button" aria-label="Comments"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 6.5h14v9H9l-4 3v-12z"/></svg>0</button>
+            <button type="button" aria-label="Share"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 5v10M8 9l4-4 4 4"/><path d="M5 14v4h14v-4"/></svg>Share</button>
+            <button class="like" type="button" aria-label="Like" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 11v9H4v-9h3zm3 9h7.2a2 2 0 0 0 2-1.6l1.2-6A2 2 0 0 0 18.4 10H14l.6-3.2A2 2 0 0 0 12.6 4L10 11"/></svg><span>88</span></button>
+          </div>
+        </article>
+          <article class="cs-post" data-find="a closer look at this shot">
+          <div class="cs-post-who"><img src="../../assets/luo-wangyu.png" alt=""><b>骆王宇</b><span class="cs-verified" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.3 2.3 4.7-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <p>A closer look at this shot</p>
+          <img class="cs-pic" src="../../luo/assets/luo-portrait.png" alt="">
+          <div class="cs-actions">
+            <button type="button" aria-label="Comments"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 6.5h14v9H9l-4 3v-12z"/></svg>0</button>
+            <button type="button" aria-label="Share"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 5v10M8 9l4-4 4 4"/><path d="M5 14v4h14v-4"/></svg>Share</button>
+            <button class="like" type="button" aria-label="Like" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 11v9H4v-9h3zm3 9h7.2a2 2 0 0 0 2-1.6l1.2-6A2 2 0 0 0 18.4 10H14l.6-3.2A2 2 0 0 0 12.6 4L10 11"/></svg><span>112</span></button>
+          </div>
+        </article>
+          <article class="cs-post" data-find="sunscreen lives in the side pocket">
+          <div class="cs-post-who"><img src="../../assets/luo-wangyu.png" alt=""><b>骆王宇</b><span class="cs-verified" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.3 2.3 4.7-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <p>Sunscreen lives in the side pocket</p>
+          <img class="cs-pic" src="../../luo/assets/product-sunscreen.jpg" alt="">
+          <div class="cs-actions">
+            <button type="button" aria-label="Comments"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 6.5h14v9H9l-4 3v-12z"/></svg>0</button>
+            <button type="button" aria-label="Share"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 5v10M8 9l4-4 4 4"/><path d="M5 14v4h14v-4"/></svg>Share</button>
+            <button class="like" type="button" aria-label="Like" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 11v9H4v-9h3zm3 9h7.2a2 2 0 0 0 2-1.6l1.2-6A2 2 0 0 0 18.4 10H14l.6-3.2A2 2 0 0 0 12.6 4L10 11"/></svg><span>64</span></button>
+          </div>
+        </article>
+          <article class="cs-post" data-find="keeping this as the cover">
+          <div class="cs-post-who"><img src="../../assets/luo-wangyu.png" alt=""><b>骆王宇</b><span class="cs-verified" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.3 2.3 4.7-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <p>Keeping this as the cover</p>
+          <img class="cs-pic" src="../../luo/assets/luo-hero.png" alt="">
+          <div class="cs-actions">
+            <button type="button" aria-label="Comments"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 6.5h14v9H9l-4 3v-12z"/></svg>0</button>
+            <button type="button" aria-label="Share"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 5v10M8 9l4-4 4 4"/><path d="M5 14v4h14v-4"/></svg>Share</button>
+            <button class="like" type="button" aria-label="Like" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 11v9H4v-9h3zm3 9h7.2a2 2 0 0 0 2-1.6l1.2-6A2 2 0 0 0 18.4 10H14l.6-3.2A2 2 0 0 0 12.6 4L10 11"/></svg><span>190</span></button>
+          </div>
+        </article>
+          <p class="cs-miss" hidden>No threads match.</p>
+        </div>
+        <div class="cs-pane" data-pane="archive" hidden>
+          <div class="luo-pane">
+            <div class="luo-box">
+              <div class="luo-head">
+                <div>
+                  <div class="luo-kick">肤质档案 · 偏干</div>
+                  <h2>干敏方案<span class="luo-pill">简易版</span></h2>
+                  <p class="luo-sub" style="margin-top:0">屏障受损，用什么都容易红</p>
+                </div>
+                <button class="luo-adjust" type="button">调整方案</button>
+              </div>
+              <div class="luo-traits"><span>经常干、紧，换产品容易红</span><span>皮肤偏干，容易出现不舒服的感觉</span></div>
+              <p class="luo-sub">目标：稳定优先于改善，先舒服、再变好。</p>
+            </div>
+            <div class="luo-box">
+              <h3>我的护肤金字塔</h3>
+              <div class="luo-pyr" role="group" aria-label="护肤金字塔">
+                <div class="luo-lv luo-l3"><em>改善层</em><div class="luo-cells"><button class="luo-cell is-empty" type="button" data-slot="更新重塑"><b>更新重塑</b><span>未安排</span></button></div></div>
+                <div class="luo-lv luo-l2"><em>稳定层</em><div class="luo-cells"><button class="luo-cell" type="button" data-slot="抗氧"><b>抗氧</b><span>艾培科 EGCG</span></button><button class="luo-cell" type="button" data-slot="修护"><b>修护</b><span>芯丝翠胶水 等2件</span></button></div></div>
+                <div class="luo-lv luo-l1"><em>基础层</em><div class="luo-cells"><button class="luo-cell" type="button" data-slot="清洁"><b>清洁</b><span>三式洁面</span></button><button class="luo-cell is-on" type="button" data-slot="保湿"><b>保湿</b><span>理肤泉 B5 等2件</span></button><button class="luo-cell" type="button" data-slot="防晒"><b>防晒</b><span>珀莱雅蓝管</span></button></div></div>
+              </div>
+              <div class="luo-detail" data-detail="保湿">
+                <div class="luo-head"><b>保湿<span class="luo-pill">基础层</span></b><button class="luo-fold" type="button">收起</button></div>
+                <div class="luo-line"><strong>护肤目标</strong><span>补足水分和脂质，让皮肤保持舒服。</span></div>
+                <div class="luo-line"><strong>对应产品</strong><div>
+                  <div class="luo-prod"><img src="cosmo/luo-prod-12.webp" alt=""><div><b>理肤泉B5水</b><small>早间 · 水油同补</small></div></div>
+                  <div class="luo-prod"><img src="cosmo/luo-prod-144.webp" alt=""><div><b>Biossance角鲨烷油</b><small>早间 · 水油同补</small></div></div>
+                  <div class="luo-prod"><img src="cosmo/luo-prod-12.webp" alt=""><div><b>理肤泉B5水</b><small>晚间 · 保湿</small></div></div>
+                </div></div>
+                <div class="luo-line"><strong>搭配理由</strong><span>这是干敏方案的核心，水分、润肤和屏障支持一起考虑。</span></div>
+              </div>
+              <div class="luo-detail" data-detail="清洁" hidden>
+                <div class="luo-head"><b>清洁<span class="luo-pill">基础层</span></b><button class="luo-fold" type="button">收起</button></div>
+                <div class="luo-line"><strong>护肤目标</strong><span>适度洗净，去掉多余油脂和残留，洗后不紧绷。</span></div>
+                <div class="luo-line"><strong>对应产品</strong><div><div class="luo-prod"><img src="cosmo/luo-prod-9.webp" alt=""><div><b>三式洁面</b><small>晚间 · 清洁</small></div></div></div></div>
+                <div class="luo-line"><strong>搭配理由</strong><span>能少做一步就不多做，早上按实际状态降低清洁强度。</span></div>
+              </div>
+              <div class="luo-detail" data-detail="防晒" hidden>
+                <div class="luo-head"><b>防晒<span class="luo-pill">基础层</span></b><button class="luo-fold" type="button">收起</button></div>
+                <div class="luo-line"><strong>护肤目标</strong><span>减少紫外线带来的光损伤和色沉。</span></div>
+                <div class="luo-line"><strong>对应产品</strong><div><div class="luo-prod"><img src="cosmo/luo-prod-2.webp" alt=""><div><b>珀莱雅蓝管</b><small>早间 · 防晒</small></div></div></div></div>
+                <div class="luo-line"><strong>搭配理由</strong><span>防护和耐受同等重要，选不明显拔干、不刺激的。</span></div>
+              </div>
+              <div class="luo-detail" data-detail="抗氧" hidden>
+                <div class="luo-head"><b>抗氧<span class="luo-pill">稳定层</span></b><button class="luo-fold" type="button">收起</button></div>
+                <div class="luo-line"><strong>护肤目标</strong><span>减少日间氧化损伤。</span></div>
+                <div class="luo-line"><strong>对应产品</strong><div><div class="luo-prod"><img src="cosmo/luo-prod-27.webp" alt=""><div><b>艾培科EGCG精华</b><small>早间 · 抗氧</small></div></div></div></div>
+                <div class="luo-line"><strong>搭配理由</strong><span>优先低刺激、能长期坚持的抗氧。</span></div>
+              </div>
+              <div class="luo-detail" data-detail="修护" hidden>
+                <div class="luo-head"><b>修护<span class="luo-pill">稳定层</span></b><button class="luo-fold" type="button">收起</button></div>
+                <div class="luo-line"><strong>护肤目标</strong><span>稳定屏障，帮皮肤扛住日常护理。</span></div>
+                <div class="luo-line"><strong>对应产品</strong><div>
+                  <div class="luo-prod"><img src="cosmo/luo-prod-34.webp" alt=""><div><b>芯丝翠胶水精华</b><small>晚间 · 舒缓修护</small></div></div>
+                  <div class="luo-prod"><img src="cosmo/luo-prod-40.webp" alt=""><div><b>优色林舒安霜</b><small>晚间 · 舒缓修护</small></div></div>
+                </div></div>
+                <div class="luo-line"><strong>搭配理由</strong><span>稳定优先，先降低刺激、补足屏障支持。</span></div>
+              </div>
+              <div class="luo-detail" data-detail="更新重塑" hidden>
+                <div class="luo-head"><b>更新重塑<span class="luo-pill">改善层</span></b><button class="luo-fold" type="button">收起</button></div>
+                <div class="luo-line"><strong>护肤目标</strong><span>改善粗糙、堵塞、暗沉或细纹。</span></div>
+                <div class="luo-line"><strong>对应产品</strong><span>未安排</span></div>
+                <div class="luo-line"><strong>搭配理由</strong><span>先把皮肤养稳，连续稳定后再考虑温和更新。</span></div>
+              </div>
+              <p class="luo-hint" hidden>点任意一格，看护肤目标、产品和搭配理由</p>
+            </div>
+          </div>
+        </div>
+        <div class="cs-pane" data-pane="vanity" hidden>
+          <div class="luo-pane">
+            <div class="luo-box">
+              <div class="luo-head">
+                <div>
+                  <div class="luo-kick">当前方案</div>
+                  <h3 style="margin-top:2px">干敏方案<span class="luo-pill">简易版</span></h3>
+                </div>
+                <button class="luo-adjust" type="button">调整方案</button>
+              </div>
+            </div>
+            <div class="luo-ampm">
+              <button type="button" data-when="am">早间</button>
+              <button class="is-on" type="button" data-when="pm">晚间</button>
+            </div>
+            <div class="luo-when" data-when="am" hidden>
+              <div class="luo-step"><span class="luo-num">1</span><div class="luo-box"><h3>抗氧<small>稳定层</small></h3><div class="luo-prod"><img src="cosmo/luo-prod-27.webp" alt=""><div><b>艾培科EGCG精华</b></div></div><div class="luo-meta is-dose"><strong>用量</strong><span>2 泵</span></div><div class="luo-meta"><strong>注意</strong><span>低刺激抗氧；早上不用洁面，温水洗脸后直接用</span></div></div></div>
+              <div class="luo-step"><span class="luo-num">2</span><div class="luo-box"><h3>水油同补<small>基础层</small></h3><div class="luo-prod"><img src="cosmo/luo-prod-12.webp" alt=""><div><b>理肤泉B5水</b><small>搭配使用</small></div></div><div class="luo-prod"><img src="cosmo/luo-prod-144.webp" alt=""><div><b>Biossance角鲨烷油</b><small>搭配使用</small></div></div><div class="luo-meta is-dose"><strong>用量</strong><span>B5 水 1 硬币量；角鲨烷油 2–3 滴起</span></div><div class="luo-meta"><strong>注意</strong><span>水油混合好再上脸；油的用量看干燥程度调整，太油反而可能闷痘</span></div></div></div>
+              <div class="luo-step"><span class="luo-num">3</span><div class="luo-box"><h3>防晒<small>基础层</small></h3><div class="luo-prod"><img src="cosmo/luo-prod-2.webp" alt=""><div><b>珀莱雅蓝管防晒</b></div></div><div class="luo-meta is-dose"><strong>用量</strong><span>1 硬币量</span></div><div class="luo-meta"><strong>注意</strong><span>早上护肤最后一步，全脸涂抹均匀；三式洁面可卸除</span></div></div></div>
+            </div>
+            <div class="luo-when" data-when="pm">
+              <div class="luo-step"><span class="luo-num">1</span><div class="luo-box"><h3>清洁<small>基础层</small></h3><div class="luo-prod"><img src="cosmo/luo-prod-9.webp" alt=""><div><b>三式洁面</b></div></div><div class="luo-meta is-dose"><strong>用量</strong><span>1 指节量</span></div><div class="luo-meta"><strong>注意</strong><span>日常清洁湿手湿脸；卸通勤防晒时湿手干脸</span></div></div></div>
+              <div class="luo-step"><span class="luo-num">2</span><div class="luo-box"><h3>保湿<small>基础层</small></h3><div class="luo-prod"><img src="cosmo/luo-prod-12.webp" alt=""><div><b>理肤泉B5水</b></div></div><div class="luo-meta is-dose"><strong>用量</strong><span>1 硬币量</span></div><div class="luo-meta"><strong>注意</strong><span>B5 水用量可根据干燥程度调整</span></div></div></div>
+              <div class="luo-step"><span class="luo-num">3</span><div class="luo-box"><h3>舒缓修护<small>稳定层</small></h3><div class="luo-prod"><img src="cosmo/luo-prod-34.webp" alt=""><div><b>芯丝翠胶水精华</b><small>隔天交替使用</small></div></div><div class="luo-prod"><img src="cosmo/luo-prod-40.webp" alt=""><div><b>优色林舒安霜</b><small>与上一件隔天交替</small></div></div><div class="luo-meta is-dose"><strong>用量</strong><span>胶水精华 1 泵起；舒安霜 2–3 泵</span></div><div class="luo-meta"><strong>注意</strong><span>隔天交替；胶水精华在 B5 水半干时上脸；敏感加重时每天用舒安霜</span></div></div></div>
+            </div>
+            <div class="luo-box luo-notes">
+              <h3>注意事项</h3>
+              <ul>
+                <li>泛红发痒时，所有功效产品全停，敏感加重时每天只用舒安霜。</li>
+                <li>一次只加一个新产品，先在耳后或下颌线小范围试 3 天。</li>
+                <li>面膜每周不超过 1–2 次，避免过热的水和过度清洁。</li>
+                <li>持续泛红、刺痛、发烫时停用产品，严重的及时看皮肤科。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="cs-pane" data-pane="mall" hidden><p class="cs-mall">Token Mall waits for the Token wallet.</p></div>
+      </div>
+      <div class="cs-groups" hidden>
+        <div class="cs-groups-sheet" role="dialog" aria-modal="true" aria-label="Groups">
+          <h2>Groups</h2>
+          <div class="cs-group-list"></div>
+        </div>
       </div>
       <div class="indicator" aria-hidden="true"></div>
     </section>
@@ -2603,15 +3026,89 @@
   <div class="col"><p class="cap">Cosmo · Prof. Roland</p>
     <section class="phone roland">
       <div class="status"><span>9:41</span><span class="status-r" aria-hidden="true"><svg class="sig" width="17" height="12" viewBox="0 0 17 12"><rect x="0" y="7" width="3" height="5" rx="0.6" fill="#000"/><rect x="4.5" y="5" width="3" height="7" rx="0.6" fill="#000"/><rect x="9" y="2.5" width="3" height="9.5" rx="0.6" fill="#000"/><rect x="13.5" y="0" width="3" height="12" rx="0.6" fill="#000"/></svg><svg class="bat" width="25" height="12" viewBox="0 0 25 12"><rect x="0.5" y="0.5" width="21" height="11" rx="2.5" fill="none" stroke="#000"/><rect x="2" y="2" width="16" height="8" rx="1.2" fill="#000"/><path d="M22.6 4h1.2a.8.8 0 0 1 .8.8v2.4a.8.8 0 0 1-.8.8h-1.2V4z" fill="#000"/></svg></span></div>
-      <div class="scroll">
-        <div class="navline"><button class="back" type="button" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M15 6L9 12l6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button><img class="face" src="../../luo/assets/cosmo-roland.jpg" alt=""><span class="who"><b>Prof. Roland</b><small>Cosmo</small></span></div>
-        <div class="cosmo-hero">
-          <img src="../../luo/assets/cosmo-roland.jpg" alt="">
-          <h1>Prof. Roland</h1>
-          <p>Avatar · Heavy-ion physics</p>
+<div class="scroll cosmo-show" data-who="roland">
+        <div class="cs-cover"><img src="cosmo/gunther-roland-real.jpg" alt=""><button class="back" type="button" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M15 6L9 12l6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+        <div class="cs-head">
+          <img class="cs-av" src="cosmo/gunther-roland-real.jpg" alt="">
+          <div class="cs-id">
+            <h1>Gunther Roland<span class="cs-verified" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.3 2.3 4.7-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></h1>
+            <p class="cs-sub">Heavy-ion physics · MIT</p>
+          </div>
+          <button class="cs-join" type="button" aria-label="Join group"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="9" cy="8" r="3" stroke="currentColor" stroke-width="1.7"/><path d="M3.8 18.2c.5-2.6 2.6-4.2 5.2-4.2s4.7 1.6 5.2 4.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M16.2 8.2h4.2M18.3 6.1v4.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
         </div>
-        <div class="note quote"><p>Trained on Heavy-ion Physics lectures 1–5.</p></div>
-        <div class="note quote"><p>Lecture 5 slides posted.</p></div>
+        <p class="cs-stats"><span><b>3</b> Posts</span><span><b>132</b> Likes</span><span><b>7</b> Groups</span></p>
+        <div class="cs-acts">
+          <button class="cs-chat" type="button">Chat with Avatar</button>
+          <button class="cs-follow-btn" type="button">Follow</button>
+        </div>
+        <div class="cs-tabs">
+          <button class="on" type="button" data-pane="threads"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 6.5h14v9H9l-4 3v-12z"/></svg>Threads</button>
+          <button type="button" data-pane="courses"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Courses</button>
+          <button type="button" data-pane="mall"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 8h12l-1 11H7L6 8z"/><path d="M9 8V7a3 3 0 0 1 6 0v1"/></svg>Token Mall</button>
+        </div>
+        <div class="cs-pane" data-pane="threads">
+          <div class="cs-toolbar">
+            <label class="cs-search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6h16M7 12h10M10 18h4"/></svg><input type="search" placeholder="Search threads" aria-label="Search threads" autocomplete="off"></label>
+            <button class="cs-post-btn" type="button">+ Post</button>
+          </div>
+          <div class="cs-composer" hidden>
+            <textarea rows="3" placeholder="Write a post" aria-label="Write a post"></textarea>
+            <div class="cs-composer-actions">
+              <button class="cs-cancel" type="button">Cancel</button>
+              <button class="cs-send" type="button" disabled>Post</button>
+            </div>
+          </div>
+          <article class="cs-post" data-find="i'll start heavy-ion class from this figure">
+          <div class="cs-post-who"><img src="../../assets/gunther-roland-illustrated.jpg" alt=""><b>Prof. Roland</b><span class="cs-verified" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.3 2.3 4.7-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <p>I'll start heavy-ion class from this figure</p>
+          <img class="cs-pic" src="../../assets/gunther-roland-illustrated.jpg" alt="">
+          <div class="cs-actions">
+            <button type="button" aria-label="Comments"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 6.5h14v9H9l-4 3v-12z"/></svg>0</button>
+            <button type="button" aria-label="Share"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 5v10M8 9l4-4 4 4"/><path d="M5 14v4h14v-4"/></svg>Share</button>
+            <button class="like" type="button" aria-label="Like" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 11v9H4v-9h3zm3 9h7.2a2 2 0 0 0 2-1.6l1.2-6A2 2 0 0 0 18.4 10H14l.6-3.2A2 2 0 0 0 12.6 4L10 11"/></svg><span>37</span></button>
+          </div>
+        </article>
+          <article class="cs-post" data-find="save this slide before class">
+          <div class="cs-post-who"><img src="../../assets/gunther-roland-illustrated.jpg" alt=""><b>Prof. Roland</b><span class="cs-verified" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.3 2.3 4.7-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <p>Save this slide before class</p>
+          <img class="cs-pic" src="../../assets/gunther-roland-illustrated.jpg" alt="">
+          <div class="cs-actions">
+            <button type="button" aria-label="Comments"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 6.5h14v9H9l-4 3v-12z"/></svg>0</button>
+            <button type="button" aria-label="Share"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 5v10M8 9l4-4 4 4"/><path d="M5 14v4h14v-4"/></svg>Share</button>
+            <button class="like" type="button" aria-label="Like" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 11v9H4v-9h3zm3 9h7.2a2 2 0 0 0 2-1.6l1.2-6A2 2 0 0 0 18.4 10H14l.6-3.2A2 2 0 0 0 12.6 4L10 11"/></svg><span>44</span></button>
+          </div>
+        </article>
+          <article class="cs-post" data-find="i usually linger on this lecture page">
+          <div class="cs-post-who"><img src="../../assets/gunther-roland-illustrated.jpg" alt=""><b>Prof. Roland</b><span class="cs-verified" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.3 2.3 4.7-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <p>I usually linger on this lecture page</p>
+          <img class="cs-pic" src="../../luo/assets/cosmo-roland.jpg" alt="">
+          <div class="cs-actions">
+            <button type="button" aria-label="Comments"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 6.5h14v9H9l-4 3v-12z"/></svg>0</button>
+            <button type="button" aria-label="Share"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 5v10M8 9l4-4 4 4"/><path d="M5 14v4h14v-4"/></svg>Share</button>
+            <button class="like" type="button" aria-label="Like" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 11v9H4v-9h3zm3 9h7.2a2 2 0 0 0 2-1.6l1.2-6A2 2 0 0 0 18.4 10H14l.6-3.2A2 2 0 0 0 12.6 4L10 11"/></svg><span>51</span></button>
+          </div>
+        </article>
+          <p class="cs-miss" hidden>No threads match.</p>
+        </div>
+        <div class="cs-pane" data-pane="courses" hidden>
+          <div class="cs-courses">
+            <article class="cs-course">
+              <img src="cosmo/course-gluon.png" alt="">
+              <div class="cs-course-row"><b>Particle Physics · The Hunt for the Gluon</b><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            </article>
+            <article class="cs-course">
+              <img src="cosmo/course-ml.png" alt="">
+              <div class="cs-course-row"><b>CO006017 · Data Analysis and Machine Learning V1.0</b><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            </article>
+          </div>
+        </div>
+        <div class="cs-pane" data-pane="mall" hidden><p class="cs-mall">Token Mall waits for the Token wallet.</p></div>
+      </div>
+      <div class="cs-groups" hidden>
+        <div class="cs-groups-sheet" role="dialog" aria-modal="true" aria-label="Groups">
+          <h2>Groups</h2>
+          <div class="cs-group-list"></div>
+        </div>
       </div>
       <div class="indicator" aria-hidden="true"></div>
     </section>
@@ -4290,9 +4787,20 @@ if (sim) {
   window.addEventListener("resize", () => {
     if (!cittaSwitch.hidden) placeCitta();
   });
+  const paintShowFollow = (page) => {
+    if (!page) return;
+    const who = page.dataset.who;
+    const followBtn = page.querySelector(".cs-follow-btn");
+    if (!followBtn || !who) return;
+    const on = followedCosmo.has(who);
+    followBtn.textContent = on ? "Following" : "Follow";
+    followBtn.classList.toggle("is-on", on);
+    followBtn.setAttribute("aria-pressed", on ? "true" : "false");
+  };
   const openRoland = (from) => {
     document.querySelector(".phone.roland").dataset.back = from;
     show("roland");
+    paintShowFollow(document.querySelector(".phone.roland .cosmo-show"));
   };
   const cosmoPeople = document.querySelector(".phone.cosmo-home");
   cosmoPeople.querySelector('[data-who="roland"]').addEventListener("click", () => openRoland("cosmo-home"));
@@ -4328,6 +4836,7 @@ if (sim) {
       if (followedCosmo.has(who)) followedCosmo.delete(who);
       else followedCosmo.add(who);
       paintFollow(btn);
+      paintShowFollow(document.querySelector('.cosmo-show[data-who="' + who + '"]'));
     });
   });
   (function paintWhoCardSmoothCorners() {
@@ -5442,6 +5951,252 @@ if (sim) {
     if (id === "roland") paintRolandThread();
     else paintHumanThread(id);
   };
+
+  const COSMO_GROUPS = {
+    roland: [
+      { id: "hip", name: "Heavy-ion Physics", members: 8, joined: true, locked: false },
+      { id: "notes", name: "Section notes", members: 5, joined: true, locked: false },
+      { id: "qgp", name: "QGP reading group", members: 3, joined: true, locked: false },
+      { id: "lab", name: "sPHENIX lab", members: 4, joined: true, locked: false },
+      { id: "office", name: "Office hours", members: 2, joined: false, locked: true },
+      { id: "board", name: "Open QGP board", members: 1, joined: false, locked: false },
+      { id: "seminar", name: "Heavy seminar", members: 1, joined: false, locked: false }
+    ],
+    luo: []
+  };
+  const cosmoGroupJoined = new Set();
+  const paintCosmoStats = (page) => {
+    const posts = [...page.querySelectorAll(".cs-post")];
+    const likes = posts.reduce((sum, post) => sum + Number(post.querySelector(".like span")?.textContent || "0"), 0);
+    const stats = page.querySelectorAll(".cs-stats b");
+    if (stats[0]) stats[0].textContent = String(posts.length);
+    if (stats[1]) stats[1].textContent = String(likes);
+  };
+  document.querySelectorAll(".cosmo-show").forEach((page) => {
+    const who = page.dataset.who;
+    const followBtn = page.querySelector(".cs-follow-btn");
+    const paintThisFollow = () => paintShowFollow(page);
+    paintThisFollow();
+    followBtn.addEventListener("click", () => {
+      if (followedCosmo.has(who)) followedCosmo.delete(who);
+      else followedCosmo.add(who);
+      const listBtn = document.querySelector('.phone.cosmo-home .who-card[data-who="' + who + '"] .who-follow');
+      if (listBtn) paintFollow(listBtn);
+      paintThisFollow();
+    });
+    page.querySelectorAll(".cs-tabs button").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        page.querySelectorAll(".cs-tabs button").forEach((item) => item.classList.toggle("on", item === tab));
+        page.querySelectorAll(".cs-pane").forEach((pane) => { pane.hidden = pane.dataset.pane !== tab.dataset.pane; });
+      });
+    });
+    const archive = page.querySelector('.cs-pane[data-pane="archive"]');
+    if (archive) {
+      const hint = archive.querySelector(".luo-hint");
+      const showSlot = (name) => {
+        archive.querySelectorAll(".luo-cell").forEach((cell) => cell.classList.toggle("is-on", cell.dataset.slot === name));
+        archive.querySelectorAll(".luo-detail").forEach((detail) => { detail.hidden = detail.dataset.detail !== name; });
+        if (hint) hint.hidden = Boolean(name);
+      };
+      archive.querySelectorAll(".luo-cell").forEach((cell) => {
+        cell.addEventListener("click", () => showSlot(cell.dataset.slot));
+      });
+      archive.querySelectorAll(".luo-fold").forEach((btn) => {
+        btn.addEventListener("click", () => showSlot(""));
+      });
+    }
+    const vanity = page.querySelector('.cs-pane[data-pane="vanity"]');
+    if (vanity) {
+      vanity.querySelectorAll(".luo-ampm button").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          vanity.querySelectorAll(".luo-ampm button").forEach((item) => item.classList.toggle("is-on", item === btn));
+          vanity.querySelectorAll(".luo-when").forEach((block) => { block.hidden = block.dataset.when !== btn.dataset.when; });
+        });
+      });
+    }
+    const search = page.querySelector(".cs-search input");
+    const miss = page.querySelector(".cs-miss");
+    const filter = () => {
+      const q = search.value.trim().toLowerCase();
+      let shown = 0;
+      page.querySelectorAll(".cs-post").forEach((post) => {
+        const hit = !q || (post.dataset.find || "").includes(q) || post.textContent.toLowerCase().includes(q);
+        post.hidden = !hit;
+        if (hit) shown += 1;
+      });
+      miss.hidden = shown !== 0;
+    };
+    search.addEventListener("input", filter);
+    const bindLike = (btn) => {
+      btn.addEventListener("click", () => {
+        const n = btn.querySelector("span");
+        const on = btn.classList.toggle("on");
+        btn.setAttribute("aria-pressed", on ? "true" : "false");
+        n.textContent = String(Number(n.textContent) + (on ? 1 : -1));
+        paintCosmoStats(page);
+      });
+    };
+    const bindReply = (post) => {
+      const commentBtn = post.querySelector('.cs-actions button[aria-label="Comments"]');
+      if (!commentBtn || commentBtn.dataset.bound === "1") return;
+      commentBtn.dataset.bound = "1";
+      let panel = post.querySelector(".cs-replies");
+      if (!panel) {
+        panel = document.createElement("div");
+        panel.className = "cs-replies";
+        panel.hidden = true;
+        panel.innerHTML = '<div class="cs-reply-list"></div><div class="cs-reply-box"><input type="text" placeholder="Write a reply" aria-label="Write a reply"><button type="button">Reply</button></div>';
+        post.appendChild(panel);
+      }
+      const input = panel.querySelector("input");
+      const send = () => {
+        const text = input.value.trim();
+        if (!text) return;
+        const line = document.createElement("p");
+        line.className = "cs-reply";
+        line.innerHTML = "<b>Lulu</b>";
+        line.appendChild(document.createTextNode(text));
+        panel.querySelector(".cs-reply-list").appendChild(line);
+        input.value = "";
+        const countNode = commentBtn.childNodes[commentBtn.childNodes.length - 1];
+        if (countNode && countNode.nodeType === Node.TEXT_NODE) {
+          countNode.textContent = String(Number(countNode.textContent.trim() || "0") + 1);
+        }
+        post.dataset.find = ((post.dataset.find || "") + " " + text).toLowerCase();
+      };
+      commentBtn.addEventListener("click", () => {
+        panel.hidden = !panel.hidden;
+        if (!panel.hidden) input.focus();
+      });
+      panel.querySelector("button").addEventListener("click", send);
+      input.addEventListener("keydown", (event) => {
+        if (event.key === "Enter") {
+          event.preventDefault();
+          send();
+        }
+      });
+    };
+    page.querySelectorAll(".cs-actions .like").forEach(bindLike);
+    page.querySelectorAll(".cs-post").forEach(bindReply);
+    const composer = page.querySelector(".cs-composer");
+    const postBtn = page.querySelector(".cs-post-btn");
+    const draft = composer.querySelector("textarea");
+    const sendPost = composer.querySelector(".cs-send");
+    const closeComposer = () => {
+      composer.hidden = true;
+      draft.value = "";
+      sendPost.disabled = true;
+    };
+    postBtn.addEventListener("click", () => {
+      composer.hidden = false;
+      draft.focus();
+    });
+    composer.querySelector(".cs-cancel").addEventListener("click", closeComposer);
+    draft.addEventListener("input", () => {
+      sendPost.disabled = draft.value.trim().length === 0;
+    });
+    sendPost.addEventListener("click", () => {
+      const text = draft.value.trim();
+      if (!text) return;
+      const article = document.createElement("article");
+      article.className = "cs-post";
+      article.dataset.find = text.toLowerCase();
+      const whoRow = document.createElement("div");
+      whoRow.className = "cs-post-who";
+      whoRow.innerHTML = '<span class="cs-me" aria-hidden="true">LU</span><b>Lulu</b>';
+      const body = document.createElement("p");
+      body.textContent = text;
+      const actions = document.createElement("div");
+      actions.className = "cs-actions";
+      actions.innerHTML = '<button type="button" aria-label="Comments"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 6.5h14v9H9l-4 3v-12z"/></svg>0</button><button type="button" aria-label="Share"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 5v10M8 9l4-4 4 4"/><path d="M5 14v4h14v-4"/></svg>Share</button><button class="like" type="button" aria-label="Like" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 11v9H4v-9h3zm3 9h7.2a2 2 0 0 0 2-1.6l1.2-6A2 2 0 0 0 18.4 10H14l.6-3.2A2 2 0 0 0 12.6 4L10 11"/></svg><span>0</span></button>';
+      article.append(whoRow, body, actions);
+      composer.after(article);
+      bindLike(article.querySelector(".like"));
+      bindReply(article);
+      paintCosmoStats(page);
+      closeComposer();
+      search.value = "";
+      filter();
+      article.scrollIntoView({ block: "nearest" });
+    });
+  });
+  document.querySelectorAll(".phone.roland, .phone.cosmo").forEach((phone) => {
+    const page = phone.querySelector(".cosmo-show");
+    const who = page.dataset.who;
+    const back = phone.classList.contains("roland") ? "roland" : "cosmo";
+    const sheet = phone.querySelector(".cs-groups");
+    const list = phone.querySelector(".cs-group-list");
+    const closeGroups = () => { if (sheet) sheet.hidden = true; };
+    const paintGroupRows = () => {
+      list.replaceChildren();
+      const rows = COSMO_GROUPS[who] || [];
+      if (!rows.length) {
+        const empty = document.createElement("p");
+        empty.className = "cs-groups-empty";
+        empty.textContent = "No groups yet.";
+        list.appendChild(empty);
+        return;
+      }
+      rows.forEach((group) => {
+        const joined = group.joined || cosmoGroupJoined.has(group.id);
+        const row = document.createElement("button");
+        row.className = "cs-group" + (joined ? " is-joined" : "") + (group.locked && !joined ? " is-locked" : "");
+        row.type = "button";
+        row.innerHTML = '<span class="av"></span><span class="cs-group-name"><b></b><span class="cs-group-count"></span></span><span class="cs-group-join"></span>';
+        row.querySelector(".av").textContent = group.name.slice(0, 2).toUpperCase();
+        row.querySelector("b").textContent = group.name;
+        row.querySelector(".cs-group-count").textContent = String(group.members + (joined && !group.joined ? 1 : 0));
+        row.querySelector(".cs-group-join").textContent = group.locked && !joined ? "Locked" : (joined ? "Joined" : "Join");
+        row.addEventListener("click", () => {
+          if (group.locked && !joined) return;
+          if (!joined) {
+            cosmoGroupJoined.add(group.id);
+            paintGroupRows();
+            return;
+          }
+          if (group.id === "hip") {
+            closeGroups();
+            openListedChat("hip");
+            threadPhone.dataset.back = back;
+            show("thread");
+          }
+        });
+        list.appendChild(row);
+      });
+    };
+    const chatBtn = phone.querySelector(".cs-chat");
+    const joinBtn = phone.querySelector(".cs-join");
+    if (chatBtn) chatBtn.addEventListener("click", () => {
+      if (who === "roland") {
+        paintRolandThread();
+        threadPhone.dataset.back = "roland";
+        show("thread");
+        return;
+      }
+      if (!friendAdded.has("luo")) {
+        friendAdded.add("luo");
+        writeAddedFriends();
+        if (avatarFollowSync.mark) avatarFollowSync.mark("luo");
+        ensureLuoChat();
+        paintShowFollow(page);
+        const listBtn = document.querySelector('.phone.cosmo-home .who-card[data-who="luo"] .who-follow');
+        if (listBtn) paintFollow(listBtn);
+      }
+      const added = document.querySelector(".phone.added");
+      if (added) added.dataset.back = "cosmo";
+      show("added");
+    });
+    if (joinBtn) joinBtn.addEventListener("click", () => {
+      if (!sheet || !list) return;
+      paintGroupRows();
+      sheet.hidden = false;
+    });
+    if (sheet) sheet.addEventListener("click", (event) => {
+      if (event.target === sheet) closeGroups();
+    });
+  });
+
+
   openFriendChat = openListedChat;
   friendHumanChats = HUMAN_CHATS;
   friendHumanLogs = humanLogs;
@@ -5797,6 +6552,7 @@ if (sim) {
   document.querySelector(".phone.cosmo-entry .luo-enter").addEventListener("click", () => {
     document.querySelector(".phone.cosmo").dataset.back = "cosmo-entry";
     show("cosmo");
+    paintShowFollow(document.querySelector(".phone.cosmo .cosmo-show"));
   });
   document.querySelector(".phone.cosmo .back").addEventListener("click", (event) => {
     event.stopPropagation();
