@@ -1804,16 +1804,18 @@
   .cs-group .cs-group-count { margin-left: 6px; color: #656d76; font-size: 13px; font-weight: 500; }
   .cs-group .cs-group-join { flex: none; color: #3c7a94; font-size: 13px; font-weight: 600; }
   .cs-group.is-joined .cs-group-join, .cs-group.is-locked .cs-group-join { color: #8b9198; }
-  .cs-tabs { display: flex; gap: 18px; padding: 4px 16px 0; border-bottom: 1px solid #f0f1f3; }
-  .phone.cosmo .cs-tabs { gap: 12px; }
+  .cs-tabs {
+    display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr);
+    padding: 4px 0 0; border-bottom: 1px solid #f0f1f3;
+  }
   .cs-tabs button {
-    border: 0; background: transparent; padding: 10px 0 8px; color: #9aa1a9;
-    font: inherit; font-size: 15px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;
-    min-height: 44px;
+    justify-self: center; border: 0; background: transparent; padding: 10px 4px 8px; color: #9aa1a9;
+    font: inherit; font-size: 15px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+    min-width: 44px; min-height: 44px; white-space: nowrap;
   }
   .phone.cosmo .cs-tabs button { font-size: 14px; gap: 4px; }
   .cs-tabs button.on { color: #111; box-shadow: inset 0 -2px 0 #111; }
-  .cs-tabs button:not(.on) { justify-content: center; min-width: 44px; padding-left: 8px; padding-right: 8px; }
+  .cs-tabs button:last-child.on { justify-self: end; margin-right: 10px; }
   .cs-tabs .cs-tab-lab { display: none; }
   .cs-tabs button.on .cs-tab-lab { display: inline; }
   .cs-tabs svg { width: 16px; height: 16px; flex: none; }
