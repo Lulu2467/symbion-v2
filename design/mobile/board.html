@@ -2116,9 +2116,71 @@
   .cosmo-miss { margin: 18px 20px 0; color: #656d76; font-size: 14px; }
   .cosmo-miss[hidden] { display: none; }
   .phone.cosmo-home .cosmo-search {
-    width: auto; margin: 10px 20px 0;
+    width: auto; margin: 0; flex: 1; min-width: 0;
   }
   .phone.cosmo-home .cosmo-search input::-webkit-search-cancel-button { display: none; }
+  .cs-find-sheet {
+    position: absolute; left: 0; right: 0; top: 54px; bottom: 0;
+    z-index: 24; background: #fff;
+    display: flex; flex-direction: column;
+  }
+  .cs-find-sheet[hidden] { display: none; }
+  .cs-find-bar {
+    display: flex; align-items: center; gap: 8px;
+    min-height: 52px; padding: 4px 12px 4px 4px; flex: none;
+  }
+  .cs-find-back {
+    width: 44px; height: 44px; border: 0; background: transparent; color: #111;
+    display: grid; place-items: center; flex: none; padding: 0;
+  }
+  .cs-find-go {
+    border: 0; background: transparent; padding: 0 4px;
+    color: #1a1d21; font: inherit; font-size: 16px; line-height: 22px; flex: none;
+  }
+  .cs-find-scroll {
+    flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none;
+    padding: 8px 16px 28px;
+  }
+  .cs-find-scroll::-webkit-scrollbar { display: none; }
+  .cs-find-head {
+    display: flex; align-items: center; justify-content: space-between;
+    margin: 12px 0 10px;
+  }
+  .cs-find-head b { font-size: 15px; line-height: 20px; font-weight: 650; color: #1a1d21; }
+  .cs-find-wipe {
+    width: 32px; height: 32px; border: 0; background: transparent; color: #656d76;
+    display: grid; place-items: center; padding: 0;
+  }
+  .cs-find-wipe svg { width: 18px; height: 18px; display: block; }
+  .cs-find-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .cs-find-chips button, .cs-find-grid button {
+    border: 0; background: #f3f4f6; color: #1a1d21;
+    font: inherit; font-size: 13px; line-height: 18px;
+  }
+  .cs-find-chips button {
+    max-width: 100%; height: 32px; padding: 0 12px; border-radius: 16px;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .cs-find-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px;
+  }
+  .cs-find-grid button {
+    background: transparent; padding: 0; text-align: left;
+    font-size: 14px; line-height: 20px;
+  }
+  .cs-find-hits { display: flex; flex-direction: column; }
+  .cs-find-hit {
+    display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
+    width: 100%; padding: 12px 0; border: 0; border-bottom: 1px solid #f3f4f6;
+    background: transparent; text-align: left; font: inherit; color: #1a1d21;
+  }
+  .cs-find-hit b { font-size: 15px; line-height: 20px; font-weight: 650; }
+  .cs-find-hit span {
+    max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    color: #3d434a; font-size: 14px; line-height: 20px;
+  }
+  .cs-find-miss { margin: 18px 0 0; color: #656d76; font-size: 14px; }
+  .cs-find-history[hidden], .cs-find-suggest[hidden], .cs-find-hits[hidden], .cs-find-miss[hidden] { display: none; }
   .note { margin-top: 12px; background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 16px rgba(0,0,0,.04), 0 1px 2px rgba(0,0,0,.03); }
   .note img { width: 100%; height: 156px; object-fit: cover; object-position: center 12%; display: block; }
   .note p { margin: 0; padding: 12px 14px 14px; font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: -0.02em; }
@@ -2946,7 +3008,6 @@
           </div>
           <button class="ch-find" type="button" aria-label="Search" aria-expanded="false"><svg width="22" height="22"><use href="#i-search"/></svg></button>
         </div>
-        <label class="search cosmo-search" hidden><svg width="22" height="22"><use href="#i-search"/></svg><input type="search" placeholder="Search" aria-label="Search posts" autocomplete="off"><button class="search-clear" type="button" aria-label="Clear search" hidden><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 3l6 6M9 3L3 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></label>
         <div class="ch-feed">
           <article class="cs-post" data-who="luo" data-find="skincare starts with this close-up  骆王宇 wangyu luo ">
 <div class="ch-head"><button class="ch-who" type="button" data-open="luo" aria-label="骆王宇"><img src="../../assets/luo-wangyu.png" alt=""><span class="ch-copy"><b>骆王宇</b><span class="cs-verified" aria-hidden="true"><svg viewBox="0 0 1024 1024" aria-hidden="true"><path fill="#5396FF" d="M956.672 459.776L862.72 397.568c-16.64-11.008-24.832-30.976-20.992-50.688l22.272-110.592c4.096-20.736-2.304-42.24-17.152-57.344-15.104-15.104-36.352-21.504-57.344-17.152l-110.592 22.272c-19.712 4.096-39.424-4.352-50.688-20.992L565.76 69.12c-11.776-17.664-31.488-28.16-52.736-28.16s-40.96 10.496-52.736 28.16l-62.464 93.952c-11.008 16.64-30.976 24.832-50.688 20.992l-110.592-22.272c-20.736-4.096-42.24 2.304-57.344 17.152-15.104 15.104-21.504 36.352-17.152 57.344l22.272 110.592c3.84 19.712-4.352 39.424-20.992 50.688l-93.952 62.464c-17.664 11.776-28.16 31.488-28.16 52.736s10.496 40.96 28.16 52.736l93.952 62.464c16.64 11.008 24.832 30.976 20.992 50.688l-22.272 110.592c-4.096 20.736 2.304 42.24 17.152 57.344 15.104 15.104 36.352 21.504 57.344 17.152l110.592-22.272c19.712-4.096 39.424 4.352 50.688 20.992l62.464 93.952c11.776 17.664 31.488 28.16 52.736 28.16s40.96-10.496 52.736-28.16l62.464-93.952c11.008-16.64 30.976-24.832 50.688-20.992l110.592 22.272c20.736 4.096 42.24-2.304 57.344-17.152 15.104-15.104 21.504-36.352 17.152-57.344l-22.272-110.592c-3.84-19.712 4.352-39.424 20.992-50.688l93.952-62.464c17.664-11.776 28.16-31.488 28.16-52.736s-10.496-41.216-28.16-52.992z m-249.344-22.016l-211.456 215.04c-5.888 6.144-13.824 9.216-22.016 9.216-7.168 0-14.592-2.56-20.224-7.68l-138.24-122.112c-12.8-11.264-13.824-30.72-2.816-43.264 11.264-12.8 30.72-13.824 43.264-2.816l116.48 102.912 190.976-194.304c11.776-12.032 31.232-12.288 43.52-0.256 12.288 11.52 12.288 30.976 0.512 43.264z"/></svg></span><small>7 posts · 936 likes</small></span></button></div>
@@ -3177,6 +3238,25 @@
         </article>
         </div>
         <p class="cosmo-miss" hidden>No posts match.</p>
+      </div>
+      <div class="cs-find-sheet" hidden>
+        <div class="cs-find-bar">
+          <button class="cs-find-back" type="button" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M15 6L9 12l6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <label class="search cosmo-search"><svg width="22" height="22"><use href="#i-search"/></svg><input type="search" placeholder="Search" aria-label="Search posts" autocomplete="off"><button class="search-clear" type="button" aria-label="Clear search" hidden><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 3l6 6M9 3L3 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></label>
+          <button class="cs-find-go" type="button">Search</button>
+        </div>
+        <div class="cs-find-scroll">
+          <section class="cs-find-history" hidden>
+            <div class="cs-find-head"><b>History</b><button class="cs-find-wipe" type="button" aria-label="Clear history"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 7h14M10 7V5h4v2M8 7l.7 12h6.6L16 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+            <div class="cs-find-chips"></div>
+          </section>
+          <section class="cs-find-suggest">
+            <div class="cs-find-head"><b>Suggested</b></div>
+            <div class="cs-find-grid"></div>
+          </section>
+          <div class="cs-find-hits" hidden></div>
+          <p class="cs-find-miss" hidden>No posts match.</p>
+        </div>
       </div>
       <div class="tab-dock">
       <nav class="tabbar" data-i="1" aria-label="Primary">
@@ -5462,7 +5542,98 @@ if (sim) {
   const cosmoClear = cosmoHome.querySelector(".search-clear");
   const cosmoSearch = cosmoHome.querySelector(".cosmo-search");
   const cosmoFind = cosmoHome.querySelector(".ch-find");
+  const cosmoFindSheet = cosmoHome.querySelector(".cs-find-sheet");
+  const cosmoFindHistory = cosmoFindSheet.querySelector(".cs-find-history");
+  const cosmoFindChips = cosmoFindSheet.querySelector(".cs-find-chips");
+  const cosmoFindSuggest = cosmoFindSheet.querySelector(".cs-find-suggest");
+  const cosmoFindGrid = cosmoFindSheet.querySelector(".cs-find-grid");
+  const cosmoFindHits = cosmoFindSheet.querySelector(".cs-find-hits");
+  const cosmoFindMiss = cosmoFindSheet.querySelector(".cs-find-miss");
+  const cosmoHistory = [];
   let cosmoFeed = "discover";
+  const cosmoPostTitle = (post) => ((post.querySelector(":scope > p") || {}).textContent || "").trim();
+  const cosmoPostName = (post) => ((post.querySelector(".ch-copy b, .cs-post-who b") || {}).textContent || "").trim();
+  const cosmoFeedPosts = () => [...cosmoHome.querySelectorAll(".cs-post")].filter((post) => {
+    const who = post.dataset.who || "";
+    return cosmoFeed !== "follow" || followedCosmo.has(who);
+  });
+  const rememberCosmoQuery = (raw) => {
+    const text = raw.trim();
+    if (!text) return;
+    const next = cosmoHistory.filter((item) => item.toLowerCase() !== text.toLowerCase());
+    next.unshift(text);
+    cosmoHistory.splice(0, cosmoHistory.length, ...next.slice(0, 8));
+  };
+  const paintCosmoFind = () => {
+    const raw = cosmoQuery.value.trim();
+    const q = raw.toLowerCase();
+    const searching = q.length > 0;
+    cosmoFindHistory.hidden = searching || cosmoHistory.length === 0;
+    cosmoFindSuggest.hidden = searching;
+    cosmoFindHits.hidden = !searching;
+    cosmoFindChips.replaceChildren();
+    cosmoHistory.forEach((item) => {
+      const chip = document.createElement("button");
+      chip.type = "button";
+      chip.textContent = item;
+      chip.addEventListener("click", () => {
+        cosmoQuery.value = item;
+        rememberCosmoQuery(item);
+        filterCosmo();
+      });
+      cosmoFindChips.appendChild(chip);
+    });
+    if (!searching) {
+      const titles = [];
+      cosmoFeedPosts().forEach((post) => {
+        const title = cosmoPostTitle(post);
+        if (title && !titles.includes(title)) titles.push(title);
+      });
+      cosmoFindGrid.replaceChildren();
+      titles.slice(0, 8).forEach((title) => {
+        const item = document.createElement("button");
+        item.type = "button";
+        item.textContent = title;
+        item.addEventListener("click", () => {
+          cosmoQuery.value = title;
+          rememberCosmoQuery(title);
+          filterCosmo();
+        });
+        cosmoFindGrid.appendChild(item);
+      });
+      cosmoFindSuggest.hidden = titles.length === 0;
+    }
+    cosmoFindHits.replaceChildren();
+    let hits = 0;
+    if (searching) {
+      cosmoFeedPosts().forEach((post) => {
+        if (!(post.dataset.find || "").toLowerCase().includes(q)) return;
+        hits += 1;
+        const row = document.createElement("button");
+        row.type = "button";
+        row.className = "cs-find-hit";
+        const name = document.createElement("b");
+        name.textContent = cosmoPostName(post);
+        const title = document.createElement("span");
+        title.textContent = cosmoPostTitle(post);
+        row.append(name, title);
+        row.addEventListener("click", () => {
+          rememberCosmoQuery(raw);
+          closeCosmoFind(false);
+          post.hidden = false;
+          post.scrollIntoView({ block: "center" });
+        });
+        cosmoFindHits.appendChild(row);
+      });
+    }
+    cosmoFindMiss.hidden = !searching || hits > 0;
+  };
+  const closeCosmoFind = (clear) => {
+    cosmoFindSheet.hidden = true;
+    cosmoFind.setAttribute("aria-expanded", "false");
+    if (clear) cosmoQuery.value = "";
+    filterCosmo();
+  };
   const filterCosmo = () => {
     const raw = cosmoQuery.value.trim();
     const q = raw.toLowerCase();
@@ -5479,8 +5650,15 @@ if (sim) {
     const emptyFollow = cosmoFeed === "follow" && !q && shown === 0;
     cosmoMiss.hidden = shown > 0 || (!q && !emptyFollow);
     cosmoMiss.textContent = shown > 0 ? "" : q ? "No posts match." : "No posts from people you follow.";
+    if (!cosmoFindSheet.hidden) paintCosmoFind();
   };
   cosmoQuery.addEventListener("input", filterCosmo);
+  cosmoQuery.addEventListener("keydown", (event) => {
+    if (event.key !== "Enter") return;
+    event.preventDefault();
+    rememberCosmoQuery(cosmoQuery.value);
+    filterCosmo();
+  });
   cosmoClear.addEventListener("click", () => {
     cosmoQuery.value = "";
     filterCosmo();
@@ -5498,14 +5676,20 @@ if (sim) {
     });
   });
   cosmoFind.addEventListener("click", () => {
-    const open = cosmoSearch.hidden;
-    cosmoSearch.hidden = !open;
-    cosmoFind.setAttribute("aria-expanded", open ? "true" : "false");
-    if (open) cosmoQuery.focus();
-    else {
-      cosmoQuery.value = "";
-      filterCosmo();
-    }
+    cosmoFindSheet.hidden = false;
+    cosmoFind.setAttribute("aria-expanded", "true");
+    paintCosmoFind();
+    cosmoQuery.focus();
+  });
+  cosmoFindSheet.querySelector(".cs-find-back").addEventListener("click", () => closeCosmoFind(true));
+  cosmoFindSheet.querySelector(".cs-find-go").addEventListener("click", () => {
+    rememberCosmoQuery(cosmoQuery.value);
+    filterCosmo();
+    cosmoQuery.focus();
+  });
+  cosmoFindSheet.querySelector(".cs-find-wipe").addEventListener("click", () => {
+    cosmoHistory.splice(0, cosmoHistory.length);
+    paintCosmoFind();
   });
   filterCosmo();
   cosmoHome.querySelectorAll(".cs-actions .like").forEach((btn) => {
